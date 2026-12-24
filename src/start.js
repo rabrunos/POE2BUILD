@@ -13,6 +13,7 @@ const appScripts = [
   'planner',
   'interactions',
   'effects',
+  'videos',
   'inventory',
   'updates',
 ];
@@ -101,7 +102,7 @@ async function startAtlas() {
     document.getElementById('loadState').textContent = 'Organizando itens e habilidades…';
     await Promise.all(appScripts.map(loadScript));
     removedArt.observe(document.body, { subtree: true, childList: true });
-    await setupLanguage();
+    await Promise.all([setupLanguage(), setupTutorials()]);
     const init = boot();
     document.body.removeAttribute('aria-busy');
     document.getElementById('loading').remove();

@@ -1,0 +1,27 @@
+name: Refresh skill videos
+on:
+  schedule:
+    - cron: '27 7 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: skill-video-index
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Read public tutorial links
+        run: python3 scripts/refresh_videos.py
+      - name: Publish only changed links
+        run: |
+          git diff --quiet -- data/videos.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/videos.json
+          git commit -m "Refresh skill tutorial links"
+          git push origin HEAD:main

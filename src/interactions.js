@@ -251,6 +251,7 @@ function prepareInteractions() {
   );
 }
 function passesInteractionFilters(x) {
+  if ($('withVideo').checked && !hasTutorial(x)) return false;
   if (relatedOnly && !byId.get(relatedOnly)?.related?.has(x.id)) return false;
   const w = $('weapon').value,
     c = $('classTrack').value,
@@ -296,6 +297,7 @@ function quickCategories() {
 }
 function interactionChips() {
   const a = [];
+  if ($('withVideo').checked) a.push(tag(localeText('Com vídeo'), 'withVideo'));
   if (relatedOnly) a.push(tag(localeText('Sinergias') + ' · ' + byId.get(relatedOnly)?.n, 'related'));
   for (const id of ['weapon', 'classTrack'])
     if ($(id).value) a.push(tag($(id).selectedOptions[0].textContent, id));
@@ -305,12 +307,13 @@ function interactionChips() {
 }
 function resetExtraFilters() {
   relatedOnly = '';
+  $('withVideo').checked = false;
   $('weapon').value = $('classTrack').value = '';
   $('onlyWeapon').checked = $('withLinks').checked = false;
 }
 function removeExtraFilter(key) {
   if (key === 'related') relatedOnly = '';
-  else if (key === 'onlyWeapon' || key === 'withLinks') $(key).checked = false;
+  else if (key === 'withVideo' || key === 'onlyWeapon' || key === 'withLinks') $(key).checked = false;
   else if (key === 'weapon' || key === 'classTrack') $(key).value = '';
   else return false;
   return true;
@@ -387,6 +390,7 @@ for (const [id, other] of [
   $(id).onchange = refineSkills;
 }
 $('onlyWeapon').onchange = $('withLinks').onchange = refineSkills;
+$('withVideo').onchange = () => render();
 $('linkFilter').onclick = () => {
   $('withLinks').checked = !$('withLinks').checked;
   refineSkills();

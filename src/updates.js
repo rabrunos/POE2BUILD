@@ -109,6 +109,7 @@ async function fetchRelease(ver) {
 async function synchronize() {
   if (syncing) return;
   syncing = true;
+  if ($('recheck')) void refreshTutorials();
   $('refresh').classList.add('busy');
   setSyncStatus('Consultando a última versão pública…');
   try {

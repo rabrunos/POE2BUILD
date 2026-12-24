@@ -2518,5 +2518,35 @@
   "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only available in the Atlas JSON file.",
   "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only available in the Atlas JSON file.",
   "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only available in the Atlas JSON file."
+ ],
+ "Com vídeo": [
+  "With video",
+  "Con vídeo",
+  "Avec vidéo",
+  "Mit Video"
+ ],
+ "Demonstração": [
+  "Preview",
+  "Demostración",
+  "Aperçu",
+  "Vorschau"
+ ],
+ "Abrir vídeo": [
+  "Open video",
+  "Abrir vídeo",
+  "Ouvrir la vidéo",
+  "Video öffnen"
+ ],
+ "Prévia da habilidade base. A versão do item pode variar.": [
+  "Base skill preview. The item version may differ.",
+  "Vista previa de la habilidad base. La del objeto puede variar.",
+  "Aperçu de base. La version de l’objet peut varier.",
+  "Basisfertigkeit. Die Itemversion kann abweichen."
+ ],
+ "Vídeo indisponível no momento.": [
+  "Video temporarily unavailable.",
+  "Vídeo no disponible.",
+  "Vidéo indisponible.",
+  "Video nicht verfügbar."
  ]
 }

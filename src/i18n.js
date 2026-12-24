@@ -125,6 +125,7 @@ async function setupLanguage() {
           track: $('classTrack').value,
           only: $('onlyWeapon').checked,
           links: $('withLinks').checked,
+          withVideo: $('withVideo').checked,
           relatedOnly,
           current: current?.id,
           effects: [...activeEffects],
@@ -201,6 +202,7 @@ function restoreView() {
   $('classTrack').value = state.track;
   $('onlyWeapon').checked = state.only;
   $('withLinks').checked = state.links;
+  $('withVideo').checked = !!state.withVideo;
   relatedOnly = byId.has(state.relatedOnly) ? state.relatedOnly : '';
   $('sort').value = state.sort;
   setKind(Object.hasOwn(labels, state.scope) ? state.scope : 'A');

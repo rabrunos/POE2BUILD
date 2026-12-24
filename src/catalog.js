@@ -234,6 +234,7 @@ function pic(x) {
 }
 function hydrate(el) {
   observeArtwork(el);
+  observePreviews(el);
 }
 function say(msg) {
   const t = $('toast');
@@ -806,6 +807,7 @@ function card(x, level = 0, variant = 0) {
         ul(x.review) +
         '</div>'
       : '') +
+    videoSlot(x) +
     interactionHTML(x) +
     (it ? itemBody(x) : gemsBody(x, level, variant)) +
     '<div class="flex byline"><span>' +

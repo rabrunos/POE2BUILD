@@ -1,0 +1,56 @@
+.previewSlot:empty {
+  height: 1px;
+  margin-bottom: -1px;
+  pointer-events: none;
+}
+.tutorial {
+  margin: 12px 0 16px;
+  background: #101316;
+  border: 1px solid #384344;
+  border-radius: 9px;
+  overflow: hidden;
+  color: #bec7cc;
+  font-size: 12px;
+}
+.tutorial figcaption {
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.tutorial figcaption strong {
+  color: var(--mint);
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.tutorial a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--gold);
+  white-space: nowrap;
+  font-size: 11px;
+}
+.tutorial a i {
+  font-size: 14px;
+}
+.tutorial video {
+  aspect-ratio: 16/9;
+  background: #07090b;
+  display: block;
+  width: 100%;
+  max-height: 48vh;
+  object-fit: contain;
+}
+.tutorial video:fullscreen {
+  max-height: none;
+  height: 100vh;
+}
+.tutorial small {
+  display: block;
+  padding: 8px 12px;
+  color: #a9b2ba;
+  font-size: 11px;
+  line-height: 1.5;
+}

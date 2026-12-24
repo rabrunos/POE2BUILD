@@ -12,6 +12,14 @@ Search unique equipment, skill gems, item skills and supports. Plan builds in yo
 - Open **Twister** and follow **Whirling Slash** or **Whirlwind Lance** under **Synergies**. The former consumes a whirlwind, the latter two create one. Other examples include **Ice Nova** and **Frostbolt**, or **Tempest Bell** and **Gathering Storm**.
 - Skill links distinguish names explicitly mentioned in descriptions from suggested interactions detected through mechanics, such as charges, combo, infusions and detonators. Check conditions, timing, elements and weapon requirements in game. A suggestion does not guarantee a working combo.
 
+## Watch skill demonstrations
+
+Select **Filters → With video** to find skill gems, item skills and equipment with a video. The player uses PoE2DB tutorial clips. A granted skill may behave differently from its base demonstration. Native controls provide sound, seeking and fullscreen where supported.
+
+Clips stream from the PoE2DB CDN when the card is visible. Playback starts muted and loops. Reduced motion and data saver preferences disable autoplay. The repository stores links only. Streaming requires an internet connection and sends the selected clip request to the CDN.
+
+The scheduled **Refresh skill videos** workflow checks one seventh of the skill pages each day. It reads the published video links, keeps existing entries on missing responses and commits only changes to `data/videos.json`. The browser checks the main branch index daily when automatic updates are enabled, and checks a matching filename on demand for skills without a published link. Use **Updates → Check now** for a manual index refresh. This works independently of new PoB releases. Coverage depends on PoE2DB, GitHub Actions and browser WebM support.
+
 ## Assemble a build
 
 1. On desktop, drag an item from the list or its picture onto a highlighted equipment slot in the right panel. Click a slot to browse items that fit, or use the equip button on a card. Use the same inventory in **My build**. Item-granted skills follow their equipment.
