@@ -185,6 +185,7 @@ function hitParts(z, head, row, attack) {
   return parts;
 }
 function skillWeapons(gear, g, tagged) {
+  if (gear.minionWeapon) return gear.weapons;
   return gear.weapons.filter((w) => {
     const kind = data.weaponType[baseName(w.x)];
     return tagged('trap')
@@ -226,14 +227,22 @@ function damageModel(ctx) {
     types: new Set(),
     conditions: new Set(),
     partial: !!g.stale,
+    actor: ctx.actor,
+    actorLevel: ctx.actorLevel,
+    units: ctx.units || 1,
   };
   const problem = (r, msg) => {
     if (r.id && !result.problems.has(r.id)) result.problems.set(r.id, msg);
   };
   const stop = (reason) => Object.assign(result, { reason });
-  if (isPet || tagged('totem')) return stop('actor');
+  if (isPet || (tagged('totem') && !ctx.actor)) return stop('actor');
   if (!isAttack && !isSpell) return stop('other');
-  const parts = (result.parts = hitParts(z, head, b, isAttack));
+  const shield = shieldActions.has(g.u);
+  const parts = (result.parts = shield
+    ? shieldParts(z, head, b)
+    : ctx.actorPart
+      ? [ctx.actorPart]
+      : hitParts(z, head, b, isAttack));
   const idx = parts[cfg.hitPart] ? cfg.hitPart : 0;
   result.index = idx;
   const part = parts[idx];
@@ -271,6 +280,7 @@ function damageModel(ctx) {
       (dot ? gear.dotDmg || 0 : gear.hitsDmg || 0) +
       (projectile && !dot ? gear.projectileDmg || 0 : 0) +
       (area && !dot ? gear.areaDmg || 0 : 0) +
+      (area && isAttack && !dot ? gear.attackArea || 0 : 0) +
       (isAttack && !dot && hitElements.includes(el) ? gear.elementalAttack || 0 : 0) +
       (isAttack && !dot && el === 'Physical' ? gear.physicalAttack || 0 : 0) +
       (spell ? gear.spell : 0) +
@@ -349,8 +359,12 @@ function damageModel(ctx) {
       result.conditions.add(r.kind === 'corpse' ? 'corpses' : r.kind);
   }
   if (!part && !result.dot) return stop('other');
-  const weapons = skillWeapons(gear, g, tagged);
-  if (isAttack && !g.weapons?.length && g.kind === 'G' && !tagged('trap')) return stop('other');
+  const source = shield ? shieldSource(ctx, idx, active) : null;
+  if (shield && !source) return stop('needShield');
+  if (shield) result.shield = source;
+  const weapons = shield ? [source] : skillWeapons(gear, g, tagged);
+  if (!shield && !ctx.actor && isAttack && !g.weapons?.length && g.kind === 'G' && !tagged('trap'))
+    return stop('other');
   if (isAttack && !weapons.length) return stop(gear.weapons.length ? 'wrong' : 'weapon');
   if (
     isAttack &&
@@ -359,7 +373,9 @@ function damageModel(ctx) {
     data.weaponType[baseName(weapons[0].x)] === 'One Hand Sword'
   )
     return stop('dual');
-  const skillConv = [];
+  const skillConv = ctx.conversion
+    ? [{ kind: 'convert', from: 'Physical', to: 'Fire', value: ctx.conversion }]
+    : [];
   let addedTime = 0,
     speed = 1,
     dualMod = 1;
@@ -477,19 +493,32 @@ function damageModel(ctx) {
   const bonus = Math.max(0, (1 + gear.bonusCrit / 100) * (1 + (gear.critDmg + critInc) / 100) * critBonus);
   result.beforeTarget = mean * (1 + chance * bonus);
   const hit = mitigateHit(result, gear, chance, bonus);
-  result.ailments = ailmentEstimates(result, gear, tagged, cfg, active, 0);
+  result.ailments = ctx.actor === 'pet' ? [] : ailmentEstimates(result, gear, tagged, cfg, active, 0);
   const baseTime = isAttack ? (1 / weapon.local.rate + addedTime) / ((asp ?? 100) / 100) : time;
   const actions = baseTime > 0 ? (speed * (isAttack ? atRate : castRate)) / baseTime : 0;
   const rate = cd > 0 ? Math.min(actions, 1 / cd) : actions;
   const variable =
-    dual || tagged('trigger') || tagged('ammunition') || tagged('conditional') || idx > 0 || !rate;
+    dual ||
+    (shield && g.u !== 'Resonating_Shield') ||
+    tagged('trigger') ||
+    tagged('ammunition') ||
+    tagged('conditional') ||
+    idx > 0 ||
+    !rate;
   const custom = cfg.frequency > 0;
   const freq = custom ? cfg.frequency : variable ? null : rate;
-  const dps = freq === null ? null : hit * accuracy * freq;
+  const perUnit = freq === null ? null : hit * accuracy * freq;
+  const dps = perUnit === null ? null : perUnit * result.units;
+  result.perUnit = perUnit;
   const breaks = rules.find((r) => r.kind === 'break');
   if (breaks) {
     const chaos = result.lines.find((l) => l.el === 'Chaos')?.range || [0, 0];
-    result.armour = (((chaos[0] + chaos[1]) / 2) * (1 + chance * bonus) * breaks.value) / 100;
+    result.armour =
+      (((chaos[0] + chaos[1]) / 2) *
+        (1 + chance * bonus) *
+        breaks.value *
+        (1 + (gear.armourBreak || 0) / 100)) /
+      100;
   }
   return Object.assign(result, {
     mean,

@@ -1,5 +1,7 @@
 'use strict';
 const combatCopy = {
+  leeching: 'Roubando vida ou mana|Leeching|Absorbiendo|Drain actif|Entzug aktiv',
+  closeTarget: 'Alvo na presença|Target in presence|Objetivo en presencia|Cible à proximité|Ziel in Präsenz',
   title: 'Combate|Combat|Combate|Combat|Kampf',
   target: 'Alvo|Target|Objetivo|Cible|Ziel',
   before:

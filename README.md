@@ -30,7 +30,7 @@ The scheduled **Refresh skill videos** workflow checks one seventh of the skill 
 
 ## Assemble a build
 
-1. On desktop, drag an item from the list or its picture onto a highlighted equipment slot in the right panel. Click a slot to browse items that fit, or use the equip button on a card. Use the same inventory in **My build**. Item-granted skills follow their equipment.
+1. On desktop, drag an item from the list or its picture onto a highlighted equipment slot in the right panel. In both **My build** and the sidebar, click an empty or occupied slot to open a searchable picker for that slot, including flasks, charms and jewels. Select an item or press Enter to equip the first match and return to the same view. Use Escape to cancel or Undo to reverse a swap. Item-granted skills follow their equipment.
 2. Drop active gems into the skill area and drag supports onto a compatible skill. Use **Supports and stats** to inspect levels, variants and up to five links. On touch devices use the buttons.
 3. Enter your baseline stats, campaign Spirit, actual item rolls and quality in **Stats and settings**. Ranges start at their minimum. Check reserved Spirit and the list of effects excluded from the estimate.
 4. Builds, notes and favorites are stored in this browser. Export a JSON backup to move a build to another device or import from the original standalone HTML. Importing adds a copy. Path of Building XML export is experimental.
@@ -56,6 +56,12 @@ Open **Combat** on the tree, in the skill editor or in character stats. The scen
 The implementation references PoB [offence](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Modules/CalcOffence.lua), [defence](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Modules/CalcDefence.lua), [Rage](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Modules/CalcPerform.lua) and [constants](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Data/Misc.lua). Enemy armour reduces normal and critical physical hits separately by A / (A + 10 × hit), capped at 75%. Ordinary elemental penetration stops at zero and only changes hits. Resistances here assume the standard enemy maximum of 75%. This projection does not reconstruct all enemy stats.
 
 The ailment section shows a **single successful application** based on the average source hit before target mitigation. Ignite uses 20% of fire per second, poison 20% of physical plus chaos and bleeding 30% of physical, before modifiers and exceptions. These figures never get added automatically to hit DPS. Ticking a simulation box assumes successful application, without confirming eligibility. Chance bonuses alone do not establish uptime. Review the active skill and its supports.
+
+### Summons and shields
+
+For nine summons, the estimate covers a basic attack or cast using the PoB v0.28.0 [minion data](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Data/Minions.lua), [actions](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Data/Skills/minion.lua) and [skill calculations](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Modules/CalcActiveSkill.lua). These tables are pinned separately from tree updates. Five direct totem skills also support per-unit estimates. Set the number of active units to compare individual and combined damage. The combined estimate assumes every unit continuously attacks the same target. Check the actual summon limit, Spirit and uptime in game. Commands, death explosions and travel are outside this model.
+
+Shield skills use the equipped shield’s own defences, including quality. Increasing character armour alone will not increase the shield’s base hit. Conditional hits may need a manual rate. The planner does not simulate travel distance or wall destruction. Recognised keystones granted by items and the tree count once.
 
 ### Damage estimates
 

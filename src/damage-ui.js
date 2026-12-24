@@ -1,6 +1,38 @@
 'use strict';
 // Keep calculator terms independent of the language of the source stat lines.
 const dpsText = {
+  needShield: [
+    'Equipe um escudo compatível com a habilidade.',
+    'Equip a compatible shield.',
+    'Equipa un escudo compatible.',
+    'Équipez un bouclier compatible.',
+    'Passenden Schild ausrüsten.',
+  ],
+  shieldBase: [
+    'Armadura local do escudo',
+    'Local shield armour',
+    'Armadura del escudo',
+    'Armure du bouclier',
+    'Schildrüstung',
+  ],
+  shieldInfo: [
+    'Sem bônus por distância ou destruição da parede. Ajuste a frequência real para estimar DPS.',
+    'Excludes travel and wall destruction bonuses. Set actual frequency for DPS.',
+    'Sin bonificación por distancia o destrucción. Ajusta la frecuencia.',
+    'Hors distance et destruction du mur. Ajustez la fréquence.',
+    'Ohne Entfernung und Mauerzerstörung. Frequenz anpassen.',
+  ],
+  unitDps: ['DPS por unidade', 'DPS per unit', 'DPS por unidad', 'DPS par unité', 'DPS pro Einheit'],
+  units: ['Unidades ativas', 'Active units', 'Unidades activas', 'Unités actives', 'Aktive Einheiten'],
+  petHit: ['Ação básica do lacaio', 'Minion basic action', 'Acción básica', 'Action de base', 'Grundaktion'],
+  totemHit: ['Ação do totem', 'Totem action', 'Acción del tótem', 'Action du totem', 'Totemaktion'],
+  actorHint: [
+    'Todas as unidades ativas atingindo o mesmo alvo. Sem comandos, deslocamento ou tempo de invocação. Confira o limite no jogo.',
+    'All active units hitting one target. Excludes commands, travel and summon time. Verify limits in game.',
+    'Unidades contra un objetivo, sin órdenes ni desplazamiento. Comprueba los límites.',
+    'Unités sur une cible, hors ordres et déplacements. Vérifiez la limite.',
+    'Alle Einheiten auf ein Ziel, ohne Befehle oder Bewegung. Limit prüfen.',
+  ],
   ignite: ['Incêndio', 'Ignite', 'Ignición', 'Embrasement', 'Entzünden'],
   poison: ['Veneno', 'Poison', 'Veneno', 'Poison', 'Gift'],
   bleeding: ['Sangramento', 'Bleeding', 'Sangrado', 'Saignement', 'Blutung'],
@@ -136,8 +168,8 @@ const dpsText = {
     'Keine berechenbare Trefferbasis.',
   ],
   actor: [
-    'Lacaios e totens precisam de cálculos próprios.',
-    'Minions and totems require their own calculations.',
+    'Esta invocação ainda não tem uma ação ofensiva simulada.',
+    'This summon has no simulated offensive action yet.',
     'Esbirros y tótems requieren cálculos propios.',
     'Les serviteurs et totems nécessitent un calcul distinct.',
     'Diener und Totems benötigen eigene Berechnungen.',
@@ -444,6 +476,7 @@ function damagePanel(g, m, t) {
     const details = [];
     if (hit) {
       details.push(row(dtxt('source'), d.source + (d.coef ? ' × ' + num(d.coef * 100) + '%' : '')));
+      if (d.shield) details.push(row(dtxt('shieldBase'), num(d.shield.armour)));
       for (const l of d.lines) {
         details.push(row(dtxt(l.el) + ' · ' + dtxt('raw'), damageRange(l.base)));
         details.push(
@@ -493,7 +526,14 @@ function damagePanel(g, m, t) {
         details.push(
           row(
             dtxt('hitDps'),
-            num(d.hit) + ' × ' + num(100 * d.accuracy) + '% × ' + num(d.freq) + ' = ' + num(d.dps),
+            num(d.hit) +
+              ' × ' +
+              num(100 * d.accuracy) +
+              '% × ' +
+              num(d.freq) +
+              (d.units > 1 ? ' × ' + d.units : '') +
+              ' = ' +
+              num(d.dps),
           ),
         );
     }
@@ -513,6 +553,8 @@ function damagePanel(g, m, t) {
         ),
       );
     const controls = [];
+    if (d.actor && !m.summon)
+      controls.push(field('data-tune="units"', dtxt('units'), d.units, 1, d.actor === 'pet' ? 10 : 99));
     if (d.parts.length > 1)
       controls.push(
         options(
@@ -544,7 +586,7 @@ function damagePanel(g, m, t) {
           : `<label class="showall"><input type="checkbox" data-tune="${k}" ${cfg[k] ? 'checked' : ''}>${dtxt(k)}</label>`,
       );
     const ail =
-      hit && !d.actor
+      hit && d.actor !== 'pet'
         ? `<details class="ailments"><summary>${dtxt('ail')}${d.ailments?.length ? ' · ' + d.ailments.length : ''}</summary>
     <p class="helper">${dtxt('ailHelp')}</p>
     <div class="ailFlags">${['bleeding', 'poison', 'ignite'].map((k) => `<label><input type="checkbox" data-tune="${k}" ${cfg[k] ? 'checked' : ''}>${dtxt(k)}</label>`).join('')}</div>
@@ -555,13 +597,16 @@ function damagePanel(g, m, t) {
     sections.push(`<section class="dpsBox" translate="no">
  ${controls.length ? '<div class="damageFields">' + controls.join('') + '</div>' : ''}
  <div class="damageLead"><div><span>${dtxt(title)}</span><strong>${num(main ?? d.hit)}</strong></div><small>${dtxt(d.custom ? 'custom' : 'estimate')}<br>${esc(d.source)}</small></div>
+ ${d.actor ? row(dtxt(d.actor === 'pet' ? 'petHit' : 'totemHit') + (d.actorLevel ? ' · Lv. ' + d.actorLevel : ''), dtxt('units') + ' × ' + d.units) + (d.perUnit != null ? row(dtxt('unitDps'), num(d.perUnit)) : '') + '<small class="scopeNote">' + dtxt('actorHint') + '</small>' : ''}
  ${chips.length ? '<div class="damageChips">' + chips.map(([k, v]) => '<div>' + k + '<b>' + v + '</b></div>').join('') + '</div>' : ''}
  ${lines ? '<div class="dmgTypes">' + lines + '</div>' : ''}
  ${d.dot ? row(dtxt('dotDps') + ' · ' + dtxt(d.dot.el), num(d.dot.value)) : ''}
  ${d.armour != null ? row(dtxt('armour'), num(d.armour)) : ''}
+ ${d.shield && d.freq == null ? '<p class="helper">' + dtxt('shieldInfo') + '</p>' : ''}
  ${hit && d.freq == null ? '<p class="helper">' + dtxt('required') + '</p>' : ''}
  ${ail}
- <details class="damageMath" ${hit && d.freq == null ? 'open' : ''}><summary>${dtxt('breakdown')}</summary>
+ <details class="damageMath" ${d.shield && d.freq == null ? '<p class="helper">' + dtxt('shieldInfo') + '</p>' : ''}
+ ${hit && d.freq == null ? 'open' : ''}><summary>${dtxt('breakdown')}</summary>
  <div class="damageFields">${settings.join('')}</div>${details.join('')}
  <p class="helper">${dtxt('noRepeat')} <a target="_blank" rel="noopener noreferrer" href="https://github.com/rabrunos/POE2BUILD#damage-estimates">${dtxt('formula')} ↗</a></p></details>
  <small class="scopeNote">${ct('single')}</small></section>`);

@@ -118,7 +118,7 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
         .every((k) => tagged(k) || (k === 'elemental' && ['fire', 'cold', 'lightning'].some(tagged)))
     )
       lplus += n;
-  if (gear.noCrit) critOff = true;
+  if (gear.noCrit && !isPet) critOff = true;
   if (gear.wildsurge && isSpell && (tagged('storm') || tagged('plant'))) {
     mana *= 0.5;
     duration *= 0.25;
@@ -127,11 +127,15 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
   if (gear.lifeCost) lifeCost = true;
   duration *= 1 + (gear.durationInc || 0) / 100;
   if (tagged('projectile')) proj *= 1 + (gear.projectileSpeed || 0) / 100;
-  if (isAttack) attackInc = gear.attack;
-  if (isSpell) castInc = gear.cast;
+  if (isAttack) attackInc = gear.attack + (tagged('totem') ? gear.totemAttack || 0 : 0);
+  if (isSpell) castInc = gear.cast + (tagged('totem') ? gear.totemCast || 0 : 0);
+  if (isPet) {
+    attackInc = gear.petAttack || 0;
+    castInc = gear.petCast || 0;
+  }
   areaInc = tagged('aoe') ? gear.area : 0;
   cdInc = gear.cooldown;
-  if (isPet) pet *= apply(gear.minion);
+  if (isPet) pet *= apply(gear.minion + (tagged('companion') ? gear.companionDamage || 0 : 0));
   for (const s of sup) {
     const only = { Uhtreds_Exodus: 1, Uhtreds_Omen: 2, Uhtreds_Augury: 3 }[s.u];
     if (!g.target.size && !g.alt?.some((t) => t.allow.length)) {
@@ -158,6 +162,13 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
         rest.push([s.n, str]);
         continue;
       }
+      if (
+        /^[+-][0-9]+% de duracao das habilidades reforcadas e das afeccoes danosas que infligirem$/.test(t)
+      ) {
+        duration *= apply(first);
+        rules.push({ kind: 'ailDuration', ail: 'all', value: first, id: s.id });
+        continue;
+      }
       const rule = supportDamageRule(s, t, first);
       if (rule) {
         if (rule.kind === 'ailChance' && rule.ail === 'bleeding') bleed += rule.value;
@@ -174,8 +185,6 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
       else if (/^habilidades reforcadas tem [+-]\d+% de area de efeito$/.test(t)) area *= apply(first);
       else if (/^habilidades reforcadas tem [+-]\d+% de duracao do efeito de habilidades$/.test(t)) {
         duration *= apply(first);
-        if (t.includes('afeccoes danosas'))
-          rules.push({ kind: 'ailDuration', ail: 'all', value: first, id: s.id });
       } else if (/^habilidades reforcadas tem a velocidade de ataque aumentada em \d+%$/.test(t))
         attackInc += first;
       else if (/^habilidades reforcadas tem a velocidade de conjuracao aumentada em \d+%$/.test(t))
@@ -293,7 +302,8 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
           ? num(ml, level)
           : col(/^mana$/, b, num(ml, level));
   if (m1 != null && m2 != null && m2 > 0) {
-    let finalCost = m2 * mana * reduction;
+    let finalCost =
+      m2 * mana * reduction * (per && ['Shield_Charge', 'Resonating_Shield'].includes(g.u) ? atRate : 1);
     let cost = per ? finalCost : Math.ceil(Math.round(m2 * mana + 1e-8) * reduction - 1e-7);
     const paidLife = lifeCost ? cost : Math.floor((cost * Math.min(100, gear.lifeShare || 0)) / 100);
     add(
@@ -327,13 +337,13 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
   const missing = !!line(reserve) && rs2 == null;
   let spirit = reserveCalc(rs2 || 0);
   const totemReserve = tagged('totem') && gear.totemReserve;
-  if (totemReserve) spirit += reserveCalc(75) * (cfg.units || 1);
+  if (totemReserve) spirit = reserveCalc(75) * (cfg.units || 1);
   if (cfg.manual != null) spirit = cfg.manual;
   const enabled = cfg.enabled !== false;
   const hasRes = !!(line(reserve) || totemReserve || extra || isLegacy || cfg.manual != null);
   const reserveNote =
     '(' +
-    fmtNum(rs2 || 0) +
+    fmtNum(totemReserve ? 75 : rs2 || 0) +
     ' + ' +
     fmtNum(extra) +
     ') × ' +
@@ -343,6 +353,7 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
     ' ÷ ' +
     fmtNum(1 + eff / 100) +
     ' por unidade, arredondado. ' +
+    (totemReserve ? 'Totens × ' + (cfg.units || 1) + '. ' : '') +
     (count > 1 ? 'Unidades pagas × ' + paid + '. ' : '') +
     (cfg.manual != null ? 'Valor final ajustado manualmente.' : '');
   if (hasRes && rs2 == null && !missing) add('Reserva de espírito', 0, spirit, '', reserveNote);
@@ -460,7 +471,11 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
     if (manaDrain || manaL)
       add('Roubo de mana · ataque físico' + (isPet ? ' do lacaio' : ''), 0, manaL + manaDrain, '%');
   }
-  const damage = damageModel({
+  const damage = actorDamage({
+    pet,
+    count,
+    forceCD,
+    summon,
     g,
     z,
     cfg,
@@ -483,7 +498,7 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
     critInc,
     spellCrit: crit2 || 0,
   });
-  if (isAttack && !isPet) {
+  if (isAttack && !isPet && !tagged('totem')) {
     for (const { slot, lifeLeech, manaLeech, x } of gear.weapons) {
       const wtype = data.weaponType[baseName(x)];
       if (g.weapons?.length && !g.weapons.includes(wtype)) continue;
@@ -508,6 +523,19 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
     for (const rule of rules) if (rule.kind !== 'corpseCost') rest.push([rule.source, rule.text]);
   }
   ratio('Dano dos lacaios', pet);
+  if (!isPet && damage.hit > 0) {
+    const adjusted = (key) => {
+      if (gear[key]) ratio(metricLabels[key], apply(gear[key]));
+    };
+    if (damage.types.has('Cold')) adjusted('freezeBuild');
+    if (damage.types.has('Lightning')) {
+      adjusted('shockChance');
+      adjusted('shockMag');
+    }
+    if (damage.types.has('Fire')) adjusted('flammability');
+    if (damage.types.has('Physical')) adjusted('stunBuild');
+  }
+  if (isPet && tagged('companion')) ratio('Vida de companheiros', apply(gear.companionLife || 0));
   if (isPet) {
     for (const [key, label] of Object.entries({
       petLife: 'Vida dos lacaios',

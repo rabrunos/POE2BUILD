@@ -12,6 +12,7 @@ const combatInputs = {
 };
 const combatFlags = [
   'moving',
+  'leeching',
   'surrounded',
   'shaped',
   'ally',
@@ -37,6 +38,7 @@ const combatFlags = [
   'pinned',
   'ailment',
   'aggravated',
+  'closeTarget',
 ];
 function cleanCombat(input) {
   const result = {};
@@ -47,6 +49,9 @@ function cleanCombat(input) {
 }
 const combatSuffixes = {
   'while moving': 'moving',
+  'while on low mana': 'lowMana',
+  'while leeching': 'leeching',
+  'against targets in your presence': 'closeTarget',
   'while surrounded': 'surrounded',
   'while shapeshifted': 'shaped',
   'while on full energy shield': 'fullES',
@@ -89,7 +94,52 @@ function meetsCondition(key, c = build.combat || {}) {
 }
 function combatRule(line) {
   const rule = (key, value = 1, scope) => [{ key, value, scope }];
+  const extra = {
+    'block chance': 'blockInc',
+    'stun buildup': 'stunBuild',
+    'freeze buildup': 'freezeBuild',
+    'flammability magnitude': 'flammability',
+    'stun threshold': 'stunInc',
+    'slowing potency of debuffs on you': 'slowDebuff',
+    'life regeneration rate': 'regenRate',
+    'chance to shock': 'shockChance',
+    'presence area of effect': 'presenceArea',
+    'mana recovery from flasks': 'manaFlask',
+    'life recovery from flasks': 'lifeFlask',
+    'amount of life leeched': 'lifeLeeched',
+    'attack area damage': 'attackArea',
+    'elemental ailment threshold': 'ailThreshold',
+    'movement speed penalty from using skills while moving': 'movingPenalty',
+    'ignite magnitude': 'igniteMag',
+    'chance to inflict ailments': 'ailChance',
+    'magnitude of shock you inflict': 'shockMag',
+    'life flask charges gained': 'lifeCharges',
+    'mana flask charges gained': 'manaCharges',
+    'blind effect': 'blindEffect',
+    'magnitude of damaging ailments you inflict': 'ailMag',
+    'magnitude of non-damaging ailments you inflict': 'nonDmgMag',
+  };
+  const add = line.match(/^([0-9.]+)% (increased|reduced) (.+)$/);
+  if (add && Object.hasOwn(extra, add[3]))
+    return rule(extra[add[3]], Number(add[1]) * (add[2] === 'reduced' ? -1 : 1));
+  for (const [pattern, key] of [
+    [/^([0-9.]+)% faster start of energy shield recharge$/, 'fasterES'],
+    [/^gain deflection rating equal to ([0-9.]+)% of evasion rating$/, 'deflectFromEvasion'],
+    [/^[+]([0-9.]+)% of armour also applies to elemental damage$/, 'elementArmour'],
+    [/^([0-9.]+)% of damage taken recouped as life$/, 'lifeRecoup'],
+    [/^break ([0-9.]+)% increased armour$/, 'armourBreak'],
+    [/^add ([0-9.]+)% of maximum energy shield to your stun threshold$/, 'esStun'],
+    [/^[+]([0-9.]+)% to maximum block chance$/, 'blockMax'],
+    [/^maximum block chance is ([0-9.]+)%$/, 'blockSet'],
+    [/^companions deal ([0-9.]+)% increased damage$/, 'companionDamage'],
+    [/^companions have ([0-9.]+)% increased maximum life$/, 'companionLife'],
+  ]) {
+    const value = line.match(pattern);
+    if (value) return rule(key, +value[1]);
+  }
   const flags = {
+    'energy shield does not recharge': 'noRecharge',
+
     'never deal critical hits': 'noCrit',
     'accuracy rating is doubled': 'doubleAcc',
     'you have no spirit': 'noSpirit',
@@ -135,7 +185,7 @@ function combatRule(line) {
     return rule('pen' + typeOfDamage(m[3]), +m[2], m[1] ? 'attack' : undefined);
   if ((m = line.match(/^(\d+)% of (skill|spell) mana costs? converted to life costs?$/)))
     return rule('lifeShare', +m[1], m[2] === 'spell' ? 'spell' : undefined);
-  if ((m = line.match(/^\+(\d+) to maximum rage$/))) return rule('rageMax', +m[1]);
+  if ((m = line.match(/^([+-]?\d+) to maximum rage$/))) return rule('rageMax', +m[1]);
   if (
     (m = line.match(
       /^(\d+)% increased (magnitude of (poison|bleeding|ignite) you inflict|(bleeding|poison|ignite) duration)$/,
@@ -196,7 +246,7 @@ function combatRule(line) {
 }
 function applyCombatGear(t, inc) {
   const c = build.combat || {};
-  const stacks = Math.min(c.rage || 0, (30 + (t.rageMax || 0)) * (t.doubleRage ? 2 : 1));
+  const stacks = Math.max(0, Math.min(c.rage || 0, (30 + (t.rageMax || 0)) * (t.doubleRage ? 2 : 1)));
   t.rage = t.noRage
     ? 0
     : Math.floor(stacks * (1 + (t.rageInc || 0) / 100) * (t.tripleEffect ? 3 : t.doubleEffect ? 2 : 1));
@@ -283,7 +333,7 @@ function ailmentEstimates(result, gear, tagged, cfg, active, bleed) {
         ),
       ) ||
       [...gear.damageRules, ...result.rules].some((r) => r.kind === 'deny' && matchesDamage(r.type, type));
-    let mag = 1 + (gear[k + 'Mag'] || 0) / 100,
+    let mag = 1 + ((gear[k + 'Mag'] || 0) + (gear.ailMag || 0)) / 100,
       duration = seconds * (1 + (gear[k + 'Duration'] || 0) / 100);
     for (const r of mods) {
       if (r.kind === 'ailMag') mag *= 1 + r.value / 100;

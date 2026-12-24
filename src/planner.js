@@ -267,7 +267,7 @@ function updateTotals() {
   for (const { g, m } of b.charges)
     s += lines(g.n, m.enabled ? (m.missing ? 'Pendente' : '−' + m.spirit) : 'Desligada');
   t.manaRegen += b.mp;
-  t.lifeRegen += (b.hp * t.life) / 100;
+  t.lifeRegen += ((b.hp * t.life) / 100) * (1 + t.regenRate / 100);
   s +=
     '</div><h2>Atributos calculados</h2><p class="helper">Valores parciais, sem limites de resistência nem penalidades da campanha. Os atributos das peças já incluem 2 de vida por Força e 2 de mana por Inteligência.</p>';
   for (const [k, n] of Object.entries(metricLabels)) if (t[k]) s += lines(n, fmtNum(t[k]));

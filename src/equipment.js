@@ -40,7 +40,48 @@ const profileList = {
   critDmg: 'Bônus crítico aumentado (%)',
   area: 'Área de efeito (%)',
 };
+const secondaryStats = {
+  blockFinal: ['Bloqueio %', 'Block %'],
+  blockInc: ['Aumento de bloqueio %', 'Block increase %'],
+  blockMax: ['Bônus ao bloqueio máximo %', 'Max block bonus %'],
+  deflection: ['Deflexão', 'Deflection'],
+  elementArmour: ['Armadura contra elementos %', 'Armour vs elements %'],
+  esDelay: ['Atraso da recarga do escudo (s)', 'ES recharge delay (s)'],
+  fasterES: ['Início de recarga mais rápido %', 'Faster recharge %'],
+  lifeRecoup: ['Dano recuperado como vida %', 'Life recoup %'],
+  regenRate: ['Taxa de regeneração de vida %', 'Life regeneration rate %'],
+  lifeLeeched: ['Quantidade de vida roubada %', 'Life leeched amount %'],
+  lifeCharges: ['Cargas do frasco de vida %', 'Life flask charges %'],
+  manaCharges: ['Cargas do frasco de mana %', 'Mana flask charges %'],
+  manaFlask: ['Recuperação de mana por frascos %', 'Mana flask recovery %'],
+  lifeFlask: ['Recuperação de vida por frascos %', 'Life flask recovery %'],
+  stunInc: ['Aumento do limite de atordoamento %', 'Stun threshold increase %'],
+  stunBuild: ['Acúmulo de atordoamento %', 'Stun buildup %'],
+  freezeBuild: ['Acúmulo de congelamento %', 'Freeze buildup %'],
+  flammability: ['Inflamabilidade %', 'Flammability magnitude %'],
+  shockChance: ['Aumento da chance de choque %', 'Shock chance increase %'],
+  shockMag: ['Intensidade de choque %', 'Shock magnitude %'],
+  ailChance: ['Aumento da chance de afecções %', 'Ailment chance increase %'],
+  ailThreshold: ['Limite de afecções elementais %', 'Elemental ailment threshold %'],
+  ailMag: ['Intensidade de afecções danosas %', 'Damaging ailment magnitude %'],
+  nonDmgMag: ['Intensidade de afecções não danosas %', 'Non-damaging ailment magnitude %'],
+  blindEffect: ['Efeito de cegueira %', 'Blind effect %'],
+  slowDebuff: ['Potência de desaceleração %', 'Slowing potency on you %'],
+  presenceArea: ['Área de presença %', 'Presence area %'],
+  movingPenalty: ['Penalidade de movimento %', 'Movement penalty %'],
+  armourBreak: ['Quebra de armadura %', 'Armour break %'],
+  attackArea: ['Dano de ataque em área %', 'Area attack damage %'],
+  igniteMag: ['Intensidade de incêndio %', 'Ignite magnitude %'],
+  bleedingMag: ['Intensidade de sangramento %', 'Bleeding magnitude %'],
+  poisonMag: ['Intensidade de veneno %', 'Poison magnitude %'],
+};
 const metricLabels = {
+  ...Object.fromEntries(
+    Object.entries(secondaryStats).map(([k, v]) => [
+      k,
+      v[typeof uiLanguage !== 'undefined' && uiLanguage === 'pt' ? 0 : 1],
+    ]),
+  ),
   Armour: 'Armadura',
   Evasion: 'Evasão',
   EnergyShield: 'Escudo de energia',
@@ -139,6 +180,10 @@ function gearTotals(passiveDraft) {
     baseCrit: 0,
     bonusCrit: 0,
     damageRules: [],
+    keystones: new Set(),
+    waiting: [],
+    perRage: [],
+    scoped: [],
     flat: {},
     noSpirit: false,
     buffByLife: 0,
@@ -347,7 +392,7 @@ function gearTotals(passiveDraft) {
       return true;
     }
     values.forEach((v, i) => {
-      if (!parse(v)) row.off.push(i);
+      if (!parse(v) && !equipmentEffects(t, inc, x, v)) row.off.push(i);
     });
     if (c) {
       row.spirit = Math.max(0, Math.round(local.spirit * (1 + sc.spirit / 100) + 1e-7));
@@ -361,6 +406,7 @@ function gearTotals(passiveDraft) {
         const val = Math.round(
           local[k] * (1 + sc[k] / 100) * (1 + (k === 'BlockChance' ? 0 : quality) / 100),
         );
+        (row.defences ??= {})[k] = val;
         row.summary.push(metricLabels[k] + ' ' + val);
         t[k] += val;
       }
@@ -393,7 +439,8 @@ function gearTotals(passiveDraft) {
   applyCombatGear(t, inc);
   t.spiritBase = t.spirit;
   t.spirit = t.noSpirit ? 0 : Math.max(0, Math.round(t.spirit * (1 + t.spiritInc / 100)));
-  t.life = t.oneLife ? 1 : Math.round((t.life + 2 * t.str) * (1 + t.hpMult / 100));
+  const lifeBeforeCI = Math.round((t.life + 2 * t.str) * (1 + t.hpMult / 100));
+  t.life = t.oneLife ? 1 : lifeBeforeCI;
   t.mana = t.noMana ? 0 : Math.round((t.mana + 2 * t.int) * (1 + t.mpMult / 100));
   t.allyLife += (t.life * t.allyLifePct) / 100;
   t.allyMana += (t.mana * t.allyManaPct) / 100;
@@ -402,6 +449,16 @@ function gearTotals(passiveDraft) {
   t.acc = Math.round((t.doubleAcc ? 2 : 1) * t.accBase * (1 + t.accInc / 100));
   t.buffEff = t.buffByLife * Math.floor(t.life / 100);
   for (let k of defKeys) t[k] = Math.round(t[k] * (1 + inc[k] / 100));
+  t.blockFinal = Math.min(
+    t.blockSet || Math.min(90, 50 + t.blockMax),
+    Math.round(t.BlockChance * (1 + t.blockInc / 100)),
+  );
+  t.esDelay = t.EnergyShield && !t.noRecharge ? 4 / (1 + t.fasterES / 100) : 0;
+  t.stun = Math.round(
+    (lifeBeforeCI + t.stun + Math.floor((t.EnergyShield * (t.esStun || 0)) / 100)) * (1 + t.stunInc / 100),
+  );
+  t.deflection = Math.floor((t.Evasion * (t.deflectFromEvasion || 0)) / 100);
+  t.lifeRegen *= 1 + t.regenRate / 100;
   for (let row of t.weapons) {
     for (let k of ['lifeLeech', 'manaLeech']) row[k] = t[k] + (row.local[k] || 0);
   }

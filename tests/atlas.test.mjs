@@ -41,6 +41,7 @@ test('Os scripts estão presentes e são sintaticamente válidos', () => {
     'build',
     'damage',
     'combat',
+    'actors',
     'equipment',
     'pob-reader',
     'planner',
@@ -55,6 +56,7 @@ function evaluate(expr) {
     'pob-reader',
     'damage',
     'combat',
+    'actors',
     'equipment',
     'skill-stats',
     'passives',
@@ -271,4 +273,68 @@ test('Ailment damage uses one pre-mitigation hit and ignores hit penetration', (
  [raw.ailments[0].value/raw.hit,pen.ailments[0].value/raw.hit,physical.ailments[0].duration,physical.ailments[1].duration,disabled.ailments.length]`,
   );
   assert.deepEqual(vals.map((x) => +x.toFixed(6)).join(','), '0.2,0.1,8,4,0');
+});
+test('Minion totals scale with active count and never inherit player sword damage', () => {
+  const vals = evaluate(
+    treeSetup +
+      `
+ const pet=byId.get('G:Skeletal_Arsonist');
+ build.tuning[pet.id]={count:3};
+ const first=statEngine(pet);
+ build.gear={main:'I:406'};
+ const changed=statEngine(pet,[],gearTotals({...plan,ids:[59915]}));
+ const inc=find('Minions deal 10% increased Damage');
+ const boosted=statEngine(pet,[],gearTotals({...plan,ids:[inc]}));
+ [first.damage.perUnit,first.damage.dps,first.spirit,changed.damage.dps,boosted.damage.dps,first.damage.types.has('Fire')]`,
+  );
+  assert.equal(vals[1], vals[0] * 3);
+  assert.equal(vals[2], 117);
+  assert.equal(vals[3], vals[1]);
+  assert.ok(vals[4] > vals[1] && vals[5]);
+});
+test('Totem count affects DPS and Ancestral Bond reserves Spirit per totem', () => {
+  const vals = evaluate(
+    treeSetup +
+      `
+ const g=byId.get('G:Shockwave_Totem');
+ build.tuning[g.id]={units:2};
+ const base=statEngine(g);
+ const more=statEngine(g,[],gearTotals({...plan,ids:[45202,2174]}));
+ [base.damage.dps,base.damage.perUnit,more.spirit,more.damage.dps]`,
+  );
+  assert.equal(vals[0], vals[1] * 2);
+  assert.equal(vals[2], 150);
+  assert.ok(vals[3] > vals[0]);
+});
+test('Shield hits require a shield, use local armour and ignore main hand damage', () => {
+  const vals = evaluate(
+    treeSetup +
+      `
+ const g=byId.get('G:Resonating_Shield');
+ const missing=statEngine(g).damage.reason;
+ build.gear.off='I:138';
+ const a=statEngine(g).damage;
+ build.gear.main='I:406';
+ const b=statEngine(g).damage;
+ [missing,a.shield.armour,a.dps,b.dps,a.lines[0].base[0]]`,
+  );
+  assert.equal(vals[0], 'needShield');
+  assert.ok(vals[1] > 0 && vals[2] > 0);
+  assert.equal(vals[2], vals[3]);
+  assert.equal(vals[4], (103 + Math.floor(vals[1] / 15) * 5) * 0.94);
+});
+test('Gear keystones cannot stack with themselves and scenario changes affect item modifiers', () => {
+  const vals = evaluate(
+    treeSetup +
+      `
+ build.gear.neck='I:93';
+ const a=statEngine(sand).damage;
+ const b=statEngine(sand,[],gearTotals({...plan,ids:[18684]})).damage;
+ build.combat={lowMana:true};
+ const c=statEngine(sand).damage;
+ [a.dps,b.dps,c.dps,[...a.types].join(),a.traces.length,b.traces.length]`,
+  );
+  assert.ok(vals[0] > 0 && vals[0] === vals[1] && vals[2] > vals[1]);
+  assert.equal(vals[3], 'Fire');
+  assert.equal(vals[4], vals[5]);
 });

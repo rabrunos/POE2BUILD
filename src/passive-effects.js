@@ -104,6 +104,44 @@ function passiveLines(plan, n) {
     rules: passiveRules(line, plan.attributes?.[n.id] || 'str'),
   }));
 }
+function applyStatLines(t, inc, name, line, rules) {
+  for (const r of rules) {
+    if (r.when && !meetsCondition(r.when)) {
+      t.waiting.push({ name, line });
+      continue;
+    }
+    if (r.step) {
+      t.perRage.push(r);
+      continue;
+    }
+    if (r.damage) t.damageRules.push({ ...r.damage, source: name, text: line });
+    else if (r.scope) t.scoped.push(r);
+    else if (r.key.startsWith('inc')) inc[r.key.slice(3)] += r.value;
+    else t[r.key] = (t[r.key] || 0) + r.value;
+  }
+}
+function equipmentEffects(t, inc, item, str) {
+  const line = flat(str);
+  const names = {
+    'avatar of fire': ['75% of damage converted to fire damage', 'deal no non-fire damage'],
+    'blood magic': ['you have no mana', 'skill mana costs converted to life costs'],
+    'eldritch battery': ['convert 100% of maximum energy shield to maximum mana', 'mana costs are doubled'],
+    'ancestral bond': ['totems reserve 75 spirit each', 'your totem limit is doubled'],
+    'pain attunement': ['deal 20% more damage for 8 seconds when you are hit by an enemy when on low life'],
+  };
+  if (Object.hasOwn(names, line)) {
+    if (!t.keystones.has(line)) {
+      t.keystones.add(line);
+      for (const effect of names[line]) applyStatLines(t, inc, item.n, str, combatRule(effect));
+    }
+    // Remaining effects of these two keystones still require a manual check.
+    return !['ancestral bond', 'pain attunement'].includes(line);
+  }
+  const rules = passiveRules(line);
+  if (!rules.length) return false;
+  applyStatLines(t, inc, item.n, str, rules);
+  return true;
+}
 function applyPassives(t, inc, plan) {
   t.scoped = [];
   t.unmodeled = [];
@@ -112,22 +150,10 @@ function applyPassives(t, inc, plan) {
   for (const id of plan.ids) {
     const n = passiveData.nodes.get(id);
     if (!n) continue;
+    if (n.kind === 'key') t.keystones.add(flat(passiveText(n, plan).english));
     for (const { name, line, rules } of passiveLines(plan, n)) {
       if (!rules.length) t.unmodeled.push({ name, line });
-      for (const r of rules) {
-        if (r.when && !meetsCondition(r.when)) {
-          t.waiting.push({ name, line });
-          continue;
-        }
-        if (r.step) {
-          t.perRage.push(r);
-          continue;
-        }
-        if (r.damage) t.damageRules.push({ ...r.damage, source: name, text: line });
-        else if (r.scope) t.scoped.push(r);
-        else if (r.key.startsWith('inc')) inc[r.key.slice(3)] += r.value;
-        else t[r.key] = (t[r.key] || 0) + r.value;
-      }
+      applyStatLines(t, inc, name, line, rules);
     }
   }
   t.passiveSpirit = t.spirit - (+build.profile?.spirit || 0);

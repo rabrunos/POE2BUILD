@@ -11,6 +11,7 @@ const appScripts = [
   'build',
   'damage',
   'combat',
+  'actors',
   'combat-ui',
   'equipment',
   'skill-stats',
