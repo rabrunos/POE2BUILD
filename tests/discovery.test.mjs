@@ -161,6 +161,22 @@ test('False positives, resource roles, weapon conditions and graph integrity', (
     g.id!==id && byId.get(id).related.has(g.id) && r.reasons.length===new Set(r.reasons).size && r.reason))`),
   );
 });
+test('Synergy roles describe the suggestion and reverse when the selected skill changes', () => {
+  const check = harness();
+  const role = (a, b) => check(`byId.get('G:${a}').related.get('G:${b}').role`);
+  assert.equal(role('Electrocution_Trap', 'Cluster_Trap'), 'provides');
+  assert.equal(role('Electrocution_Trap', 'Freezing_Trap'), 'uses');
+  assert.equal(role('Siphoning_Strike', 'Charged_Staff'), 'both');
+  assert.equal(role('Shockchain_Arrow', 'Lightning_Rod'), 'mention');
+  assert.equal(role('Twister', 'Barrage'), 'provides');
+  assert.equal(role('Tempest_Bell', 'Ice_Strike'), 'provides');
+  assert.equal(role('Ice_Nova', 'Frostbolt'), 'provides');
+  assert.ok(
+    check(`gems.filter(g=>g.related).every(g=>[...g.related].every(([id,r])=>
+    r.role && byId.get(id).related.get(g.id).role===({provides:'uses',uses:'provides',both:'both',mention:'mention'})[r.role]))`),
+  );
+});
+
 test('Reindex detects future payloads and new resources and drops obsolete links', () => {
   const check = harness();
   check(`const futureSkill=(e,desc)=>({kind:'G',src:'new.lua',e,desc,tier:1,lines:[],tags:'Attack'});
@@ -173,6 +189,8 @@ test('Reindex detects future payloads and new resources and drops obsolete links
       "snare.related.has('G:Detonate') && snare.related.has('G:Freezing_Trap') && snare.related.has(bloom.id)",
     ),
   );
+  assert.equal(check('snare.related.get(bloom.id).role'), 'uses');
+  assert.equal(check('bloom.related.get(snare.id).role'), 'provides');
   check(
     `evolve({'G|test snare':futureSkill('Test Snare','Cannot Impale enemies. Cannot create Crystal Seeds.')},'10.1','2026-12-25');reindex();`,
   );

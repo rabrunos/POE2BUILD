@@ -186,7 +186,9 @@ function reindex() {
   for (const x of items) {
     x.cat = x.c;
     x.types = [x.t, ...x.g];
-    x.keys = Object.keys(x.s).filter((k) => skills[k]).sort((a, b) => cmp(skills[a][0], skills[b][0]));
+    x.keys = Object.keys(x.s)
+      .filter((k) => skills[k])
+      .sort((a, b) => cmp(skills[a][0], skills[b][0]));
     for (let k of x.keys) {
       counts[k]++;
       byId.get(idOf(k)).owners.push(x.id);
@@ -279,7 +281,9 @@ function fillTypes(keep = false) {
   if (!$('category').value) $('category').value = '';
   $('type').innerHTML =
     '<option value="">Todos os tipos</option>' +
-    localizedOptions(a.filter((x) => !$('category').value || x.cat === $('category').value).flatMap((x) => x.types));
+    localizedOptions(
+      a.filter((x) => !$('category').value || x.cat === $('category').value).flatMap((x) => x.types),
+    );
   $('type').value = t;
   if (!$('type').value) $('type').value = '';
 }
@@ -323,7 +327,9 @@ function matching(sk = chosen, mode = all, kind = scope, effectSet = activeEffec
 }
 function filters(totals) {
   quickCategories();
-  $('kinds').innerHTML = Object.keys(labels).map((k) => kindButton(k, totals[k])).join('');
+  $('kinds').innerHTML = Object.keys(labels)
+    .map((k) => kindButton(k, totals[k]))
+    .join('');
   const lev = +$('level').value;
   $('levelText').textContent = lev === 91 ? 'Todos' : lev;
   $('level').setAttribute('aria-valuetext', $('levelText').textContent);
@@ -369,6 +375,8 @@ function sub(x) {
   return localeText(x.b) || x.types.slice(0, 2).join(' · ') || labels[x.kind];
 }
 function row(x) {
+  const origin = byId.get(relatedOnly);
+  const rel = origin?.related?.get(x.id);
   let ver = $('sort').value === 'last' ? x.last : x.first;
   return (
     '<div class="row' +
@@ -392,7 +400,14 @@ function row(x) {
     '">' +
     singular[x.kind] +
     '</span> ' +
-    esc(relatedOnly ? relationLabel(byId.get(relatedOnly).related.get(x.id)) : sub(x)) +
+    (rel
+      ? flowMark(rel) +
+        '<span title="' +
+        attr(relationTitle(origin, x, rel)) +
+        '">' +
+        esc(relationLabel(rel, true)) +
+        '</span>'
+      : esc(sub(x))) +
     '</small>' +
     (x.keys?.length
       ? '<span class="sk">' +

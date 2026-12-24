@@ -70,13 +70,21 @@ const weaponLabel = (k) => localeText(weaponNames[k] || k);
 const classLabel = (k) => localeText(classNames[k] || k);
 let relatedOnly = '';
 function connectSkills(pool) {
-  const add = (a, b, reason, direct = false, priority = 2) => {
+  // Role is always that of the suggested skill, relative to the open one.
+  const add = (a, b, reason, role, priority = 2) => {
     if (a === b || a.e === b.e) return;
-    const old = a.related.get(b.id);
-    const score = direct ? 5 : priority;
-    if (!old || old.priority < score)
-      a.related.set(b.id, { reason, direct, priority: score, reasons: [reason, ...(old?.reasons || [])] });
-    else if (!old.reasons.includes(reason)) old.reasons.push(reason);
+    const rel = a.related.get(b.id) || { reasons: [], roles: new Map(), priority: -Infinity };
+    if (!rel.roles.has(reason)) {
+      if (priority > rel.priority) rel.reasons.unshift(reason);
+      else rel.reasons.push(reason);
+    }
+    rel.roles.set(reason, role);
+    if (role !== 'mention' && rel.role && rel.role !== 'mention' && rel.role !== role) rel.role = 'both';
+    else if (!rel.role || rel.role === 'mention') rel.role = role;
+    rel.priority = Math.max(rel.priority, priority);
+    rel.reason = rel.reasons[0];
+    rel.direct = rel.priority === 5;
+    a.related.set(b.id, rel);
   };
   for (const a of pool) {
     a.related = new Map();
@@ -114,8 +122,8 @@ function connectSkills(pool) {
     );
     for (const a of pool)
       if (mentions.test(a.mechanicText)) {
-        add(a, b, 'Citada na descrição', true);
-        add(b, a, 'Cita esta habilidade', true);
+        add(a, b, 'Citada na descrição', 'mention', 5);
+        add(b, a, 'Cita esta habilidade', 'mention', 5);
       }
   }
   function pair(gives, uses, giver, user, qualifies = () => true, priority = 2) {
@@ -124,8 +132,8 @@ function connectSkills(pool) {
     for (const a of sources)
       for (const b of targets)
         if (qualifies(a, b)) {
-          add(b, a, giver, false, priority);
-          add(a, b, user, false, priority);
+          add(b, a, giver, 'provides', priority);
+          add(a, b, user, 'uses', priority);
         }
   }
   const has = (t) => (g) => g.traits.has(t),
@@ -151,6 +159,28 @@ function connectSkills(pool) {
     'Requer combo de golpes',
     (a, b) => !a.arms.length || !b.arms.length || a.arms.some((w) => b.arms.includes(w)),
   );
+  // A mere mention has no direction. These explicit actions identify the setup.
+  for (const [producer, consumer, action] of [
+    ['Frostbolt', 'Ice Nova', /targeting near a Frostbolt/i],
+    ['Frostbolt', 'Snap', /cast on a Frostbolt/i],
+    ['Tempest Bell', 'Gathering Storm', /explodes Tempest Bells/i],
+    ['Ball Lightning', 'Lightning Warp', /used on Ball Lightning/i],
+    ['Shield Wall', 'Shield Charge', /Shield Charge will .*shatter/i],
+    ['Solar Orb', 'Flameblast', /Flameblast can target a Solar Orb/i],
+    ['Lunar Blessing', 'Wolf Pack', /bonus Cold damage .*Wolf Pack/i],
+    ['Lunar Blessing', 'Werewolf Pack', /Buffed by Lunar Blessing/i],
+    ['Lunar Blessing', 'Azmerian Wolf', /Buffed by Lunar Blessing/i],
+  ]) {
+    for (const a of pool.filter((g) => g.e === producer)) {
+      for (const [id, rel] of a.related) {
+        const b = byId.get(id);
+        if (b.e !== consumer || !rel.direct || !(action.test(a.mechanicText) || action.test(b.mechanicText)))
+          continue;
+        add(a, b, rel.reason, 'uses', 5);
+        add(b, a, b.related.get(a.id).reason, 'provides', 5);
+      }
+    }
+  }
   inferSynergies(pool, pair);
   for (const [kind, label] of [
     ['Power', 'Cargas de poder'],
@@ -191,9 +221,9 @@ function connectSkills(pool) {
   for (const [term, { sources, uses }] of resources)
     for (const a of sources)
       for (const b of uses) {
-        if (a.related.has(b.id)) continue;
-        add(b, a, localeText('Gera') + ' · ' + term);
-        add(a, b, localeText('Consome') + ' · ' + term);
+        if (a.related.has(b.id) && a.related.get(b.id).role !== 'mention') continue;
+        add(b, a, localeText('Gera') + ' · ' + term, 'provides');
+        add(a, b, localeText('Consome') + ' · ' + term, 'uses');
       }
   for (const a of pool) {
     a.related = new Map(
@@ -388,10 +418,10 @@ function interactionHTML(x) {
   if (!x.related?.size) return x.arms.length || x.tracks.length ? out : '';
   const links = [...x.related].map(([id, rel]) => {
     const other = byId.get(id);
-    const title = [other.n, relationLabel(rel)].join('\n');
+    const title = relationTitle(x, other, rel);
     const kind = other.kind === 'H' ? icon('sword') : '';
-    return `<button class="synCard" data-open="${attr(id)}" title="${attr(title)}" aria-label="${attr(title)}">
-      <span class="tiny">${pic(other)}</span><span><b translate="no" class="tone${other.kind}">${kind}${esc(other.n)}</b>
+    return `<button class="synCard" data-flow="${rel.role}" data-open="${attr(id)}" title="${attr(title)}" aria-label="${attr(title)}">
+      <span class="tiny">${pic(other)}</span><span>${flowMark(rel)}<b translate="no">${kind}${esc(other.n)}</b>
       <small>${esc(relationLabel(rel, true))}</small></span></button>`;
   });
   const count = Math.min(links.length, 4);
@@ -423,6 +453,23 @@ function interactionHTML(x) {
     '</section>'
   );
 }
+const flowLabels = {
+  provides: { pt: 'Fornece', en: 'Provides', es: 'Aporta', fr: 'Fournit', de: 'Liefert' },
+  uses: { pt: 'Aproveita', en: 'Uses', es: 'Aprovecha', fr: 'Exploite', de: 'Nutzt' },
+  both: { pt: 'Ambos', en: 'Both ways', es: 'Ambos', fr: 'Réciproque', de: 'Beidseitig' },
+  mention: { pt: 'Menção', en: 'Mention', es: 'Mención', fr: 'Mention', de: 'Erwähnung' },
+};
+const flowArrows = { provides: '←', uses: '→', both: '↔', mention: '·' };
+function flowMark(rel) {
+  return `<span class="flowMark" translate="no" data-flow="${rel.role}"><span aria-hidden="true">${flowArrows[rel.role]}</span>${flowLabels[rel.role][uiLanguage]}</span>`;
+}
+function relationTitle(current, other, rel) {
+  return [
+    other.n + ' · ' + flowLabels[rel.role][uiLanguage],
+    current.n + ' ' + flowArrows[rel.role] + ' ' + other.n,
+    relationLabel(rel),
+  ].join('\n');
+}
 function relationLabel(rel, compact = false) {
   if (!rel) return '';
   const prefix =
@@ -431,7 +478,15 @@ function relationLabel(rel, compact = false) {
       : rel.direct || compact
         ? ''
         : localeText('Possível');
-  return [...(prefix ? [prefix] : []), rel.reasons.map(localeText).join(' / ')].join(' · ');
+  return [
+    ...(prefix ? [prefix] : []),
+    rel.reasons
+      .map((reason) => {
+        const direction = rel.role === 'both' ? flowArrows[rel.roles.get(reason)] + ' ' : '';
+        return direction + localeText(reason);
+      })
+      .join(' / '),
+  ].join(' · ');
 }
 function refineSkills() {
   if (scope === 'A' && !relatedOnly && !filterSlot && !chosen.size && !$('withSkill').checked) {

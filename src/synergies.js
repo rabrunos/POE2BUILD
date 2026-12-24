@@ -26,6 +26,9 @@ function inferSynergies(pool, pair) {
   const active = (g) => g.kind === 'G';
   const link = (source, target, from, to, priority = 2, qualifies) =>
     pair(source, target, text(from), text(to), qualifies, priority);
+  // For buffs the second predicate supplies the effect to the first.
+  const enabledBy = (recipient, provider, received, granted, priority = 2, qualifies) =>
+    link(provider, recipient, granted, received, priority, qualifies && ((a, b) => qualifies(b, a)));
   const apply = text('Aplica|Applies|Aplica|Applique|Verursacht');
   const use = text('Aproveita|Uses|Aprovecha|Exploite|Nutzt');
   const remove = text('Consome|Consumes|Consume|Consomme|Verbraucht');
@@ -45,7 +48,7 @@ function inferSynergies(pool, pair) {
     trapLabel,
     'Ativa as armadilhas|Triggers placed traps|Activa las trampas|Déclenche les pièges|Löst Fallen aus',
   );
-  link(
+  enabledBy(
     trap,
     says(/throw more traps/i),
     trapLabel,
@@ -83,7 +86,7 @@ function inferSynergies(pool, pair) {
     'Expande a nuvem|Expands gas cloud|Expande la nube|Étend le nuage|Vergrößert Gaswolke',
   );
   const detonates = all(tag('Detonator'), not(says(/trigger all of your placed traps/i)));
-  link(
+  enabledBy(
     detonates,
     any(cloud, says(/Detonator Skills?|if Detonated|Detonated by another Skill|or when Detonated/i)),
     'Detonador|Detonator|Detonador|Détonateur|Zünder',
@@ -300,7 +303,7 @@ function inferSynergies(pool, pair) {
   );
   const parry = any(tag('AppliesParried'), says(/applying the Parried|inflict enemies with the Parried/i));
   effect('Aparado|Parried|Desviado|Paré|Pariert', parry, tag('SkillConsumesParried'), remove);
-  link(
+  enabledBy(
     tag('AppliesParried'),
     says(/imbues your Parry/i),
     'Apara|Parries|Desvía|Pare|Pariert',
@@ -481,14 +484,14 @@ function inferSynergies(pool, pair) {
     'Destrói o projétil|Destroys projectile|Destruye el proyectil|Détruit le projectile|Zerstört Projektil',
   );
   const ammo = tag('CrossbowAmmoSkill');
-  link(
+  enabledBy(
     ammo,
     says(/Reload all your Crossbow|Reloads your Crossbow/i),
     'Munição|Ammunition|Munición|Munitions|Munition',
     'Recarrega|Reloads|Recarga|Recharge|Lädt nach',
     1,
   );
-  link(
+  enabledBy(
     all(active, tag('Barrageable'), tag('Repeatable'), tag('Bow', 'Spear')),
     says(/Empowering your next Repeatable Bow/i),
     'Ataque repetível|Repeatable attack|Ataque repetible|Attaque répétable|Wiederholbarer Angriff',
@@ -608,28 +611,28 @@ function inferSynergies(pool, pair) {
     1,
     (a) => a.traits.has('Attack'),
   );
-  link(
+  enabledBy(
     all(tag('Attack'), (g) => g.arms.includes('Staff')),
     says(/to your Quarterstaff Attacks/i),
     'Ataque de bastão|Quarterstaff attack|Ataque de bastón|Attaque au bâton|Kampfstabangriff',
     'Adiciona raio|Adds lightning|Añade rayo|Ajoute de la foudre|Fügt Blitz hinzu',
     1,
   );
-  link(
+  enabledBy(
     all(active, tag('Attack'), tag('Melee'), tag('Strike', 'Slam')),
     says(/Melee Strikes and Slams you use/i),
     'Golpe ou impacto|Strike or slam|Golpe o impacto|Frappe ou fracas|Hieb oder Schlag',
     'Bônus ancestral|Ancestral boost|Bono ancestral|Bonus ancestral|Ahnenbonus',
     0,
   );
-  link(
+  enabledBy(
     all(tag('Hit'), tag('Chaos'), not(tag('Minion'))),
     says(/Withers enemies|lowering their Chaos Resistance|Chaos damage dealt to one linked/i),
     'Dano de caos|Chaos damage|Daño de caos|Dégâts de chaos|Chaosschaden',
     'Potencializa caos|Boosts chaos|Potencia caos|Renforce le chaos|Verstärkt Chaos',
     0,
   );
-  link(
+  enabledBy(
     any(freeze, shock, ignite, heavy),
     says(/easier to Stun and inflict/i),
     'Afecção ou atordoamento|Ailment or stun|Estado o aturdimiento|Altération ou étourdissement|Zustand oder Betäubung',
@@ -661,7 +664,7 @@ function inferSynergies(pool, pair) {
     'Lacaio que revive|Reviving minion|Esbirro revivible|Créature ressuscitée|Wiederbelebbarer Diener',
     'Detona o lacaio|Detonates minion|Detona esbirro|Fait exploser la créature|Sprengt Diener',
   );
-  link(
+  enabledBy(
     all(tag('CreatesMinion'), not(tag('Offering', 'MinionsAreUndamagable'))),
     says(/heal other minions|envelop your Minions in an icy shield/i),
     'Invoca lacaio|Summons minion|Invoca esbirro|Invoque une créature|Beschwört Diener',
@@ -671,7 +674,7 @@ function inferSynergies(pool, pair) {
   const projectile = all(active, tag('ProjectilesFromUser'), not(tag('Trap', 'Minion', 'Totem')));
   const projectileAttack = all(projectile, tag('Attack'));
   const bowOrSpear = all(projectileAttack, (g) => g.arms.includes('Bow') || g.arms.includes('Spear'));
-  link(
+  enabledBy(
     any(bowOrSpear, tag('Mark')),
     says(/While mounted you can use/i),
     'Uso em montaria|Mounted use|Uso en montura|Utilisable en selle|Auf Reittier',
@@ -685,7 +688,7 @@ function inferSynergies(pool, pair) {
     'Copia projéteis|Copies projectiles|Copia proyectiles|Copie les projectiles|Kopiert Projektile',
     1,
   );
-  link(
+  enabledBy(
     projectile,
     says(/Projectiles fired through the wall/i),
     'Dispare pela parede|Fire through wall|Dispara por el muro|Tirer à travers le mur|Durch Wand feuern',
@@ -699,28 +702,28 @@ function inferSynergies(pool, pair) {
     'Miragem usa o ataque|Mirage uses attack|Espejismo usa ataque|Le mirage attaque|Trugbild greift an',
     1,
   );
-  link(
+  enabledBy(
     all(projectileAttack, not(tag('Melee'))),
     says(/Non-Melee Projectile Attacks with that weapon/i),
     'Projétil da mesma arma|Same weapon projectile|Proyectil de la misma arma|Projectile de la même arme|Projektil derselben Waffe',
     'Concede surtos|Grants surges|Otorga oleadas|Confère des vagues|Gewährt Schübe',
     0,
   );
-  link(
+  enabledBy(
     all(spell, tag('Hit'), not(tag('Channelling', 'Channel'))),
     says(/Non-Channelling Spells to cost/i),
     'Magia sem canalizar|Non-channelled spell|Hechizo sin canalizar|Sort non canalisé|Nicht kanalisierter Zauber',
     'Mana em dano de raio|Mana to lightning|Maná a daño de rayo|Mana en foudre|Mana zu Blitzschaden',
     0,
   );
-  link(
+  enabledBy(
     all(spell, tag('Hit'), stat(/Mana cost: [1-9]/i)),
     says(/Empowers your Mana-costing Spells|Spell Damage Buff .*while standing/i),
     'Magia com custo de mana|Mana-costing spell|Hechizo con coste de maná|Sort coûtant du mana|Zauber mit Manakosten',
     'Conjure na área|Cast inside area|Lanza en el área|Lancer dans la zone|In Zone wirken',
     0,
   );
-  link(
+  enabledBy(
     all(spell, tag('Repeatable'), not(tag('Cooldown'))),
     says(/Empowering the next Repeatable Spell/i),
     'Magia repetível|Repeatable spell|Hechizo repetible|Sort répétable|Wiederholbarer Zauber',
@@ -849,7 +852,7 @@ function inferSynergies(pool, pair) {
     'Marionete conjura|Puppet casts|Marioneta lanza|La marionnette lance|Puppe wirkt',
     0,
   );
-  link(
+  enabledBy(
     all(tag('MinionsCanExplode'), not(tag('MinionsAreUndamagable'))),
     says(/Linked Minions take/i),
     'Lacaio para vínculo|Minion to link|Esbirro para vincular|Créature à lier|Verbindbarer Diener',
