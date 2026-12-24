@@ -205,7 +205,7 @@ function openStats() {
                 (off.includes(i) ? 'pending' : '') +
                 '"><span>' +
                 (off.includes(i) ? '◇ ' : '') +
-                esc(x.m[i] || v) +
+                esc(displayMods(x)[i] || v) +
                 '</span><div>' +
                 (!inactive
                   ? parts
@@ -285,7 +285,7 @@ function updateTotals() {
             ' · ' +
             q.off.length +
             '</summary>' +
-            q.off.map((i) => '<p>' + esc(q.x.m[i] || q.values[i]) + '</p>').join('') +
+            q.off.map((i) => '<p>' + esc(displayMods(q.x)[i] || q.values[i]) + '</p>').join('') +
             '</details>',
         )
         .join('');
@@ -412,30 +412,7 @@ function refreshSim() {
     '</div>';
   if (g.weapons?.length)
     html +=
-      '<p class="helper">Armas aceitas · ' +
-      g.weapons
-        .map((w) =>
-          esc(
-            {
-              'One Hand Sword': 'Espada de uma mão',
-              'Two Hand Sword': 'Espada de duas mãos',
-              'One Hand Mace': 'Maça de uma mão',
-              'Two Hand Mace': 'Maça de duas mãos',
-              Spear: 'Lança',
-              Quarterstaff: 'Bastão',
-              Crossbow: 'Besta',
-              Bow: 'Arco',
-              Staff: 'Cajado',
-              Wand: 'Varinha',
-              Dagger: 'Adaga',
-              Shield: 'Escudo',
-              Unarmed: 'Desarmado',
-              Talisman: 'Talismã',
-            }[w] || w,
-          ),
-        )
-        .join(', ') +
-      '</p>';
+      '<p class="helper">Armas aceitas · ' + g.weapons.map((w) => esc(weaponLabel(w))).join(', ') + '</p>';
   if (m.hasRes)
     html +=
       spiritPanel(t, budget(t)) +
@@ -511,7 +488,7 @@ function listSupport(keep) {
       .map((s) => {
         const reason = canLink(g, s, a),
           on = a.includes(s.id),
-          notes = s.lines
+          notes = (s.readLines || s.lines)
             .filter((l) => l[0] === 'm' || /^(Multiplicador|Reserva)/.test(l[1]))
             .map((t) => t[1]);
         return (

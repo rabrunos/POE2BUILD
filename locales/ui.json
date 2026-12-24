@@ -1,0 +1,2522 @@
+{
+ "Atlas de Builds": [
+  "Build Atlas",
+  "Atlas de builds",
+  "Atlas des builds",
+  "Build-Atlas"
+ ],
+ "Explorar": [
+  "Explore",
+  "Explorar",
+  "Explorer",
+  "Entdecken"
+ ],
+ "Favoritos": [
+  "Favorites",
+  "Favoritos",
+  "Favoris",
+  "Favoriten"
+ ],
+ "Minha build": [
+  "My build",
+  "Mi build",
+  "Mon build",
+  "Mein Build"
+ ],
+ "Atualizações": [
+  "Updates",
+  "Actualizaciones",
+  "Mises à jour",
+  "Updates"
+ ],
+ "Idioma": [
+  "Language",
+  "Idioma",
+  "Langue",
+  "Sprache"
+ ],
+ "Sobre os dados": [
+  "Data sources",
+  "Fuentes de datos",
+  "Sources",
+  "Datenquellen"
+ ],
+ "Seções": [
+  "Sections",
+  "Secciones",
+  "Sections",
+  "Bereiche"
+ ],
+ "Buscar em tudo": [
+  "Search all",
+  "Buscar en todo",
+  "Rechercher partout",
+  "Alles durchsuchen"
+ ],
+ "Buscar em tudo por nome, descrição ou efeito em português e inglês…": [
+  "Search by name, description or effect…",
+  "Buscar por nombre, descripción o efecto…",
+  "Nom, description ou effet…",
+  "Name, Beschreibung oder Effekt…"
+ ],
+ "Buscar nome, descrição ou efeito…": [
+  "Search name, description or effect…",
+  "Nombre, descripción o efecto…",
+  "Nom, description ou effet…",
+  "Name, Beschreibung oder Effekt…"
+ ],
+ "Itens por habilidade": [
+  "Items by skill",
+  "Objetos por habilidad",
+  "Objets par aptitude",
+  "Items nach Fertigkeit"
+ ],
+ "Filtrar itens por habilidades concedidas": [
+  "Filter by granted skill",
+  "Filtrar por habilidad otorgada",
+  "Filtrer par aptitude octroyée",
+  "Nach gewährter Fertigkeit filtern"
+ ],
+ "Filtros": [
+  "Filters",
+  "Filtros",
+  "Filtres",
+  "Filter"
+ ],
+ "Limpar": [
+  "Clear",
+  "Limpiar",
+  "Effacer",
+  "Löschen"
+ ],
+ "Tudo": [
+  "All",
+  "Todo",
+  "Tout",
+  "Alle"
+ ],
+ "Itens": [
+  "Items",
+  "Objetos",
+  "Objets",
+  "Items"
+ ],
+ "Gemas": [
+  "Gems",
+  "Gemas",
+  "Gemmes",
+  "Gemmen"
+ ],
+ "Itens únicos": [
+  "Unique items",
+  "Objetos únicos",
+  "Objets uniques",
+  "Einzigartige Items"
+ ],
+ "Gemas de habilidade": [
+  "Skill gems",
+  "Gemas de habilidad",
+  "Gemmes d’aptitude",
+  "Fertigkeitsgemmen"
+ ],
+ "Gemas de suporte": [
+  "Support gems",
+  "Gemas de asistencia",
+  "Gemmes de soutien",
+  "Unterstützungsgemmen"
+ ],
+ "Habilidades de itens": [
+  "Item skills",
+  "Habilidades de objetos",
+  "Aptitudes d’objets",
+  "Gegenstandsfertigkeiten"
+ ],
+ "Habilidade": [
+  "Skill",
+  "Habilidad",
+  "Aptitude",
+  "Fertigkeit"
+ ],
+ "De item": [
+  "Item skill",
+  "De objeto",
+  "D’objet",
+  "Vom Item"
+ ],
+ "Único": [
+  "Unique",
+  "Único",
+  "Unique",
+  "Einzigartig"
+ ],
+ "Suporte": [
+  "Support",
+  "Asistencia",
+  "Soutien",
+  "Unterstützung"
+ ],
+ "Categoria": [
+  "Category",
+  "Categoría",
+  "Catégorie",
+  "Kategorie"
+ ],
+ "Todas as categorias": [
+  "All categories",
+  "Todas las categorías",
+  "Toutes les catégories",
+  "Alle Kategorien"
+ ],
+ "Tipo ou marcador": [
+  "Type or tag",
+  "Tipo o etiqueta",
+  "Type ou mot-clé",
+  "Typ oder Tag"
+ ],
+ "Todos os tipos": [
+  "All types",
+  "Todos los tipos",
+  "Tous les types",
+  "Alle Typen"
+ ],
+ "Arma": [
+  "Weapon",
+  "Arma",
+  "Arme",
+  "Waffe"
+ ],
+ "Classe": [
+  "Class",
+  "Clase",
+  "Classe",
+  "Klasse"
+ ],
+ "Todas as armas": [
+  "All weapons",
+  "Todas las armas",
+  "Toutes les armes",
+  "Alle Waffen"
+ ],
+ "Todas as classes": [
+  "All classes",
+  "Todas las clases",
+  "Toutes les classes",
+  "Alle Klassen"
+ ],
+ "Exclusivas da arma": [
+  "Weapon-exclusive",
+  "Exclusivas del arma",
+  "Exclusives à l’arme",
+  "Nur für diese Waffe"
+ ],
+ "Com sinergias": [
+  "With synergies",
+  "Con sinergias",
+  "Avec synergies",
+  "Mit Synergien"
+ ],
+ "A classe indica o grupo de gemas recomendado. Outras classes também podem usá-las.": [
+  "Class shows suggested gems. Other classes can also use them.",
+  "La clase indica gemas recomendadas. Otras clases también pueden usarlas.",
+  "La classe indique les gemmes conseillées. Les autres classes peuvent aussi les utiliser.",
+  "Klassen zeigen empfohlene Gemmen. Andere Klassen können diese auch verwenden."
+ ],
+ "Afinidade, sem restrição de classe": [
+  "Suggested class, not required",
+  "Clase sugerida, opcional",
+  "Classe conseillée, facultative",
+  "Empfohlene Klasse, optional"
+ ],
+ "Histórico": [
+  "History",
+  "Historial",
+  "Historique",
+  "Verlauf"
+ ],
+ "Todos os registros": [
+  "All records",
+  "Todos los registros",
+  "Toutes les entrées",
+  "Alle Einträge"
+ ],
+ "Com alterações": [
+  "With changes",
+  "Con cambios",
+  "Avec modifications",
+  "Mit Änderungen"
+ ],
+ "Sem alteração registrada": [
+  "No recorded change",
+  "Sin cambios registrados",
+  "Aucun changement connu",
+  "Keine Änderung erfasst"
+ ],
+ "Com versão do jogo": [
+  "With patch notes",
+  "Con notas del parche",
+  "Avec notes de version",
+  "Mit Patchnotes"
+ ],
+ "Novos na última base": [
+  "New in latest snapshot",
+  "Nuevos en la última versión",
+  "Nouveaux dans la dernière version",
+  "Neu im letzten Update"
+ ],
+ "Alterados na última base": [
+  "Changed in latest snapshot",
+  "Cambios recientes",
+  "Modifiés récemment",
+  "Zuletzt geändert"
+ ],
+ "Nível máximo do item": [
+  "Max item level",
+  "Nivel máximo del objeto",
+  "Niveau max. de l’objet",
+  "Max. Gegenstandsstufe"
+ ],
+ "Todos": [
+  "All",
+  "Todos",
+  "Tous",
+  "Alle"
+ ],
+ "Só itens com habilidade": [
+  "Only items with skills",
+  "Solo objetos con habilidad",
+  "Objets avec aptitude",
+  "Nur Items mit Fertigkeit"
+ ],
+ "Na minha build": [
+  "In my build",
+  "En mi build",
+  "Dans mon build",
+  "In meinem Build"
+ ],
+ "Na build": [
+  "In build",
+  "En uso",
+  "Équipé",
+  "Im Build"
+ ],
+ "Ver resultados": [
+  "View results",
+  "Ver resultados",
+  "Voir les résultats",
+  "Ergebnisse ansehen"
+ ],
+ "Ver": [
+  "View",
+  "Ver",
+  "Voir",
+  "Anzeigen"
+ ],
+ "resultados": [
+  "results",
+  "resultados",
+  "résultats",
+  "Ergebnisse"
+ ],
+ "resultado": [
+  "result",
+  "resultado",
+  "résultat",
+  "Ergebnis"
+ ],
+ "Ordenação": [
+  "Sort by",
+  "Ordenar",
+  "Trier",
+  "Sortieren"
+ ],
+ "Mais recentes": [
+  "Newest",
+  "Más recientes",
+  "Plus récents",
+  "Neueste"
+ ],
+ "Última alteração": [
+  "Last changed",
+  "Último cambio",
+  "Dernière modif.",
+  "Letzte Änderung"
+ ],
+ "Mais antigos": [
+  "Oldest",
+  "Más antiguos",
+  "Plus anciens",
+  "Älteste"
+ ],
+ "Nome A–Z": [
+  "Name A–Z",
+  "Nombre A–Z",
+  "Nom A–Z",
+  "Name A–Z"
+ ],
+ "Menor nível": [
+  "Lowest level",
+  "Nivel menor",
+  "Niveau croissant",
+  "Niedrigste Stufe"
+ ],
+ "Maior nível": [
+  "Highest level",
+  "Nivel mayor",
+  "Niveau décroissant",
+  "Höchste Stufe"
+ ],
+ "Limpar filtros": [
+  "Clear filters",
+  "Limpiar filtros",
+  "Réinitialiser",
+  "Filter löschen"
+ ],
+ "Remover filtro": [
+  "Remove filter",
+  "Quitar filtro",
+  "Retirer le filtre",
+  "Filter entfernen"
+ ],
+ "Nenhum resultado": [
+  "No results",
+  "Sin resultados",
+  "Aucun résultat",
+  "Keine Ergebnisse"
+ ],
+ "Tente menos palavras ou limpe os filtros.": [
+  "Try fewer words or clear the filters.",
+  "Prueba menos palabras o quita filtros.",
+  "Utilisez moins de mots ou effacez les filtres.",
+  "Weniger Begriffe verwenden oder Filter löschen."
+ ],
+ "Limpar busca e filtros": [
+  "Clear search and filters",
+  "Borrar búsqueda y filtros",
+  "Effacer recherche et filtres",
+  "Suche und Filter löschen"
+ ],
+ "Sua lista está vazia": [
+  "No favorites yet",
+  "Tu lista está vacía",
+  "Liste vide",
+  "Liste ist leer"
+ ],
+ "Marque uma estrela para salvar itens e gemas.": [
+  "Star items and gems to save them.",
+  "Marca una estrella para guardar objetos y gemas.",
+  "Utilisez l’étoile pour enregistrer des objets et gemmes.",
+  "Markiere Items und Gemmen mit einem Stern."
+ ],
+ "Explorar catálogo": [
+  "Explore catalog",
+  "Explorar catálogo",
+  "Explorer le catalogue",
+  "Katalog öffnen"
+ ],
+ "Ficha": [
+  "Details",
+  "Detalles",
+  "Détails",
+  "Details"
+ ],
+ "Os detalhes aparecem aqui.": [
+  "Details appear here.",
+  "Los detalles aparecerán aquí.",
+  "Les détails apparaîtront ici.",
+  "Details erscheinen hier."
+ ],
+ "Nível": [
+  "Level",
+  "Nivel",
+  "Niveau",
+  "Stufe"
+ ],
+ "Nv.": [
+  "Lv.",
+  "Nv.",
+  "Niv.",
+  "St."
+ ],
+ "Até o nível": [
+  "Up to level",
+  "Hasta el nivel",
+  "Jusqu’au niveau",
+  "Bis Stufe"
+ ],
+ "Na base desde": [
+  "First seen",
+  "Registrado desde",
+  "Depuis le",
+  "Erfasst am"
+ ],
+ "Alteração em": [
+  "Changed",
+  "Cambio",
+  "Modifié le",
+  "Geändert am"
+ ],
+ "Adicionar aos favoritos": [
+  "Add to favorites",
+  "Añadir a favoritos",
+  "Ajouter aux favoris",
+  "Zu Favoriten hinzufügen"
+ ],
+ "Remover dos favoritos": [
+  "Remove favorite",
+  "Quitar de favoritos",
+  "Retirer des favoris",
+  "Favorit entfernen"
+ ],
+ "Copiar nome em inglês": [
+  "Copy English name",
+  "Copiar nombre inglés",
+  "Copier le nom anglais",
+  "Englischen Namen kopieren"
+ ],
+ "Adicionar à build": [
+  "Add to build",
+  "Añadir a la build",
+  "Ajouter au build",
+  "Zum Build hinzufügen"
+ ],
+ "Equipar": [
+  "Equip",
+  "Equipar",
+  "Équiper",
+  "Ausrüsten"
+ ],
+ "Usar gema": [
+  "Use gem",
+  "Usar gema",
+  "Utiliser",
+  "Einsetzen"
+ ],
+ "Vincular suporte": [
+  "Link support",
+  "Vincular asistencia",
+  "Lier un soutien",
+  "Unterstützen"
+ ],
+ "Ver itens": [
+  "Show items",
+  "Ver objetos",
+  "Voir les objets",
+  "Items anzeigen"
+ ],
+ "Concedida por": [
+  "Granted by",
+  "Otorgada por",
+  "Octroyée par",
+  "Gewährt durch"
+ ],
+ "Habilidades do item": [
+  "Granted skills",
+  "Habilidades del objeto",
+  "Aptitudes de l’objet",
+  "Gewährte Fertigkeiten"
+ ],
+ "Modificadores": [
+  "Modifiers",
+  "Modificadores",
+  "Modificateurs",
+  "Modifikatoren"
+ ],
+ "Ver em inglês": [
+  "View in English",
+  "Ver en inglés",
+  "Voir en anglais",
+  "Auf Englisch"
+ ],
+ "Idioma atual": [
+  "Current language",
+  "Idioma actual",
+  "Langue actuelle",
+  "Aktuelle Sprache"
+ ],
+ "Valores por nível": [
+  "Values by level",
+  "Valores por nivel",
+  "Valeurs par niveau",
+  "Werte je Stufe"
+ ],
+ "Efeitos": [
+  "Effects",
+  "Efectos",
+  "Effets",
+  "Effekte"
+ ],
+ "Qualidade": [
+  "Quality",
+  "Calidad",
+  "Qualité",
+  "Qualität"
+ ],
+ "Ver suportes compatíveis": [
+  "Compatible supports",
+  "Asistencias compatibles",
+  "Soutiens compatibles",
+  "Passende Unterstützungen"
+ ],
+ "Ver habilidades compatíveis": [
+  "Compatible skills",
+  "Habilidades compatibles",
+  "Aptitudes compatibles",
+  "Passende Fertigkeiten"
+ ],
+ "Suportes e valores": [
+  "Supports and stats",
+  "Asistencias y valores",
+  "Soutiens et valeurs",
+  "Unterstützungen und Werte"
+ ],
+ "Nível da habilidade": [
+  "Skill level",
+  "Nivel de habilidad",
+  "Niveau d’aptitude",
+  "Fertigkeitsstufe"
+ ],
+ "Sinergias": [
+  "Synergies",
+  "Sinergias",
+  "Synergies",
+  "Synergien"
+ ],
+ "Ver todas": [
+  "See all",
+  "Ver todas",
+  "Tout voir",
+  "Alle ansehen"
+ ],
+ "Ver habilidades desta arma": [
+  "Show skills for this weapon",
+  "Habilidades de esta arma",
+  "Aptitudes de cette arme",
+  "Fertigkeiten für diese Waffe"
+ ],
+ "Citada na descrição": [
+  "Named in the description",
+  "Mencionada en la descripción",
+  "Citée dans la description",
+  "In der Beschreibung genannt"
+ ],
+ "Cita esta habilidade": [
+  "Mentions this skill",
+  "Menciona esta habilidad",
+  "Mentionne cette aptitude",
+  "Erwähnt diese Fertigkeit"
+ ],
+ "Possível": [
+  "Suggested",
+  "Posible",
+  "Suggestion",
+  "Vorschlag"
+ ],
+ "Cria um redemoinho": [
+  "Creates a Whirlwind",
+  "Crea un remolino",
+  "Crée un tourbillon",
+  "Erzeugt einen Wirbelwind"
+ ],
+ "Consome o redemoinho": [
+  "Consumes the Whirlwind",
+  "Consume el remolino",
+  "Consomme le tourbillon",
+  "Verbraucht den Wirbelwind"
+ ],
+ "Cria cristais de gelo": [
+  "Creates Ice Crystals",
+  "Crea cristales de hielo",
+  "Crée des cristaux de glace",
+  "Erzeugt Eiskristalle"
+ ],
+ "Detona cristais de gelo": [
+  "Detonates Ice Crystals",
+  "Detona cristales de hielo",
+  "Fait exploser les cristaux de glace",
+  "Lässt Eiskristalle explodieren"
+ ],
+ "Golpe que gera combo": [
+  "Strike that builds Combo",
+  "Golpe que genera combo",
+  "Frappe qui génère du combo",
+  "Schlag baut Kombo auf"
+ ],
+ "Requer combo de golpes": [
+  "Needs a strike Combo",
+  "Requiere combo de golpes",
+  "Requiert un combo de frappes",
+  "Benötigt Schlagkombo"
+ ],
+ "Detonador": [
+  "Detonator",
+  "Detonador",
+  "Détonateur",
+  "Zünder"
+ ],
+ "Pode ser detonado": [
+  "Can be detonated",
+  "Puede detonarse",
+  "Peut être déclenché",
+  "Kann gezündet werden"
+ ],
+ "Gera infusão · confira o elemento": [
+  "Generates infusion · check element",
+  "Genera infusión · comprueba el elemento",
+  "Génère une infusion · vérifier l’élément",
+  "Erzeugt Infusion · Element prüfen"
+ ],
+ "Consome infusão · confira o elemento": [
+  "Consumes infusion · check element",
+  "Consume infusión · comprueba el elemento",
+  "Consomme une infusion · vérifier l’élément",
+  "Verbraucht Infusion · Element prüfen"
+ ],
+ "Cria lâminas enterradas": [
+  "Creates buried blades",
+  "Crea hojas enterradas",
+  "Crée des lames enfouies",
+  "Erzeugt vergrabene Klingen"
+ ],
+ "Usa lâminas enterradas": [
+  "Uses buried blades",
+  "Usa hojas enterradas",
+  "Utilise des lames enfouies",
+  "Nutzt vergrabene Klingen"
+ ],
+ "Gera": [
+  "Generates",
+  "Genera",
+  "Génère",
+  "Erzeugt"
+ ],
+ "Consome": [
+  "Consumes",
+  "Consume",
+  "Consomme",
+  "Verbraucht"
+ ],
+ "Cargas de poder": [
+  "Power charges",
+  "Cargas de poder",
+  "Charges de pouvoir",
+  "Energie-Ladungen"
+ ],
+ "Cargas de frenesi": [
+  "Frenzy charges",
+  "Cargas de frenesí",
+  "Charges de frénésie",
+  "Raserei-Ladungen"
+ ],
+ "Cargas de tolerância": [
+  "Endurance charges",
+  "Cargas de aguante",
+  "Charges d’endurance",
+  "Widerstands-Ladungen"
+ ],
+ "Bastão": [
+  "Quarterstaff",
+  "Bastón",
+  "Bâton de combat",
+  "Kampfstab"
+ ],
+ "Cajado": [
+  "Staff",
+  "Báculo",
+  "Bâton",
+  "Stab"
+ ],
+ "Maça de uma mão": [
+  "One-handed mace",
+  "Maza de una mano",
+  "Masse à une main",
+  "Einhandstreitkolben"
+ ],
+ "Maça de duas mãos": [
+  "Two-handed mace",
+  "Maza de dos manos",
+  "Masse à deux mains",
+  "Zweihandstreitkolben"
+ ],
+ "Espada de uma mão": [
+  "One-handed sword",
+  "Espada de una mano",
+  "Épée à une main",
+  "Einhandschwert"
+ ],
+ "Espada de duas mãos": [
+  "Two-handed sword",
+  "Espada de dos manos",
+  "Épée à deux mains",
+  "Zweihandschwert"
+ ],
+ "Machado de uma mão": [
+  "One-handed axe",
+  "Hacha de una mano",
+  "Hache à une main",
+  "Einhandaxt"
+ ],
+ "Machado de duas mãos": [
+  "Two-handed axe",
+  "Hacha de dos manos",
+  "Hache à deux mains",
+  "Zweihandaxt"
+ ],
+ "Arco": [
+  "Bow",
+  "Arco",
+  "Arc",
+  "Bogen"
+ ],
+ "Besta": [
+  "Crossbow",
+  "Ballesta",
+  "Arbalète",
+  "Armbrust"
+ ],
+ "Lança": [
+  "Spear",
+  "Lanza",
+  "Lance",
+  "Speer"
+ ],
+ "Talismã": [
+  "Talisman",
+  "Talismán",
+  "Talisman",
+  "Talisman"
+ ],
+ "Adaga": [
+  "Dagger",
+  "Daga",
+  "Dague",
+  "Dolch"
+ ],
+ "Desarmado": [
+  "Unarmed",
+  "Desarmado",
+  "Mains nues",
+  "Unbewaffnet"
+ ],
+ "Mangual": [
+  "Flail",
+  "Mangual",
+  "Fléau",
+  "Flegel"
+ ],
+ "Garra": [
+  "Claw",
+  "Garra",
+  "Griffe",
+  "Klaue"
+ ],
+ "Escudo": [
+  "Shield",
+  "Escudo",
+  "Bouclier",
+  "Schild"
+ ],
+ "Varinha": [
+  "Wand",
+  "Varita",
+  "Baguette",
+  "Zauberstab"
+ ],
+ "Cetro": [
+  "Sceptre",
+  "Cetro",
+  "Sceptre",
+  "Zepter"
+ ],
+ "Foco": [
+  "Focus",
+  "Foco",
+  "Focus",
+  "Fokus"
+ ],
+ "Aljava": [
+  "Quiver",
+  "Carcaj",
+  "Carquois",
+  "Köcher"
+ ],
+ "Duelista": [
+  "Duelist",
+  "Duelista",
+  "Duelliste",
+  "Duellant"
+ ],
+ "Monge": [
+  "Monk",
+  "Monje",
+  "Moine",
+  "Mönch"
+ ],
+ "Caçadora": [
+  "Huntress",
+  "Cazadora",
+  "Chasseresse",
+  "Jägerin"
+ ],
+ "Bruxa": [
+  "Witch",
+  "Bruja",
+  "Sorcière",
+  "Hexe"
+ ],
+ "Feiticeira": [
+  "Sorceress",
+  "Hechicera",
+  "Magicienne",
+  "Zauberin"
+ ],
+ "Patrulheira": [
+  "Ranger",
+  "Exploradora",
+  "Rôdeuse",
+  "Waldläuferin"
+ ],
+ "Guerreiro": [
+  "Warrior",
+  "Guerrero",
+  "Guerrier",
+  "Krieger"
+ ],
+ "Druida": [
+  "Druid",
+  "Druida",
+  "Druide",
+  "Druide"
+ ],
+ "Mercenário": [
+  "Mercenary",
+  "Mercenario",
+  "Mercenaire",
+  "Söldner"
+ ],
+ "Sombra": [
+  "Shadow",
+  "Sombra",
+  "Ombre",
+  "Schatten"
+ ],
+ "Build atual": [
+  "Current build",
+  "Build actual",
+  "Build actuel",
+  "Aktueller Build"
+ ],
+ "Abrir": [
+  "Open",
+  "Abrir",
+  "Ouvrir",
+  "Öffnen"
+ ],
+ "Atributos e ajustes": [
+  "Stats and settings",
+  "Atributos y ajustes",
+  "Stats et réglages",
+  "Werte und Optionen"
+ ],
+ "Habilidades": [
+  "Skills",
+  "Habilidades",
+  "Aptitudes",
+  "Fertigkeiten"
+ ],
+ "Adicionar": [
+  "Add",
+  "Añadir",
+  "Ajouter",
+  "Hinzufügen"
+ ],
+ "Arraste uma gema aqui": [
+  "Drop a gem here",
+  "Arrastra una gema aquí",
+  "Déposez une gemme ici",
+  "Gemme hier ablegen"
+ ],
+ "Clique ou arraste para equipar": [
+  "Click or drag to equip",
+  "Pulsa o arrastra para equipar",
+  "Cliquez ou glissez pour équiper",
+  "Klicken oder ziehen"
+ ],
+ "Desfazer": [
+  "Undo",
+  "Deshacer",
+  "Annuler",
+  "Rückgängig"
+ ],
+ "Alteração desfeita": [
+  "Change undone",
+  "Cambio deshecho",
+  "Modification annulée",
+  "Änderung rückgängig"
+ ],
+ "Removido": [
+  "Removed",
+  "Eliminado",
+  "Retiré",
+  "Entfernt"
+ ],
+ "Remover": [
+  "Remove",
+  "Quitar",
+  "Retirer",
+  "Entfernen"
+ ],
+ "Trocar": [
+  "Swap",
+  "Cambiar",
+  "Remplacer",
+  "Wechseln"
+ ],
+ "Escolher equipamento": [
+  "Choose equipment",
+  "Elegir equipo",
+  "Choisir l’équipement",
+  "Ausrüstung wählen"
+ ],
+ "Equipamentos": [
+  "Equipment",
+  "Equipo",
+  "Équipement",
+  "Ausrüstung"
+ ],
+ "Habilidades e suportes": [
+  "Skills and supports",
+  "Habilidades y asistencias",
+  "Aptitudes et soutiens",
+  "Fertigkeiten und Unterstützungen"
+ ],
+ "Adicionar gema": [
+  "Add gem",
+  "Añadir gema",
+  "Ajouter une gemme",
+  "Gemme hinzufügen"
+ ],
+ "habilidade de item": [
+  "item skill",
+  "habilidad de objeto",
+  "aptitude d’objet",
+  "Gegenstandsfertigkeit"
+ ],
+ "habilidades de itens": [
+  "item skills",
+  "habilidades de objetos",
+  "aptitudes d’objets",
+  "Gegenstandsfertigkeiten"
+ ],
+ "gema ativa": [
+  "active gem",
+  "gema activa",
+  "gemme active",
+  "aktive Gemme"
+ ],
+ "gemas ativas": [
+  "active gems",
+  "gemas activas",
+  "gemmes actives",
+  "aktive Gemmen"
+ ],
+ "suporte": [
+  "support",
+  "asistencia",
+  "soutien",
+  "Unterstützung"
+ ],
+ "suportes": [
+  "supports",
+  "asistencias",
+  "soutiens",
+  "Unterstützungen"
+ ],
+ "item": [
+  "item",
+  "objeto",
+  "objet",
+  "Item"
+ ],
+ "itens": [
+  "items",
+  "objetos",
+  "objets",
+  "Items"
+ ],
+ "selecionado": [
+  "selected",
+  "seleccionado",
+  "sélectionné",
+  "ausgewählt"
+ ],
+ "selecionados": [
+  "selected",
+  "seleccionados",
+  "sélectionnés",
+  "ausgewählt"
+ ],
+ "selecionada": [
+  "selected",
+  "seleccionada",
+  "sélectionnée",
+  "ausgewählt"
+ ],
+ "selecionadas": [
+  "selected",
+  "seleccionadas",
+  "sélectionnées",
+  "ausgewählt"
+ ],
+ "Escolha uma habilidade": [
+  "Choose a skill",
+  "Elige una habilidad",
+  "Choisissez une aptitude",
+  "Fertigkeit wählen"
+ ],
+ "Equipe um item ou adicione uma gema. Seus vínculos de suporte aparecerão aqui.": [
+  "Equip an item or add a gem to see linked supports here.",
+  "Equipa un objeto o añade una gema para ver las asistencias.",
+  "Équipez un objet ou ajoutez une gemme pour voir les soutiens.",
+  "Rüste ein Item aus oder füge eine Gemme hinzu, um Unterstützungen zu sehen."
+ ],
+ "Explorar gemas": [
+  "Browse gems",
+  "Explorar gemas",
+  "Voir les gemmes",
+  "Gemmen ansehen"
+ ],
+ "Anotações": [
+  "Notes",
+  "Notas",
+  "Notes",
+  "Notizen"
+ ],
+ "Classe, ascensão, estratégia, passivas…": [
+  "Class, ascendancy, strategy, passives…",
+  "Clase, ascendencia, estrategia, pasivas…",
+  "Classe, ascendance, stratégie, passifs…",
+  "Klasse, Aszendenz, Strategie, Passive…"
+ ],
+ "Planejamento de equipamento e vínculos. Valores parciais. Confira requisitos e efeitos condicionais no jogo. Exporte a build para usá-la em outro navegador.": [
+  "Estimates only. Check requirements and conditional effects in game. Export your build to use it in another browser.",
+  "Valores parciales. Comprueba requisitos y condiciones en el juego. Exporta para usar otro navegador.",
+  "Valeurs partielles. Vérifiez les prérequis et conditions en jeu. Exportez pour changer de navigateur.",
+  "Teilwerte. Voraussetzungen und Bedingungen im Spiel prüfen. Für einen anderen Browser exportieren."
+ ],
+ "Renomear": [
+  "Rename",
+  "Renombrar",
+  "Renommer",
+  "Umbenennen"
+ ],
+ "Nova build": [
+  "New build",
+  "Nueva build",
+  "Nouveau build",
+  "Neuer Build"
+ ],
+ "Nome da build": [
+  "Build name",
+  "Nombre de la build",
+  "Nom du build",
+  "Build-Name"
+ ],
+ "Salvar": [
+  "Save",
+  "Guardar",
+  "Enregistrer",
+  "Speichern"
+ ],
+ "Exportar": [
+  "Export",
+  "Exportar",
+  "Exporter",
+  "Exportieren"
+ ],
+ "Importar": [
+  "Import",
+  "Importar",
+  "Importer",
+  "Importieren"
+ ],
+ "Excluir build": [
+  "Delete build",
+  "Eliminar build",
+  "Supprimer le build",
+  "Build löschen"
+ ],
+ "Excluir esta build": [
+  "Delete this build",
+  "Eliminar esta build",
+  "Supprimer ce build",
+  "Diesen Build löschen"
+ ],
+ "Levar ao Path of Building": [
+  "Export to Path of Building",
+  "Exportar a Path of Building",
+  "Exporter vers Path of Building",
+  "Zu Path of Building exportieren"
+ ],
+ "Armadura": [
+  "Armour",
+  "Armadura",
+  "Armure",
+  "Rüstung"
+ ],
+ "Evasão": [
+  "Evasion",
+  "Evasión",
+  "Évasion",
+  "Ausweichen"
+ ],
+ "Escudo de energia": [
+  "Energy shield",
+  "Escudo de energía",
+  "Bouclier d’énergie",
+  "Energieschild"
+ ],
+ "Vida /s": [
+  "Life /s",
+  "Vida /s",
+  "Vie /s",
+  "Leben /s"
+ ],
+ "Veloc. de ataque": [
+  "Attack speed",
+  "Vel. de ataque",
+  "Vitesse d’attaque",
+  "Angriffstempo"
+ ],
+ "Veloc. de conjuração": [
+  "Cast speed",
+  "Vel. de lanzamiento",
+  "Vitesse d’incantation",
+  "Zaubertempo"
+ ],
+ "Cálculo parcial": [
+  "Partial estimate",
+  "Cálculo parcial",
+  "Calcul partiel",
+  "Teilberechnung"
+ ],
+ "Intervalos começam no mínimo. Ajuste cada peça em Atributos e ajustes.": [
+  "Ranges start at minimum. Set actual values in Stats and settings.",
+  "Los valores empiezan al mínimo. Ajústalos en Atributos y ajustes.",
+  "Valeurs au minimum. Ajustez-les dans Stats et réglages.",
+  "Startwerte sind Minimalwerte. Unter Werte und Optionen anpassen."
+ ],
+ "efeito fora da conta": [
+  "effect excluded",
+  "efecto excluido",
+  "effet exclu",
+  "Effekt ausgeschlossen"
+ ],
+ "efeitos fora da conta": [
+  "effects excluded",
+  "efectos excluidos",
+  "effets exclus",
+  "Effekte ausgeschlossen"
+ ],
+ "Espírito": [
+  "Spirit",
+  "Espíritu",
+  "Esprit",
+  "Wille"
+ ],
+ "livre": [
+  "free",
+  "libre",
+  "libre",
+  "frei"
+ ],
+ "livres": [
+  "free",
+  "libres",
+  "libres",
+  "frei"
+ ],
+ "reservado": [
+  "reserved",
+  "reservado",
+  "réservé",
+  "reserviert"
+ ],
+ "total": [
+  "total",
+  "total",
+  "total",
+  "gesamt"
+ ],
+ "faltam": [
+  "missing",
+  "faltan",
+  "manque",
+  "fehlen"
+ ],
+ "sem valor": [
+  "unknown",
+  "sin valor",
+  "inconnu",
+  "unbekannt"
+ ],
+ "Mão principal": [
+  "Main hand",
+  "Mano principal",
+  "Main principale",
+  "Haupthand"
+ ],
+ "Mão secundária": [
+  "Off hand",
+  "Mano secundaria",
+  "Main secondaire",
+  "Nebenhand"
+ ],
+ "Elmo": [
+  "Helmet",
+  "Casco",
+  "Casque",
+  "Helm"
+ ],
+ "Peitoral": [
+  "Body armour",
+  "Armadura corporal",
+  "Armure de torse",
+  "Körperrüstung"
+ ],
+ "Luvas": [
+  "Gloves",
+  "Guantes",
+  "Gants",
+  "Handschuhe"
+ ],
+ "Botas": [
+  "Boots",
+  "Botas",
+  "Bottes",
+  "Stiefel"
+ ],
+ "Amuleto": [
+  "Amulet",
+  "Amuleto",
+  "Amulette",
+  "Amulett"
+ ],
+ "Cinto": [
+  "Belt",
+  "Cinturón",
+  "Ceinture",
+  "Gürtel"
+ ],
+ "Anel": [
+  "Ring",
+  "Anillo",
+  "Anneau",
+  "Ring"
+ ],
+ "Frasco de vida": [
+  "Life flask",
+  "Frasco de vida",
+  "Flacon de vie",
+  "Lebensfläschchen"
+ ],
+ "Frasco de mana": [
+  "Mana flask",
+  "Frasco de maná",
+  "Flacon de mana",
+  "Manafläschchen"
+ ],
+ "Patuá": [
+  "Charm",
+  "Amuleto menor",
+  "Charme",
+  "Talisman"
+ ],
+ "Joia": [
+  "Jewel",
+  "Joya",
+  "Joyau",
+  "Juwel"
+ ],
+ "Extra": [
+  "Extra",
+  "Extra",
+  "Extra",
+  "Extra"
+ ],
+ "Armaduras e escudos": [
+  "Armour and shields",
+  "Armaduras y escudos",
+  "Armures et boucliers",
+  "Rüstung und Schilde"
+ ],
+ "Armas": [
+  "Weapons",
+  "Armas",
+  "Armes",
+  "Waffen"
+ ],
+ "Acessórios": [
+  "Accessories",
+  "Accesorios",
+  "Accessoires",
+  "Schmuck"
+ ],
+ "Frascos e patuás": [
+  "Flasks and charms",
+  "Frascos y amuletos",
+  "Flacons et charmes",
+  "Fläschchen und Talismane"
+ ],
+ "Relíquias": [
+  "Relics",
+  "Reliquias",
+  "Reliques",
+  "Relikte"
+ ],
+ "Joias": [
+  "Jewels",
+  "Joyas",
+  "Joyaux",
+  "Juwelen"
+ ],
+ "Mapas": [
+  "Maps",
+  "Mapas",
+  "Cartes",
+  "Karten"
+ ],
+ "Concedidas por itens": [
+  "Granted by items",
+  "Otorgadas por objetos",
+  "Octroyées par objets",
+  "Von Items gewährt"
+ ],
+ "Gemas de espírito": [
+  "Spirit gems",
+  "Gemas de espíritu",
+  "Gemmes d’esprit",
+  "Willensgemmen"
+ ],
+ "Gemas ativas": [
+  "Active gems",
+  "Gemas activas",
+  "Gemmes actives",
+  "Aktive Gemmen"
+ ],
+ "Suportes de origem": [
+  "Lineage supports",
+  "Asistencias de linaje",
+  "Soutiens de lignage",
+  "Abstammungsunterstützungen"
+ ],
+ "Suportes comuns": [
+  "Regular supports",
+  "Asistencias normales",
+  "Soutiens ordinaires",
+  "Normale Unterstützungen"
+ ],
+ "Origem": [
+  "Lineage",
+  "Linaje",
+  "Lignage",
+  "Abstammung"
+ ],
+ "Lacaios": [
+  "Minions",
+  "Esbirros",
+  "Créatures",
+  "Kreaturen"
+ ],
+ "Estandartes": [
+  "Banners",
+  "Estandartes",
+  "Bannières",
+  "Banner"
+ ],
+ "Cura de aliados": [
+  "Ally healing",
+  "Curación de aliados",
+  "Soins des alliés",
+  "Heilung von Verbündeten"
+ ],
+ "Tremores": [
+  "Aftershocks",
+  "Réplicas",
+  "Répliques",
+  "Nachbeben"
+ ],
+ "Suporte em grupo": [
+  "Party support",
+  "Soporte de grupo",
+  "Soutien de groupe",
+  "Gruppenunterstützung"
+ ],
+ "Fogo": [
+  "Fire",
+  "Fuego",
+  "Feu",
+  "Feuer"
+ ],
+ "Glória": [
+  "Glory",
+  "Gloria",
+  "Gloire",
+  "Ruhm"
+ ],
+ "Bloqueio": [
+  "Block",
+  "Bloqueo",
+  "Blocage",
+  "Blocken"
+ ],
+ "Fechar": [
+  "Close",
+  "Cerrar",
+  "Fermer",
+  "Schließen"
+ ],
+ "Qualquer uma": [
+  "Any",
+  "Cualquiera",
+  "Au moins une",
+  "Eine beliebige"
+ ],
+ "Todas juntas": [
+  "All together",
+  "Todas juntas",
+  "Toutes ensemble",
+  "Alle zusammen"
+ ],
+ "Desmarcar": [
+  "Deselect",
+  "Desmarcar",
+  "Désélectionner",
+  "Abwählen"
+ ],
+ "Aplicar": [
+  "Apply",
+  "Aplicar",
+  "Appliquer",
+  "Anwenden"
+ ],
+ "Para": [
+  "For",
+  "Para",
+  "Pour",
+  "Für"
+ ],
+ "Atributos e efeitos": [
+  "Stats and effects",
+  "Atributos y efectos",
+  "Stats et effets",
+  "Werte und Effekte"
+ ],
+ "Atributos": [
+  "Stats",
+  "Atributos",
+  "Stats",
+  "Werte"
+ ],
+ "Buscar carga, vida, regeneração ou outro efeito…": [
+  "Find charges, life, regeneration or any effect…",
+  "Cargas, vida, regeneración u otro efecto…",
+  "Charges, vie, régénération ou autre effet…",
+  "Ladungen, Leben, Regeneration oder Effekt…"
+ ],
+ "Temas": [
+  "Topics",
+  "Temas",
+  "Thèmes",
+  "Themen"
+ ],
+ "Linhas do catálogo": [
+  "Catalog lines",
+  "Líneas del catálogo",
+  "Lignes du catalogue",
+  "Katalogzeilen"
+ ],
+ "Mais resultados": [
+  "More results",
+  "Más resultados",
+  "Plus de résultats",
+  "Weitere Ergebnisse"
+ ],
+ "Todos os termos": [
+  "All terms",
+  "Todos los términos",
+  "Tous les termes",
+  "Alle Begriffe"
+ ],
+ "Qualquer termo": [
+  "Any term",
+  "Cualquier término",
+  "Un terme",
+  "Ein Begriff"
+ ],
+ "Cargas": [
+  "Charges",
+  "Cargas",
+  "Charges",
+  "Ladungen"
+ ],
+ "Vida": [
+  "Life",
+  "Vida",
+  "Vie",
+  "Leben"
+ ],
+ "Mana": [
+  "Mana",
+  "Maná",
+  "Mana",
+  "Mana"
+ ],
+ "Regeneração": [
+  "Regeneration",
+  "Regeneración",
+  "Régénération",
+  "Regeneration"
+ ],
+ "Regeneração de vida": [
+  "Life regeneration",
+  "Regeneración de vida",
+  "Régénération de vie",
+  "Lebensregeneration"
+ ],
+ "Regeneração de mana": [
+  "Mana regeneration",
+  "Regeneración de maná",
+  "Régénération de mana",
+  "Manaregeneration"
+ ],
+ "Roubo de vida": [
+  "Life leech",
+  "Robo de vida",
+  "Drain de vie",
+  "Lebensraub"
+ ],
+ "Roubo de mana": [
+  "Mana leech",
+  "Robo de maná",
+  "Drain de mana",
+  "Manaraub"
+ ],
+ "Velocidade de ataque": [
+  "Attack speed",
+  "Velocidad de ataque",
+  "Vitesse d’attaque",
+  "Angriffsgeschwindigkeit"
+ ],
+ "Velocidade de movimento": [
+  "Movement speed",
+  "Velocidad de movimiento",
+  "Vitesse de déplacement",
+  "Bewegungsgeschwindigkeit"
+ ],
+ "Velocidade de conjuração": [
+  "Cast speed",
+  "Velocidad de lanzamiento",
+  "Vitesse d’incantation",
+  "Zaubergeschwindigkeit"
+ ],
+ "Resistências": [
+  "Resistances",
+  "Resistencias",
+  "Résistances",
+  "Widerstände"
+ ],
+ "Força": [
+  "Strength",
+  "Fuerza",
+  "Force",
+  "Stärke"
+ ],
+ "Destreza": [
+  "Dexterity",
+  "Destreza",
+  "Dextérité",
+  "Geschick"
+ ],
+ "Inteligência": [
+  "Intelligence",
+  "Inteligencia",
+  "Intelligence",
+  "Intelligenz"
+ ],
+ "Aliados": [
+  "Allies",
+  "Aliados",
+  "Alliés",
+  "Verbündete"
+ ],
+ "Dano crítico": [
+  "Critical damage",
+  "Daño crítico",
+  "Dégâts critiques",
+  "Kritischer Schaden"
+ ],
+ "Chance de crítico": [
+  "Critical chance",
+  "Probabilidad de crítico",
+  "Chances de critique",
+  "Kritische Trefferchance"
+ ],
+ "Estatística": [
+  "Stat",
+  "Estadística",
+  "Statistique",
+  "Wert"
+ ],
+ "Com a build": [
+  "With build",
+  "Con la build",
+  "Avec le build",
+  "Mit Build"
+ ],
+ "Encaixes": [
+  "Sockets",
+  "Engarces",
+  "Châsses",
+  "Fassungen"
+ ],
+ "Nível base": [
+  "Base level",
+  "Nivel base",
+  "Niveau de base",
+  "Grundstufe"
+ ],
+ "Armas aceitas": [
+  "Allowed weapons",
+  "Armas permitidas",
+  "Armes autorisées",
+  "Erlaubte Waffen"
+ ],
+ "Fora da conta": [
+  "Not calculated",
+  "Fuera del cálculo",
+  "Hors calcul",
+  "Nicht berechnet"
+ ],
+ "Como a conta funciona": [
+  "How it works",
+  "Cómo funciona",
+  "Mode de calcul",
+  "Berechnung"
+ ],
+ "Reserva de espírito": [
+  "Spirit reservation",
+  "Reserva de espíritu",
+  "Réservation d’esprit",
+  "Willensreservierung"
+ ],
+ "Atributos calculados": [
+  "Calculated stats",
+  "Atributos calculados",
+  "Stats calculées",
+  "Berechnete Werte"
+ ],
+ "Valores sem os equipamentos": [
+  "Stats without equipment",
+  "Valores sin equipo",
+  "Stats sans équipement",
+  "Werte ohne Ausrüstung"
+ ],
+ "Valores de cada peça": [
+  "Item values",
+  "Valores por objeto",
+  "Valeurs des objets",
+  "Gegenstandswerte"
+ ],
+ "Mínimos": [
+  "Minimum",
+  "Mínimos",
+  "Minimum",
+  "Minimum"
+ ],
+ "Máximos": [
+  "Maximum",
+  "Máximos",
+  "Maximum",
+  "Maximum"
+ ],
+ "espírito": [
+  "Spirit",
+  "espíritu",
+  "esprit",
+  "Wille"
+ ],
+ "Gema de habilidade": [
+  "Skill gem",
+  "Gema de habilidad",
+  "Gemme d’aptitude",
+  "Fertigkeitsgemme"
+ ],
+ "Remover gema": [
+  "Remove gem",
+  "Quitar gema",
+  "Retirer la gemme",
+  "Gemme entfernen"
+ ],
+ "Reservar": [
+  "Reserve",
+  "Reservar",
+  "Réserver",
+  "Reservieren"
+ ],
+ "Conferir reserva": [
+  "Review reservation",
+  "Ver reserva",
+  "Vérifier la réservation",
+  "Reservierung prüfen"
+ ],
+ "Reserva total manual (apague para recalcular)": [
+  "Manual reservation (clear to recalculate)",
+  "Reserva manual (borrar para recalcular)",
+  "Réservation manuelle (effacez pour recalculer)",
+  "Manuelle Reservierung (löschen zum Neuberechnen)"
+ ],
+ "Vínculos atualizados": [
+  "Links updated",
+  "Vínculos actualizados",
+  "Liens mis à jour",
+  "Verknüpfung geändert"
+ ],
+ "Variante": [
+  "Variant",
+  "Variante",
+  "Variante",
+  "Variante"
+ ],
+ "compatíveis": [
+  "compatible",
+  "compatibles",
+  "compatibles",
+  "kompatibel"
+ ],
+ "Não compatível": [
+  "Incompatible",
+  "Incompatible",
+  "Incompatible",
+  "Inkompatibel"
+ ],
+ "Incompatível com a variante": [
+  "Incompatible with this variant",
+  "Incompatible con la variante",
+  "Incompatible avec la variante",
+  "Inkompatible Variante"
+ ],
+ "5 encaixes ocupados": [
+  "All 5 sockets filled",
+  "5 engarces ocupados",
+  "5 châsses occupées",
+  "Alle 5 Fassungen belegt"
+ ],
+ "Sem confirmação": [
+  "Unverified",
+  "Sin confirmar",
+  "Non confirmé",
+  "Unbestätigt"
+ ],
+ "Todas": [
+  "All",
+  "Todas",
+  "Toutes",
+  "Alle"
+ ],
+ "Buscar nome ou efeito do suporte…": [
+  "Search support name or effect…",
+  "Nombre o efecto de la asistencia…",
+  "Nom ou effet du soutien…",
+  "Unterstützung oder Effekt suchen…"
+ ],
+ "Encaixar": [
+  "Socket",
+  "Engarzar",
+  "Enchâsser",
+  "Einsetzen"
+ ],
+ "Ver ficha": [
+  "Show details",
+  "Ver detalles",
+  "Voir les détails",
+  "Details anzeigen"
+ ],
+ "Vincular": [
+  "Link",
+  "Vincular",
+  "Lier",
+  "Verknüpfen"
+ ],
+ "Retirar": [
+  "Unlink",
+  "Quitar",
+  "Délier",
+  "Entfernen"
+ ],
+ "Livre": [
+  "Empty",
+  "Libre",
+  "Libre",
+  "Leer"
+ ],
+ "Retira": [
+  "Unequips",
+  "Quita",
+  "Retire",
+  "Entfernt"
+ ],
+ "Escolha a posição. Ao trocar a peça, os suportes de habilidades que saírem da build também serão retirados.": [
+  "Choose a slot. Replacing an item also removes the supports linked to any skills you lose.",
+  "Elige una ranura. Si pierdes una habilidad, también se quitarán sus asistencias.",
+  "Choisissez un emplacement. Les soutiens des aptitudes perdues seront retirés.",
+  "Wähle einen Platz. Die Unterstützungen verlorener Fertigkeiten werden entfernt."
+ ],
+ "Escolha qual habilidade recebe o suporte. A lista combina os vínculos do PoE2DB e as restrições de tipo disponíveis no PoB.": [
+  "Choose a skill for this support. The list uses PoE2DB links and PoB type restrictions.",
+  "Elige una habilidad. Se usan los vínculos de PoE2DB y los tipos de PoB.",
+  "Choisissez une aptitude selon les liens de PoE2DB et les types de PoB.",
+  "Wähle eine Fertigkeit. Die Liste verwendet PoE2DB und PoB."
+ ],
+ "Adicione uma gema de habilidade ou equipe um item com habilidade. Depois escolha qual vai receber o suporte.": [
+  "Add a skill gem or equip an item with a skill first.",
+  "Añade una gema o equipa un objeto que otorgue una habilidad.",
+  "Ajoutez une gemme ou équipez un objet octroyant une aptitude.",
+  "Füge eine Fertigkeit über Gemme oder Item hinzu."
+ ],
+ "Nenhuma habilidade da build está na lista de compatibilidade deste suporte.": [
+  "No skill in this build is listed for this support.",
+  "Ninguna habilidad de la build es compatible.",
+  "Aucune aptitude compatible dans ce build.",
+  "Keine passende Fertigkeit in diesem Build."
+ ],
+ "Buscar habilidades": [
+  "Search skills",
+  "Buscar habilidades",
+  "Chercher des aptitudes",
+  "Fertigkeiten suchen"
+ ],
+ "Ex. Legado Duradouro, Firebolt, regeneração": [
+  "Try Enduring Legacy, Firebolt, regeneration",
+  "Legado duradero, Firebolt, regeneración",
+  "Enduring Legacy, Firebolt, régénération",
+  "Enduring Legacy, Firebolt, Regeneration"
+ ],
+ "Fonte ↗": [
+  "Source ↗",
+  "Fuente ↗",
+  "Source ↗",
+  "Quelle ↗"
+ ],
+ "Primeira aparição na amostra do PoB": [
+  "First seen in PoB",
+  "Primera aparición en PoB",
+  "Première apparition dans PoB",
+  "Erstmalig in PoB"
+ ],
+ "Alterações por versão do jogo": [
+  "Game patch history",
+  "Historial de parches",
+  "Historique des versions",
+  "Spielversionen"
+ ],
+ "As mudanças abaixo são históricas. A ficha mostra os dados da base atual.": [
+  "These are past changes. The card shows the current snapshot.",
+  "Cambios históricos. La ficha muestra la versión actual.",
+  "Historique des changements. La fiche affiche les données actuelles.",
+  "Frühere Änderungen. Die Karte zeigt aktuelle Daten."
+ ],
+ "Diferenças entre amostras do PoB": [
+  "Changes across PoB snapshots",
+  "Cambios entre versiones de PoB",
+  "Variations entre versions de PoB",
+  "Änderungen zwischen PoB-Versionen"
+ ],
+ "O PoB também corrige os próprios dados. A data indica quando a diferença foi observada.": [
+  "PoB also corrects data. Dates show when changes were observed.",
+  "PoB también corrige sus datos. Fechas de detección.",
+  "PoB corrige aussi ses données. Dates de détection.",
+  "PoB korrigiert Daten. Datum der Erfassung."
+ ],
+ "Jogo": [
+  "Game",
+  "Juego",
+  "Jeu",
+  "Spiel"
+ ],
+ "Sem data": [
+  "Undated",
+  "Sin fecha",
+  "Sans date",
+  "Ohne Datum"
+ ],
+ "Nenhuma diferença registrada nas amostras disponíveis. Mudanças anteriores podem não estar documentadas.": [
+  "No changes in available snapshots. Earlier changes may be missing.",
+  "No hay cambios registrados. Pueden faltar cambios anteriores.",
+  "Aucun changement enregistré. Historique partiel.",
+  "Keine bekannten Änderungen. Frühere Änderungen können fehlen."
+ ],
+ "Última consulta concluída": [
+  "Last checked",
+  "Última consulta",
+  "Dernière vérification",
+  "Zuletzt geprüft"
+ ],
+ "Ainda não verificada": [
+  "Never checked",
+  "Sin verificar",
+  "Jamais vérifié",
+  "Noch nicht geprüft"
+ ],
+ "Verificar agora": [
+  "Check now",
+  "Verificar ahora",
+  "Vérifier maintenant",
+  "Jetzt prüfen"
+ ],
+ "Verificar ao abrir, no máximo uma vez por dia": [
+  "Check on launch, at most once a day",
+  "Verificar al abrir, una vez al día",
+  "Vérifier au lancement, une fois par jour",
+  "Beim Öffnen einmal täglich prüfen"
+ ],
+ "Ver alterações da última base": [
+  "View latest changes",
+  "Ver cambios recientes",
+  "Voir les derniers changements",
+  "Letzte Änderungen anzeigen"
+ ],
+ "Você já tem a versão mais recente do PoB disponível para consulta.": [
+  "You have the latest available PoB release.",
+  "Tienes la versión más reciente de PoB.",
+  "La dernière version de PoB est installée.",
+  "PoB-Daten sind aktuell."
+ ],
+ "Versões ↗": [
+  "Releases ↗",
+  "Versiones ↗",
+  "Versions ↗",
+  "Versionen ↗"
+ ],
+ "Custo de mana": [
+  "Mana cost",
+  "Costo de maná",
+  "Coût en mana",
+  "Manakosten"
+ ],
+ "Custo de vida": [
+  "Life cost",
+  "Costo de vida",
+  "Coût en vie",
+  "Lebenskosten"
+ ],
+ "Dano de ataque": [
+  "Attack damage",
+  "Daño de ataque",
+  "Dégâts d’attaque",
+  "Angriffsschaden"
+ ],
+ "Dano físico": [
+  "Physical damage",
+  "Daño físico",
+  "Dégâts physiques",
+  "Physischer Schaden"
+ ],
+ "Dano de magia": [
+  "Spell damage",
+  "Daño de hechizos",
+  "Dégâts des sorts",
+  "Zauberschaden"
+ ],
+ "Dano aumentado": [
+  "Increased damage",
+  "Daño aumentado",
+  "Dégâts augmentés",
+  "Erhöhter Schaden"
+ ],
+ "Dano": [
+  "Damage",
+  "Daño",
+  "Dégâts",
+  "Schaden"
+ ],
+ "Dano de área": [
+  "Area damage",
+  "Daño de área",
+  "Dégâts de zone",
+  "Flächenschaden"
+ ],
+ "Velocidade de projétil": [
+  "Projectile speed",
+  "Velocidad de proyectil",
+  "Vitesse des projectiles",
+  "Projektilgeschwindigkeit"
+ ],
+ "Tempo de recarga": [
+  "Cooldown",
+  "Enfriamiento",
+  "Recharge",
+  "Abklingzeit"
+ ],
+ "Tempo de conjuração": [
+  "Cast time",
+  "Tiempo de lanzamiento",
+  "Temps d’incantation",
+  "Zauberzeit"
+ ],
+ "Duração de referência": [
+  "Base duration",
+  "Duración base",
+  "Durée de base",
+  "Grunddauer"
+ ],
+ "Área de efeito": [
+  "Area of effect",
+  "Área de efecto",
+  "Zone d’effet",
+  "Wirkungsbereich"
+ ],
+ "área de efeito": [
+  "area of effect",
+  "área de efecto",
+  "zone d’effet",
+  "Wirkungsbereich"
+ ],
+ "intensidade de aura": [
+  "aura effect",
+  "efecto de aura",
+  "effet d’aura",
+  "Aurawirkung"
+ ],
+ "Base": [
+  "Base",
+  "Base",
+  "Base",
+  "Basis"
+ ],
+ "Eficiência da reserva": [
+  "Reservation efficiency",
+  "Eficiencia de reserva",
+  "Efficacité de réservation",
+  "Reservierungseffizienz"
+ ],
+ "Eficiência de reserva": [
+  "Reservation efficiency",
+  "Eficiencia de reserva",
+  "Efficacité de réservation",
+  "Reservierungseffizienz"
+ ],
+ "Campanha e passivas": [
+  "Campaign and passives",
+  "Campaña y pasivas",
+  "Campagne et passifs",
+  "Kampagne und Passive"
+ ],
+ "Requisitos dos suportes": [
+  "Support requirements",
+  "Requisitos de asistencia",
+  "Prérequis des soutiens",
+  "Anforderungen"
+ ],
+ "Buscar suporte": [
+  "Find support",
+  "Buscar asistencia",
+  "Chercher un soutien",
+  "Unterstützung suchen"
+ ],
+ "Precisão": [
+  "Accuracy",
+  "Precisión",
+  "Précision",
+  "Genauigkeit"
+ ],
+ "Recarga": [
+  "Cooldown",
+  "Recarga",
+  "Recharge",
+  "Abklingzeit"
+ ],
+ "Resistência a fogo": [
+  "Fire resistance",
+  "Resistencia al fuego",
+  "Résistance au feu",
+  "Feuerwiderstand"
+ ],
+ "Resistência a frio": [
+  "Cold resistance",
+  "Resistencia al frío",
+  "Résistance au froid",
+  "Kältewiderstand"
+ ],
+ "Resistência elétrica": [
+  "Lightning resistance",
+  "Resistencia al rayo",
+  "Résistance à la foudre",
+  "Blitzwiderstand"
+ ],
+ "Resistência a caos": [
+  "Chaos resistance",
+  "Resistencia al caos",
+  "Résistance au chaos",
+  "Chaoswiderstand"
+ ],
+ "Consulte a descrição para conferir as condições.": [
+  "Check the description for conditions.",
+  "Comprueba las condiciones en la descripción.",
+  "Vérifiez les conditions dans la description.",
+  "Bedingungen in der Beschreibung prüfen."
+ ],
+ "Fontes": [
+  "Sources",
+  "Fuentes",
+  "Sources",
+  "Quellen"
+ ],
+ "Fontes e licenças": [
+  "Sources and licenses",
+  "Fuentes y licencias",
+  "Sources et licences",
+  "Quellen und Lizenzen"
+ ],
+ "Registros da API": [
+  "API records",
+  "Registros de la API",
+  "Données de l’API",
+  "API-Daten"
+ ],
+ "Consultar os 846 registros": [
+  "Browse 846 records",
+  "Ver 846 registros",
+  "Voir les 846 entrées",
+  "846 Einträge ansehen"
+ ],
+ "registro": [
+  "record",
+  "registro",
+  "entrée",
+  "Eintrag"
+ ],
+ "registros": [
+  "records",
+  "registros",
+  "entrées",
+  "Einträge"
+ ],
+ "Tarjas": [
+  "Targes",
+  "Targes",
+  "Targes",
+  "Tartschen"
+ ],
+ "Lanças": [
+  "Spears",
+  "Lanzas",
+  "Lances",
+  "Speere"
+ ],
+ "Adagas": [
+  "Daggers",
+  "Dagas",
+  "Dagues",
+  "Dolche"
+ ],
+ "Varinhas": [
+  "Wands",
+  "Varitas",
+  "Baguettes",
+  "Zauberstäbe"
+ ],
+ "Cintos": [
+  "Belts",
+  "Cinturones",
+  "Ceintures",
+  "Gürtel"
+ ],
+ "Bastões": [
+  "Quarterstaves",
+  "Bastones",
+  "Bâtons de combat",
+  "Kampfstäbe"
+ ],
+ "Espadas de Duas Mãos": [
+  "Two Hand Swords",
+  "Espadas a dos manos",
+  "Épées à deux mains",
+  "Zweihandschwerter"
+ ],
+ "Talismãs": [
+  "Talismans",
+  "Talismanes",
+  "Talismans",
+  "Talismane"
+ ],
+ "Maças de Duas Mãos": [
+  "Two Hand Maces",
+  "Mazas a dos manos",
+  "Masses à deux mains",
+  "Zweihandstreitkolben"
+ ],
+ "Broquéis": [
+  "Bucklers",
+  "Broqueles",
+  "Bocles",
+  "Faustschild"
+ ],
+ "Aljavas": [
+  "Quivers",
+  "Carcajes",
+  "Carquois",
+  "Köcher"
+ ],
+ "Cajados": [
+  "Staves",
+  "Báculos",
+  "Bâtons",
+  "Stäbe"
+ ],
+ "Anéis": [
+  "Rings",
+  "Anillos",
+  "Bagues",
+  "Ringe"
+ ],
+ "Tábua": [
+  "Tablet",
+  "Tablilla",
+  "Tablette",
+  "Tafel"
+ ],
+ "Espadas de Uma Mão": [
+  "One Hand Swords",
+  "Espadas a una mano",
+  "Épées à une main",
+  "Einhandschwerter"
+ ],
+ "Arcos": [
+  "Bows",
+  "Arcos",
+  "Arcs",
+  "Bögen"
+ ],
+ "Elmos": [
+  "Helmets",
+  "Cascos",
+  "Casques",
+  "Helme"
+ ],
+ "Amuletos": [
+  "Amulets",
+  "Amuletos",
+  "Amulettes",
+  "Amulette"
+ ],
+ "Cetros": [
+  "Sceptres",
+  "Cetros",
+  "Sceptres",
+  "Zepter"
+ ],
+ "Focos": [
+  "Foci",
+  "Focos",
+  "Focus",
+  "Fokusse"
+ ],
+ "Bestas": [
+  "Crossbows",
+  "Ballestas",
+  "Arbalètes",
+  "Armbrüste"
+ ],
+ "Maças de Uma Mão": [
+  "One Hand Maces",
+  "Mazas a una mano",
+  "Masses à une main",
+  "Einhandstreitkolben"
+ ],
+ "Frascos de Mana": [
+  "Mana Flasks",
+  "Frascos de maná",
+  "Flacons de Mana",
+  "Manafläschchen"
+ ],
+ "Patuás": [
+  "Charms",
+  "Viales",
+  "Charmes",
+  "Phiolen"
+ ],
+ "Escudos-brasão": [
+  "Crest Shields",
+  "Escudos heráldicos",
+  "Écus",
+  "Wappenschilde"
+ ],
+ "Escudos Torreões": [
+  "Tower Shields",
+  "Escudos torre",
+  "Pavois",
+  "Turmschilde"
+ ],
+ "Peitorais": [
+  "Body Armours",
+  "Armaduras corporales",
+  "Armures",
+  "Körperrüstungen"
+ ],
+ "Frascos de Vida": [
+  "Life Flasks",
+  "Frascos de vida",
+  "Flacons de Vie",
+  "Lebensfläschchen"
+ ],
+ "Base inicial de 22 de dezembro de 2026": [
+  "Initial snapshot of 22 December 2026",
+  "Initial snapshot of 22 December 2026",
+  "Initial snapshot of 22 December 2026",
+  "Initial snapshot of 22 December 2026"
+ ],
+ "A API de comércio do Path of Exile 2 trouxe 846 registros. O catálogo agrupa 277 variantes rúnicas e 15 de legado nas 524 fichas principais. Outros 29 registros incompletos e uma versão antiga de Guiding Palm ficaram sem ficha. Atributos de variantes podem diferir. Consulte também o registro original abaixo.": [
+  "The trade API returned 846 records. The catalog groups 277 runic and 15 legacy variants under 524 main cards. Incomplete records and an old Guiding Palm variant can be inspected below.",
+  "The trade API returned 846 records. The catalog groups 277 runic and 15 legacy variants under 524 main cards. Incomplete records and an old Guiding Palm variant can be inspected below.",
+  "The trade API returned 846 records. The catalog groups 277 runic and 15 legacy variants under 524 main cards. Incomplete records and an old Guiding Palm variant can be inspected below.",
+  "The trade API returned 846 records. The catalog groups 277 runic and 15 legacy variants under 524 main cards. Incomplete records and an old Guiding Palm variant can be inspected below."
+ ],
+ "As fichas iniciais do PoE2DB incluem 135 habilidades concedidas ou ativadas por itens, 291 gemas de habilidade e de espírito e 642 suportes. Gemas e habilidades concedidas podem ter versões distintas. Os requisitos e valores aparecem conforme os dados disponíveis. A tabela de níveis serve de referência e não inclui os bônus da build.": [
+  "The snapshot includes 135 item skills, 291 active and Spirit gems and 642 supports from PoE2DB. Level tables show reference values before build bonuses.",
+  "The snapshot includes 135 item skills, 291 active and Spirit gems and 642 supports from PoE2DB. Level tables show reference values before build bonuses.",
+  "The snapshot includes 135 item skills, 291 active and Spirit gems and 642 supports from PoE2DB. Level tables show reference values before build bonuses.",
+  "The snapshot includes 135 item skills, 291 active and Spirit gems and 642 supports from PoE2DB. Level tables show reference values before build bonuses."
+ ],
+ "O montador organiza itens, habilidades e suportes. A compatibilidade cruza as listas do PoE2DB com as condições de tipo disponíveis no PoB para a habilidade principal. Efeitos secundários e combinações específicas podem mudar as opções. O cálculo é parcial. Ele combina os atributos reconhecidos dos equipamentos, a reserva e os suportes com as tabelas por nível. Não simula toda a árvore passiva, o DPS contra inimigos ou todas as condições e requisitos. Em Minha build, confira os efeitos fora da conta e ajuste os valores de cada peça. Builds e favoritos ficam neste navegador. Exporte o JSON para guardar uma cópia.": [
+  "The builder checks known support lists and skill type restrictions. Secondary effects may vary. Estimates exclude the full passive tree, combat conditions and target DPS. Review excluded effects in My build. Your builds and favorites are stored locally. Export a JSON backup to keep a copy.",
+  "The builder checks known support lists and skill type restrictions. Secondary effects may vary. Estimates exclude the full passive tree, combat conditions and target DPS. Review excluded effects in My build. Your builds and favorites are stored locally. Export a JSON backup to keep a copy.",
+  "The builder checks known support lists and skill type restrictions. Secondary effects may vary. Estimates exclude the full passive tree, combat conditions and target DPS. Review excluded effects in My build. Your builds and favorites are stored locally. Export a JSON backup to keep a copy.",
+  "The builder checks known support lists and skill type restrictions. Secondary effects may vary. Estimates exclude the full passive tree, combat conditions and target DPS. Review excluded effects in My build. Your builds and favorites are stored locally. Export a JSON backup to keep a copy."
+ ],
+ "Trazer uma build do HTML antigo": [
+  "Import from the old HTML",
+  "Import from the old HTML",
+  "Import from the old HTML",
+  "Import from the old HTML"
+ ],
+ "No arquivo anterior, abra Minha build e escolha Exportar. Depois, neste site, abra Minha build, clique em Importar e selecione o arquivo JSON. A build será adicionada como uma nova cópia.": [
+  "Export your build from the original file. Choose Import in My build to add it as a new copy.",
+  "Export your build from the original file. Choose Import in My build to add it as a new copy.",
+  "Export your build from the original file. Choose Import in My build to add it as a new copy.",
+  "Export your build from the original file. Choose Import in My build to add it as a new copy."
+ ],
+ "Datas e alterações": [
+  "History and dates",
+  "History and dates",
+  "History and dates",
+  "History and dates"
+ ],
+ "“Mais recentes” usa a primeira aparição nas amostras do Path of Building (PoB). “Última alteração” usa a última diferença observada entre essas amostras. Essas datas são das publicações do PoB, podem incluir correções da base e não confirmam a estreia nem a data da mudança no jogo. Registros sem data aparecem no fim.": [
+  "Newest and Last changed use the first and last observations in Path of Building snapshots. These dates can include data corrections. Entries with no date appear last.",
+  "Newest and Last changed use the first and last observations in Path of Building snapshots. These dates can include data corrections. Entries with no date appear last.",
+  "Newest and Last changed use the first and last observations in Path of Building snapshots. These dates can include data corrections. Entries with no date appear last.",
+  "Newest and Last changed use the first and last observations in Path of Building snapshots. These dates can include data corrections. Entries with no date appear last."
+ ],
+ "Foram comparadas as edições 0.5.0, 0.8.0, 0.12.2, 0.15.0, 0.23.1 e 0.27.0 do PoB. As versões do jogo aparecem separadas quando há modificadores antigos ou notas de patch identificadas. A consulta abrange notas selecionadas das versões 0.3.0 a 1.0.0. O histórico pode ter lacunas. Valores separados por reticências representam os extremos de uma progressão.": [
+  "PoB versions 0.5.0, 0.8.0, 0.12.2, 0.15.0, 0.23.1 and 0.27.0 were compared. Selected game changes from 0.3.0 through 1.0.0 are shown separately. History is incomplete.",
+  "PoB versions 0.5.0, 0.8.0, 0.12.2, 0.15.0, 0.23.1 and 0.27.0 were compared. Selected game changes from 0.3.0 through 1.0.0 are shown separately. History is incomplete.",
+  "PoB versions 0.5.0, 0.8.0, 0.12.2, 0.15.0, 0.23.1 and 0.27.0 were compared. Selected game changes from 0.3.0 through 1.0.0 are shown separately. History is incomplete.",
+  "PoB versions 0.5.0, 0.8.0, 0.12.2, 0.15.0, 0.23.1 and 0.27.0 were compared. Selected game changes from 0.3.0 through 1.0.0 are shown separately. History is incomplete."
+ ],
+ "Atualização online": [
+  "Online updates",
+  "Online updates",
+  "Online updates",
+  "Online updates"
+ ],
+ "A sincronização consulta versões públicas do PoB no GitHub. Ela cobre os registros reconhecidos pelo leitor, preserva traduções compatíveis e usa inglês para novidades. As tabelas por nível, os ícones, as bases de equipamentos, as regras de compatibilidade, a lista bruta de comércio e os vínculos de suporte do PoE2DB são da cópia inicial. Consulte a fonte para validar regras recém-alteradas.": [
+  "Updates use the public PoB releases on GitHub. Recognized new text is available in English. Level tables, images, item bases, support compatibility and the trade list are from the initial snapshot.",
+  "Updates use the public PoB releases on GitHub. Recognized new text is available in English. Level tables, images, item bases, support compatibility and the trade list are from the initial snapshot.",
+  "Updates use the public PoB releases on GitHub. Recognized new text is available in English. Level tables, images, item bases, support compatibility and the trade list are from the initial snapshot.",
+  "Updates use the public PoB releases on GitHub. Recognized new text is available in English. Level tables, images, item bases, support compatibility and the trade list are from the initial snapshot."
+ ],
+ "O Atlas consulta versões públicas do Path of Building no GitHub. Só baixa os dados quando há uma edição mais nova. Não envia sua build ou seus favoritos.": [
+  "Atlas checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device.",
+  "Atlas checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device.",
+  "Atlas checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device.",
+  "Atlas checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device."
+ ],
+ "Se apenas um valor mudar e a linha for reconhecida, o português é mantido. Linhas novas ficam em inglês. Alterações ambíguas são sinalizadas. Os dados sincronizados ficam no navegador, sem alterar a base publicada.": [
+  "Numeric changes can retain Portuguese wording. New text is shown in English. Ambiguous changes are flagged. Updates are stored locally.",
+  "Numeric changes can retain Portuguese wording. New text is shown in English. Ambiguous changes are flagged. Updates are stored locally.",
+  "Numeric changes can retain Portuguese wording. New text is shown in English. Ambiguous changes are flagged. Updates are stored locally.",
+  "Numeric changes can retain Portuguese wording. New text is shown in English. Ambiguous changes are flagged. Updates are stored locally."
+ ],
+ "O PoB tem cobertura parcial e pode demorar para incluir novidades. Imagens, tabelas por nível e compatibilidade de suportes pertencem à base inicial do PoE2DB.": [
+  "PoB may take time to include new content. Artwork, level tables and support lists use the initial PoE2DB snapshot.",
+  "PoB may take time to include new content. Artwork, level tables and support lists use the initial PoE2DB snapshot.",
+  "PoB may take time to include new content. Artwork, level tables and support lists use the initial PoE2DB snapshot.",
+  "PoB may take time to include new content. Artwork, level tables and support lists use the initial PoE2DB snapshot."
+ ],
+ "Informe o que seu personagem já tem por nível, campanha e passivas. Deixe em zero para medir apenas as contribuições da build.": [
+  "Enter baseline values from level, campaign and passives. Leave them at zero to measure only the build contributions.",
+  "Enter baseline values from level, campaign and passives. Leave them at zero to measure only the build contributions.",
+  "Enter baseline values from level, campaign and passives. Leave them at zero to measure only the build contributions.",
+  "Enter baseline values from level, campaign and passives. Leave them at zero to measure only the build contributions."
+ ],
+ "Cada intervalo começa no mínimo. Use o número do seu item. As linhas em dourado ficam fora do cálculo.": [
+  "Ranges start at minimum. Enter your actual rolls. Gold lines are excluded from the estimate.",
+  "Ranges start at minimum. Enter your actual rolls. Gold lines are excluded from the estimate.",
+  "Ranges start at minimum. Enter your actual rolls. Gold lines are excluded from the estimate.",
+  "Ranges start at minimum. Enter your actual rolls. Gold lines are excluded from the estimate."
+ ],
+ "Valores parciais, sem limites de resistência nem penalidades da campanha. Os atributos das peças já incluem 2 de vida por Força e 2 de mana por Inteligência.": [
+  "Estimates exclude resistance caps and campaign penalties. Equipment stats include 2 life per Strength and 2 mana per Intelligence.",
+  "Estimates exclude resistance caps and campaign penalties. Equipment stats include 2 life per Strength and 2 mana per Intelligence.",
+  "Estimates exclude resistance caps and campaign penalties. Equipment stats include 2 life per Strength and 2 mana per Intelligence.",
+  "Estimates exclude resistance caps and campaign penalties. Equipment stats include 2 life per Strength and 2 mana per Intelligence."
+ ],
+ "A regeneração dos aliados usa as reservas máximas de vida e mana informadas, incluindo as peças.": [
+  "Ally regeneration uses the life and mana pools you entered, including equipment.",
+  "Ally regeneration uses the life and mana pools you entered, including equipment.",
+  "Ally regeneration uses the life and mana pools you entered, including equipment.",
+  "Ally regeneration uses the life and mana pools you entered, including equipment."
+ ],
+ "A precisão inclui 6 por ponto de Destreza das peças. O roubo de vida indica a fração do dano elegível. A recuperação real também depende do alvo, do dano causado e das regras de recuperação. Bônus por condição, conversões e exceções podem mudar o resultado.": [
+  "Accuracy includes 6 per point of Dexterity from gear. Leech shows the fraction of eligible damage. Recovery depends on the target, damage and recovery rules. Conversions, conditions and exceptions may change results.",
+  "Accuracy includes 6 per point of Dexterity from gear. Leech shows the fraction of eligible damage. Recovery depends on the target, damage and recovery rules. Conversions, conditions and exceptions may change results.",
+  "Accuracy includes 6 per point of Dexterity from gear. Leech shows the fraction of eligible damage. Recovery depends on the target, damage and recovery rules. Conversions, conditions and exceptions may change results.",
+  "Accuracy includes 6 per point of Dexterity from gear. Leech shows the fraction of eligible damage. Recovery depends on the target, damage and recovery rules. Conversions, conditions and exceptions may change results."
+ ],
+ "Prévia parcial. A base usa o nível selecionado. A coluna final inclui os modificadores reconhecidos. Os requisitos ainda precisam ser conferidos no jogo. Passe o mouse sobre uma linha para conferir o escopo.": [
+  "Partial estimate. Base uses the selected level. The final column includes recognized modifiers. Check requirements in game. Hover a row for more information.",
+  "Partial estimate. Base uses the selected level. The final column includes recognized modifiers. Check requirements in game. Hover a row for more information.",
+  "Partial estimate. Base uses the selected level. The final column includes recognized modifiers. Check requirements in game. Hover a row for more information.",
+  "Partial estimate. Base uses the selected level. The final column includes recognized modifiers. Check requirements in game. Hover a row for more information."
+ ],
+ "Os aumentos e reduções aplicáveis à mesma estatística são somados. Os fatores de mais e menos são multiplicados separadamente. Por exemplo, 100 com 10% e 20% de aumento e 10% menos resulta em 100 × 1,30 × 0,90 = 117.": [
+  "Applicable increases and reductions to each stat add together. More and less factors multiply separately. For example, 100 with 10% and 20% increased and 10% less gives 100 × 1.30 × 0.90 = 117.",
+  "Applicable increases and reductions to each stat add together. More and less factors multiply separately. For example, 100 with 10% and 20% increased and 10% less gives 100 × 1.30 × 0.90 = 117.",
+  "Applicable increases and reductions to each stat add together. More and less factors multiply separately. For example, 100 with 10% and 20% increased and 10% less gives 100 × 1.30 × 0.90 = 117.",
+  "Applicable increases and reductions to each stat add together. More and less factors multiply separately. For example, 100 with 10% and 20% increased and 10% less gives 100 × 1.30 × 0.90 = 117."
+ ],
+ "Sem cálculo completo de árvore, condições de combate, qualidade das gemas, efeitos do alvo ou DPS. Confira também os efeitos das peças em Atributos e ajustes.": [
+  "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats and settings.",
+  "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats and settings.",
+  "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats and settings.",
+  "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats and settings."
+ ],
+ "Equipe um item para ajustar seus valores aqui.": [
+  "Equip an item to adjust its rolls here.",
+  "Equip an item to adjust its rolls here.",
+  "Equip an item to adjust its rolls here.",
+  "Equip an item to adjust its rolls here."
+ ],
+ "Não há valores calculáveis para essa combinação. Veja a ficha e os efeitos abaixo.": [
+  "No calculated values for this combination. Check the skill card and effects below.",
+  "No calculated values for this combination. Check the skill card and effects below.",
+  "No calculated values for this combination. Check the skill card and effects below.",
+  "No calculated values for this combination. Check the skill card and effects below."
+ ],
+ "Exportação experimental. Confira classe, árvore, joias, habilidades de itens, tipos de arma e condições dentro do PoB. Ajustes manuais de atributos e reserva do Atlas ficam apenas no JSON.": [
+  "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only available in the Atlas JSON file.",
+  "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only available in the Atlas JSON file.",
+  "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only available in the Atlas JSON file.",
+  "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only available in the Atlas JSON file."
+ ]
+}

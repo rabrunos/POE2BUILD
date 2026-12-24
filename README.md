@@ -1,61 +1,61 @@
-# Atlas de Builds · Path of Exile 2
+# Build Atlas for Path of Exile 2
 
-[**Abrir o Atlas**](https://rabrunos.github.io/POE2BUILD/)
+[Open Build Atlas](https://rabrunos.github.io/POE2BUILD/)
 
-Explore os únicos, procure um efeito no texto das habilidades e teste combinações de equipamentos e suportes. O Atlas roda no navegador, em português, e também aceita buscas em inglês.
+Search unique equipment, skill gems, item skills and supports. Plan builds in your browser and compare the effects of different items and gem links. No account or build step is needed.
 
-## Como montar uma build
+## Find an interaction
 
-1. Em **Explorar**, procure um nome ou efeito. Use **Itens por habilidade** para encontrar peças que concedem uma habilidade específica.
-2. Equipe os itens e adicione as gemas. Em **Minha build**, as habilidades de itens entram junto com o equipamento.
-3. Abra **Atributos e ajustes** para informar o espírito da campanha, os atributos do personagem sem as peças, a qualidade e os valores reais de cada item. Os intervalos começam no mínimo.
-4. Em **Suportes e valores**, escolha o nível, confira a compatibilidade e compare a base com o resultado. Acompanhe o espírito reservado e os efeitos que ficaram fora da conta.
+- Start in **Explore**. Choose **Quarterstaff** to see skills that list it as an accepted weapon. Use **Weapon-exclusive** for skills with just one weapon type. Select the item or support tab to search those records instead. Skills without a documented weapon requirement are omitted from weapon-specific results.
+- **Class** follows recommended gemcutting groups. Class associations derived from weapon types are suggestions. Other classes may use the same gems.
+- Open **Stats** and pick **Power charges**, **Life regeneration** or a specific modifier. Combine multiple selections with **All terms** or **Any term**. Counts on individual filters refer to the entire catalog. The apply button counts matches with the current filters. A number sign represents a variable roll.
+- Open **Twister** and follow **Whirling Slash** or **Whirlwind Lance** under **Synergies**. The former consumes a whirlwind, the latter two create one. Other examples include **Ice Nova** and **Frostbolt**, or **Tempest Bell** and **Gathering Storm**.
+- Skill links distinguish names explicitly mentioned in descriptions from suggested interactions detected through mechanics, such as charges, combo, infusions and detonators. Check conditions, timing, elements and weapon requirements in game. A suggestion does not guarantee a working combo.
 
-### Trazer uma build do HTML anterior
+## Assemble a build
 
-No arquivo antigo, abra **Minha build → Exportar**. No site, use **Minha build → Importar** e escolha o JSON. A importação cria uma cópia. O navegador mantém arquivos locais e sites em áreas de armazenamento separadas.
+1. On desktop, drag an item from the list or its picture onto a highlighted equipment slot in the right panel. Click a slot to browse items that fit, or use the equip button on a card. Use the same inventory in **My build**. Item-granted skills follow their equipment.
+2. Drop active gems into the skill area and drag supports onto a compatible skill. Use **Supports and stats** to inspect levels, variants and up to five links. On touch devices use the buttons.
+3. Enter your baseline stats, campaign Spirit, actual item rolls and quality in **Stats and settings**. Ranges start at their minimum. Check reserved Spirit and the list of effects excluded from the estimate.
+4. Builds, notes and favorites are stored in this browser. Export a JSON backup to move a build to another device or import from the original standalone HTML. Importing adds a copy. Path of Building XML export is experimental.
 
-A build, as notas e os favoritos ficam no navegador. Exporte o JSON para fazer backup ou trocar de dispositivo. A opção **PoB · XML** gera uma exportação experimental para o Path of Building Community.
+## Language and data
 
-## Dados e limites
+The first supported browser language is selected automatically. Use the language menu to choose English, Brazilian Portuguese, Spanish, French or German, or return to Auto. The catalog also accepts English and Portuguese searches. Localized item and gem text is separate from calculation inputs. Detailed rows may fall back to English. Some advanced help, simulator text and variant data are still in Portuguese.
 
-A base inicial contém 524 fichas de únicos, 291 gemas de habilidade e de espírito, 642 suportes e 135 habilidades de itens. A tela **Sobre os dados** dá acesso aos 846 registros originais do comércio, incluindo variantes.
+The bundled snapshot contains 524 unique item cards, 291 active and Spirit gems, 642 support gems and 135 item skills. **Data sources** includes the 846 original trade entries, including variants. History dates are the first observation or most recent difference across available Path of Building releases. Game patch notes are shown separately.
 
-O cálculo é parcial. Efeitos condicionais, passivas, conversões e defesas do alvo podem mudar o resultado no jogo. As datas de entrada e alteração correspondem às amostras disponíveis do Path of Building. As notas das versões do jogo aparecem separadamente.
+The browser can check public Path of Building Community releases on launch, at most once per day, or manually under **Updates**. It reads supported Lua data as text, stores changes in IndexedDB and rebuilds the weapon, stat and interaction indexes. New lines are searchable even without a translation or a predefined stat group. Recognized numeric changes can preserve Portuguese wording. Unmatched changes may be displayed in English. No build data is sent.
 
-**Atualizações** consulta as versões públicas do Path of Building no GitHub. O aplicativo guarda alterações no navegador. Quando a linha é reconhecida, alterações apenas numéricas preservam o português. Novos textos podem aparecer em inglês. Imagens, tabelas por nível e regras de compatibilidade continuam na versão fornecida com o site. A consulta pode ser desativada e não envia dados da build.
+The trade endpoint alone does not describe every mechanic. Updates depend on what the upstream release includes and what the parser can read. New mechanic families can require new interaction rules. Artwork, item bases, gemcutting groups, level tables, support compatibility and translation packs use the bundled snapshot. The calculator covers a subset of stats and modifiers. It does not simulate the full passive tree, combat conditions, target defenses or final DPS.
 
-## Desenvolvimento
+## Development
 
-Site estático com HTML, CSS e JavaScript, sem etapa de compilação. Na raiz do projeto, execute o servidor local e abra [localhost:8000](http://localhost:8000).
+Serve the repository root over HTTP, then open [localhost:8000](http://localhost:8000).
 
 ```sh
 python -m http.server 8000
 ```
 
-Use HTTP para que o navegador possa ler os arquivos JSON. Todos os caminhos são relativos, inclusive quando o site é servido sob `/POE2BUILD/`.
-
-| Caminho | Conteúdo |
-| --- | --- |
-| `index.html` | Estrutura da página e dos diálogos |
-| `css/` | Estilos do catálogo, da build e do simulador |
-| `src/start.js` | Inicialização e carregamento das imagens sob demanda |
-| `src/catalog.js` | Pesquisa, filtros, fichas, favoritos e histórico |
-| `src/build.js`, `src/planner.js` | Equipamentos, vínculos, configurações e exportação |
-| `src/equipment.js`, `src/skill-stats.js` | Atributos, custos, reservas e efeitos reconhecidos |
-| `src/pob-reader.js`, `src/changes.js`, `src/updates.js` | Leitura dos dados públicos, comparação e sincronização |
-| `data/` | Catálogo dividido por tipo, bases e referências de versão |
-| `assets/` | Fontes locais, ícone e lotes de ilustrações indexados por `data/art.json` |
-| `tests/` | Verificações de integridade e regressão |
-
-Execute os testes com Node.js 20 ou superior.
+Run the tests with Node.js 20 or newer.
 
 ```sh
 node --test tests/*.test.mjs
 ```
 
-## Créditos
+| Path | Purpose |
+| --- | --- |
+| `index.html`, `css/` | Responsive layout, inventory and dialogs |
+| `src/start.js`, `src/catalog.js` | Startup, lazy artwork, search, details and history |
+| `src/inventory.js`, `src/build.js`, `src/planner.js` | Equipment slots, drag and drop, build storage, gem links and export |
+| `src/interactions.js`, `src/effects.js` | Weapon and class filters, interaction graph, generated stat index |
+| `src/i18n.js`, `locales/` | Language selection, interface dictionary and catalog translations |
+| `src/equipment.js`, `src/skill-stats.js` | Equipment stats, reservations, costs and recognized modifiers |
+| `src/pob-reader.js`, `src/changes.js`, `src/updates.js` | Release discovery, parsing, comparisons and local updates |
+| `data/`, `assets/` | Catalog, source snapshots, gem affinities, fonts and artwork |
 
-Projeto não oficial. Path of Exile 2, as ilustrações e o conteúdo do jogo pertencem à Grinding Gear Games. Dados de [comércio](https://br.pathofexile.com/api/trade2/data/items), [PoE2DB](https://poe2db.tw/pt/) e [Path of Building Community para PoE 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2).
+## Credits
 
-O código próprio segue a [licença MIT](LICENSE). Os dados, imagens e fontes de terceiros mantêm seus direitos e licenças. Consulte os avisos de [Path of Building](licenses/path-of-building.md), [Tabler Icons](licenses/tabler.txt), [Inter](licenses/inter.txt) e [Cinzel](licenses/cinzel.txt).
+Unofficial fan project. Path of Exile 2, its artwork and game content belong to Grinding Gear Games. Data sources include [Path of Exile trade](https://www.pathofexile.com/api/trade2/data/items), [PoE2DB](https://poe2db.tw/us/) and [Path of Building Community for PoE 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2).
+
+Original code is provided under the [MIT license](LICENSE). Third-party content, artwork and fonts retain their respective rights and licenses. See the notices for [Path of Building](licenses/path-of-building.md), [Tabler Icons](licenses/tabler.txt), [Inter](licenses/inter.txt) and [Cinzel](licenses/cinzel.txt).

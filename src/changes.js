@@ -92,6 +92,8 @@ function newCard(rec, key, ver) {
   }
   return {
     ...x,
+    weapons: rec.weapons || [],
+    skillTypes: rec.skillTypes || [],
     d: rec.desc || '',
     de: rec.desc || '',
     tags: rec.tags || '',
@@ -105,6 +107,7 @@ function newCard(rec, key, ver) {
   };
 }
 function patchItem(x, changes) {
+  x.updatedMods = true;
   for (const [old, next] of changes) {
     const i = old ? x.en.findIndex((s) => flat(s) === flat(old)) : -1;
     if (i >= 0) {
@@ -171,7 +174,9 @@ function skillMatch(x, l) {
 }
 function patchSkill(x, old, cur, changes) {
   if (old.desc !== cur.desc && cur.desc) {
-    x.d = updatedPT(x.d, old.desc, cur.desc);
+    x.ptDesc = updatedPT(x.ptDesc ?? x.d, old.desc, cur.desc);
+    x.d = x.ptDesc;
+    x.updatedDesc = true;
     x.de = cur.desc;
   }
   if (old.tier !== cur.tier && cur.tier) x.tier = 'Tier ' + cur.tier;
@@ -210,6 +215,9 @@ function evolve(records, ver, date) {
       let ch = diffRows(orig.lines, s.lines),
         details = ch.slice();
       if (x.kind !== 'I') {
+        if (s.weapons) x.weapons = s.weapons;
+        if (s.skillTypes) x.skillTypes = s.skillTypes;
+        if (s.tags) x.te = s.tags;
         if (orig.desc !== s.desc) details.push([orig.desc || '', s.desc || '']);
         for (const field of new Set([...Object.keys(orig.meta || {}), ...Object.keys(s.meta || {})])) {
           let a = orig.meta?.[field],

@@ -15,13 +15,15 @@ const norm = (s) =>
     .replace(/[-_]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-const cmp = (a, b) => a.localeCompare(b, 'pt-BR', { sensitivity: 'base' });
+const cmp = (a, b) => a.localeCompare(b, uiLanguage, { sensitivity: 'base' });
 const words = (s) => norm(s).split(' ').filter(Boolean);
 const contains = (v, terms) => terms.every((q) => v.includes(q));
 const unique = (a) => [...new Set(a)].sort(cmp);
-const qty = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+const qty = (n, a, b) => n + ' ' + localeText(n === 1 ? a : b);
 const dlink = (slug, content, title = 'Ver no PoE2DB') =>
-  '<a target="_blank" rel="noopener noreferrer" href="https://poe2db.tw/pt/' +
+  '<a target="_blank" rel="noopener noreferrer" href="https://poe2db.tw/' +
+  dbLanguage +
+  '/' +
   esc(slug) +
   '" aria-label="' +
   esc(title) +
@@ -33,7 +35,7 @@ const dlink = (slug, content, title = 'Ver no PoE2DB') =>
   '</a>';
 const small = matchMedia('(max-width:754px)');
 function opts(a) {
-  return a.map((t) => '<option>' + esc(t) + '</option>').join('');
+  return a.map((t) => '<option value="' + attr(t) + '">' + esc(localeText(t)) + '</option>').join('');
 }
 function tag(text, type, id = '') {
   return (
@@ -123,6 +125,7 @@ const texts = raw.map((r) => norm(r.slice(0, 5).join(' ')));
 const idOf = (k) => 'H:' + k;
 const attr = (s) => esc(s);
 function reindex() {
+  localizeData();
   catalog = [...items, ...gems];
   byId = new Map(catalog.map((x) => [x.id, x]));
   numbers = { A: catalog.length, I: items.length, G: 0, H: 0, S: 0 };
@@ -143,7 +146,7 @@ function reindex() {
             ? 'Suportes de origem'
             : 'Suportes comuns';
     x.types = unique(
-      x.tags
+      (x.uiTags || x.tags)
         .split(',')
         .map((s) => s.trim())
         .filter(Boolean),
@@ -200,8 +203,22 @@ function reindex() {
       ].join(' '),
     );
   }
+  prepareInteractions();
+  prepareEffects();
   for (const x of catalog) {
-    x.title = norm(x.n + ' ' + x.e);
+    x.full +=
+      ' ' +
+      norm(
+        [
+          x.ptName,
+          x.ptDesc,
+          x.uiTags,
+          ...(x.uiMods || []),
+          ...(x.interactionKeywords || []),
+          ...(x.readLines || []).map((l) => l[1]),
+        ].join(' '),
+      );
+    x.title = norm(x.n + ' ' + x.e + ' ' + x.ptName);
     x.full = x.full.replace(/[.,;:!?()]+/g, ' ');
     x.full += ' ' + norm(x.kind === 'I' ? x.m.join(' ') : x.d + ' ' + x.lines.map((t) => t[1]).join(' '));
   }
@@ -270,7 +287,7 @@ const fits = (x, t) =>
   (t === 'new' && x.first === data.version) ||
   (t === 'changed' && x.last === data.version) ||
   (t === 'patch' && !!x.patches?.length);
-function matching(sk = chosen, mode = all, preview = false) {
+function matching(sk = chosen, mode = all, preview = false, effectSet = activeEffects, every = matchEvery) {
   const q = words($('query').value),
     cat = $('category').value,
     type = $('type').value,
@@ -281,6 +298,8 @@ function matching(sk = chosen, mode = all, preview = false) {
     building = $('inBuild').checked,
     own = allBuildIDs();
   const target = byId.get(supportFor);
+  const concept = chargeConcept($('query').value);
+  const matchingCharge = concept && effectIndex.get('group:' + concept);
   return catalog.filter(
     (x) =>
       (preview ? x.kind === 'I' : scope === 'A' || scope === x.kind) &&
@@ -289,21 +308,25 @@ function matching(sk = chosen, mode = all, preview = false) {
       (!cat || x.cat === cat) &&
       (!type || x.types.includes(type)) &&
       fits(x, hist) &&
+      passesInteractionFilters(x) &&
+      passesEffects(x, effectSet, every) &&
       (l === 91 || (x.kind === 'I' && x.l && x.l <= l)) &&
       (!must || x.keys?.length) &&
       (!ss.length || (x.kind === 'I' && (mode ? ss.every((k) => k in x.s) : ss.some((k) => k in x.s)))) &&
       (!filterSlot || (x.kind === 'I' && slotsFor(x).includes(filterSlot))) &&
       (!target || (x.kind === 'S' && compatible(target, x))) &&
-      contains(x.full, q),
+      (matchingCharge ? matchingCharge.ids.has(x.id) : contains(x.full, q)),
   );
 }
 function filters() {
+  quickCategories();
   $('kinds').innerHTML = Object.keys(labels).map(kindButton).join('');
   const lev = +$('level').value;
   $('levelText').textContent = lev === 91 ? 'Todos' : lev;
   $('level').setAttribute('aria-valuetext', $('levelText').textContent);
   document.querySelector('.levelarea').hidden = !['A', 'I'].includes(scope);
-  const a = [];
+  const a = [...interactionChips(), ...effectChips()];
+  $('openEffects').setAttribute('aria-pressed', !!activeEffects.size);
   for (let id of ['category', 'type', 'hist'])
     if ($(id).value) a.push(tag($(id).selectedOptions[0].textContent, id));
   if (lev !== 91) a.push(tag('Até o nível ' + lev, 'level'));
@@ -340,7 +363,7 @@ function star(x) {
 }
 function sub(x) {
   if (x.kind === 'I') return x.b + (x.l ? ' · Nv. ' + x.l : '');
-  return x.b || x.types.slice(0, 2).join(' · ') || labels[x.kind];
+  return localeText(x.b) || x.types.slice(0, 2).join(' · ') || labels[x.kind];
 }
 function row(x) {
   let ver = $('sort').value === 'last' ? x.last : x.first;
@@ -349,7 +372,9 @@ function row(x) {
     (x === current ? ' selected' : '') +
     '" id="row' +
     x.pos +
-    '"><button class="item" aria-pressed="' +
+    '"><button class="item" ' +
+    dragMarkup(x) +
+    ' aria-pressed="' +
     (x === current) +
     '" data-item="' +
     attr(x.id) +
@@ -380,7 +405,20 @@ function row(x) {
         ? when(ver)
         : '') +
     '</span></button>' +
+    '<span class="rowEnd">' +
     star(x) +
+    (x.kind === 'H'
+      ? ''
+      : '<button class="quickAdd" data-quick-add="' +
+        attr(x.id) +
+        '" title="' +
+        attr(localeText('Adicionar à build') + ' · ' + x.n) +
+        '" aria-label="' +
+        attr(localeText('Adicionar à build') + ' · ' + x.n) +
+        '">' +
+        icon('plus') +
+        '</button>') +
+    '</span>' +
     '</div>'
   );
 }
@@ -397,7 +435,7 @@ function render(keep = false) {
     q = norm($('query').value);
   allBuildSet = allBuildIDs();
   const score = (x) => (!q ? 0 : norm(x.n) === q || norm(x.e) === q ? 0 : x.title.includes(q) ? 1 : 2);
-  const collator = new Intl.Collator('pt-BR', { sensitivity: 'base', numeric: true });
+  const collator = new Intl.Collator(uiLanguage, { sensitivity: 'base', numeric: true });
   results = matching();
   for (const x of results) x.score = score(x);
   results.sort((a, b) => {
@@ -419,6 +457,7 @@ function render(keep = false) {
   results.forEach((x, i) => (x.pos = i));
   nav();
   filters();
+  renderRack();
   $('count').textContent = qty(results.length, 'resultado', 'resultados');
   const list = $('list');
   if (!keep || !results.includes(current)) current = results[0] || null;
@@ -467,7 +506,7 @@ function choose(x) {
     $('detail').scrollTop = 0;
   }
 }
-$('itemModal').addEventListener('close', () => document.querySelector('main').append($('detail')));
+$('itemModal').addEventListener('close', () => $('rack').before($('detail')));
 small.addEventListener('change', () => {
   if (!small.matches && $('itemModal').open) $('itemModal').close();
 });
@@ -543,14 +582,18 @@ function linkRecord(x, info = '', level = 0) {
 }
 function levelStats(x, z, lev) {
   if (!z.table?.length) return '';
-  const [head, ...rows] = z.table;
+  const [baseHead, ...rows] = z.table;
+  const head = z.readHead?.length === baseHead.length ? z.readHead : baseHead;
   const row = rows.find((r) => +r[0] === +lev) || rows.find((r) => +r[0] === 20) || rows[0];
   if (!row) return '';
   const lines = [];
   for (let i = 1; i < row.length; i++) {
-    let title = head[i]
-        .replace('Minion Level', 'Nível do lacaio')
-        .replace('Requires Level', 'Nível do personagem'),
+    let title =
+        uiLanguage !== 'pt'
+          ? head[i]
+          : head[i]
+              .replace('Minion Level', 'Nível do lacaio')
+              .replace('Requires Level', 'Nível do personagem'),
       v = row[i];
     if (!v || v === '-' || (i === 1 && v === '0')) continue;
     if (title.includes('§')) {
@@ -613,7 +656,7 @@ function gemsBody(x, lev = 0, variant = 0) {
     q = [],
     stats = [],
     params = [];
-  for (const [kind, line, label] of z.lines) {
+  for (const [kind, line, label] of z.readLines || z.lines) {
     if (kind === 'q') {
       q.push(line);
       continue;
@@ -659,7 +702,7 @@ function gemsBody(x, lev = 0, variant = 0) {
 }
 function itemBody(x) {
   const variants = x.v.slice(1),
-    m = (lang === 'pt' ? x.m : x.en).filter(
+    m = (lang === 'pt' ? displayMods(x) : uiLanguage === 'en' ? x.m : x.en).filter(
       (t) => !/^Concede Habilidade:|^Grants Skill:/.test(t) || !x.keys.length,
     );
   return (
@@ -672,7 +715,7 @@ function itemBody(x) {
           .join('')
       : '') +
     '<div class="flex modhead"><h3>Modificadores</h3><button data-lang>' +
-    (lang === 'pt' ? 'Ver em inglês' : 'Ver em português') +
+    (lang === 'pt' ? (uiLanguage === 'en' ? 'View in Portuguese' : 'Ver em inglês') : 'Idioma atual') +
     '</button></div>' +
     ul(m) +
     '<div class="tags">' +
@@ -701,8 +744,8 @@ function card(x, level = 0, variant = 0) {
   let it = x.kind === 'I',
     saved = allBuildIDs().has(x.id),
     active = x.kind === 'H';
-  let badge = it ? x.t : singular[x.kind],
-    subt = (x.n !== x.e ? x.e + ' · ' : '') + (it ? x.b : x.tags || x.cat);
+  let badge = it ? localeText(x.t) : singular[x.kind],
+    subt = (x.n !== x.e ? x.e + ' · ' : '') + (it ? x.b : x.uiTags || x.tags || x.cat);
   return (
     '<article data-card="' +
     attr(x.id) +
@@ -716,7 +759,9 @@ function card(x, level = 0, variant = 0) {
     icon('copy') +
     '</button>' +
     star(x) +
-    '</div><div class="art">' +
+    '</div><div class="art" ' +
+    dragMarkup(x) +
+    '>' +
     pic(x) +
     '</div><h2 class="tone' +
     x.kind +
@@ -725,9 +770,9 @@ function card(x, level = 0, variant = 0) {
     '</h2><p>' +
     esc(subt) +
     '</p>' +
-    (it && x.r
+    (it && (x.uiReq || x.r)
       ? '<div class="req">' +
-        x.r
+        (x.uiReq || x.r)
           .split(', ')
           .map((r) => '<span class="' + (r.match(/For|Int|Des/) || [''])[0] + '">' + esc(r) + '</span>')
           .join('') +
@@ -761,9 +806,10 @@ function card(x, level = 0, variant = 0) {
         ul(x.review) +
         '</div>'
       : '') +
+    interactionHTML(x) +
     (it ? itemBody(x) : gemsBody(x, level, variant)) +
     '<div class="flex byline"><span>' +
-    esc(it ? raw[x.v[0]]?.[3] || x.b : x.tier || labels[x.kind]) +
+    esc(it ? raw[x.v[0]]?.[3] || x.b : x.uiTier || x.tier || labels[x.kind]) +
     '</span>' +
     dlink(x.u, 'PoE2DB ') +
     '</div></div></article>'
@@ -772,6 +818,7 @@ function card(x, level = 0, variant = 0) {
 function detail() {
   $('detail').innerHTML = current ? card(current) : empty('Ficha', 'Os detalhes aparecem aqui.');
   hydrate($('detail'));
+  showFit();
   $('detail').scrollTop = 0;
 }
 function sheet(x, level = 0, variant = 0, remember = true) {
@@ -788,6 +835,7 @@ function sheet(x, level = 0, variant = 0, remember = true) {
 function closeAll() {
   for (const id of [
     'simulation',
+    'effectModal',
     'general',
     'skillModal',
     'sheetModal',
@@ -799,6 +847,9 @@ function closeAll() {
   historyNav = [];
 }
 function reset() {
+  activeEffects.clear();
+  matchEvery = true;
+  resetExtraFilters();
   scope = 'A';
   chosen.clear();
   all = false;
@@ -1103,6 +1154,20 @@ document.addEventListener('click', async (e) => {
       updateSkills();
       return;
     }
+    if (a.remove === 'effectDraft') {
+      pendingEffects.delete(a.key);
+      updateEffects();
+      return;
+    }
+    if (a.remove === 'effect') {
+      activeEffects.delete(a.key);
+      render();
+      return;
+    }
+    if (removeExtraFilter(a.remove)) {
+      render();
+      return;
+    }
     if (a.remove === 'skill') chosen.delete(a.key);
     else if (a.remove === 'slot') filterSlot = '';
     else if (a.remove === 'target') supportFor = '';
@@ -1137,10 +1202,7 @@ document.addEventListener('click', async (e) => {
   if ('pickgem' in a) browse('G');
   if ('targetskill' in a) linkSupport(a.targetskill, a.sup);
   if ('equip' in a) equip(byId.get(a.equip), a.slot);
-  if ('unequip' in a) {
-    delete build.gear[a.unequip];
-    savePlan();
-  }
+  if ('unequip' in a) removeGear(a.unequip);
   if ('ungem' in a) {
     build.gems = build.gems.filter((k) => k !== a.ungem);
     savePlan();

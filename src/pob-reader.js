@@ -232,7 +232,24 @@ function parsePob(files, templates = {}) {
           }
       }
     }
-    return { kind, e: name || sk.name, src: sk.source, lines: list, desc: sk.desc, tier, tags, meta };
+    const types = (key, re) => {
+      const group = sk.block.match(new RegExp('\\b' + key + ' = \\{([^}]*)\\}'));
+      return Array.from((group?.[1] || '').matchAll(re), (m) => m[1]);
+    };
+    const weapons = types('weaponTypes', /\["([^"]+)"\]\s*=\s*true/g);
+    const skillTypes = types('skillTypes', /SkillType\.(\w+)\]\s*=\s*true/g);
+    return {
+      kind,
+      weapons,
+      skillTypes,
+      e: name || sk.name,
+      src: sk.source,
+      lines: list,
+      desc: sk.desc,
+      tier,
+      tags,
+      meta,
+    };
   }
   for (const block of gemBlocks) {
     const name = tag(block, 'name'),

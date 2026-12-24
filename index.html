@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="./css/planner.css" />
     <link rel="stylesheet" href="./css/start.css" />
     <script defer src="./src/start.js"></script>
+    <link rel="stylesheet" href="./css/inventory.css" />
   </head>
   <body aria-busy="true">
     <section id="loading" role="status">
@@ -47,6 +48,17 @@
           </button>
         </nav>
         <div class="righttools">
+          <label class="languageBox"
+            ><span aria-hidden="true">◎</span>
+            <select id="language" aria-label="Idioma" title="Idioma">
+              <option value="auto">Auto</option>
+              <option value="pt">Português</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+            </select></label
+          >
           <button id="refresh" title="Atualizações">
             <i class="ti ico-refresh"></i><span>Atualizações</span></button
           ><button id="about" aria-label="Sobre os dados"><i class="ti ico-database"></i></button>
@@ -65,11 +77,26 @@
             placeholder="Buscar em tudo por nome, descrição ou efeito em português e inglês…"
           /><kbd>/</kbd></label
         >
+        <button
+          class="secondary"
+          id="openEffects"
+          title="Atributos e efeitos"
+          aria-label="Atributos e efeitos"
+        >
+          <i class="ti ico-activity"></i><span>Atributos</span>
+        </button>
         <button id="openSkills" title="Filtrar itens por habilidades concedidas" class="secondary">
           <i class="ti ico-sparkles"></i>Itens por habilidade <span id="nsk"></span>
         </button>
         <button class="filterToggle" id="filterToggle" aria-expanded="false">
           <i class="ti ico-adjustments-horizontal"></i>Filtros
+        </button>
+      </div>
+      <div id="fastFilters">
+        <select id="quickWeapon" aria-label="Arma"></select
+        ><select id="quickClass" aria-label="Classe"></select
+        ><button id="linkFilter" class="secondary" aria-pressed="false">
+          <i class="ti ico-link"></i>Sinergias
         </button>
       </div>
       <div id="chips" hidden></div>
@@ -85,6 +112,19 @@
           <select id="category"></select>
           <label class="label" for="type">Tipo ou marcador</label>
           <select id="type"></select>
+          <div id="specialFilters">
+            <label class="label" for="weapon">Arma</label
+            ><select id="weapon"></select>
+            <label class="label" for="classTrack">Classe</label
+            ><select id="classTrack"></select>
+            <label class="toggle"
+              ><input id="onlyWeapon" type="checkbox" /><span></span>Exclusivas da arma</label
+            >
+            <label class="toggle"><input id="withLinks" type="checkbox" /><span></span>Com sinergias</label>
+            <p class="classHint">
+              A classe indica o grupo de gemas recomendado. Outras classes também podem usá-las.
+            </p>
+          </div>
           <label class="label" for="hist">Histórico</label>
           <select id="hist">
             <option value="">Todos os registros</option>
@@ -107,6 +147,7 @@
           <button class="primary" id="doneFilters">Ver resultados</button>
         </aside>
         <section id="results" class="box" aria-label="Resultados">
+          <div id="quickKinds"></div>
           <div class="flex resulttop">
             <h2 id="count" aria-live="polite"></h2>
             <div class="order">
@@ -124,9 +165,36 @@
           <div id="list" tabindex="0" aria-label="Lista de resultados"></div>
         </section>
         <section id="detail" class="box" aria-label="Ficha" tabindex="-1"></section>
+        <aside id="rack" class="box" aria-label="Equipamentos"></aside>
       </main>
+      <div id="gearHint" role="tooltip" hidden></div>
     </div>
     <div id="plan" hidden></div>
+    <dialog id="effectModal" aria-labelledby="effectTitle">
+      <div class="dhead">
+        <div class="flex">
+          <h2 id="effectTitle">Atributos e efeitos</h2>
+          <button class="quiet" data-close aria-label="Fechar"><i class="ti ico-x"></i></button>
+        </div>
+        <label class="search"
+          ><i class="ti ico-search"></i
+          ><input
+            type="search"
+            id="effectQuery"
+            autocomplete="off"
+            placeholder="Buscar carga, vida, regeneração ou outro efeito…"
+        /></label>
+        <div class="flex effectModes">
+          <div>
+            <button id="effectEvery">Todos os termos</button><button id="effectSome">Qualquer termo</button>
+          </div>
+          <button class="link" id="effectClear">Limpar</button>
+        </div>
+        <div id="effectChosen" hidden></div>
+      </div>
+      <div id="effectList"></div>
+      <div class="dfoot"><button class="primary" id="effectApply">Ver resultados</button></div>
+    </dialog>
     <dialog id="simulation" aria-labelledby="simName">
       <div class="flex dhead">
         <h2 id="simName"></h2>
@@ -272,7 +340,7 @@
         <p class="fine">
           Path of Exile 2 e as ilustrações dos itens pertencem à Grinding Gear Games. Dados e imagens via
           PoE2DB e Grinding Gear Games. Este aplicativo não é oficial.
-          <a target="_blank" rel="noopener noreferrer" href="https://github.com/rabrunos/POE2BUILD#créditos"
+          <a target="_blank" rel="noopener noreferrer" href="https://github.com/rabrunos/POE2BUILD#credits"
             >Fontes e licenças</a
           >. Os links externos exigem internet.
         </p>

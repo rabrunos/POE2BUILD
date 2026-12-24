@@ -3,6 +3,7 @@
 // Preserve the shared, ordered script scope of the standalone Atlas.
 let data;
 const appScripts = [
+  'i18n',
   'pob-reader',
   'changes',
   'catalog',
@@ -10,6 +11,9 @@ const appScripts = [
   'equipment',
   'skill-stats',
   'planner',
+  'interactions',
+  'effects',
+  'inventory',
   'updates',
 ];
 const artRequests = new Map();
@@ -97,10 +101,12 @@ async function startAtlas() {
     document.getElementById('loadState').textContent = 'Organizando itens e habilidades…';
     await Promise.all(appScripts.map(loadScript));
     removedArt.observe(document.body, { subtree: true, childList: true });
+    await setupLanguage();
     const init = boot();
     document.body.removeAttribute('aria-busy');
     document.getElementById('loading').remove();
     await init;
+    restoreView();
   } catch (error) {
     console.error(error);
     const feedback = document.getElementById('loadState');

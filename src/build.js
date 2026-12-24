@@ -1,6 +1,12 @@
 'use strict';
 const storageKey = 'poe2-montador-2';
-const emptyPlan = (name = 'Minha build') => ({ name, gear: {}, gems: [], supports: {}, notes: '' });
+const emptyPlan = (name = localeText('Minha build')) => ({
+  name,
+  gear: {},
+  gems: [],
+  supports: {},
+  notes: '',
+});
 let saved = localRead(storageKey, null);
 if (!saved?.list?.length) saved = { list: [emptyPlan()], index: 0 };
 let build = saved.list[saved.index] || saved.list[0];
@@ -92,10 +98,12 @@ function allBuildIDs() {
   ]);
 }
 function savePlan() {
+  hideGearHint();
   const live = new Set([...nativeSkills().keys(), ...build.gems]);
   for (let k of Object.keys(build.supports)) if (!live.has(k)) delete build.supports[k];
   if (!saveLocal(storageKey, saved)) say('Armazenamento indisponível. Exporte sua build para preservá-la.');
   nav();
+  if (!buildMode) renderRack();
   if (buildMode) drawBuild();
   else {
     const top = $('list').scrollTop;
@@ -152,11 +160,12 @@ function slotPicker(x) {
 }
 function equip(x, s) {
   if (!slotsFor(x).includes(s)) return;
+  const snapshot = gearSnapshot();
   if (conflict(x, s)) delete build.gear[s === 'main' ? 'off' : 'main'];
   build.gear[s] = x.id;
   $('general').close();
   savePlan();
-  say(x.n + ' · ' + slotName(s));
+  gearNotice(x.n + ' · ' + slotName(s), snapshot);
   if ($('sheetModal').open) sheet(x, 0, 0, false);
 }
 const skillListBuild = () =>
@@ -276,36 +285,7 @@ function drawBuild() {
     g = build.gear;
   const skills = skillListBuild(),
     supports = Object.values(build.supports).flat().length;
-  const slotHTML = Object.keys(slots)
-    .map((k) => {
-      const x = byId.get(g[k]);
-      return (
-        '<div class="slot ' +
-        (x ? 'used' : '') +
-        '"><button ' +
-        (x ? 'data-open="' + attr(x.id) + '"' : 'data-slotpick="' + k + '"') +
-        '><span class="tiny">' +
-        (x ? pic(x) : icon('plus')) +
-        '</span><span><small>' +
-        slotName(k) +
-        '</small><b>' +
-        esc(x?.n || 'Escolher') +
-        '</b></span></button>' +
-        (x
-          ? '<div><button data-slotpick="' +
-            k +
-            '" title="Trocar">' +
-            icon('arrows-exchange') +
-            '</button><button data-unequip="' +
-            k +
-            '" title="Remover">' +
-            icon('x') +
-            '</button></div>'
-          : '') +
-        '</div>'
-      );
-    })
-    .join('');
+  const slotHTML = inventoryHTML(false);
   $('plan').innerHTML =
     '<div class="planhead"><div><label for="whichBuild" class="sub">Build atual</label><div class="flex"><select id="whichBuild">' +
     saved.list
@@ -333,7 +313,7 @@ function drawBuild() {
     '</button></div></div>' +
     '<div class="planbody"><section class="box"><div class="flex"><h2>Equipamentos</h2><small>' +
     qty(Object.keys(g).length, 'selecionado', 'selecionados') +
-    '</small></div><div class="slotgrid">' +
+    '</small></div><div class="fullInventory">' +
     slotHTML +
     '</div></section>' +
     '<section class="box"><div class="flex"><h2>Habilidades e suportes</h2><button class="link" data-pickgem>' +
@@ -369,6 +349,7 @@ function drawBuild() {
   nav();
 }
 function goBuild() {
+  hideGearHint();
   closeAll();
   buildMode = true;
   onlyFav = false;

@@ -76,6 +76,12 @@ async function fetchRelease(ver) {
     done = 0;
   try {
     const tree = JSON.parse(await remoteText(releaseURL + '/git/trees/v' + ver + '?recursive=1'));
+    const abilities = (tree.tree || [])
+      .map((t) => t.path)
+      .filter((p) => /^src\/Data\/Skills\/(?:act_|sup_|other)[a-zA-Z0-9_]*\.lua$/.test(p))
+      .map((p) => p.slice(9));
+    if (abilities.length >= 4 && abilities.length < 50)
+      files = [...new Set([...files.filter((f) => !/^Skills\/(?:act_|sup_|other)/.test(f)), ...abilities])];
     let available = (tree.tree || [])
       .map((t) => t.path)
       .filter((p) => /^src\/Data\/Uniques\/[a-zA-Z0-9_]+\.lua$/.test(p))
@@ -137,7 +143,7 @@ async function synchronize() {
     lastCheck = new Date().toISOString();
     saveLocal('atlas.last', lastCheck);
     setSyncStatus(note);
-    if ($('lastCheck')) $('lastCheck').textContent = new Date(lastCheck).toLocaleString('pt-BR');
+    if ($('lastCheck')) $('lastCheck').textContent = new Date(lastCheck).toLocaleString(uiLanguage);
   } catch (e) {
     setSyncStatus(
       'Não foi possível atualizar. A base local foi mantida. ' +
@@ -158,7 +164,7 @@ function updates() {
     '<div class="version"><b>Path of Building · <span id="syncVer">' +
       esc(data.version) +
       '</span></b><p>Última consulta concluída · <span id="lastCheck">' +
-      (lastCheck ? new Date(lastCheck).toLocaleString('pt-BR') : 'Ainda não verificada') +
+      (lastCheck ? new Date(lastCheck).toLocaleString(uiLanguage) : 'Ainda não verificada') +
       '</span></p><button class="primary" id="recheck">' +
       icon('refresh') +
       'Verificar agora</button><p id="syncMsg" role="status">' +
