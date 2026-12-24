@@ -189,9 +189,14 @@ function skillSockets(g, sidebar = false) {
     })
     .join('');
 }
-function rackSkill(g) {
+function rackSkill(g, granted) {
   const id = attr(g.id),
-    name = attr(g.n);
+    name = attr(g.n),
+    remove = attr(localeText('Remover gema') + ' · ' + g.n);
+  const actions = granted ? '' : `<span class="gemActions">
+    <button data-ungem="${id}" aria-label="${remove}" title="${remove}" aria-expanded="false">${icon('x')}</button>
+    <button data-confirm-gem="${id}" hidden aria-label="${remove}">${localeText('Remover')}</button>
+  </span>`;
   return (
     '<div class="miniSkill flex gemstate" data-gem-target="' +
     id +
@@ -211,20 +216,34 @@ function rackSkill(g) {
     name +
     '">' +
     esc(g.n) +
-    '</button></h3>' +
+    '</button>' + actions + '</h3>' +
     '<div class="sockets">' +
     skillSockets(g, true) +
     '</div></div></div>'
   );
 }
 function showSupportPicker(g, index) {
+  const links = build.supports[g.id] || [];
+  const available = gems.filter((s) => s.kind === 'S' && !links.includes(s.id) && !canLink(g, s, links));
+  showGemPicker(available, true, (id) => {
+    if (build.supports[g.id]?.includes(id) || canLink(g, byId.get(id)) || socketsFor(g.id)[index] !== null)
+      return;
+    linkSupport(g.id, id, index);
+  });
+}
+function showSkillPicker() {
+  const equipped = allBuildIDs();
+  const available = gems.filter((g) => g.kind === 'G' && !equipped.has(g.id));
+  showGemPicker(available, false, (id) => addToPlan(byId.get(id)));
+}
+function showGemPicker(available, support, chooseOne) {
   const dialog = $('supportPicker'),
     input = $('supportSearch'),
     list = $('supportOptions');
-  const links = build.supports[g.id] || [];
-  const available = gems
-    .filter((s) => s.kind === 'S' && !links.includes(s.id) && !canLink(g, s, links))
-    .sort((a, b) => cmp(a.n, b.n));
+  $('supportTitle').textContent = localeText(support ? 'Gemas de suporte' : 'Adicionar gema');
+  input.placeholder = localeText(support ? 'Buscar nome ou efeito do suporte…' : 'Buscar nome, descrição ou efeito…');
+  input.setAttribute('aria-label', localeText(support ? 'Buscar suporte' : 'Buscar habilidades'));
+  available.sort((a, b) => cmp(a.n, b.n));
   function search() {
     const terms = words(input.value);
     list.innerHTML =
@@ -252,21 +271,35 @@ function showSupportPicker(g, index) {
   input.oninput = search;
   list.onclick = (e) => {
     const id = e.target.closest('[data-pick-one]')?.dataset.pickOne;
-    if (
-      !id ||
-      build.supports[g.id]?.includes(id) ||
-      canLink(g, byId.get(id)) ||
-      socketsFor(g.id)[index] !== null
-    )
-      return;
+    if (!id || !dialog.open) return;
     dialog.close();
-    linkSupport(g.id, id, index);
+    chooseOne(id);
   };
   search();
   dialog.showModal();
   input.focus();
 }
-$('rack').addEventListener('click', (e) => {
+function toggleGemRemoval(button) {
+  const confirm = button.nextElementSibling;
+  confirm.hidden = !confirm.hidden;
+  button.setAttribute('aria-expanded', String(!confirm.hidden));
+  if (!confirm.hidden) confirm.focus({ preventScroll: true });
+}
+function dismissGemRemoval(except) {
+  const active = document.querySelector('[data-ungem][aria-expanded="true"]');
+  if (active && !active.parentElement.contains(except)) toggleGemRemoval(active);
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const active = document.querySelector('[data-ungem][aria-expanded="true"]');
+  if (active) {
+    toggleGemRemoval(active);
+    active.focus({ preventScroll: true });
+  }
+});
+document.addEventListener('focusin', (e) => dismissGemRemoval(e.target));
+document.addEventListener('click', (e) => dismissGemRemoval(e.target), true);
+document.addEventListener('click', (e) => {
   const button = e.target.closest('[data-pick-support]');
   if (button) showSupportPicker(byId.get(button.dataset.pickSupport), Number(button.dataset.position));
 });
@@ -289,7 +322,8 @@ function renderRack() {
         '</option>',
     )
     .join('');
-  const list = skillListBuild().map(rackSkill).join('');
+  const granted = nativeSkills();
+  const list = skillListBuild().map((g) => rackSkill(g, granted.has(g.id))).join('');
   el.innerHTML =
     '<div class="rackhead"><div>' +
     icon('shield') +

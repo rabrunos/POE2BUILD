@@ -262,43 +262,13 @@ function addToPlan(x) {
     if ($('sheetModal').open) sheet(x, 0, 0, false);
   }
 }
-function skillPlan(x, h) {
-  const a = build.supports[x.id] || [];
-  return (
-    '<div class="buildskill"><div class="flex">' +
-    linkRecord(
-      x,
-      h ? (h.lev ? 'Nv. ' + h.lev + ' · ' : '') + h.names.join(', ') : 'Gema de habilidade',
-      h?.lev || 0,
-    ) +
-    (h
-      ? ''
-      : '<button class="quiet" title="Remover gema" data-ungem="' +
-        attr(x.id) +
-        '">' +
-        icon('x') +
-        '</button>') +
-    '</div><div class="supers">' +
-    a
-      .map(
-        (id) =>
-          '<span class="sup"><button data-open="' +
-          attr(id) +
-          '">' +
-          esc(byId.get(id)?.n || '') +
-          '</button><button aria-label="Remover suporte" data-targetskill="' +
-          attr(x.id) +
-          '" data-sup="' +
-          attr(id) +
-          '">' +
-          icon('x') +
-          '</button></span>',
-      )
-      .join('') +
-    '</div>' +
-    planStats(x, a) +
-    '</div>'
-  );
+function skillPlan(x, granted) {
+  const source = granted
+    ? '<small class="skillSource">' +
+      (granted.lev ? localeText('Nv.') + ' ' + granted.lev + ' · ' : '') +
+      esc(granted.names.join(', ')) + '</small>'
+    : '';
+  return '<div class="buildskill">' + rackSkill(x, granted) + source + planStats(x) + '</div>';
 }
 function drawBuild() {
   const h = nativeSkills(),
@@ -350,7 +320,7 @@ function drawBuild() {
       : empty(
           'Escolha uma habilidade',
           'Equipe um item ou adicione uma gema. Seus vínculos de suporte aparecerão aqui.',
-          '<button class="secondary" data-pickgem>Explorar gemas</button>',
+          '<button class="secondary" data-pickgem>Adicionar gema</button>',
         )) +
     '<label class="sub" for="notes">Anotações</label><textarea id="notes" placeholder="Classe, ascensão, estratégia, passivas…">' +
     esc(build.notes) +

@@ -115,7 +115,7 @@ function gearHTML() {
     '</div>'
   );
 }
-function planStats(x, ar) {
+function planStats(x) {
   const r = statEngine(x),
     id = attr(x.id),
     pairs = r.rows
@@ -136,13 +136,7 @@ function planStats(x, ar) {
           : 'Reserva desligada') +
         '</label>'
       : '') +
-    '<button class="secondary" data-sim="' +
-    id +
-    '">' +
-    icon('stack-2') +
-    'Suportes e valores · ' +
-    ar.length +
-    '/5</button></div><div class="shorthand">' +
+    '</div><div class="shorthand">' +
     pairs
       .map(
         ([title, base, value, c]) =>

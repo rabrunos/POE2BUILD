@@ -1205,12 +1205,13 @@ document.addEventListener('click', async (e) => {
   }
   if ('add' in a) addToPlan(byId.get(a.add));
   if ('slotpick' in a) browse('I', { slot: a.slotpick });
-  if ('pickgem' in a) browse('G');
+  if ('pickgem' in a) showSkillPicker();
   if ('targetskill' in a) linkSupport(a.targetskill, a.sup);
   if ('equip' in a) equip(byId.get(a.equip), a.slot);
   if ('unequip' in a) removeGear(a.unequip);
-  if ('ungem' in a) {
-    build.gems = build.gems.filter((k) => k !== a.ungem);
+  if ('ungem' in a) toggleGemRemoval(b);
+  if ('confirmGem' in a && !b.hidden) {
+    build.gems = build.gems.filter((k) => k !== a.confirmGem);
     savePlan();
   }
   if ('name' in a || 'new' in a) renamePlan('new' in a);
