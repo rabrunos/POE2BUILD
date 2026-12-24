@@ -121,6 +121,46 @@ function inventoryHTML(compact) {
     '</span></div>'
   );
 }
+function rackSkill(g) {
+  const supports = (build.supports[g.id] || []).map((id) => byId.get(id)).filter(Boolean);
+  const rows = supports
+    .map(
+      (s) =>
+        '<span class="rackSupport"><span class="rackGem">' +
+        pic(s) +
+        '</span><span translate="no">' +
+        esc(s.n) +
+        '</span></span>',
+    )
+    .join('');
+  return (
+    '<button class="miniSkill" data-sim="' +
+    attr(g.id) +
+    '" data-gem-target="' +
+    attr(g.id) +
+    '"><span class="tiny">' +
+    pic(g) +
+    '</span><span translate="no">' +
+    esc(g.n) +
+    '</span><small>' +
+    supports.length +
+    '/5</small>' +
+    icon('chevron-right') +
+    (rows ? '<span class="rackSupports">' + rows + '</span>' : '') +
+    '</button>'
+  );
+}
+
+// The editor can add several rows while the skill is near the bottom of the sidebar.
+$('simulation').addEventListener('close', () => {
+  const rack = $('rack');
+  if (buildMode || !rack.clientHeight) return;
+  const skill = [...rack.querySelectorAll('.miniSkill')].find((el) => el.dataset.sim === activeSim);
+  if (!skill) return;
+  const overflow = skill.getBoundingClientRect().bottom - rack.getBoundingClientRect().bottom;
+  if (overflow > 0) rack.scrollTop += overflow + 8;
+});
+
 function renderRack() {
   if (buildMode) return;
   const el = $('rack'),
@@ -139,24 +179,7 @@ function renderRack() {
         '</option>',
     )
     .join('');
-  const list = skillListBuild()
-    .map(
-      (g) =>
-        '<button class="miniSkill" data-sim="' +
-        attr(g.id) +
-        '" data-gem-target="' +
-        attr(g.id) +
-        '"><span class="tiny">' +
-        pic(g) +
-        '</span><span>' +
-        esc(g.n) +
-        '</span><small>' +
-        (build.supports[g.id]?.length || 0) +
-        '/5</small>' +
-        icon('chevron-right') +
-        '</button>',
-    )
-    .join('');
+  const list = skillListBuild().map(rackSkill).join('');
   el.innerHTML =
     '<div class="rackhead"><div>' +
     icon('shield') +

@@ -275,6 +275,9 @@
   margin: 0 0 9px;
 }
 .miniSkill {
+  display: grid;
+  grid-template-columns: 37px minmax(0, 1fr) auto auto;
+  align-items: center;
   width: 100%;
   padding: 6px 0;
   gap: 9px;
@@ -284,7 +287,62 @@
   font-size: 12px;
 }
 .miniSkill > span:nth-child(2) {
-  flex: 1;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.rackSupports {
+  grid-column: 1 / -1;
+  display: grid;
+  margin: -6px 0 3px 18px;
+}
+.rackSupport {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px 3px 22px;
+  color: #c6c1e1;
+  font-weight: 450;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.rackSupport::before,
+.rackSupport::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  background: #524960;
+}
+.rackSupport::before {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+.rackSupport:last-child::before {
+  bottom: 50%;
+}
+.rackSupport::after {
+  top: 50%;
+  width: 16px;
+  height: 1px;
+}
+.rackGem {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  flex: none;
+  background: #121219;
+  border: 1px solid #49435b;
+  border-radius: 50%;
+}
+.rackGem img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+.miniSkill:is(:hover, :focus-visible) .rackSupport {
+  color: #e6defc;
 }
 .miniSkill small,
 .miniSkill .ti {
