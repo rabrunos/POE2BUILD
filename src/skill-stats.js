@@ -109,6 +109,7 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
     isPet = tagged('minion'),
     buff = tagged('buff');
   const cfg = build.tuning?.[g.id] || {};
+  if (gear.scoped?.length) gear = passiveGear(gear, g, tagged, cfg);
   for (const [types, n] of gear.levels)
     if (
       !types ||

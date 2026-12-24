@@ -19,6 +19,7 @@ const appScripts = [
   'effects',
   'videos',
   'passives',
+  'passive-effects',
   'tree',
   'inventory',
   'updates',

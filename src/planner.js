@@ -168,7 +168,9 @@ function openStats() {
     b = budget(t);
   $('simName').textContent = 'Atributos e ajustes';
   $('simBody').innerHTML =
-    '<div class="adjust"><div id="statTotals"></div><div class="rolls"><h2>Valores sem os equipamentos</h2><p class="helper">Informe o que seu personagem já tem por nível, campanha e passivas. Deixe em zero para medir apenas as contribuições da build.</p><div class="nums">' +
+    '<div class="adjust"><div id="statTotals"></div><div class="rolls"><h2>Valores sem os equipamentos</h2><p class="helper">' +
+    ptxt('manual') +
+    '</p><div class="nums">' +
     Object.entries(profileList)
       .map(([k, label]) =>
         field('data-profile="' + k + '"', label, build.profile?.[k] ?? '', 0, 999999, 'any'),
@@ -250,7 +252,8 @@ function updateTotals() {
   let s =
     spiritPanel(t, b) +
     '<div class="balance">' +
-    lines('Campanha e passivas', fmtNum(build.profile?.spirit || 0));
+    lines(ptxt('manualLabel'), fmtNum(build.profile?.spirit || 0));
+  if (t.passiveSpirit) s += lines(tt('normal'), fmtNum(t.passiveSpirit));
   for (const row of t.items) {
     if (row.spirit || row.local.spirit != null) s += lines(row.x.n, '+' + fmtNum(row.spirit));
     if ($('base-' + row.slot)) $('base-' + row.slot).textContent = row.summary.join(' · ');
@@ -264,6 +267,7 @@ function updateTotals() {
   s +=
     '</div><h2>Atributos calculados</h2><p class="helper">Valores parciais, sem limites de resistência nem penalidades da campanha. Os atributos das peças já incluem 2 de vida por Força e 2 de mana por Inteligência.</p>';
   for (const [k, n] of Object.entries(metricLabels)) if (t[k]) s += lines(n, fmtNum(t[k]));
+  s += passiveSummary(t);
   if (b.hp) s += lines('Vida por segundo · suportes ativos', fmtNum(b.hp) + '%');
   if (t.resMore !== 1) s += lines('Reserva · fator', fmtNum(t.resMore) + '×');
   if (t.spellMore !== 1) s += lines('Dano de magia · fator', fmtNum(t.spellMore) + '×');

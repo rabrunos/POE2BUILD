@@ -1,3 +1,4 @@
+import { gunzipSync } from 'node:zlib';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -49,7 +50,15 @@ test('Os scripts estão presentes e são sintaticamente válidos', () => {
 });
 
 function evaluate(expr) {
-  const parts = ['pob-reader', 'damage', 'equipment', 'skill-stats'].map((k) => read('src/' + k + '.js'));
+  const parts = [
+    'pob-reader',
+    'damage',
+    'equipment',
+    'skill-stats',
+    'passives',
+    'passive-effects',
+    'damage-ui',
+  ].map((k) => read('src/' + k + '.js'));
   const settings = {
     gear: { body: 'I:303', off: 'I:486' },
     supports: {},
@@ -66,6 +75,11 @@ function evaluate(expr) {
   return runInNewContext(parts.join('\n') + '\n' + expr, {
     data,
     build: settings,
+    uiLanguage: 'pt',
+    supportedLanguages: ['pt', 'en', 'es', 'fr', 'de'],
+    localeText: (k) => k,
+    treeSnapshot: () =>
+      JSON.parse(gunzipSync(readFileSync(new URL('../data/passives/tree.bin', import.meta.url)))),
     byId,
     nativeSkills: () => new Map([['H:Enduring_Legacy', { lev: 13 }]]),
   });
@@ -140,4 +154,66 @@ test('Skill conversion precedes global conversion and hit chance affects critica
   assert.equal(m.chance, 0.075);
   assert.equal(m.dps, m.hit * 0.5 * m.freq);
   assert.equal(evaluate("build.gear={};statEngine(byId.get('G:Fireball'),['S:Hourglass']).damage.freq"), 0.1);
+});
+const treeSetup = `
+  passiveData=treeSnapshot();
+  passiveData.local={};
+  passiveData.nodes=new Map(passiveData.nodes.map(([id,x,y,label,kind,out,variants,flags])=>[id,{id,label,kind,variants,...flags,links:new Set()}]));
+  const plan={cls:'Duelist',asc:'',ids:[],attributes:{}};
+  build.gear={main:'I:407'};
+  const sand=byId.get('G:Sand_Scour'), fire=byId.get('G:Fireball');
+  const compare=(p,n,g)=>passiveComparison(p,passiveData.nodes.get(n)).delta(g);
+  const find=line=>[...passiveData.nodes.values()].find(n=>passiveText(n,plan).stats.join('')===line)?.id;
+`;
+test('The isolated attack node changes Sand Scour, excludes Fireball and is stable after allocation', () => {
+  const [before, after, other, dps] = evaluate(
+    treeSetup +
+      `
+    const after={...plan,ids:[59915]};
+    [compare(plan,59915,sand),compare(after,59915,sand),compare(plan,59915,fire),statEngine(sand,[],gearTotals(after)).damage.dps]`,
+  );
+  assert.ok(before && before.from !== before.to);
+  assert.deepEqual(before, after);
+  assert.equal(other, null);
+  assert.ok(Math.abs(dps - 44.08266) < 0.0001);
+});
+test('Chaos passive needs a damage source and considers the weapon and supports', () => {
+  const out = evaluate(
+    treeSetup +
+      `
+    const id=find('13% increased Chaos Damage');
+    const none=compare(plan,id,sand);
+    build.gear.main='I:406';
+    const fromWeapon=compare({...plan},id,sand);
+    build.gear.main='I:407';
+    build.supports[sand.id]=['S:Chaos_Attunement'];
+    const fromGem=compare({...plan},id,sand);
+    build.supports[sand.id].push('S:Pure_Brutality');
+    [none,fromWeapon,fromGem,compare({...plan},id,sand)]`,
+  );
+  assert.equal(out[0], null);
+  assert.ok(out[1] && out[2]);
+  assert.equal(out[3], null);
+});
+test('Conditional modifiers stay outside totals and sword bonuses respect the active weapon', () => {
+  const out = evaluate(
+    treeSetup +
+      `
+    const gear=gearTotals(plan);
+    const add=text=>statEngine(sand,[],{...gear,scoped:passiveRules(text)}).damage.dps;
+    [passiveRules('20% increased Damage if you have Killed Recently').length,statEngine(sand,[],gear).damage.dps,add('20% increased Damage with Swords'),add('20% increased Damage with Bows')]`,
+  );
+  assert.equal(out[0], 0);
+  assert.ok(out[2] > out[1]);
+  assert.equal(out[3], out[1]);
+});
+test('Attribute choices apply once to derived stats', () => {
+  const out = evaluate(
+    treeSetup +
+      `
+    const id=find('+5 to any Attribute');
+    const a=gearTotals({...plan,ids:[id]}),b=gearTotals({...plan,ids:[id],attributes:{[id]:'int'}});
+    [a.life-b.life,b.mana-a.mana]`,
+  );
+  assert.deepEqual([...out], [10, 10]);
 });

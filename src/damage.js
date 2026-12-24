@@ -166,6 +166,16 @@ function hitParts(z, head, row, attack) {
   }
   return parts;
 }
+function skillWeapons(gear, g, tagged) {
+  return gear.weapons.filter((w) => {
+    const kind = data.weaponType[baseName(w.x)];
+    return tagged('trap')
+      ? kind === 'Trap'
+      : g.weapons?.length
+        ? g.weapons.includes(kind)
+        : g.kind === 'H' && g.owners?.includes(w.x.id);
+  });
+}
 function damageModel(ctx) {
   const {
     g,
@@ -239,6 +249,11 @@ function damageModel(ctx) {
     const spell = isSpell && (!dot || spellDot);
     const inc =
       gear.damage +
+      (dot ? gear.dotDmg || 0 : gear.hitsDmg || 0) +
+      (projectile && !dot ? gear.projectileDmg || 0 : 0) +
+      (area && !dot ? gear.areaDmg || 0 : 0) +
+      (isAttack && !dot && hitElements.includes(el) ? gear.elementalAttack || 0 : 0) +
+      (isAttack && !dot && el === 'Physical' ? gear.physicalAttack || 0 : 0) +
       (spell ? gear.spell : 0) +
       (isAttack && !dot ? gear.attackDmg : 0) +
       (melee && !dot ? gear.melee : 0) +
@@ -305,14 +320,7 @@ function damageModel(ctx) {
       result.conditions.add(r.kind === 'corpse' ? 'corpses' : r.kind);
   }
   if (!part && !result.dot) return stop('other');
-  const weapons = gear.weapons.filter((w) => {
-    const kind = data.weaponType[baseName(w.x)];
-    return tagged('trap')
-      ? kind === 'Trap'
-      : g.weapons?.length
-        ? g.weapons.includes(kind)
-        : g.kind === 'H' && g.owners?.includes(w.x.id);
-  });
+  const weapons = skillWeapons(gear, g, tagged);
   if (isAttack && !g.weapons?.length && g.kind === 'G' && !tagged('trap')) return stop('other');
   if (isAttack && !weapons.length) return stop(gear.weapons.length ? 'wrong' : 'weapon');
   if (

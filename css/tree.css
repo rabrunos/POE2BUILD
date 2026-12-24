@@ -388,3 +388,77 @@
     width: 94%;
   }
 }
+.ptCompare {
+  font-size: 12px;
+  line-height: 1.5;
+  border-top: 1px solid #3a403e;
+  margin-top: 10px;
+  padding-top: 9px;
+  color: #bbc3c4;
+}
+.ptKicker {
+  font-size: 10px;
+  font-weight: 700;
+  color: #c8c0ad;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 5px;
+}
+.ptImpact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 5px;
+  color: var(--mint);
+  background: #203430;
+  border-left: 2px solid #68b99e;
+  border-radius: 4px;
+  margin-bottom: 5px;
+  padding: 6px 8px;
+  font-variant-numeric: tabular-nums;
+}
+.ptImpact strong {
+  color: #eef2ea;
+}
+.ptImpact span {
+  grid-column: 1/-1;
+}
+.ptImpact.ptLoss {
+  color: #f5bc93;
+  border-color: #e29464;
+  background: #382a24;
+}
+.ptCompare small {
+  font-size: 11px;
+  display: block;
+  margin: 5px 0;
+}
+.ptCompare details {
+  margin-top: 4px;
+  font-size: 11px;
+}
+.ptCompare summary {
+  cursor: pointer;
+  padding: 2px 0;
+}
+.ptMissing {
+  color: #f1c78d;
+}
+.ptCompare .ptGlobal {
+  color: #d4dce2;
+}
+#ptInfo {
+  overscroll-behavior: contain;
+}
+#ptInfo details {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+#passives select {
+  padding-block: 0;
+  line-height: normal;
+}
+#ptInfo .ptCompare details {
+  margin: 4px 0 0;
+}

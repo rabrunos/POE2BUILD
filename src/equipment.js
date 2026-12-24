@@ -123,7 +123,7 @@ const rates = {
   'flask charges gained': 'charges',
   'energy shield recharge rate': 'esRate',
 };
-function gearTotals() {
+function gearTotals(passiveDraft) {
   const t = Object.fromEntries(Object.keys(metricLabels).map((k) => [k, 0]));
   Object.assign(t, {
     spirit: 0,
@@ -145,6 +145,10 @@ function gearTotals() {
   });
   for (let k in profileList) t[k] = +build.profile?.[k] || 0;
   const inc = { Armour: 0, Evasion: 0, EnergyShield: 0 };
+  if (typeof passiveData !== 'undefined' && passiveData && (passiveDraft || build.passives)) {
+    const plan = passiveDraft ?? checkedPassives(build.passives);
+    if (plan) applyPassives(t, inc, plan);
+  }
   for (const [slot, id] of Object.entries(build.gear)) {
     const x = byId.get(id);
     if (!x) continue;

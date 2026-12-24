@@ -304,7 +304,8 @@ function treeButton(plan, compact = false) {
       selected = selection.has(n.id),
       path = trace(n);
     const title = isStart ? (n.classesStart ? classLabel(state.cls) : ascLabel(state.asc)) : label.name;
-    const effects = typeof passivePreview === 'function' && !isStart ? passivePreview(state, n) : '';
+    const effects = isStart ? '' : passivePreview(state, n);
+    $t('Info').scrollTop = 0;
     $t('Info').innerHTML =
       `<div class="ptNodeHead"><strong>${esc(title)}</strong>${!isStart ? `<span>${selected ? '✓' : path.length ? '+' + path.length : '—'}</span>` : ''}</div>
    ${label.desc.map((s) => '<div class="ptLine">' + esc(s) + '</div>').join('')}
@@ -313,7 +314,9 @@ function treeButton(plan, compact = false) {
   function search(reset = true) {
     if (reset) limit = 75;
     const terms = flat($t('Query').value).split(' ').filter(Boolean);
-    const kind = $t('Filter').value;
+    const selected = $t('Filter').value;
+    const skill = byId.get(selected);
+    const kind = skill ? 'all' : selected;
     const results = visible
       .filter((n) => {
         if (n.kind === 'start' || n.kind === 'asc') return false;
@@ -325,10 +328,13 @@ function treeButton(plan, compact = false) {
               : kind !== 'all' && kind !== n.kind
         )
           return false;
-        return terms.every((term) => n.words.includes(term));
+        return (
+          terms.every((term) => n.words.includes(term)) &&
+          (!skill || !!passiveComparison(state, n).delta(skill))
+        );
       })
       .sort((a, b) => cmp(a.title, b.title) || a.id - b.id);
-    filter = terms.length || kind !== 'all' ? new Set(results.map((n) => n.id)) : null;
+    filter = terms.length || skill || kind !== 'all' ? new Set(results.map((n) => n.id)) : null;
     $t('Count').textContent = tt('matches') + ' · ' + results.length;
     $t('List').innerHTML =
       results
@@ -443,6 +449,10 @@ function treeButton(plan, compact = false) {
       savePlan();
     };
     $t('Exit').onclick = () => dialog.close();
+    $t('List').onfocusin = (e) => {
+      const n = pick(+e.target.closest('[data-jump]')?.dataset.jump);
+      if (n) describe(n);
+    };
     $t('List').onclick = (e) => {
       const b = e.target.closest('button');
       if (!b) return;
@@ -560,7 +570,14 @@ function treeButton(plan, compact = false) {
     <div class="ptFilter"><select aria-label="${tt('filter')}" id="ptFilter">${options(
       ['all', 'chosen', 'notable', 'key', 'small', 'attr', 'asc', 'jewel'].map((k) => [k, tt(k)]),
       'all',
-    )}</select><span id="ptCount"></span></div>
+    )}${
+      skillListBuild().length
+        ? `<optgroup label="${attr(ptxt('changed'))}">${options(
+            skillListBuild().map((g) => [g.id, g.n]),
+            '',
+          )}</optgroup>`
+        : ''
+    }</select><span id="ptCount"></span></div>
     <div id="ptList"></div></div></div>`;
     canvas = $t('Map');
     resize();
@@ -576,6 +593,7 @@ function treeButton(plan, compact = false) {
       $t('Notice').textContent = tt('review');
   }
   dialog.addEventListener('close', () => {
+    clearPassiveMemo();
     active = false;
     sizeObserver.disconnect();
     dialog.innerHTML = '';

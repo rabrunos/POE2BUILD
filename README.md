@@ -41,11 +41,15 @@ Open **Passives** in either build view. Pick a class and optionally an ascendanc
 
 The graph and canonical stat lines come from the [latest stable Path of Building Community release](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/latest). [PoE2DB](https://poe2db.tw/us/passive-skill-tree/) provides artwork and translations when reference lines and values agree. **Refresh passive tree** runs daily or manually via GitHub Actions. Run `python3 scripts/refresh_passives.py` to rebuild the snapshot locally. The browser checks for newer snapshots when automatic updates are enabled. A game patch can precede community updates. Partial downloads never replace the published tree.
 
+Hover a node or select a search result to compare each equipped skill without and with that single node. The comparison holds the rest of the draft constant. Choose a skill in the filter to show nodes with a calculated change to its selected component or stats. The comparison accounts for recognized gear, weapon type, linked supports, conversion and the damage types actually dealt. A missing delta can also mean a mechanic is outside the simulation. Review unmodelled lines on the node or in the character stats panel.
+
+Applying a path includes all recognized intermediate nodes. Supported examples include attributes, armour, energy shield, attack and cast speed, critical stats, damage types, and several skill and weapon modifiers. Enter only outstanding bonuses in the manual profile. Review old manual profiles before allocating to avoid counting a bonus twice.
+
 Point counts are for planning. The planner does not enforce every level, quest, weapon-set, jewel or special ascendancy restriction. Unsupported routes may be unavailable. Recheck saved paths after content updates.
 
 ### Damage estimates
 
-Open a skill in **My build**. The estimate covers one selected component against one target before mitigation. It uses the local catalog’s gem level tables and variant lines, weapon bases and rolls, and recognised equipment and support modifiers. The support list compares adding a gem to the current setup. For linked gems, each delta compares the current setup with the same build minus that one gem. Deltas interact and should not be added together. A pending bonus can still change the resource cost. Unmodelled effects may work in the game.
+Open a skill in **My build**. The estimate covers one selected component against one target before mitigation. It uses the local catalog’s gem level tables and variant lines, weapon bases and rolls, and recognised equipment, passive and support modifiers. The support list compares adding a gem to the current setup. For linked gems, each delta compares the current setup with the same build minus that one gem. Deltas interact and should not be added together. A pending bonus can still change the resource cost. Unmodelled effects may work in the game.
 
 The calculator follows the community [Path of Building 2 offence implementation](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/4ca8cb203a5220c38c9be970bf7124c62391b790/src/Modules/CalcOffence.lua) and [player constants](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/4ca8cb203a5220c38c9be970bf7124c62391b790/src/Data/Misc.lua#L297). These are estimates. The [official developer reference](https://www.pathofexile.com/developer/docs/reference) does not provide the full in-game simulator.
 
@@ -93,6 +97,8 @@ node --test tests/*.test.mjs
 | `src/inventory.js`, `src/build.js`, `src/planner.js` | Equipment slots, drag and drop, build storage, gem links and export |
 | `src/interactions.js`, `src/synergies.js`, `src/effects.js` | Weapon and class filters, interaction graph, generated stat index |
 | `src/i18n.js`, `locales/` | Language selection, interface dictionary and catalog translations |
+| `src/passives.js`, `src/passive-effects.js`, `src/tree.js` | Passive data, calculations and map |
+| `src/damage.js`, `src/damage-ui.js` | Hit modelling, DPS and per-support impact |
 | `src/equipment.js`, `src/skill-stats.js` | Equipment stats, reservations, costs and recognized modifiers |
 | `src/pob-reader.js`, `src/changes.js`, `src/updates.js` | Release discovery, parsing, comparisons and local updates |
 | `data/`, `assets/` | Catalog, source snapshots, gem affinities, fonts and artwork |
