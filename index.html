@@ -18,8 +18,8 @@
     <link rel="stylesheet" href="./css/build.css" />
     <link rel="stylesheet" href="./css/planner.css" />
     <link rel="stylesheet" href="./css/start.css" />
-    <script defer src="./src/start.js"></script>
-    <link rel="stylesheet" href="./css/inventory.css" />
+    <script defer src="./src/start.js?v=slots3"></script>
+    <link rel="stylesheet" href="./css/inventory.css?v=slots3" />
     <link rel="stylesheet" href="./css/videos.css" />
   </head>
   <body aria-busy="true">
@@ -196,6 +196,23 @@
       </div>
       <div id="effectList"></div>
       <div class="dfoot"><button class="primary" id="effectApply">Ver resultados</button></div>
+    </dialog>
+    <dialog id="supportPicker" aria-labelledby="supportTitle">
+      <div class="flex dhead">
+        <h2 id="supportTitle">Gemas de suporte</h2>
+        <button class="quiet" data-close aria-label="Fechar"><i class="ti ico-x"></i></button>
+      </div>
+      <label class="search"
+        ><i class="ti ico-search"></i>
+        <input
+          type="search"
+          id="supportSearch"
+          autocomplete="off"
+          aria-label="Buscar suporte"
+          placeholder="Buscar nome ou efeito do suporte…"
+        />
+      </label>
+      <div id="supportOptions"></div>
     </dialog>
     <dialog id="simulation" aria-labelledby="simName">
       <div class="flex dhead">

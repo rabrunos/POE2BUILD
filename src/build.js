@@ -97,10 +97,24 @@ function allBuildIDs() {
     ...Object.values(build.supports).flat(),
   ]);
 }
+// Keep socket positions separate from the dense support list used by the calculator.
+function socketLayout(links, previous) {
+  const slots = Array(5).fill(null);
+  if (Array.isArray(previous))
+    previous.slice(0, 5).forEach((id, i) => {
+      if (links.includes(id) && !slots.includes(id)) slots[i] = id;
+    });
+  for (const id of links) if (!slots.includes(id)) slots[slots.indexOf(null)] = id;
+  return slots;
+}
+function socketsFor(id) {
+  return socketLayout(build.supports[id] || [], build.socketPositions?.[id]);
+}
 function savePlan() {
   hideGearHint();
   const live = new Set([...nativeSkills().keys(), ...build.gems]);
   for (let k of Object.keys(build.supports)) if (!live.has(k)) delete build.supports[k];
+  build.socketPositions = Object.fromEntries(Object.keys(build.supports).map((id) => [id, socketsFor(id)]));
   if (!saveLocal(storageKey, saved)) say('Armazenamento indisponível. Exporte sua build para preservá-la.');
   nav();
   if (!buildMode) renderRack();
@@ -222,11 +236,17 @@ function connect(s) {
         .join(''),
   );
 }
-function linkSupport(a, b) {
+function linkSupport(a, b, index) {
   let ar = (build.supports[a] ??= []);
   if (ar.includes(b)) ar.splice(ar.indexOf(b), 1);
-  else if (!canLink(byId.get(a), byId.get(b))) ar.push(b);
-  else return;
+  else if (!canLink(byId.get(a), byId.get(b))) {
+    const slots = socketsFor(a);
+    if (Number.isInteger(index) && slots[index] === null) {
+      slots[index] = b;
+      (build.socketPositions ??= {})[a] = slots;
+    }
+    ar.push(b);
+  } else return;
   $('general').close();
   savePlan();
   say('Vínculos de ' + byId.get(a).n + ' atualizados');
@@ -423,6 +443,7 @@ async function importPlan(f) {
       if (!live.has(k) || !Array.isArray(ar) || ar.length > 5 || ar.some((id) => byId.get(id)?.kind !== 'S'))
         throw Error();
       tmp.supports[k] = [...new Set(ar)];
+      (tmp.socketPositions ??= {})[k] = socketLayout(tmp.supports[k], v.socketPositions?.[k]);
     }
     importSettings(tmp, v, live);
     build = tmp;

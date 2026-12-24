@@ -338,23 +338,7 @@ function refreshSim() {
           '</option>',
       )
       .join('');
-  let sockets = Array.from({ length: 5 }, (_, i) =>
-    a[i]
-      ? '<div><button class="tiny" title="' +
-        attr(a[i].n) +
-        '" data-opensup="' +
-        attr(a[i].id) +
-        '">' +
-        pic(a[i]) +
-        '</button><button data-socket="' +
-        attr(a[i].id) +
-        '" title="Remover ' +
-        attr(a[i].n) +
-        '">' +
-        icon('x') +
-        '</button></div>'
-      : '<button class="vacant" data-focusgem aria-label="Buscar suporte">' + icon('plus') + '</button>',
-  ).join('');
+  const sockets = skillSockets(g);
   let stat =
     '<div class="resultrow cap"><span>Estatística</span><span>Base</span><span>Com a build</span></div>' +
     m.rows

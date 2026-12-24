@@ -2,6 +2,7 @@
 
 // Preserve the shared, ordered script scope of the standalone Atlas.
 let data;
+const assetVersion = new URL(document.currentScript.src).search;
 const appScripts = [
   'i18n',
   'pob-reader',
@@ -90,7 +91,7 @@ function loadScript(name) {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.async = false;
-    script.src = './src/' + name + '.js';
+    script.src = './src/' + name + '.js' + assetVersion;
     script.onload = resolve;
     script.onerror = () => reject(new Error('Falha ao carregar ' + name));
     document.head.append(script);

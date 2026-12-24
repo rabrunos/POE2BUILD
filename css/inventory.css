@@ -274,49 +274,98 @@
 .miniskills .flex {
   margin: 0 0 9px;
 }
-.miniSkill {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  align-items: center;
-  width: 100%;
-  padding: 9px 0;
-  gap: 6px 11px;
+.miniskills .miniSkill {
+  padding: 10px 6px 10px 0;
+  margin: 0;
   border-top: 1px solid var(--line);
-  text-align: left;
-  font-size: 12px;
+  container-type: inline-size;
 }
-.miniSkill > .tiny {
-  grid-row: 1 / 3;
-  width: 40px;
-  height: 40px;
+.rackLinks {
+  flex: 1;
+  min-width: 0;
 }
-.rackName {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-weight: 600;
-}
-.miniSkill .sockets {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 40px));
-  gap: 7px;
+.rackLinks h3 {
   margin: 0;
 }
-.miniSkill .sockets > span {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
+.rackName {
+  display: block;
+  max-width: 100%;
+  font:
+    600 12px/1.35 Inter,
+    sans-serif;
+  color: var(--fg);
+  text-align: left;
+  white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rackName:hover {
+  color: var(--gold);
+}
+.miniSkill .sockets {
+  flex-wrap: nowrap;
+  gap: clamp(3px, calc((100% - 200px) / 4), 12px);
+}
+.miniSkill .sockets > div,
+.miniSkill .vacant {
+  flex: none;
 }
 .miniSkill .sockets img {
-  width: 90%;
-  height: 90%;
+  width: auto;
+  height: auto;
+  max-width: 90%;
+  max-height: 90%;
   object-fit: contain;
 }
-.miniSkill:is(:hover, :focus-visible) .vacant {
+.miniSkill button:hover {
   border-color: var(--mint);
+  color: var(--mint);
+}
+@container (max-width: 294px) {
+  .miniSkill .sockets .tiny,
+  .miniSkill .vacant {
+    width: calc((100cqw - 98px) / 5);
+    height: calc((100cqw - 98px) / 5);
+  }
+}
+#supportPicker {
+  width: 540px;
+  height: min(76dvh, 680px);
+}
+#supportPicker .search {
+  flex: none;
+  margin: 16px 20px 6px;
+  height: 44px;
+}
+#supportOptions {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 20px 12px;
+}
+#supportOptions button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 37px minmax(0, 1fr) 22px;
+  gap: 12px;
+  padding: 12px 2px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+#supportOptions button:hover {
+  background: #222a2b;
+}
+#supportOptions b {
+  font-size: 13px;
+  font-weight: 600;
+}
+#supportOptions small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-top: 4px;
+}
+#supportOptions .ico-plus {
   color: var(--mint);
 }
 .gemTarget {
@@ -576,14 +625,14 @@ aside .classHint,
   }
   main {
     grid-template-areas: 'results detail rack';
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr) clamp(282px, 25.2vw, 390px);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr) clamp(320px, 30vw, 368px);
     gap: 14px;
   }
   #fastFilters {
     position: absolute;
     top: 15px;
     right: 2vw;
-    width: clamp(282px, 25.2vw, 390px);
+    width: clamp(320px, 30vw, 368px);
     height: 50px;
   }
   #fastFilters select {
@@ -598,7 +647,7 @@ aside .classHint,
     position: relative;
   }
   .toolbar {
-    margin-right: calc(clamp(282px, 25.2vw, 390px) + 14px);
+    margin-right: calc(clamp(320px, 30vw, 368px) + 14px);
   }
   .toolbar .search {
     min-width: 0;
@@ -614,7 +663,7 @@ aside .classHint,
 @media (min-width: 1580px) {
   main {
     grid-template-areas: 'filters results detail rack';
-    grid-template-columns: minmax(217px, 15%) minmax(0, 1.08fr) minmax(0, 1fr) minmax(330px, 23%);
+    grid-template-columns: minmax(217px, 15%) minmax(0, 1.08fr) minmax(0, 1fr) minmax(368px, 23%);
   }
   #fastFilters {
     position: static;

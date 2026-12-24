@@ -121,39 +121,139 @@ function inventoryHTML(compact) {
     '</span></div>'
   );
 }
+function skillSockets(g, sidebar = false) {
+  return socketsFor(g.id)
+    .map((id, index) => {
+      const s = byId.get(id);
+      const skill = attr(g.id);
+      if (!s) {
+        const action = sidebar
+          ? 'data-pick-support="' + skill + '" data-position="' + index + '"'
+          : 'data-focusgem';
+        const label = attr(localeText('Buscar suporte') + ' · ' + g.n + ' · ' + (index + 1));
+        return (
+          '<button class="vacant" ' +
+          action +
+          ' aria-label="' +
+          label +
+          '" title="' +
+          label +
+          '">' +
+          icon('plus') +
+          '</button>'
+        );
+      }
+      const open = sidebar ? 'data-open' : 'data-opensup';
+      const remove = sidebar ? 'data-targetskill="' + skill + '" data-sup' : 'data-socket';
+      const name = attr(s.n);
+      const label = attr(localeText('Remover') + ' · ' + s.n);
+      return (
+        '<div><button class="tiny" title="' +
+        name +
+        '" aria-label="' +
+        name +
+        '" ' +
+        open +
+        '="' +
+        attr(id) +
+        '">' +
+        pic(s) +
+        '</button><button ' +
+        remove +
+        '="' +
+        attr(id) +
+        '" title="' +
+        label +
+        '" aria-label="' +
+        label +
+        '">' +
+        icon('x') +
+        '</button></div>'
+      );
+    })
+    .join('');
+}
 function rackSkill(g) {
-  const links = build.supports[g.id] || [];
-  const sockets = Array.from({ length: 5 }, (_, index) => {
-    const support = byId.get(links[index]);
-    const name = attr(support?.n || localeText('Buscar suporte'));
-    return (
-      '<span class="' +
-      (support ? 'tiny' : 'vacant') +
-      '" role="img" title="' +
-      name +
-      '" aria-label="' +
-      name +
-      '">' +
-      (support ? pic(support) : icon('plus')) +
-      '</span>'
-    );
-  }).join('');
+  const id = attr(g.id),
+    name = attr(g.n);
   return (
-    '<button class="miniSkill" data-sim="' +
-    attr(g.id) +
-    '" data-gem-target="' +
-    attr(g.id) +
-    '"><span class="tiny">' +
+    '<div class="miniSkill flex gemstate" data-gem-target="' +
+    id +
+    '">' +
+    '<button class="tiny" data-sim="' +
+    id +
+    '" title="' +
+    name +
+    '" aria-label="' +
+    name +
+    '">' +
     pic(g) +
-    '</span><span class="rackName" translate="no" title="' +
-    attr(g.n) +
+    '</button>' +
+    '<div class="rackLinks"><h3><button class="rackName" data-sim="' +
+    id +
+    '" translate="no" title="' +
+    name +
     '">' +
     esc(g.n) +
-    '</span><span class="sockets">' +
-    sockets +
-    '</span></button>'
+    '</button></h3>' +
+    '<div class="sockets">' +
+    skillSockets(g, true) +
+    '</div></div></div>'
   );
 }
+function showSupportPicker(g, index) {
+  const dialog = $('supportPicker'),
+    input = $('supportSearch'),
+    list = $('supportOptions');
+  const links = build.supports[g.id] || [];
+  const available = gems
+    .filter((s) => s.kind === 'S' && !links.includes(s.id) && !canLink(g, s, links))
+    .sort((a, b) => cmp(a.n, b.n));
+  function search() {
+    const terms = words(input.value);
+    list.innerHTML =
+      available
+        .filter((s) => contains(s.full, terms))
+        .map(
+          (s) =>
+            '<button data-pick-one="' +
+            attr(s.id) +
+            '"><span class="tiny">' +
+            pic(s) +
+            '</span><span><b translate="no">' +
+            esc(s.n) +
+            '</b><small>' +
+            esc(s.d) +
+            '</small></span>' +
+            icon('plus') +
+            '</button>',
+        )
+        .join('') || '<p class="helper">' + localeText('Nenhum resultado') + '</p>';
+    list.scrollTop = 0;
+    hydrate(list);
+  }
+  input.value = '';
+  input.oninput = search;
+  list.onclick = (e) => {
+    const id = e.target.closest('[data-pick-one]')?.dataset.pickOne;
+    if (
+      !id ||
+      build.supports[g.id]?.includes(id) ||
+      canLink(g, byId.get(id)) ||
+      socketsFor(g.id)[index] !== null
+    )
+      return;
+    dialog.close();
+    linkSupport(g.id, id, index);
+  };
+  search();
+  dialog.showModal();
+  input.focus();
+}
+$('rack').addEventListener('click', (e) => {
+  const button = e.target.closest('[data-pick-support]');
+  if (button) showSupportPicker(byId.get(button.dataset.pickSupport), Number(button.dataset.position));
+});
 
 function renderRack() {
   if (buildMode) return;
@@ -223,6 +323,7 @@ function gearSnapshot() {
     JSON.stringify({
       gear: build.gear,
       supports: build.supports,
+      socketPositions: build.socketPositions || {},
       rolls: build.rolls,
       quality: build.quality,
     }),
@@ -374,7 +475,12 @@ document.addEventListener('drop', (e) => {
     k = el.dataset.pocket;
   finishDrag();
   if (x.kind === 'G') return addToPlan(x);
-  if (x.kind === 'S') return linkSupport(el.dataset.gemTarget, x.id);
+  if (x.kind === 'S')
+    return linkSupport(
+      el.dataset.gemTarget,
+      x.id,
+      Number(e.target.closest('[data-position]')?.dataset.position),
+    );
   if (!from) return equip(x, k);
   const snap = gearSnapshot(),
     other = build.gear[k];
