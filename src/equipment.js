@@ -390,15 +390,16 @@ function gearTotals(passiveDraft) {
       t.weapons.push(row);
     }
   }
+  applyCombatGear(t, inc);
   t.spiritBase = t.spirit;
   t.spirit = t.noSpirit ? 0 : Math.max(0, Math.round(t.spirit * (1 + t.spiritInc / 100)));
-  t.life = Math.round((t.life + 2 * t.str) * (1 + t.hpMult / 100));
-  t.mana = Math.round((t.mana + 2 * t.int) * (1 + t.mpMult / 100));
+  t.life = t.oneLife ? 1 : Math.round((t.life + 2 * t.str) * (1 + t.hpMult / 100));
+  t.mana = t.noMana ? 0 : Math.round((t.mana + 2 * t.int) * (1 + t.mpMult / 100));
   t.allyLife += (t.life * t.allyLifePct) / 100;
   t.allyMana += (t.mana * t.allyManaPct) / 100;
   t.lifeRegen += (t.life * t.lifePct) / 100;
   t.accBase = t.acc + 6 * t.dex;
-  t.acc = Math.round(t.accBase * (1 + t.accInc / 100));
+  t.acc = Math.round((t.doubleAcc ? 2 : 1) * t.accBase * (1 + t.accInc / 100));
   t.buffEff = t.buffByLife * Math.floor(t.life / 100);
   for (let k of defKeys) t[k] = Math.round(t[k] * (1 + inc[k] / 100));
   for (let row of t.weapons) {

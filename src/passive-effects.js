@@ -25,6 +25,8 @@ function parsePassive(text, attribute = 'str') {
   const line = flat(text);
   const effects = (keys, value, scope) => keys.split(' ').map((key) => ({ key, value, scope }));
   let m;
+  const special = combatRule(line);
+  if (special.length) return special;
   const damage = itemDamageRule(line);
   if (damage) return [{ damage }];
   if ((m = line.match(/^([+-]?[\d.]+) to (.+)$/))) {
@@ -90,6 +92,12 @@ function parsePassive(text, attribute = 'str') {
 }
 function passiveLines(plan, n) {
   const text = passiveText(n, plan);
+  if (
+    text.english === 'Wildsurge Incantation' &&
+    flat(text.stats.join(' ')) ===
+      'storm and plant spells: deal 50% more damage cost 50% less have 75% less duration'
+  )
+    return [{ name: text.name, line: text.desc.join(' '), rules: [{ key: 'wildsurge', value: 1 }] }];
   return text.stats.map((line, i) => ({
     name: text.name,
     line: text.desc.length === text.stats.length ? text.desc[i] : line,
@@ -99,12 +107,22 @@ function passiveLines(plan, n) {
 function applyPassives(t, inc, plan) {
   t.scoped = [];
   t.unmodeled = [];
+  t.perRage = [];
+  t.waiting = [];
   for (const id of plan.ids) {
     const n = passiveData.nodes.get(id);
     if (!n) continue;
     for (const { name, line, rules } of passiveLines(plan, n)) {
       if (!rules.length) t.unmodeled.push({ name, line });
       for (const r of rules) {
+        if (r.when && !meetsCondition(r.when)) {
+          t.waiting.push({ name, line });
+          continue;
+        }
+        if (r.step) {
+          t.perRage.push(r);
+          continue;
+        }
         if (r.damage) t.damageRules.push({ ...r.damage, source: name, text: line });
         else if (r.scope) t.scoped.push(r);
         else if (r.key.startsWith('inc')) inc[r.key.slice(3)] += r.value;
@@ -204,6 +222,19 @@ function passiveDelta(a, b) {
     diff(first.dot?.value, second.dot?.value, 'dotDps') ||
     diff(first.hit, second.hit, 'hit');
   if (delta) return delta;
+  for (const k of ['poison', 'ignite', 'bleeding']) {
+    const x = first.ailments?.find((a) => a.k === k),
+      y = second.ailments?.find((a) => a.k === k);
+    const impact = diff(x?.value || 0, y?.value || 0, k);
+    if (impact) return { ...impact, label: dtxt(k) + ' /s' };
+    if (x && y && x.duration !== y.duration)
+      return {
+        label: dtxt(k),
+        from: damageNumber(x.duration) + ' s',
+        to: damageNumber(y.duration) + ' s',
+        delta: '',
+      };
+  }
   const base = new Map(a.rows.map(([k, , v]) => [k, v]));
   for (const [key, start, value] of b.rows) {
     const old = base.get(key) ?? start;
@@ -228,6 +259,8 @@ function alternateGear(plan, node, allocated, current, rules) {
     rules.every(
       (r) =>
         !r.scope &&
+        !r.when &&
+        !r.step &&
         !r.damage &&
         /^(?:attack|cast|area|cooldown|crit|critDmg|damage|spell|physical|elemental|melee|attackDmg|coldDmg|fireDmg|lightningDmg|chaosDmg|projectileDmg|areaDmg|physicalAttack|elementalAttack|hitsDmg|dotDmg|minion|eff)$/.test(
           r.key,
@@ -305,8 +338,21 @@ function passivePreview(plan, node) {
       `<div class="ptImpact${d.down ? ' ptLoss' : ''}"><strong>${esc(g.n)}</strong><b>${esc(d.delta)}</b><span>${esc(d.label)} · ${esc(d.from)} → ${esc(d.to)}</span></div>`,
     );
   }
-  const unmodeled = passiveLines(plan, node).filter((l) => !l.rules.length);
+  const lines = passiveLines(plan, node);
+  const unmodeled = lines.filter((l) => !l.rules.length);
+  const waiting = lines.filter((l) =>
+    l.rules.some((r) => (r.when && !meetsCondition(r.when)) || (r.step && !(build.combat?.rage >= r.step))),
+  );
+  const pen = lines.some((l) =>
+    l.rules.some(
+      (r) =>
+        r.key?.startsWith('pen') &&
+        !(r.key === 'penElemental' ? hitElements : [r.key.slice(3)]).some((el) => build.combat?.[el] > 0),
+    ),
+  );
   return `<div class="ptCompare"><div class="ptKicker">${ptxt('node')}</div>
+     ${waiting.length ? '<small class="ptMissing">' + dtxt('waiting') + ' · ' + esc(waiting.map((l) => l.line).join(' · ')) + '</small>' : ''}
+     ${pen ? '<small class="ptMissing">' + ct('resWait') + '</small>' : ''}
      ${changed.join('')}${!skills.length ? '<small>' + ptxt('equip') + '</small>' : ''}
      ${stats.length ? '<small class="ptGlobal">' + esc(stats.join(' · ')) + '</small>' : ''}
      ${same.length ? `<details><summary>${ptxt('unchanged')} · ${same.length}</summary>${esc(same.join(' · '))}</details>` : ''}

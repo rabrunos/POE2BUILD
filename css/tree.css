@@ -529,3 +529,15 @@
     max-height: 17vh;
   }
 }
+@media (max-width: 640px) {
+  .ptEdit {
+    bottom: auto;
+    top: 7px;
+  }
+  .ptEdit .combatOpen {
+    min-height: 26px;
+  }
+  #ptNotice:not(:empty) {
+    top: 48px;
+  }
+}

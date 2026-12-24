@@ -10,6 +10,8 @@ const appScripts = [
   'catalog',
   'build',
   'damage',
+  'combat',
+  'combat-ui',
   'equipment',
   'skill-stats',
   'damage-ui',

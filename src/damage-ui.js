@@ -1,6 +1,30 @@
 'use strict';
 // Keep calculator terms independent of the language of the source stat lines.
 const dpsText = {
+  ignite: ['Incêndio', 'Ignite', 'Ignición', 'Embrasement', 'Entzünden'],
+  poison: ['Veneno', 'Poison', 'Veneno', 'Poison', 'Gift'],
+  bleeding: ['Sangramento', 'Bleeding', 'Sangrado', 'Saignement', 'Blutung'],
+  ail: [
+    'Afecções · por aplicação',
+    'Ailments per application',
+    'Achaques por aplicación',
+    'Altérations par application',
+    'Zustände pro Anwendung',
+  ],
+  ailHelp: [
+    'Simule uma aplicação bem-sucedida. A chance, a sobreposição e o tempo ativo não entram no DPS de acertos.',
+    'Preview one successful application. Chance, stacking and uptime are excluded from hit DPS.',
+    'Una aplicación exitosa, sin acumulación ni probabilidad.',
+    'Une application réussie, hors cumul et probabilité.',
+    'Eine erfolgreiche Anwendung, ohne Stapel oder Chance.',
+  ],
+  resWait: [
+    'Requer resistência positiva no alvo',
+    'Needs positive target resistance',
+    'Requiere resistencia positiva',
+    'Résistance positive requise',
+    'Positiver Widerstand nötig',
+  ],
   Physical: ['Físico', 'Physical', 'Físico', 'Physique', 'Physisch'],
   Cold: ['Frio', 'Cold', 'Frío', 'Froid', 'Kälte'],
   Fire: ['Fogo', 'Fire', 'Fuego', 'Feu', 'Feuer'],
@@ -321,12 +345,20 @@ function bonusStatus(g, s, withGem, withoutGem) {
   };
   if (damageMetric(d) === damageMetric(before)) compare(val, previous, damageMetric(d));
   if (d.hit != null) compare(d.dot?.value, before.dot?.value, 'dotDps');
+  for (const a of d.ailments || []) {
+    const prev = before.ailments?.find((l) => l.k === a.k);
+    if (prev) compare(a.value, prev.value, a.k);
+    else if (a.value) info.push(dtxt(a.k) + ' · ' + damageNumber(a.value) + '/s');
+  }
   if (issue) {
-    const why = issue.startsWith('blocked')
-      ? dtxt('blocked') + ' · ' + dtxt(issue.slice(7))
-      : [...elements, 'Elemental', 'All'].includes(issue)
-        ? dtxt('needs') + ' · ' + dtxt(issue)
-        : dtxt(issue === 'corpses' ? 'corpseWait' : issue);
+    const why =
+      issue === 'resWait'
+        ? ct('resWait')
+        : issue.startsWith('blocked')
+          ? dtxt('blocked') + ' · ' + dtxt(issue.slice(7))
+          : [...elements, 'Elemental', 'All'].includes(issue)
+            ? dtxt('needs') + ' · ' + dtxt(issue)
+            : dtxt(issue === 'corpses' ? 'corpseWait' : issue);
     info.push(dtxt('waiting') + ' · ' + why);
     style = 'wait';
   }
@@ -450,8 +482,11 @@ function damagePanel(g, m, t) {
       details.push(
         row(dtxt('normal'), num(d.mean)),
         row(dtxt('bonus'), num(100 * d.bonus) + '%'),
-        row(dtxt('hit'), num(d.mean) + ' × (1 + ' + num(100 * d.chance) + '% × ' + num(d.bonus) + ')'),
+        row(ct('before'), num(d.mean) + ' × (1 + ' + num(100 * d.chance) + '% × ' + num(d.bonus) + ')'),
       );
+      for (const line of d.lines)
+        if (Math.abs(line.raw - line.net) > 1e-6)
+          details.push(row(dtxt(line.el) + ' · ' + ct('target'), num(line.raw) + ' → ' + num(line.net)));
       if (d.addedTime) details.push(row(localeText('Tempo de Ataque Adicionado'), num(d.addedTime) + ' s'));
       if (d.cd) details.push(row(dtxt('recovery'), num(d.cd) + ' s'));
       if (d.dps != null)
@@ -508,6 +543,13 @@ function damagePanel(g, m, t) {
             )
           : `<label class="showall"><input type="checkbox" data-tune="${k}" ${cfg[k] ? 'checked' : ''}>${dtxt(k)}</label>`,
       );
+    const ail =
+      hit && !d.actor
+        ? `<details class="ailments"><summary>${dtxt('ail')}${d.ailments?.length ? ' · ' + d.ailments.length : ''}</summary>
+    <p class="helper">${dtxt('ailHelp')}</p>
+    <div class="ailFlags">${['bleeding', 'poison', 'ignite'].map((k) => `<label><input type="checkbox" data-tune="${k}" ${cfg[k] ? 'checked' : ''}>${dtxt(k)}</label>`).join('')}</div>
+    ${(d.ailments || []).map((a) => row(dtxt(a.k) + (a.chance ? ' · +' + num(a.chance) + '%' : ''), num(a.value) + '/s × ' + num(a.duration) + ' s')).join('')}</details>`
+        : '';
     const main = d.dps ?? d.dot?.value;
     const title = d.dps != null ? 'hitDps' : d.dot ? 'dotDps' : 'hit';
     sections.push(`<section class="dpsBox" translate="no">
@@ -518,10 +560,11 @@ function damagePanel(g, m, t) {
  ${d.dot ? row(dtxt('dotDps') + ' · ' + dtxt(d.dot.el), num(d.dot.value)) : ''}
  ${d.armour != null ? row(dtxt('armour'), num(d.armour)) : ''}
  ${hit && d.freq == null ? '<p class="helper">' + dtxt('required') + '</p>' : ''}
+ ${ail}
  <details class="damageMath" ${hit && d.freq == null ? 'open' : ''}><summary>${dtxt('breakdown')}</summary>
  <div class="damageFields">${settings.join('')}</div>${details.join('')}
  <p class="helper">${dtxt('noRepeat')} <a target="_blank" rel="noopener noreferrer" href="https://github.com/rabrunos/POE2BUILD#damage-estimates">${dtxt('formula')} ↗</a></p></details>
- <small class="scopeNote">${dtxt('single')}</small></section>`);
+ <small class="scopeNote">${ct('single')}</small></section>`);
   }
   if (m.sup.length)
     sections.push(`<div class="impactList"><h3>${dtxt('change')}</h3>

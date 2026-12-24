@@ -9,13 +9,15 @@ function importSettings(tmp, v, live) {
         tmp[group][k] = bound(val, group === 'rolls' ? -999999 : 0, 999999);
     }
   }
+  tmp.combat = cleanCombat(v.combat);
   tmp.tuning = {};
   for (let id of live) {
     const p = v.tuning?.[id];
     if (!p) continue;
     const x = byId.get(id),
       cfg = (tmp.tuning[id] = { enabled: p.enabled !== false });
-    for (const key of ['enemyLow', 'selfLow', 'charge', 'infusion']) if (p[key] === true) cfg[key] = true;
+    for (const key of ['enemyLow', 'selfLow', 'charge', 'infusion', 'poison', 'bleeding', 'ignite'])
+      if (p[key] === true) cfg[key] = true;
     if (Number.isFinite(p.frequency)) cfg.frequency = bound(p.frequency, 0, 1000);
     for (let [k, max] of Object.entries({
       lv: 100,
@@ -25,6 +27,7 @@ function importSettings(tmp, v, live) {
       hitPart: 100,
       hand: 1,
       corpses: 10,
+      units: 99,
       count: 99,
       manual: 99999,
     }))
@@ -170,6 +173,7 @@ function openStats() {
   $('simBody').innerHTML =
     '<div class="adjust"><div id="statTotals"></div><div class="rolls"><h2>Valores sem os equipamentos</h2><p class="helper">' +
     ptxt('manual') +
+    combatButton() +
     '</p><div class="nums">' +
     Object.entries(profileList)
       .map(([k, label]) =>
@@ -268,6 +272,15 @@ function updateTotals() {
     '</div><h2>Atributos calculados</h2><p class="helper">Valores parciais, sem limites de resistência nem penalidades da campanha. Os atributos das peças já incluem 2 de vida por Força e 2 de mana por Inteligência.</p>';
   for (const [k, n] of Object.entries(metricLabels)) if (t[k]) s += lines(n, fmtNum(t[k]));
   s += passiveSummary(t);
+  if (t.waiting?.length)
+    s +=
+      '<details class="unmapped"><summary>' +
+      dtxt('waiting') +
+      ' · ' +
+      t.waiting.length +
+      '</summary>' +
+      t.waiting.map((l) => '<p>' + esc(l.name + ' · ' + l.line) + '</p>').join('') +
+      '</details>';
   if (b.hp) s += lines('Vida por segundo · suportes ativos', fmtNum(b.hp) + '%');
   if (t.resMore !== 1) s += lines('Reserva · fator', fmtNum(t.resMore) + '×');
   if (t.spellMore !== 1) s += lines('Dano de magia · fator', fmtNum(t.spellMore) + '×');
@@ -341,6 +354,7 @@ function refreshSim() {
     p = build.tuning?.[g.id] || {},
     a = m.sup;
   const pos = $('workbench').scrollTop;
+  const ailOpen = $('workbench').querySelector('.ailments')?.open;
   const expanded = $('workbench').querySelector('.damageMath')?.open;
   const opts = (arr, current) =>
     arr
@@ -411,7 +425,7 @@ function refreshSim() {
         '> Reservar</label>'
       : '') +
     '</div>';
-  html += damagePanel(g, m, t);
+  html += combatButton() + damagePanel(g, m, t);
   if (g.weapons?.length)
     html +=
       '<p class="helper">Armas aceitas · ' +
@@ -475,6 +489,8 @@ function refreshSim() {
   html +=
     '<details class="unmapped"><summary>Como a conta funciona</summary><p>Os aumentos e reduções aplicáveis à mesma estatística são somados. Os fatores de mais e menos são multiplicados separadamente. Por exemplo, 100 com 10% e 20% de aumento e 10% menos resulta em 100 × 1,30 × 0,90 = 117.</p><p>Sem cálculo completo de árvore, condições de combate, qualidade das gemas ou defesas do alvo. Confira também os efeitos das peças em Atributos e ajustes.</p></details>';
   $('workbench').innerHTML = html;
+  if (ailOpen && $('workbench').querySelector('.ailments'))
+    $('workbench').querySelector('.ailments').open = true;
   if (expanded && $('workbench').querySelector('.damageMath'))
     $('workbench').querySelector('.damageMath').open = true;
   hydrate($('workbench'));

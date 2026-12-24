@@ -118,6 +118,15 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
         .every((k) => tagged(k) || (k === 'elemental' && ['fire', 'cold', 'lightning'].some(tagged)))
     )
       lplus += n;
+  if (gear.noCrit) critOff = true;
+  if (gear.wildsurge && isSpell && (tagged('storm') || tagged('plant'))) {
+    mana *= 0.5;
+    duration *= 0.25;
+  }
+  if (gear.doubleMana) mana *= 2;
+  if (gear.lifeCost) lifeCost = true;
+  duration *= 1 + (gear.durationInc || 0) / 100;
+  if (tagged('projectile')) proj *= 1 + (gear.projectileSpeed || 0) / 100;
   if (isAttack) attackInc = gear.attack;
   if (isSpell) castInc = gear.cast;
   areaInc = tagged('aoe') ? gear.area : 0;
@@ -151,6 +160,7 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
       }
       const rule = supportDamageRule(s, t, first);
       if (rule) {
+        if (rule.kind === 'ailChance' && rule.ail === 'bleeding') bleed += rule.value;
         rules.push({ ...rule, id: s.id, source: s.n, text: str });
         continue;
       }
@@ -162,9 +172,11 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
       else if (s.u === 'Lifetap') lifeCost = true;
       else if (/^habilidades reforcadas tem a area de efeito aumentada em [\d.]+%$/.test(t)) areaInc += first;
       else if (/^habilidades reforcadas tem [+-]\d+% de area de efeito$/.test(t)) area *= apply(first);
-      else if (/^habilidades reforcadas tem [+-]\d+% de duracao do efeito de habilidades$/.test(t))
+      else if (/^habilidades reforcadas tem [+-]\d+% de duracao do efeito de habilidades$/.test(t)) {
         duration *= apply(first);
-      else if (/^habilidades reforcadas tem a velocidade de ataque aumentada em \d+%$/.test(t))
+        if (t.includes('afeccoes danosas'))
+          rules.push({ kind: 'ailDuration', ail: 'all', value: first, id: s.id });
+      } else if (/^habilidades reforcadas tem a velocidade de ataque aumentada em \d+%$/.test(t))
         attackInc += first;
       else if (/^habilidades reforcadas tem a velocidade de conjuracao aumentada em \d+%$/.test(t))
         castInc += first;
@@ -283,14 +295,15 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
   if (m1 != null && m2 != null && m2 > 0) {
     let finalCost = m2 * mana * reduction;
     let cost = per ? finalCost : Math.ceil(Math.round(m2 * mana + 1e-8) * reduction - 1e-7);
+    const paidLife = lifeCost ? cost : Math.floor((cost * Math.min(100, gear.lifeShare || 0)) / 100);
     add(
       'Custo de mana' + (per ? ' /s' : ''),
       m1,
-      lifeCost ? 0 : cost,
+      cost - paidLife,
       '',
       'Custo estimado a partir da tabela, com multiplicadores e reduções dos suportes.',
     );
-    if (lifeCost) add('Custo de vida' + (per ? ' /s' : ''), 0, cost);
+    if (paidLife) add('Custo de vida' + (per ? ' /s' : ''), 0, paidLife);
   } else if ((mana !== 1 || reduction !== 1) && m2 == null) ratio('Multiplicador de custo', mana * reduction);
   const reserve = /^reserva: .*espirito/,
     isLegacy = g.u === 'Enduring_Legacy';
@@ -300,7 +313,10 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
   const warrior = g.u === 'Skeletal_Warrior' && g.kind === 'H',
     count = summon ? cfg.count || (warrior ? 2 : 1) : 1,
     paid = Math.max(0, count - (warrior ? 2 : 0)),
-    eff = gear.eff + (buff ? gear.buffEff : 0);
+    efficiency =
+      (tagged('companion') ? (gear.companionEff ? 1.3 : 1) : gear.otherEff ? 0.8 : 1) *
+      (!isPet && gear.halfNonPet ? 0.5 : 1),
+    eff = ((1 + (gear.eff + (buff ? gear.buffEff : 0)) / 100) * efficiency - 1) * 100;
   const reserveCalc = (r) =>
     Math.max(
       0,
@@ -310,9 +326,11 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
     notes.push('Os dois primeiros Guerreiros Descarnados concedidos pelo cetro não reservam espírito.');
   const missing = !!line(reserve) && rs2 == null;
   let spirit = reserveCalc(rs2 || 0);
+  const totemReserve = tagged('totem') && gear.totemReserve;
+  if (totemReserve) spirit += reserveCalc(75) * (cfg.units || 1);
   if (cfg.manual != null) spirit = cfg.manual;
   const enabled = cfg.enabled !== false;
-  const hasRes = !!(line(reserve) || extra || isLegacy || cfg.manual != null);
+  const hasRes = !!(line(reserve) || totemReserve || extra || isLegacy || cfg.manual != null);
   const reserveNote =
     '(' +
     fmtNum(rs2 || 0) +
@@ -490,6 +508,23 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
     for (const rule of rules) if (rule.kind !== 'corpseCost') rest.push([rule.source, rule.text]);
   }
   ratio('Dano dos lacaios', pet);
+  if (isPet) {
+    for (const [key, label] of Object.entries({
+      petLife: 'Vida dos lacaios',
+      petAttack: 'Velocidade de ataque dos lacaios',
+      petCast: 'Velocidade de conjuração dos lacaios',
+      petArea: 'Área de efeito dos lacaios',
+      petCrit: 'Bônus de dano crítico dos lacaios',
+      petCD: 'Recarga de comandos',
+    }))
+      if (gear[key]) ratio(localeText(label), apply(gear[key]));
+  }
+  if (tagged('totem')) {
+    ratio('Dano de totens', apply(gear.totemDamage || 0));
+    if (isAttack) ratio('Velocidade de ataque de totens', apply(gear.totemAttack || 0));
+    if (isSpell) ratio('Velocidade de conjuração de totens', apply(gear.totemCast || 0));
+    if (gear.doubleTotems) ratio('Limite de totens', 2);
+  }
   ratio('Dano recebido pelos lacaios', petIn);
   ratio('Área de efeito', af);
   const rad = /^raio.*§.*metro/,

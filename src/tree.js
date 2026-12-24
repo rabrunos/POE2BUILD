@@ -650,7 +650,7 @@ function treeButton(plan, compact = false) {
    <div class="ptBody"><div class="ptViewport"><canvas id="ptMap" tabindex="0" aria-label="${tt('hint')}"></canvas>
    <div class="ptTools"><button id="ptIn" aria-label="Zoom +">+</button><button id="ptOut" aria-label="Zoom −">−</button>
     <button id="ptHome" title="${tt('root')}">◎</button><button id="ptFit" title="${tt('map')}">⛶</button></div>
-    <div class="ptEdit"><button id="ptUndo">${icon('arrow-back')}${tt('undo')}</button><button id="ptClear">${tt('reset')}</button></div>
+    <div class="ptEdit">${combatButton()}<button id="ptUndo">${icon('arrow-back')}${tt('undo')}</button><button id="ptClear">${tt('reset')}</button></div>
     <div id="ptNotice" role="status"></div></div>
    <div class="ptSide"><div id="ptInfo"></div>
     <div id="ptAttribute"></div>
@@ -680,6 +680,10 @@ function treeButton(plan, compact = false) {
     if (build.passives && state.ids.length !== build.passives.ids.length)
       $t('Notice').textContent = tt('review');
   }
+  dialog.addEventListener('scenario', () => {
+    clearPassiveMemo();
+    refresh();
+  });
   dialog.addEventListener('close', () => {
     stopSearch();
     clearPassiveMemo();

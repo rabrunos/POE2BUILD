@@ -1,6 +1,6 @@
 'use strict';
 // The app release and the Path of Building data release have independent versions.
-const atlasVersion = '1.4.0';
+const atlasVersion = '1.5.0';
 const buildLabels = {
   pt: [
     'Criado por',

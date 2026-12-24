@@ -42,6 +42,24 @@ function itemDamageRule(t) {
 function supportDamageRule(s, t, n) {
   let m;
   if (
+    t === 'habilidades reforcadas nao podem infligir afeccoes elementais' ||
+    t === 'habilidades reforcadas nao podem incendiar'
+  )
+    return { kind: 'ailOff', ail: 'ignite' };
+  if (t === 'habilidades reforcadas nao podem infligir sangramento')
+    return { kind: 'ailOff', ail: 'bleeding' };
+  if (/^habilidades reforcadas tem [0-9]+% de chance de envenenar ao atingir$/.test(t))
+    return { kind: 'ailChance', ail: 'poison', value: n };
+  if (/^habilidades reforcadas tem [0-9]+% de chance de infligir sangramentos$/.test(t))
+    return { kind: 'ailChance', ail: 'bleeding', value: n };
+  if (/^[+][0-9]+% de intensidade do (veneno|sangramento) infligido com habilidades reforcadas$/.test(t))
+    return { kind: 'ailMag', ail: t.includes('veneno') ? 'poison' : 'bleeding', value: n };
+  if (/^[+][0-9]+% de intensidade das afeccoes danosas infligidas com habilidades reforcadas$/.test(t))
+    return { kind: 'ailMag', ail: 'all', value: n };
+  if (s.u === 'Fire_Penetration_II' && t.includes('ignoram a resistencia')) return { kind: 'ignoreFire' };
+  if (s.u === 'Elemental_Penetration' && t.includes('resistencias elementais'))
+    return { kind: 'penetrate', value: n };
+  if (
     (m = t.match(
       /^habilidades reforcadas ganham [\d.]+% (?:do|de) dano(?: (?:de )?(fisico|frio|fogo|eletrico|caos|elemental))? como dano (?:de )?(fisico|frio|fogo|eletrico|caos) adicional$/,
     ))
@@ -232,6 +250,7 @@ function damageModel(ctx) {
   const equip = gear.damageRules.filter(
     (r) =>
       !r.scope ||
+      (r.scope === 'fireSpell' && isSpell && tagged('fire')) ||
       (r.scope === 'sword' && tagged('sword')) ||
       (r.scope === 'attacks' && isAttack) ||
       (r.scope === 'spells' && isSpell),
@@ -260,6 +279,10 @@ function damageModel(ctx) {
       (el === 'Physical' ? gear.physical : gear[el.toLowerCase() + 'Dmg']) +
       (hitElements.includes(el) ? gear.elemental : 0);
     let more = spell ? gear.spellMore : 1;
+    if (spell) more *= 1 + (gear.rageSpellMore || 0) / 100;
+    if (!dot && isAttack) more *= 1 + (gear.rage || 0) / 100;
+    if (gear.wildsurge && isSpell && (tagged('storm') || tagged('plant'))) more *= 1.5;
+    if (gear.painMore) more *= 1 + gear.painMore / 100;
     for (const r of rules) {
       let n = r.value;
       switch (r.kind) {
@@ -299,7 +322,7 @@ function damageModel(ctx) {
           break;
         case 'enemyLow':
         case 'selfLow':
-          if (dot || !cfg[r.kind]) continue;
+          if (dot || !(cfg[r.kind] || build.combat?.[r.kind])) continue;
           break;
         case 'charge':
         case 'infusion':
@@ -313,7 +336,13 @@ function damageModel(ctx) {
     return { inc, more, factor: Math.max(0, 1 + inc / 100) * more };
   };
   if (dotEl && +b[canDoT] > 0) {
-    result.dot = { el: dotEl, value: denied(dotEl) ? 0 : +b[canDoT] * bonuses(dotEl, true).factor };
+    result.dot = {
+      el: dotEl,
+      value:
+        denied(dotEl) || gear.noDot
+          ? 0
+          : +b[canDoT] * bonuses(dotEl, true).factor * targetFactor(dotEl, 0, gear, rules, true),
+    };
   }
   for (const r of rules) {
     if (['enemyLow', 'selfLow', 'charge', 'infusion', 'corpse', 'corpses'].includes(r.kind))
@@ -426,7 +455,18 @@ function damageModel(ctx) {
       problem(r, 'part');
     if (r.kind === 'dot' && !result.dot) problem(r, 'dot');
     if (['corpse', 'corpses'].includes(r.kind) && !cfg.corpses) problem(r, 'corpses');
-    if (['enemyLow', 'selfLow', 'charge', 'infusion'].includes(r.kind) && !cfg[r.kind]) problem(r, r.kind);
+    if (
+      ['enemyLow', 'selfLow', 'charge', 'infusion'].includes(r.kind) &&
+      !cfg[r.kind] &&
+      !(['enemyLow', 'selfLow'].includes(r.kind) && build.combat?.[r.kind])
+    )
+      problem(r, r.kind);
+    if (
+      r.kind === 'penetrate' &&
+      ![...result.types].some((el) => hitElements.includes(el) && build.combat?.[el] > 0)
+    )
+      problem(r, 'resWait');
+    if (r.kind === 'ignoreFire' && !build.combat?.Fire) problem(r, 'resWait');
   }
   if (!part) return result;
   const accuracy = isAttack ? (cfg.accuracy ?? 100) / 100 : 1;
@@ -435,7 +475,9 @@ function damageModel(ctx) {
     ? 0
     : (bound((rawCrit + gear.baseCrit) * (1 + gear.crit / 100) * crit, 0, 100) / 100) * accuracy;
   const bonus = Math.max(0, (1 + gear.bonusCrit / 100) * (1 + (gear.critDmg + critInc) / 100) * critBonus);
-  const hit = mean * (1 + chance * bonus);
+  result.beforeTarget = mean * (1 + chance * bonus);
+  const hit = mitigateHit(result, gear, chance, bonus);
+  result.ailments = ailmentEstimates(result, gear, tagged, cfg, active, 0);
   const baseTime = isAttack ? (1 / weapon.local.rate + addedTime) / ((asp ?? 100) / 100) : time;
   const actions = baseTime > 0 ? (speed * (isAttack ? atRate : castRate)) / baseTime : 0;
   const rate = cd > 0 ? Math.min(actions, 1 / cd) : actions;

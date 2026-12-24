@@ -49,16 +49,24 @@ Applying a path includes all recognized intermediate nodes. Supported examples i
 
 Point counts are for planning. The planner does not enforce every level, quest, weapon-set, jewel or special ascendancy restriction. Unsupported routes may be unavailable. Recheck saved paths after content updates.
 
+### Combat scenarios
+
+Open **Combat** on the tree, in the skill editor or in character stats. The scenario is shared across the build and stored in Atlas JSON. Changes are saved separately from uncommitted tree paths. All inputs start at zero. Enter remaining armour, final resistances after exposure and curses, and the combined effect of Shock and Wither as percentages in their own fields. Enable only simultaneous states. Recent charge spending uses the listed time window. This is a scenario, without automatic uptime or charge generation.
+
+The implementation references PoB [offence](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Modules/CalcOffence.lua), [defence](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Modules/CalcDefence.lua), [Rage](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Modules/CalcPerform.lua) and [constants](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Data/Misc.lua). Enemy armour reduces normal and critical physical hits separately by A / (A + 10 × hit), capped at 75%. Ordinary elemental penetration stops at zero and only changes hits. Resistances here assume the standard enemy maximum of 75%. This projection does not reconstruct all enemy stats.
+
+The ailment section shows a **single successful application** based on the average source hit before target mitigation. Ignite uses 20% of fire per second, poison 20% of physical plus chaos and bleeding 30% of physical, before modifiers and exceptions. These figures never get added automatically to hit DPS. Ticking a simulation box assumes successful application, without confirming eligibility. Chance bonuses alone do not establish uptime. Review the active skill and its supports.
+
 ### Damage estimates
 
-Open a skill in **My build**. The estimate covers one selected component against one target before mitigation. It uses the local catalog’s gem level tables and variant lines, weapon bases and rolls, and recognised equipment, passive and support modifiers. The support list compares adding a gem to the current setup. For linked gems, each delta compares the current setup with the same build minus that one gem. Deltas interact and should not be added together. A pending bonus can still change the resource cost. Unmodelled effects may work in the game.
+Open a skill in **My build**. The estimate covers one selected component against one configurable target. It uses the local catalog’s gem level tables and variant lines, weapon bases and rolls, and recognised equipment, passive and support modifiers. The support list compares adding a gem to the current setup. For linked gems, each delta compares the current setup with the same build minus that one gem. Deltas interact and should not be added together. A pending bonus can still change the resource cost. Unmodelled effects may work in the game.
 
 The calculator follows the community [Path of Building 2 offence implementation](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/4ca8cb203a5220c38c9be970bf7124c62391b790/src/Modules/CalcOffence.lua) and [player constants](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/4ca8cb203a5220c38c9be970bf7124c62391b790/src/Data/Misc.lua#L297). These are estimates. The [official developer reference](https://www.pathofexile.com/developer/docs/reference) does not provide the full in-game simulator.
 
 1. Use weapon and added attack ranges times the selected coefficient for attacks, or the spell’s own level range. Apply skill conversion, then global conversion. Each extra gain reads the same converted pool before scaling. Apply increased and reduced modifiers additively and more and less modifiers multiplicatively by final damage type. Suppressed types deal zero.
 2. Average the non-critical ranges and multiply by one plus effective critical chance times the critical bonus (100% base). The default hit chance is 100%. A lower attack hit chance also affects critical confirmation.
 3. Multiply by hit chance and attempts per second. Speed, additional attack time and cooldown limit the automatic rate. A manual rate overrides that rate for a specific part or hand, including repeats. Change it if attack speed or conditions change. Direct damage over time is a separate, single-instance estimate.
-4. No automatic projectile overlap, ailments, full rotations, enemy mitigation, triggered frequency, minion or totem simulation. Verify conditional mechanics, gem quality and unrecognised effects in game. The model can lag a patch when catalog tables are missing or stale.
+4. No automatic projectile overlap, ailment uptime, full rotations or triggered frequency. Verify conditional mechanics, gem quality and unrecognised effects in game. The model can lag a patch when catalog tables are missing or stale.
 
 ### Build versions
 
@@ -74,7 +82,7 @@ The bundled snapshot contains 524 unique item cards, 291 active and Spirit gems,
 
 The browser can check public Path of Building Community releases on launch, at most once per day, or manually under **Updates**. It reads supported Lua data as text, stores changes in IndexedDB and rebuilds the weapon, stat and interaction indexes. New lines are searchable even without a translation or a predefined stat group. Recognized numeric changes can preserve Portuguese wording. Unmatched changes may be displayed in English. No build data is sent.
 
-The trade endpoint alone does not describe every mechanic. Updates depend on what the upstream release includes and what the parser can read. New mechanic families can require new interaction rules. Artwork, item bases, gemcutting groups, level tables, support compatibility and translation packs use the bundled snapshot. The calculator covers a subset of stats and modifiers. It does not simulate the full passive tree, combat conditions, target defenses or final DPS.
+The trade endpoint alone does not describe every mechanic. Updates depend on what the upstream release includes and what the parser can read. New mechanic families can require new interaction rules. Artwork, item bases, gemcutting groups, level tables, support compatibility and translation packs use the bundled snapshot. The calculator covers a subset of stats and modifiers. It covers a subset of passive interactions, combat conditions and enemy defences.
 
 ## Development
 

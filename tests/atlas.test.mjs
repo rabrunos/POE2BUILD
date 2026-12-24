@@ -40,6 +40,7 @@ test('Os scripts estão presentes e são sintaticamente válidos', () => {
     'changes',
     'build',
     'damage',
+    'combat',
     'equipment',
     'pob-reader',
     'planner',
@@ -53,6 +54,7 @@ function evaluate(expr) {
   const parts = [
     'pob-reader',
     'damage',
+    'combat',
     'equipment',
     'skill-stats',
     'passives',
@@ -216,4 +218,57 @@ test('Attribute choices apply once to derived stats', () => {
     [a.life-b.life,b.mana-a.mana]`,
   );
   assert.deepEqual([...out], [10, 10]);
+});
+test('Armour mitigates physical hits separately and penetration stops at zero', () => {
+  const out = evaluate(`build.combat={armour:1000,Fire:40,Cold:-20};[
+ targetFactor('Physical',100,{},[]),targetFactor('Physical',1,{},[]),targetFactor('Physical',1,{},[],true),
+ targetFactor('Fire',50,{penFire:55},[]),targetFactor('Fire',50,{penFire:20},[],true),targetFactor('Cold',80,{penElemental:30},[])]`);
+  assert.deepEqual([...out], [0.5, 0.25, 1, 1, 0.6, 1.2]);
+});
+test('Conditional bonuses, keystones and skill costs use the active build', () => {
+  const result = evaluate(
+    treeSetup +
+      `
+ const run=(g,...ids)=>statEngine(g,[],gearTotals({...plan,ids}));
+ const a=run(sand,4364).damage.dps;
+ build.combat={moving:true};
+ const b=run(sand,4364).damage.dps;
+ const blood=run(fire,51749);
+ const node=run(fire,42680).damage;
+ const avatar=run(sand,18684).damage;
+ const noCrit=run(sand,44017).damage;
+ [a,b,blood.rows.find(r=>r[0]==='Custo de vida')[2],blood.rows.find(r=>r[0]==='Custo de mana')[2],
+ [...node.types].join(),[...avatar.types].join(),noCrit.chance,gearTotals({...plan,ids:[56349]}).life]`,
+  );
+  assert.ok(result[1] > result[0]);
+  assert.deepEqual([...result].slice(2), ['104', '0', 'Chaos', 'Fire', 0, 1]);
+});
+test('Simulation input validation, penetration and Rage', () => {
+  const vals = evaluate(
+    treeSetup +
+      `
+ const original=statEngine(fire).damage.dps;
+ build.combat=cleanCombat({Fire:50,Cold:500,armour:-1,other:90,moving:1});
+ const reduced=statEngine(fire,['S:Elemental_Penetration']).damage.dps;
+ const attack=statEngine(sand).damage.dps;
+ build.combat.rage=50;
+ [original,reduced,attack,statEngine(sand).damage.dps,gearTotals().rage,build.combat.Cold,build.combat.armour,build.combat.other,build.combat.moving]`,
+  );
+  assert.ok(Math.abs(vals[1] / vals[0] - 0.8) < 0.00001);
+  assert.ok(vals[3] > vals[2]);
+  assert.deepEqual([...vals].slice(4), [30, 75, 0, undefined, undefined]);
+});
+test('Ailment damage uses one pre-mitigation hit and ignores hit penetration', () => {
+  const vals = evaluate(
+    treeSetup +
+      `
+ const raw=statEngine(fire,[]).damage;
+ build.combat={Fire:50};
+ const pen=statEngine(fire,['S:Elemental_Penetration']).damage;
+ build.tuning[sand.id]={poison:true,bleeding:true};
+ const physical=statEngine(sand,[]).damage;
+ const disabled=statEngine(sand,[],gearTotals({...plan,ids:[59451]})).damage;
+ [raw.ailments[0].value/raw.hit,pen.ailments[0].value/raw.hit,physical.ailments[0].duration,physical.ailments[1].duration,disabled.ailments.length]`,
+  );
+  assert.deepEqual(vals.map((x) => +x.toFixed(6)).join(','), '0.2,0.1,8,4,0');
 });
