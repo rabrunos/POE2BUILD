@@ -16,7 +16,7 @@ Search unique equipment, skill gems, item skills and supports. Plan builds in yo
 
 When a catalog loads or a Path of Building update is applied, the app rebuilds relationships between active gems and item-granted skills. It uses English descriptions, skill types and modifier lines independently of the display language. A named reference ranks first. The remaining suggestions pair complementary roles, for example applying Impale with Cluster Trap and extracting it with Freezing Trap. A shared damage type alone is insufficient. Suggestions marked **Tactic** depend on positioning or encounter conditions.
 
-The detail grid shows up to four suggestions and the role of each suggested skill. The arrows read from the selected skill on the left to the suggestion on the right. Mint **← Provides** marks a source, amber **→ Uses** marks a beneficiary, and purple **↔ Both ways** marks a pair that can help each other. A gray **Mention** means the text names the other skill without establishing direction. Hover over a card to see both names and the reasons. A sword indicates an item-granted skill. Expand the grid to browse in place or use **View all** to see the results in the catalog. Multiple reasons for the same pair share one card. Support compatibility is checked separately in the socket picker.
+The grid starts with **← Benefits from** in mint, followed by **→ Helps** in amber. Each group expands separately. A skill that interacts in both directions appears once in each group with the relevant effects. The overall count includes each skill once. Gray **Mentions** come last when the text names another skill without establishing direction. **View all** keeps the same groups relative to the skill in the active filter and applies the selected sort within each group. A sword indicates an item-granted skill. Support compatibility is checked separately in the socket picker.
 
 To add a mechanic, define complementary predicates in `src/synergies.js` and supply labels for both directions in Portuguese, English, Spanish, French and German. Restrict ambiguous matches with a pair predicate. Add a positive case and a counterexample in `tests/discovery.test.mjs`. Run `node --test tests/*.mjs`. Existing rules apply to future data automatically. Unknown named resources can match when descriptions use creation and consumption verbs. New mechanics or ambiguous wording may still require manual rules.
 
@@ -35,6 +35,12 @@ The scheduled **Refresh skill videos** workflow checks one seventh of the skill 
 3. Enter your baseline stats, campaign Spirit, actual item rolls and quality in **Stats and settings**. Ranges start at their minimum. Check reserved Spirit and the list of effects excluded from the estimate.
 4. Builds, notes and favorites are stored in this browser. Export a JSON backup to move a build to another device or import from the original standalone HTML. Importing adds a copy. Path of Building XML export is experimental.
 
+### Build versions
+
+The version badge opens the app credits and [project repository](https://github.com/rabrunos/POE2BUILD). The app was created by [rabrunos](https://github.com/rabrunos).
+
+JSON exports record the app release in `buildVersion` and a UTC timestamp in `exportedAt`. The existing `version` field identifies the Path of Building data release. Imported copies display the original file’s version and date when available. Legacy files without a build version are still accepted. Re-exporting stamps the current app release. Both XML and the compressed PoB code include the version and export time in Notes, leaving your saved notes unchanged.
+
 ## Language and data
 
 The first supported browser language is selected automatically. Use the language menu to choose English, Brazilian Portuguese, Spanish, French or German, or return to Auto. The catalog also accepts English and Portuguese searches. Localized item and gem text is separate from calculation inputs. Detailed rows may fall back to English. Some advanced help, simulator text and variant data are still in Portuguese.
@@ -46,6 +52,8 @@ The browser can check public Path of Building Community releases on launch, at m
 The trade endpoint alone does not describe every mechanic. Updates depend on what the upstream release includes and what the parser can read. New mechanic families can require new interaction rules. Artwork, item bases, gemcutting groups, level tables, support compatibility and translation packs use the bundled snapshot. The calculator covers a subset of stats and modifiers. It does not simulate the full passive tree, combat conditions, target defenses or final DPS.
 
 ## Development
+
+For each app release, update `atlasVersion` in `src/build.js` and refresh the script and stylesheet query strings in `index.html`.
 
 Serve the repository root over HTTP, then open [localhost:8000](http://localhost:8000).
 

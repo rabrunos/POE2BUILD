@@ -390,7 +390,9 @@ function refreshSim() {
     '</div>';
   if (g.weapons?.length)
     html +=
-      '<p class="helper">Armas aceitas · ' + g.weapons.map(weaponLabel).sort(cmp).map(esc).join(', ') + '</p>';
+      '<p class="helper">Armas aceitas · ' +
+      g.weapons.map(weaponLabel).sort(cmp).map(esc).join(', ') +
+      '</p>';
   if (m.hasRes)
     html +=
       spiritPanel(t, budget(t)) +
@@ -681,6 +683,8 @@ function pobXML(lvl) {
         '</Skill>',
     );
   }
+  const { buildVersion, exportedAt } = exportMetadata();
+  const stamp = 'Build Atlas v' + buildVersion + ' · ' + exportedAt;
   const s =
     '<?xml version="1.0" encoding="UTF-8"?>\n<PathOfBuilding2>\n<Build targetVersion="0_1" viewMode="SKILLS" level="' +
     bound(Math.round(lvl), 1, 100) +
@@ -691,7 +695,7 @@ function pobXML(lvl) {
     '</ItemSet></Items>\n<Skills activeSkillSet="1"><SkillSet id="1">' +
     groups.join('') +
     '</SkillSet></Skills>\n<Notes>' +
-    xml(build.notes) +
+    xml([build.notes, stamp].filter(Boolean).join('\n\n')) +
     '</Notes>\n</PathOfBuilding2>';
   return { s, w };
 }
@@ -721,7 +725,11 @@ document.addEventListener('click', async (e) => {
   if (!('pobxml' in a || 'pobcode' in a)) return;
   const { s } = pobXML(+$('pobLevel').value);
   if ('pobxml' in a)
-    return downloadBlob('PoB2-' + build.name.replace(/[^a-z0-9À-ÿ-]+/gi, '-') + '.xml', s, 'application/xml');
+    return downloadBlob(
+      'PoB2-' + build.name.replace(/[^a-z0-9À-ÿ-]+/gi, '-') + '-v' + atlasVersion + '.xml',
+      s,
+      'application/xml',
+    );
   try {
     const stream = new Blob([s]).stream().pipeThrough(new CompressionStream('deflate'));
     const bytes = new Uint8Array(await new Response(stream).arrayBuffer());

@@ -216,3 +216,43 @@ test('Catalog synergy coverage and unpaired skills for manual review', (t) => {
   );
   assert.equal(check("byId.get('G:Spearfield').related.get('G:Tornado').priority"), -1);
 });
+
+test('The selected skill receives first and reciprocal links retain only their own reasons', () => {
+  const check = harness();
+  check("const sourceSkill = byId.get('G:Siphoning_Strike'), sections = synergyGroups(sourceSkill);");
+  assert.equal(check("sections.map(s=>s.role).join(',')"), 'provides,uses');
+  assert.equal(
+    check("sections[0].entries.find(e=>e.skill.id==='G:Charged_Staff').rel.reasons.join()"),
+    'Adiciona raio',
+  );
+  assert.equal(
+    check("sections[1].entries.find(e=>e.skill.id==='G:Charged_Staff').rel.reasons.join()"),
+    'Consome · Cargas de poder',
+  );
+  assert.ok(
+    check(`gems.filter(g => g.related).every(g => {
+    const entries = synergyGroups(g).flatMap(group => group.entries);
+    const expected = [...g.related.values()].reduce((n, link) => n + (link.role==='both'?2:1),0);
+    return entries.length === expected && new Set(entries.map(e => e.skill.id)).size === g.related.size &&
+      entries.every(({skill, rel}) => rel.role!=='both' && rel.reasons.length>0 &&
+        rel.reasons.every(reason => [rel.role, 'mention', 'both'].includes(g.related.get(skill.id).roles.get(reason))));
+  })`),
+  );
+});
+
+test('Build exports identify the app and preserve independent data and format versions', () => {
+  const check = harness();
+  check("build.importedFrom = {buildVersion:'0.9.0'}; const file = buildFile();");
+  assert.ok(
+    check(
+      "file.version === data.version && file.buildVersion === atlasVersion && file.format === 'atlas-poe2-build-1'",
+    ),
+  );
+  assert.ok(check("!('importedFrom' in file.plan) && build.importedFrom.buildVersion === '0.9.0'"));
+  assert.ok(check('new Date(file.exportedAt).toISOString() === file.exportedAt'));
+  assert.match(check('originLabel(file)'), /Versão atual/);
+  assert.match(check("originLabel({version:'0.27.0'})"), /Sem versão/);
+  assert.match(check("originLabel({buildVersion:'0.0.1'})"), /Versão anterior/);
+  assert.match(check("originLabel({buildVersion:'9999.0.0'})"), /Versão mais nova/);
+  assert.match(check("originLabel({buildVersion:'<b>v1</b>',exportedAt:'invalid'})"), /Sem versão$/);
+});

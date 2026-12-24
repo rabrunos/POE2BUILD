@@ -18,8 +18,8 @@
     <link rel="stylesheet" href="./css/build.css" />
     <link rel="stylesheet" href="./css/planner.css" />
     <link rel="stylesheet" href="./css/start.css" />
-    <script defer src="./src/start.js?v=flow10"></script>
-    <link rel="stylesheet" href="./css/inventory.css?v=flow10" />
+    <script defer src="./src/start.js?v=atlas100"></script>
+    <link rel="stylesheet" href="./css/inventory.css?v=atlas100" />
     <link rel="stylesheet" href="./css/videos.css" />
   </head>
   <body aria-busy="true">
@@ -37,7 +37,15 @@
           <div class="seal"><i class="ti ico-crown"></i></div>
           <div>
             <div class="eyebrow">Path of Exile 2</div>
-            <h1>Atlas de Builds</h1>
+            <div class="brandTitle">
+              <h1>Atlas de Builds</h1>
+              <button
+                class="atlasVersion"
+                id="brandVersion"
+                aria-haspopup="dialog"
+                aria-controls="dataModal"
+              ></button>
+            </div>
           </div>
         </div>
         <nav aria-label="Seções">
@@ -279,6 +287,26 @@
         </div>
       </div>
       <div class="info">
+        <div class="atlasCredit">
+          <div>
+            <div class="brandTitle">
+              <strong>Atlas de Builds</strong><span class="atlasVersion" id="aboutVersion"></span>
+            </div>
+            <small
+              ><span id="creditLabel">Criado por</span>
+              <a href="https://github.com/rabrunos" target="_blank" rel="noopener noreferrer" translate="no"
+                >rabrunos</a
+              ></small
+            >
+          </div>
+          <a
+            class="repoLink"
+            href="https://github.com/rabrunos/POE2BUILD"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub <i class="ti ico-external-link"></i
+          ></a>
+        </div>
         <div class="totals">
           <div><b id="ni">524</b>itens</div>
           <div><b id="ng">291</b>gemas ativas</div>

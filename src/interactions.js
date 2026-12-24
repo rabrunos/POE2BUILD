@@ -78,7 +78,8 @@ function connectSkills(pool) {
       if (priority > rel.priority) rel.reasons.unshift(reason);
       else rel.reasons.push(reason);
     }
-    rel.roles.set(reason, role);
+    const previous = rel.roles.get(reason);
+    rel.roles.set(reason, previous && previous !== 'mention' && previous !== role ? 'both' : role);
     if (role !== 'mention' && rel.role && rel.role !== 'mention' && rel.role !== role) rel.role = 'both';
     else if (!rel.role || rel.role === 'mention') rel.role = role;
     rel.priority = Math.max(rel.priority, priority);
@@ -416,15 +417,25 @@ function interactionHTML(x) {
       '</details>';
   }
   if (!x.related?.size) return x.arms.length || x.tracks.length ? out : '';
-  const links = [...x.related].map(([id, rel]) => {
-    const other = byId.get(id);
-    const title = relationTitle(x, other, rel);
-    const kind = other.kind === 'H' ? icon('sword') : '';
-    return `<button class="synCard" data-flow="${rel.role}" data-open="${attr(id)}" title="${attr(title)}" aria-label="${attr(title)}">
-      <span class="tiny">${pic(other)}</span><span>${flowMark(rel)}<b translate="no">${kind}${esc(other.n)}</b>
-      <small>${esc(relationLabel(rel, true))}</small></span></button>`;
+  const groups = synergyGroups(x);
+  const sections = groups.map(({ role, entries }) => {
+    const cards = entries.map(({ skill: other, rel }) => {
+      const title = relationTitle(x, other, rel);
+      const kind = other.kind === 'H' ? icon('sword') : '';
+      return `<button class="synCard" data-flow="${role}" data-open="${attr(other.id)}" title="${attr(title)}" aria-label="${attr(title)}">
+        <span class="tiny">${pic(other)}</span><span><b translate="no">${kind}${esc(other.n)}</b>
+        <small>${esc(relationLabel(rel, true))}</small></span></button>`;
+    });
+    const limit = groups.length === 1 ? 4 : 2;
+    return `<section class="synGroup" data-flow="${role}">${flowHeading(role, cards.length)}
+      <div class="synGrid">${cards.slice(0, limit).join('')}</div>
+      ${
+        cards.length > limit
+          ? `<details><summary><span class="synMore">+ ${cards.length - limit}</span><span class="synLess">${esc(localeText('Fechar'))}</span>${icon('chevron-down')}</summary>
+        <div class="synGrid">${cards.slice(limit).join('')}</div></details>`
+          : ''
+      }</section>`;
   });
-  const count = Math.min(links.length, 4);
   return (
     out +
     '<section class="relations"><div class="flex"><h3>' +
@@ -436,39 +447,51 @@ function interactionHTML(x) {
       de: 'Mögliche Synergien',
     }[uiLanguage] +
     ' · ' +
-    links.length +
+    x.related.size +
     '</h3><button data-related="' +
     attr(x.id) +
     '">' +
     localeText('Ver todas') +
     icon('arrow-right') +
     '</button></div>' +
-    '<div class="synGrid">' +
-    links.slice(0, count).join('') +
-    '</div>' +
-    (links.length > count
-      ? `<details><summary><span class="synMore">+ ${links.length - count}</span><span class="synLess">${esc(localeText('Fechar'))}</span>${icon('chevron-down')}</summary>
-        <div class="synGrid">${links.slice(count).join('')}</div></details>`
-      : '') +
+    sections.join('') +
     '</section>'
   );
 }
+// Label groups from the selected skill's perspective, sources first.
 const flowLabels = {
-  provides: { pt: 'Fornece', en: 'Provides', es: 'Aporta', fr: 'Fournit', de: 'Liefert' },
-  uses: { pt: 'Aproveita', en: 'Uses', es: 'Aprovecha', fr: 'Exploite', de: 'Nutzt' },
-  both: { pt: 'Ambos', en: 'Both ways', es: 'Ambos', fr: 'Réciproque', de: 'Beidseitig' },
-  mention: { pt: 'Menção', en: 'Mention', es: 'Mención', fr: 'Mention', de: 'Erwähnung' },
+  provides: {
+    pt: 'Recebe de',
+    en: 'Benefits from',
+    es: 'Recibe de',
+    fr: 'Bénéficie de',
+    de: 'Profitiert von',
+  },
+  uses: { pt: 'Contribui para', en: 'Helps', es: 'Contribuye a', fr: 'Aide', de: 'Unterstützt' },
+  mention: { pt: 'Menções', en: 'Mentions', es: 'Menciones', fr: 'Mentions', de: 'Erwähnungen' },
 };
-const flowArrows = { provides: '←', uses: '→', both: '↔', mention: '·' };
-function flowMark(rel) {
-  return `<span class="flowMark" translate="no" data-flow="${rel.role}"><span aria-hidden="true">${flowArrows[rel.role]}</span>${flowLabels[rel.role][uiLanguage]}</span>`;
+const flowArrows = { provides: '←', uses: '→', mention: '·' };
+function synergyGroups(origin, skills = Array.from(origin.related.keys(), (id) => byId.get(id))) {
+  const groups = Object.keys(flowLabels).map((role) => ({ role, entries: [] }));
+  for (const skill of skills) {
+    const link = origin.related.get(skill.id);
+    if (!link) continue;
+    for (const { role, entries } of groups) {
+      if (link.role === role) entries.push({ skill, rel: link });
+      else if (link.role === 'both' && role !== 'mention') {
+        const reasons = link.reasons.filter((r) => [role, 'both'].includes(link.roles.get(r)));
+        if (reasons.length) entries.push({ skill, rel: { ...link, role, reasons, reason: reasons[0] } });
+      }
+    }
+  }
+  return groups.filter((group) => group.entries.length);
+}
+function flowHeading(role, count) {
+  return `<h4 class="flowMark" translate="no" data-flow="${role}"><span aria-hidden="true">${flowArrows[role]}</span>${flowLabels[role][uiLanguage]} · ${count}</h4>`;
 }
 function relationTitle(current, other, rel) {
-  return [
-    other.n + ' · ' + flowLabels[rel.role][uiLanguage],
-    current.n + ' ' + flowArrows[rel.role] + ' ' + other.n,
-    relationLabel(rel),
-  ].join('\n');
+  const path = current.n + ' ' + flowArrows[rel.role] + ' ' + other.n;
+  return [path, flowLabels[rel.role][uiLanguage] + ' · ' + other.n, relationLabel(rel)].join('\n');
 }
 function relationLabel(rel, compact = false) {
   if (!rel) return '';
@@ -478,15 +501,9 @@ function relationLabel(rel, compact = false) {
       : rel.direct || compact
         ? ''
         : localeText('Possível');
-  return [
-    ...(prefix ? [prefix] : []),
-    rel.reasons
-      .map((reason) => {
-        const direction = rel.role === 'both' ? flowArrows[rel.roles.get(reason)] + ' ' : '';
-        return direction + localeText(reason);
-      })
-      .join(' / '),
-  ].join(' · ');
+  return [...(prefix ? [prefix] : []), rel.reasons.map((reason) => localeText(reason)).join(' / ')].join(
+    ' · ',
+  );
 }
 function refineSkills() {
   if (scope === 'A' && !relatedOnly && !filterSlot && !chosen.size && !$('withSkill').checked) {

@@ -105,6 +105,7 @@ async function startAtlas() {
     await Promise.all(appScripts.map(loadScript));
     removedArt.observe(document.body, { subtree: true, childList: true });
     await Promise.all([setupLanguage(), setupTutorials()]);
+    setupCredits();
     const init = boot();
     document.body.removeAttribute('aria-busy');
     document.getElementById('loading').remove();

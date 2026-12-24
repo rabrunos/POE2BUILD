@@ -1,4 +1,69 @@
 'use strict';
+// The app release and the Path of Building data release have independent versions.
+const atlasVersion = '1.0.0';
+const buildLabels = {
+  pt: [
+    'Criado por',
+    'Arquivo de origem',
+    'Sem versão',
+    'Versão anterior',
+    'Versão mais nova',
+    'Versão atual',
+  ],
+  en: ['Created by', 'Source file', 'Unversioned', 'Older version', 'Newer version', 'Current version'],
+  es: [
+    'Creado por',
+    'Archivo de origen',
+    'Sin versión',
+    'Versión anterior',
+    'Versión posterior',
+    'Versión actual',
+  ],
+  fr: [
+    'Créé par',
+    'Fichier source',
+    'Sans version',
+    'Version antérieure',
+    'Version plus récente',
+    'Version actuelle',
+  ],
+  de: ['Erstellt von', 'Quelldatei', 'Ohne Version', 'Ältere Version', 'Neuere Version', 'Aktuelle Version'],
+};
+function setupCredits() {
+  $('creditLabel').textContent = buildLabels[uiLanguage][0];
+  $('brandVersion').textContent = $('aboutVersion').textContent = 'v' + atlasVersion;
+  $('brandVersion').onclick = () => $('about').click();
+  $('brandVersion').title = [
+    localeText('Atlas de Builds') + ' v' + atlasVersion,
+    $('creditLabel').textContent + ' rabrunos',
+    'GitHub',
+  ].join(' · ');
+}
+function exportMetadata() {
+  return { buildVersion: atlasVersion, exportedAt: new Date().toISOString(), version: data.version };
+}
+function importOrigin({ buildVersion, exportedAt }) {
+  const validVersion = typeof buildVersion === 'string' && /^\d{1,6}\.\d{1,6}\.\d{1,6}$/.test(buildVersion);
+  const date = typeof exportedAt === 'string' && exportedAt.length <= 30 ? new Date(exportedAt) : null;
+  return {
+    buildVersion: validVersion ? buildVersion : null,
+    exportedAt: date && Number.isFinite(date.getTime()) ? date.toISOString() : null,
+  };
+}
+function originLabel(origin) {
+  if (!origin) return '';
+  const { buildVersion: v, exportedAt: date } = importOrigin(origin);
+  const [, source, unknown, older, newer, currentVersion] = buildLabels[uiLanguage];
+  const status = !v
+    ? unknown
+    : later(atlasVersion, v)
+      ? older
+      : later(v, atlasVersion)
+        ? newer
+        : currentVersion;
+  const dateLabel = date && new Date(date).toLocaleDateString(uiLanguage === 'pt' ? 'pt-BR' : uiLanguage);
+  return [source, v && 'Atlas v' + v, status, dateLabel].filter(Boolean).join(' · ');
+}
 const storageKey = 'poe2-montador-2';
 const emptyPlan = (name = localeText('Minha build')) => ({
   name,
@@ -129,7 +194,7 @@ function savePlan() {
       rendered = 0;
       do {
         addRows();
-      } while (rendered < n && rendered < results.length);
+      } while (rendered < n && rendered < visibleRows.length);
       $('list').scrollTop = top;
       detail();
     }
@@ -183,7 +248,10 @@ function equip(x, s) {
   if ($('sheetModal').open) sheet(x, 0, 0, false);
 }
 const skillListBuild = () =>
-  [...nativeSkills().keys(), ...build.gems].map((id) => byId.get(id)).filter(Boolean).sort(byName);
+  [...nativeSkills().keys(), ...build.gems]
+    .map((id) => byId.get(id))
+    .filter(Boolean)
+    .sort(byName);
 function connect(s) {
   const targets = skillListBuild();
   if (!targets.length)
@@ -266,7 +334,8 @@ function skillPlan(x, granted) {
   const source = granted
     ? '<small class="skillSource">' +
       (granted.lev ? localeText('Nv.') + ' ' + granted.lev + ' · ' : '') +
-      esc(granted.names.join(', ')) + '</small>'
+      esc(granted.names.join(', ')) +
+      '</small>'
     : '';
   return '<div class="buildskill">' + rackSkill(x, granted) + source + planStats(x) + '</div>';
 }
@@ -292,7 +361,11 @@ function drawBuild() {
       .join('') +
     '</select><button class="quiet" title="Renomear" data-name>' +
     icon('edit') +
-    '</button></div></div><div class="planbuttons"><button class="primary" data-new>' +
+    '</button></div>' +
+    (build.importedFrom
+      ? '<small class="importOrigin" translate="no">' + esc(originLabel(build.importedFrom)) + '</small>'
+      : '') +
+    '</div><div class="planbuttons"><button class="primary" data-new>' +
     icon('plus') +
     'Nova build</button><button class="secondary" data-export>' +
     icon('download') +
@@ -374,11 +447,15 @@ function downloadBlob(file, content, type = 'application/json') {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 3200);
 }
-function exportBuild() {
+function buildFile() {
+  const { importedFrom, ...plan } = build;
   const names = Object.fromEntries([...allBuildIDs()].map((k) => [k, byId.get(k)?.e]));
+  return { format: 'atlas-poe2-build-1', ...exportMetadata(), plan, names };
+}
+function exportBuild() {
   downloadBlob(
-    'PoE2-' + build.name.replace(/[^a-z0-9À-ÿ-]+/gi, '-') + '.json',
-    JSON.stringify({ format: 'atlas-poe2-build-1', version: data.version, plan: build, names }, null, 2),
+    'PoE2-' + build.name.replace(/[^a-z0-9À-ÿ-]+/gi, '-') + '-v' + atlasVersion + '.json',
+    JSON.stringify(buildFile(), null, 2),
   );
 }
 async function importPlan(f) {
@@ -395,6 +472,7 @@ async function importPlan(f) {
     )
       throw Error();
     const tmp = emptyPlan(v.name.slice(0, 80));
+    tmp.importedFrom = importOrigin(imp);
     tmp.notes = v.notes.slice(0, 50000);
     for (const [slot, id] of Object.entries(v.gear)) {
       let x = byId.get(id);

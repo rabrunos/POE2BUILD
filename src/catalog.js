@@ -111,6 +111,8 @@ let favs = new Set(localRead(key, [])),
   andDraft = false,
   current = null,
   results = [],
+  visibleRows = [],
+  selectedRow = -1,
   rendered = 0,
   lang = 'pt',
   toastTimer;
@@ -374,24 +376,32 @@ function sub(x) {
   if (x.kind === 'I') return x.b + (x.l ? ' · Nv. ' + x.l : '');
   return localeText(x.b) || x.types.slice(0, 2).join(' · ') || labels[x.kind];
 }
-function row(x) {
+function row({ skill: x, rel, heading }, index) {
   const origin = byId.get(relatedOnly);
-  const rel = origin?.related?.get(x.id);
-  let ver = $('sort').value === 'last' ? x.last : x.first;
+  const selected = index === selectedRow;
+  const ver = $('sort').value === 'last' ? x.last : x.first;
   return (
+    (heading || '') +
     '<div class="row' +
-    (x === current ? ' selected' : '') +
-    '" id="row' +
-    x.pos +
+    (selected ? ' selected' : '') +
+    '"' +
+    (rel ? ' data-flow="' + rel.role + '"' : '') +
+    ' id="row' +
+    index +
     '"><button class="item" ' +
     dragMarkup(x) +
     ' aria-pressed="' +
-    (x === current) +
+    selected +
+    '" data-index="' +
+    index +
     '" data-item="' +
     attr(x.id) +
     '"><span class="thumb">' +
     pic(x) +
-    '</span><span class="nameblock"><b class="tone' +
+    '</span><span class="nameblock"' +
+    (rel ? ' title="' + attr(relationTitle(origin, x, rel)) + '"' : '') +
+    '>' +
+    '<b class="tone' +
     x.kind +
     '">' +
     esc(x.n) +
@@ -400,14 +410,7 @@ function row(x) {
     '">' +
     singular[x.kind] +
     '</span> ' +
-    (rel
-      ? flowMark(rel) +
-        '<span title="' +
-        attr(relationTitle(origin, x, rel)) +
-        '">' +
-        esc(relationLabel(rel, true)) +
-        '</span>'
-      : esc(sub(x))) +
+    (rel ? '<span>' + esc(relationLabel(rel, true)) + '</span>' : esc(sub(x))) +
     '</small>' +
     (x.keys?.length
       ? '<span class="sk">' +
@@ -442,10 +445,11 @@ function row(x) {
 }
 let allBuildSet = new Set();
 function addRows() {
-  const batch = results.slice(rendered, rendered + 38);
+  const start = rendered;
+  const batch = visibleRows.slice(start, start + 38);
   if (!batch.length) return;
   rendered += batch.length;
-  $('list').insertAdjacentHTML('beforeend', batch.map(row).join(''));
+  $('list').insertAdjacentHTML('beforeend', batch.map((entry, i) => row(entry, start + i)).join(''));
   hydrate($('list'));
 }
 function render(keep = false) {
@@ -472,13 +476,22 @@ function render(keep = false) {
                 : 0;
     return by || byName(a, b);
   });
-  results.forEach((x, i) => (x.pos = i));
+  // Counts use unique skills. Navigation follows the displayed rows, including reciprocal effects.
+  const origin = byId.get(relatedOnly);
+  visibleRows = origin
+    ? synergyGroups(origin, results).flatMap(({ role, entries }) => {
+        entries[0].heading = flowHeading(role, entries.length);
+        return entries;
+      })
+    : results.map((skill) => ({ skill }));
   nav();
   filters(totals);
   renderRack();
   $('count').textContent = qty(results.length, 'resultado', 'resultados');
   const list = $('list');
-  if (!keep || !results.includes(current)) current = results[0] || null;
+  selectedRow = keep ? visibleRows.findIndex((entry) => entry.skill === current) : -1;
+  if (selectedRow < 0 && visibleRows.length) selectedRow = 0;
+  current = visibleRows[selectedRow]?.skill || null;
   historyNav = [];
   rendered = 0;
   list.innerHTML = '';
@@ -503,7 +516,7 @@ $('list').addEventListener('scroll', () => {
   let e = $('list');
   if (e.scrollHeight - e.clientHeight - e.scrollTop < 520) addRows();
 });
-function choose(x) {
+function choose(x, index = visibleRows.findIndex((entry) => entry.skill === x)) {
   if (!x) return;
   const prev = document.querySelector('.row.selected');
   if (prev) {
@@ -512,7 +525,8 @@ function choose(x) {
   }
   current = x;
   historyNav = [];
-  const el = $('row' + x.pos);
+  selectedRow = index;
+  const el = $('row' + index);
   if (el) {
     el.classList.add('selected');
     el.querySelector('.item').setAttribute('aria-pressed', 'true');
@@ -1102,7 +1116,7 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if ('item' in a) {
-    choose(byId.get(a.item));
+    choose(byId.get(a.item), Number(a.index));
     return;
   }
   if ('fav' in a) {
@@ -1263,11 +1277,11 @@ window.addEventListener('keydown', (e) => {
     current &&
     !e.target.matches('select,input[type=range]')
   ) {
-    let i = results.indexOf(current) + (e.key === 'ArrowDown' ? 1 : -1);
-    if (i < 0 || i >= results.length) return;
+    const i = selectedRow + (e.key === 'ArrowDown' ? 1 : -1);
+    if (i < 0 || i >= visibleRows.length) return;
     e.preventDefault();
-    if (i >= rendered) addRows();
-    choose(results[i]);
+    while (i >= rendered) addRows();
+    choose(visibleRows[i].skill, i);
     $('row' + i).scrollIntoView({ block: 'nearest' });
   }
 });
