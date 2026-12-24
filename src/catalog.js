@@ -15,7 +15,12 @@ const norm = (s) =>
     .replace(/[-_]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-const cmp = (a, b) => a.localeCompare(b, uiLanguage, { sensitivity: 'base' });
+const cmp = new Intl.Collator(uiLanguage === 'pt' ? 'pt-BR' : uiLanguage, {
+  sensitivity: 'base',
+  numeric: true,
+}).compare;
+const byName = (a, b) => cmp(a.n, b.n);
+const localizedOptions = (labels) => opts(unique(labels).sort((a, b) => cmp(localeText(a), localeText(b))));
 const words = (s) => norm(s).split(' ').filter(Boolean);
 const contains = (v, terms) => terms.every((q) => v.includes(q));
 const unique = (a) => [...new Set(a)].sort(cmp);
@@ -181,7 +186,7 @@ function reindex() {
   for (const x of items) {
     x.cat = x.c;
     x.types = [x.t, ...x.g];
-    x.keys = Object.keys(x.s).filter((k) => skills[k]);
+    x.keys = Object.keys(x.s).filter((k) => skills[k]).sort((a, b) => cmp(skills[a][0], skills[b][0]));
     for (let k of x.keys) {
       counts[k]++;
       byId.get(idOf(k)).owners.push(x.id);
@@ -218,7 +223,6 @@ function reindex() {
           ...(x.readLines || []).map((l) => l[1]),
         ].join(' '),
       );
-    x.title = norm(x.n + ' ' + x.e + ' ' + x.ptName);
     x.full = x.full.replace(/[.,;:!?()]+/g, ' ');
     x.full += ' ' + norm(x.kind === 'I' ? x.m.join(' ') : x.d + ' ' + x.lines.map((t) => t[1]).join(' '));
   }
@@ -270,14 +274,12 @@ function fillTypes(keep = false) {
     c = keep ? $('category').value : '',
     t = keep ? $('type').value : '';
   $('category').innerHTML =
-    '<option value="">Todas as categorias</option>' + opts(unique(a.map((x) => x.cat)));
+    '<option value="">Todas as categorias</option>' + localizedOptions(a.map((x) => x.cat));
   $('category').value = c || '';
   if (!$('category').value) $('category').value = '';
   $('type').innerHTML =
     '<option value="">Todos os tipos</option>' +
-    opts(
-      unique(a.filter((x) => !$('category').value || x.cat === $('category').value).flatMap((x) => x.types)),
-    );
+    localizedOptions(a.filter((x) => !$('category').value || x.cat === $('category').value).flatMap((x) => x.types));
   $('type').value = t;
   if (!$('type').value) $('type').value = '';
 }
@@ -432,17 +434,13 @@ function addRows() {
   hydrate($('list'));
 }
 function render(keep = false) {
-  const order = $('sort').value,
-    q = norm($('query').value);
+  const order = $('sort').value;
   allBuildSet = allBuildIDs();
-  const score = (x) => (!q ? 0 : norm(x.n) === q || norm(x.e) === q ? 0 : x.title.includes(q) ? 1 : 2);
-  const collator = new Intl.Collator(uiLanguage, { sensitivity: 'base', numeric: true });
   // Count every tab before narrowing the list to the current tab.
   const matches = matching(chosen, all, 'A');
   const totals = { A: matches.length, I: 0, G: 0, S: 0, H: 0 };
   for (const x of matches) totals[x.kind]++;
   results = scope === 'A' ? matches : matches.filter((x) => x.kind === scope);
-  for (const x of results) x.score = score(x);
   results.sort((a, b) => {
     const dates = (v) => data.dates[v] || '';
     const by =
@@ -457,7 +455,7 @@ function render(keep = false) {
               : order === 'last'
                 ? dates(b.last).localeCompare(dates(a.last))
                 : 0;
-    return a.score - b.score || by || collator.compare(a.n, b.n);
+    return by || byName(a, b);
   });
   results.forEach((x, i) => (x.pos = i));
   nav();
@@ -911,12 +909,6 @@ function updateSkills() {
 function listSkills() {
   const terms = words($('skillQuery').value);
   const keys = lookup.filter((k) => contains(skillTexts[k], terms));
-  if (terms.length)
-    keys.sort(
-      (a, b) =>
-        Number(contains(norm(skills[b].slice(0, 2).join(' ')), terms)) -
-        Number(contains(norm(skills[a].slice(0, 2).join(' ')), terms)),
-    );
   $('skillList').innerHTML =
     keys
       .map((k) => {

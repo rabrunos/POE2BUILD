@@ -183,7 +183,7 @@ function equip(x, s) {
   if ($('sheetModal').open) sheet(x, 0, 0, false);
 }
 const skillListBuild = () =>
-  [...nativeSkills().keys(), ...build.gems].map((id) => byId.get(id)).filter(Boolean);
+  [...nativeSkills().keys(), ...build.gems].map((id) => byId.get(id)).filter(Boolean).sort(byName);
 function connect(s) {
   const targets = skillListBuild();
   if (!targets.length)

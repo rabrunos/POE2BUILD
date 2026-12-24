@@ -390,7 +390,7 @@ function refreshSim() {
     '</div>';
   if (g.weapons?.length)
     html +=
-      '<p class="helper">Armas aceitas · ' + g.weapons.map((w) => esc(weaponLabel(w))).join(', ') + '</p>';
+      '<p class="helper">Armas aceitas · ' + g.weapons.map(weaponLabel).sort(cmp).map(esc).join(', ') + '</p>';
   if (m.hasRes)
     html +=
       spiritPanel(t, budget(t)) +

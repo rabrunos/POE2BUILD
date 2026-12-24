@@ -53,14 +53,12 @@ function effectTemplate(str) {
 }
 function prepareEffects() {
   const next = new Map();
-  const rank = new Map(effectGroups.map(([key], i) => ['group:' + key, i]));
   const insert = (x, id, label, group, alias = '') => {
     if (!next.has(id))
       next.set(id, {
         id,
         label,
         group,
-        rank: rank.get(id) ?? 999,
         search: norm([label, alias].join(' ')),
         ids: new Set(),
       });
@@ -198,7 +196,7 @@ function drawEffects() {
         !row.id.startsWith('query:') &&
         (charge ? effectGroups.find(([k]) => k === charge)[1].test(row.search) : contains(row.search, terms)),
     )
-    .sort((a, b) => a.group - b.group || a.rank - b.rank || b.ids.size - a.ids.size || cmp(a.label, b.label));
+    .sort((a, b) => a.group - b.group || cmp(localeText(a.label), localeText(b.label)));
   const btn = (row) =>
     '<button type="button" data-effect="' +
     attr(row.id) +

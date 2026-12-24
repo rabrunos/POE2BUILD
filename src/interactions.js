@@ -205,9 +205,11 @@ function prepareInteractions() {
     );
     if (!x.arms.length && /RequiresShield|ShieldAttack/.test((x.skillTypes || info?.types || []).join(' ')))
       x.arms = ['Shield'];
+    x.arms.sort((a, b) => cmp(weaponLabel(a), weaponLabel(b)));
     x.tracks = info?.classes?.length
-      ? info.classes
+      ? [...info.classes]
       : unique(x.arms.map((k) => classByWeapon[k]).filter(Boolean));
+    x.tracks.sort((a, b) => cmp(classLabel(a), classLabel(b)));
   }
   connectSkills(pool);
   const supports = new Map(gems.filter((x) => x.kind === 'S').map((x) => [x.u, x]));
