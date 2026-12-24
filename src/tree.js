@@ -1,5 +1,26 @@
 'use strict';
 const treePhrases = {
+  syntax: ['Como buscar', 'Search syntax', 'Cómo buscar', 'Syntaxe de recherche', 'Suchhilfe'],
+  bad: [
+    'Confira as aspas, grupos e operadores.',
+    'Check quotes, groups and operators.',
+    'Revisa comillas, grupos y operadores.',
+    'Vérifiez les guillemets et les opérateurs.',
+    'Anführungszeichen und Operatoren prüfen.',
+  ],
+  slow: [
+    'Busca muito demorada. Simplifique o padrão.',
+    'Search timed out. Simplify the pattern.',
+    'Simplifica el patrón de búsqueda.',
+    'Simplifiez la recherche.',
+    'Suchmuster vereinfachen.',
+  ],
+  phrase: ['Frase', 'Phrase', 'Frase', 'Expression', 'Ausdruck'],
+  any: ['Ou', 'Or', 'O', 'Ou', 'Oder'],
+  and: ['Combinar', 'Combine', 'Combinar', 'Combiner', 'Kombinieren'],
+  omit: ['Excluir', 'Exclude', 'Excluir', 'Exclure', 'Ausschließen'],
+  oils: ['Unção', 'Anoint', 'Unción', 'Onction', 'Salbung'],
+
   title: ['Árvore de passivas', 'Passive tree', 'Árbol de pasivas', 'Arbre des passifs', 'Passivbaum'],
   save: ['Aplicar à build', 'Apply to build', 'Aplicar a la build', 'Appliquer au build', 'Übernehmen'],
   cancel: ['Cancelar', 'Cancel', 'Cancelar', 'Annuler', 'Abbrechen'],
@@ -308,12 +329,68 @@ function treeButton(plan, compact = false) {
     $t('Info').scrollTop = 0;
     $t('Info').innerHTML =
       `<div class="ptNodeHead"><strong>${esc(title)}</strong>${!isStart ? `<span>${selected ? '✓' : path.length ? '+' + path.length : '—'}</span>` : ''}</div>
+   ${n.recipe?.length ? '<small class="ptOil">' + tt('oils') + ' · ' + esc(n.recipe.join(' · ')) + '</small>' : ''}
    ${label.desc.map((s) => '<div class="ptLine">' + esc(s) + '</div>').join('')}
    ${isStart ? '<p>' + tt('hint') + '</p>' : `<button class="ptSelect" data-set-node="${n.id}" ${!selected && !path.length ? 'disabled' : ''}>${selected ? tt('remove') : path.length ? tt('pick') + ' · ' + path.length : tt('locked')}</button>`}${effects}`;
   }
+  let job, timer;
+  function stopSearch() {
+    clearTimeout(timer);
+    job?.terminate();
+    job = null;
+  }
+  function examples() {
+    const [fire, cold, dmg, spell] = [
+      ['fogo', 'frio', 'dano', 'magia'],
+      ['fire', 'cold', 'damage', 'spell'],
+      ['fuego', 'hielo', 'daño', 'hechizo'],
+      ['feu', 'froid', 'dégâts', 'sort'],
+      ['feuer', 'kälte', 'schaden', 'zauber'],
+    ][supportedLanguages.indexOf(uiLanguage)];
+    return [
+      ['phrase', '"increased attack speed"'],
+      ['any', fire + ' | ' + cold],
+      ['and', '(' + fire + '|' + cold + ') + ' + dmg],
+      ['omit', dmg + ' !' + spell],
+      ['PoB', '(%d+%%.increased.fire.damage|cast.speed)'],
+      ['Regex', '/\\b(1[5-9]|[2-9]\\d)%/'],
+      ['oils', 'oil: greed envy'],
+    ]
+      .map(
+        ([k, q]) =>
+          '<button data-example="' +
+          attr(q) +
+          '"><small>' +
+          esc(tt(k)) +
+          '</small><code>' +
+          esc(q) +
+          '</code></button>',
+      )
+      .join('');
+  }
   function search(reset = true) {
+    stopSearch();
+    $t('Examples').hidden = true;
+    $t('Help').setAttribute('aria-expanded', 'false');
+    const query = $t('Query').value.trim();
+    if (!query) return showResults(null, reset);
+    const worker = (job = new Worker('./src/tree-search.js' + assetVersion));
+    const done = (ids, err) => {
+      if (job !== worker) return;
+      stopSearch();
+      showResults(new Set(ids || []), reset);
+      if (err) $t('List').innerHTML = '<p class="ptMissing" role="status">' + tt(err) + '</p>';
+    };
+    worker.onmessage = (e) => done(e.data, e.data ? '' : 'bad');
+    worker.onerror = () => done(null, 'error');
+    timer = setTimeout(() => done(null, 'slow'), 1800);
+    worker.postMessage({
+      query,
+      rows: visible.map((n) => [n.id, n.words, n.recipe?.join(' ').toLowerCase()]),
+    });
+  }
+  function showResults(ids, reset) {
     if (reset) limit = 75;
-    const terms = flat($t('Query').value).split(' ').filter(Boolean);
     const selected = $t('Filter').value;
     const skill = byId.get(selected);
     const kind = skill ? 'all' : selected;
@@ -328,13 +405,10 @@ function treeButton(plan, compact = false) {
               : kind !== 'all' && kind !== n.kind
         )
           return false;
-        return (
-          terms.every((term) => n.words.includes(term)) &&
-          (!skill || !!passiveComparison(state, n).delta(skill))
-        );
+        return (!ids || ids.has(n.id)) && (!skill || !!passiveComparison(state, n).delta(skill));
       })
       .sort((a, b) => cmp(a.title, b.title) || a.id - b.id);
-    filter = terms.length || skill || kind !== 'all' ? new Set(results.map((n) => n.id)) : null;
+    filter = ids || skill || kind !== 'all' ? new Set(results.map((n) => n.id)) : null;
     $t('Count').textContent = tt('matches') + ' · ' + results.length;
     $t('List').innerHTML =
       results
@@ -356,7 +430,10 @@ function treeButton(plan, compact = false) {
     for (const n of visible) {
       const d = passiveText(n, state);
       n.title = d.name;
-      n.words = flat([d.name, ...d.desc, d.english, ...d.stats, n.ascendancyName, n.id].join(' '));
+      n.words = [d.name, ...d.desc, d.english, ...d.stats, n.ascendancyName, n.id]
+        .filter(Boolean)
+        .map(flat)
+        .join('\n');
       for (const id of n.links) if (n.id < id && shown.has(id)) edges.push([n, pick(id)]);
     }
     const count = state.ids.filter((id) => pick(id)?.ascendancyName).length;
@@ -425,6 +502,17 @@ function treeButton(plan, compact = false) {
       const root = visible.find((n) => n.kind === 'asc');
       if (root) look(root, 0.24);
       else home();
+    };
+    $t('Help').onclick = () => {
+      $t('Examples').hidden = !$t('Examples').hidden;
+      $t('Help').setAttribute('aria-expanded', String(!$t('Examples').hidden));
+    };
+    $t('Examples').onclick = (e) => {
+      const b = e.target.closest('[data-example]');
+      if (!b) return;
+      $t('Query').value = b.dataset.example;
+      $t('Query').focus();
+      search();
     };
     $t('Query').oninput = () => search();
     $t('Filter').onchange = () => search();
@@ -566,7 +654,7 @@ function treeButton(plan, compact = false) {
     <div id="ptNotice" role="status"></div></div>
    <div class="ptSide"><div id="ptInfo"></div>
     <div id="ptAttribute"></div>
-    <label class="search">${icon('search')}<input type="search" id="ptQuery" placeholder="${tt('search')}" aria-label="${tt('search')}"></label>
+    <div class="ptSearch"><label class="search">${icon('search')}<input type="search" id="ptQuery" maxlength="320" placeholder="${tt('search')}" aria-label="${tt('search')}"></label><button id="ptHelp" aria-expanded="false" aria-controls="ptExamples" title="${tt('syntax')}" aria-label="${tt('syntax')}">?</button><div id="ptExamples" hidden>${examples()}</div></div>
     <div class="ptFilter"><select aria-label="${tt('filter')}" id="ptFilter">${options(
       ['all', 'chosen', 'notable', 'key', 'small', 'attr', 'asc', 'jewel'].map((k) => [k, tt(k)]),
       'all',
@@ -593,6 +681,7 @@ function treeButton(plan, compact = false) {
       $t('Notice').textContent = tt('review');
   }
   dialog.addEventListener('close', () => {
+    stopSearch();
     clearPassiveMemo();
     active = false;
     sizeObserver.disconnect();

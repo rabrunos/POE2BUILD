@@ -462,3 +462,70 @@
 #ptInfo .ptCompare details {
   margin: 4px 0 0;
 }
+.ptSearch {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+}
+.ptSearch .search {
+  min-width: 0;
+  flex: 1;
+}
+#ptHelp {
+  border: 1px solid #424a4d;
+  border-radius: 7px;
+  color: var(--gold);
+  width: 33px;
+  height: 33px;
+  font-weight: 700;
+}
+#ptHelp[aria-expanded='true'] {
+  background: #41362a;
+}
+#ptExamples {
+  position: absolute;
+  top: calc(100% + 4px);
+  z-index: 4;
+  border: 1px solid #49534f;
+  border-radius: 8px;
+  background: #182023;
+  box-shadow: 0 9px 23px #0007;
+  padding: 6px;
+  width: 100%;
+  max-height: min(254px, 30vh);
+  overflow: auto;
+}
+#ptExamples button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-align: left;
+  font-size: 12px;
+  width: 100%;
+  padding: 6px;
+  justify-content: flex-start;
+  white-space: normal;
+}
+#ptExamples button:hover {
+  background: #25312f;
+}
+#ptExamples code {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+  color: var(--mint);
+}
+#ptExamples small {
+  flex: 0 0 60px;
+  color: #ccbea9;
+}
+.ptOil {
+  color: #c9af87;
+  font-size: 11px;
+}
+@media (max-width: 760px) {
+  #ptExamples {
+    max-height: 17vh;
+  }
+}

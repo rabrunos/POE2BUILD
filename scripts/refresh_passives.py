@@ -77,7 +77,7 @@ def pack(src, locales, release, version):
         opts=row.get('options',{})
         variants={k:describe(v) for k,v in opts.items() if 'stats' in v} if isinstance(opts,dict) else {}
         flags={}
-        for key in ['classesStart','ascendancyName','unlockConstraint','isOnlyWeaponSet','isFreeAllocate','isMultipleChoiceOption','variantRequirement']:
+        for key in ['classesStart','ascendancyName','unlockConstraint','isOnlyWeaponSet','isFreeAllocate','isMultipleChoiceOption','variantRequirement','recipe']:
             if row.get(key):
                 flags[key]=row[key]
         nodes.append([int(k),x,y,describe(row),typ,[v['id'] for v in row['connections']],variants,flags])
