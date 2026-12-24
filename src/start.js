@@ -18,6 +18,8 @@ const appScripts = [
   'interactions',
   'effects',
   'videos',
+  'passives',
+  'tree',
   'inventory',
   'updates',
 ];
@@ -107,6 +109,7 @@ async function startAtlas() {
     await Promise.all(appScripts.map(loadScript));
     removedArt.observe(document.body, { subtree: true, childList: true });
     await Promise.all([setupLanguage(), setupTutorials()]);
+    if (saved.list.some((p) => p.passives?.ids?.length)) await loadPassives().catch(() => {});
     setupCredits();
     const init = boot();
     document.body.removeAttribute('aria-busy');

@@ -1,6 +1,6 @@
 'use strict';
 // The app release and the Path of Building data release have independent versions.
-const atlasVersion = '1.1.0';
+const atlasVersion = '1.2.0';
 const buildLabels = {
   pt: [
     'Criado por',
@@ -367,7 +367,9 @@ function drawBuild() {
       : '') +
     '</div><div class="planbuttons"><button class="primary" data-new>' +
     icon('plus') +
-    'Nova build</button><button class="secondary" data-export>' +
+    'Nova build</button>' +
+    treeButton(build.passives) +
+    '<button class="secondary" data-export>' +
     icon('download') +
     'Exportar</button><button class="secondary" data-pob title="Levar ao Path of Building">PoB · XML</button><button class="secondary" data-import>' +
     icon('upload') +
@@ -494,6 +496,11 @@ async function importPlan(f) {
       (tmp.socketPositions ??= {})[k] = socketLayout(tmp.supports[k], v.socketPositions?.[k]);
     }
     importSettings(tmp, v, live);
+    if (v.passives) {
+      await loadPassives();
+      tmp.passives = checkedPassives(v.passives);
+      if (!tmp.passives || tmp.passives.ids.length !== v.passives.ids?.length) throw Error();
+    }
     build = tmp;
     saved.index = saved.list.push(build) - 1;
     savePlan();

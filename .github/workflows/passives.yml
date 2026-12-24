@@ -1,0 +1,29 @@
+name: Refresh passive tree
+on:
+  schedule:
+    - cron: '43 8 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: passive-tree
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Build a complete snapshot from Path of Building and PoE2DB
+        run: python3 scripts/refresh_passives.py
+      - name: Check tree and build logic
+        run: node --test tests/*.mjs
+      - name: Publish only changed data
+        run: |
+          git diff --quiet -- data/passives && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/passives
+          git commit -m "Refresh passive tree and translations"
+          git push origin HEAD:main

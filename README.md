@@ -35,6 +35,14 @@ The scheduled **Refresh skill videos** workflow checks one seventh of the skill 
 3. Enter your baseline stats, campaign Spirit, actual item rolls and quality in **Stats and settings**. Ranges start at their minimum. Check reserved Spirit and the list of effects excluded from the estimate.
 4. Builds, notes and favorites are stored in this browser. Export a JSON backup to move a build to another device or import from the original standalone HTML. Importing adds a copy. Path of Building XML export is experimental.
 
+### Passive tree
+
+Open **Passives** in either build view. Pick a class and optionally an ascendancy. A new plan starts at the Duelist. Drag the map, use the wheel or pinch to zoom, and search by node ID, English text or localized text. Clicking a node allocates a shortest connected path. Review attribute choices before applying. Undo is available while editing. Applying saves the class, ascendancy, IDs, attribute choices and tree release with the Atlas JSON build. The PoB export does not include this tree.
+
+The graph and canonical stat lines come from the [latest stable Path of Building Community release](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/latest). [PoE2DB](https://poe2db.tw/us/passive-skill-tree/) provides artwork and translations when reference lines and values agree. **Refresh passive tree** runs daily or manually via GitHub Actions. Run `python3 scripts/refresh_passives.py` to rebuild the snapshot locally. The browser checks for newer snapshots when automatic updates are enabled. A game patch can precede community updates. Partial downloads never replace the published tree.
+
+Point counts are for planning. The planner does not enforce every level, quest, weapon-set, jewel or special ascendancy restriction. Unsupported routes may be unavailable. Recheck saved paths after content updates.
+
 ### Damage estimates
 
 Open a skill in **My build**. The estimate covers one selected component against one target before mitigation. It uses the local catalog’s gem level tables and variant lines, weapon bases and rolls, and recognised equipment and support modifiers. The support list compares adding a gem to the current setup. For linked gems, each delta compares the current setup with the same build minus that one gem. Deltas interact and should not be added together. A pending bonus can still change the resource cost. Unmodelled effects may work in the game.

@@ -349,7 +349,9 @@ function renderRack() {
     attr(localeText('Build atual')) +
     '" id="rackBuild" translate="no">' +
     options +
-    '</select></div><button class="link" data-fullbuild>' +
+    '</select></div>' +
+    treeButton(build.passives, true) +
+    '<button class="link" data-fullbuild>' +
     localeText('Abrir') +
     icon('arrow-right') +
     '</button></div>' +

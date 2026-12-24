@@ -1,0 +1,390 @@
+#passives {
+  width: min(96vw, 1700px);
+  height: 94dvh;
+  max-height: 94dvh;
+  max-width: 98vw;
+  padding: 0;
+  overflow: hidden;
+  background: #121719;
+  border: 1px solid #414b4c;
+  border-radius: 13px;
+}
+#passives[open] {
+  display: flex;
+  flex-direction: column;
+}
+.ptLoading {
+  padding: 32px;
+  margin: auto;
+  color: var(--gold);
+}
+.ptTop,
+.ptTools,
+.ptEdit,
+.ptFilter,
+.ptNodeHead {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+.ptTop {
+  border-bottom: 1px solid #354449;
+  padding: 14px 19px;
+  background: #191e20;
+}
+.ptTop h2 {
+  color: var(--gold);
+  font: 600 20px var(--serif);
+  margin-bottom: 3px;
+}
+.ptTop > div {
+  margin-right: 14px;
+}
+.ptTop small,
+#ptCount {
+  font-size: 11px;
+  color: #a0abb1;
+}
+.ptTop select,
+.ptFilter select,
+#ptAttribute select {
+  font-size: 13px;
+  width: auto;
+  max-width: 230px;
+}
+#ptPoints {
+  color: var(--mint);
+  font-size: 12px;
+  font-weight: 550;
+  margin-left: 6px;
+  margin-right: auto;
+}
+.ptBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  min-height: 0;
+  flex: 1;
+}
+.ptViewport {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: #101518;
+  overflow: hidden;
+}
+#ptMap {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+  outline-offset: -3px;
+}
+#ptMap:active {
+  cursor: grabbing !important;
+}
+.ptTools,
+.ptEdit {
+  position: absolute;
+  bottom: 15px;
+  padding: 4px;
+  background: #0f1519ee;
+  border: 1px solid #394849;
+  border-radius: 8px;
+  box-shadow: 0 3px 9px #0004;
+  gap: 2px;
+}
+.ptTools {
+  left: 15px;
+}
+.ptEdit {
+  right: 15px;
+}
+.ptTools button,
+.ptEdit button {
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 4px;
+  color: var(--gold);
+  font-size: 12px;
+  gap: 5px;
+}
+.ptTools button {
+  width: 34px;
+  font-size: 20px;
+}
+.ptTools button:hover,
+.ptEdit button:hover,
+#ptList button:hover {
+  background: #293133;
+}
+#ptNotice:not(:empty) {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #2d2218ef;
+  border: 1px solid #64482c;
+  color: #ffce8a;
+  font-size: 12px;
+  pointer-events: none;
+}
+.ptSide {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-left: 1px solid #364144;
+  padding: 13px;
+  gap: 11px;
+  background: #151a1d;
+}
+#ptInfo {
+  border: 1px solid #424139;
+  border-radius: 8px;
+  padding: 13px;
+  background: linear-gradient(145deg, #28241f, #181e20);
+  overflow: auto;
+  max-height: 46%;
+  flex-shrink: 0;
+  line-height: 1.48;
+  overflow-wrap: anywhere;
+}
+.ptNodeHead {
+  justify-content: space-between;
+  font-size: 15px;
+  color: var(--gold);
+}
+.ptNodeHead span {
+  font-size: 12px;
+  color: var(--mint);
+}
+.ptLine,
+#ptInfo p {
+  font-size: 13px;
+  margin: 5px 0 0;
+  color: #d5dfeb;
+}
+#ptInfo p {
+  color: #b4babc;
+  font-size: 12px;
+}
+.ptSelect {
+  width: 100%;
+  border-radius: 6px;
+  background: #223d36;
+  border: 1px solid #3c655b;
+  color: var(--mint);
+  margin-top: 11px;
+  font-size: 12px;
+  min-height: 31px;
+  padding: 5px;
+}
+.ptSelect:hover {
+  background: #28564a;
+}
+.ptSide .search {
+  height: 40px;
+  min-height: 40px;
+  flex: none;
+  width: 100%;
+  padding: 0 10px;
+  font-size: 13px;
+}
+.ptSide .search input {
+  width: 100%;
+  min-width: 0;
+}
+.ptFilter {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.ptFilter select {
+  height: 32px;
+  font-size: 12px;
+  max-width: 60%;
+}
+#ptAttribute {
+  overflow: auto;
+  max-height: 64px;
+  flex-shrink: 0;
+}
+#ptAttribute label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #c0cbce;
+}
+#ptAttribute select {
+  height: 30px;
+}
+#ptList {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+#ptList button {
+  border-top: 1px solid #2b3337;
+  width: 100%;
+  padding: 10px 8px;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 10px;
+  line-height: 1.42;
+}
+#ptList b {
+  font-size: 13px;
+  font-weight: 550;
+}
+#ptList small {
+  display: block;
+  font-size: 11.5px;
+  color: #adb7bf;
+  overflow-wrap: anywhere;
+}
+#ptList button > span {
+  color: var(--gold);
+  font-size: 17px;
+}
+#ptList button.ptOn b,
+#ptList .ptOn span {
+  color: var(--mint);
+}
+#rack .treeQuick {
+  font-size: 12px;
+  gap: 5px;
+  color: var(--mint);
+  margin-left: auto;
+}
+#rack .rackhead {
+  gap: 8px;
+}
+#rack .rackhead > div {
+  min-width: 0;
+}
+#rack .rackhead button {
+  white-space: nowrap;
+}
+@media (max-width: 1150px) {
+  .ptTop {
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 10px;
+  }
+  .ptTop h2 {
+    font-size: 16px;
+  }
+  .ptTop > div {
+    margin: 0 auto 0 0;
+  }
+  .ptTop select {
+    max-width: 180px;
+    padding: 4px;
+  }
+  #ptPoints {
+    order: 5;
+    width: 100%;
+  }
+  .ptBody {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+}
+@media (max-width: 800px) {
+  #passives {
+    width: 100vw;
+    height: 100dvh;
+    max-width: 100vw;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+  .ptTop {
+    padding: 8px;
+    gap: 6px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .ptTop h2 {
+    font-size: 14px;
+    margin: 0;
+  }
+  .ptTop small {
+    font-size: 10px;
+  }
+  .ptTop button {
+    font-size: 11px;
+    min-height: 30px;
+    padding: 6px 9px;
+    height: 32px;
+  }
+  .ptTop select {
+    order: 4;
+    max-width: 100%;
+    width: 100%;
+    font-size: 12px;
+    height: 30px;
+  }
+  #ptAsc {
+    grid-column: 2/-1;
+  }
+  #ptPoints {
+    font-size: 11px;
+    grid-column: 1/-1;
+  }
+  .ptBody {
+    grid-template-columns: 100%;
+    grid-template-rows: 46% minmax(0, 1fr);
+  }
+  .ptTools,
+  .ptEdit {
+    bottom: 5px;
+    padding: 2px;
+  }
+  .ptTools {
+    left: 5px;
+  }
+  .ptEdit {
+    right: 5px;
+  }
+  .ptTools button,
+  .ptEdit button {
+    height: 28px;
+    padding: 2px 5px;
+  }
+  .ptTools button {
+    width: 26px;
+  }
+  .ptSide {
+    padding: 7px;
+    gap: 6px;
+    border-top: 1px solid #394549;
+  }
+  #ptInfo {
+    max-height: 45%;
+    padding: 7px 10px;
+  }
+  #ptInfo .ptLine {
+    font-size: 12px;
+    margin-top: 2px;
+  }
+  .ptSide .search {
+    min-height: 31px;
+    height: 31px;
+  }
+  .ptSelect {
+    margin-top: 5px;
+  }
+  .ptNodeHead {
+    font-size: 13px;
+  }
+  .ptFilter select {
+    height: 26px;
+  }
+  #ptNotice:not(:empty) {
+    width: 94%;
+  }
+}
