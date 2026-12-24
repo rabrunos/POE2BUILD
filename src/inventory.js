@@ -122,17 +122,22 @@ function inventoryHTML(compact) {
   );
 }
 function rackSkill(g) {
-  const supports = (build.supports[g.id] || []).map((id) => byId.get(id)).filter(Boolean);
-  const rows = supports
-    .map(
-      (s) =>
-        '<span class="rackSupport"><span class="rackGem">' +
-        pic(s) +
-        '</span><span translate="no">' +
-        esc(s.n) +
-        '</span></span>',
-    )
-    .join('');
+  const links = build.supports[g.id] || [];
+  const sockets = Array.from({ length: 5 }, (_, index) => {
+    const support = byId.get(links[index]);
+    const name = attr(support?.n || localeText('Buscar suporte'));
+    return (
+      '<span class="' +
+      (support ? 'tiny' : 'vacant') +
+      '" role="img" title="' +
+      name +
+      '" aria-label="' +
+      name +
+      '">' +
+      (support ? pic(support) : icon('plus')) +
+      '</span>'
+    );
+  }).join('');
   return (
     '<button class="miniSkill" data-sim="' +
     attr(g.id) +
@@ -140,26 +145,15 @@ function rackSkill(g) {
     attr(g.id) +
     '"><span class="tiny">' +
     pic(g) +
-    '</span><span translate="no">' +
+    '</span><span class="rackName" translate="no" title="' +
+    attr(g.n) +
+    '">' +
     esc(g.n) +
-    '</span><small>' +
-    supports.length +
-    '/5</small>' +
-    icon('chevron-right') +
-    (rows ? '<span class="rackSupports">' + rows + '</span>' : '') +
-    '</button>'
+    '</span><span class="sockets">' +
+    sockets +
+    '</span></button>'
   );
 }
-
-// The editor can add several rows while the skill is near the bottom of the sidebar.
-$('simulation').addEventListener('close', () => {
-  const rack = $('rack');
-  if (buildMode || !rack.clientHeight) return;
-  const skill = [...rack.querySelectorAll('.miniSkill')].find((el) => el.dataset.sim === activeSim);
-  if (!skill) return;
-  const overflow = skill.getBoundingClientRect().bottom - rack.getBoundingClientRect().bottom;
-  if (overflow > 0) rack.scrollTop += overflow + 8;
-});
 
 function renderRack() {
   if (buildMode) return;
