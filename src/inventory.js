@@ -98,7 +98,10 @@ function inventoryHTML(compact, meter = '') {
         '<button class="pocket" aria-label="' +
         attr(label) +
         '" ' +
-        (item ? dragMarkup(item) + ' data-open="' + attr(item.id) + '"' : 'data-slotpick="' + slot + '"') +
+        (item ? dragMarkup(item) : '') +
+        ' data-slotpick="' +
+        slot +
+        '" aria-haspopup="dialog"' +
         '>' +
         (item ? pic(item) : slotIcon(slot)) +
         '</button>' +
@@ -247,45 +250,101 @@ function showSkillPicker() {
   const available = gems.filter((g) => g.kind === 'G' && !equipped.has(g.id));
   showGemPicker(available, false, (id) => addToPlan(byId.get(id)));
 }
-function showGemPicker(available, support, chooseOne, target) {
+function showGearPicker(slot) {
+  if (!Object.hasOwn(slots, slot)) return;
+  const current = byId.get(build.gear[slot]);
+  const available = items.filter((item) => slotsFor(item).includes(slot) && item !== current);
+  showGemPicker(
+    available,
+    false,
+    (id) => {
+      const item = byId.get(id);
+      if (item && item.kind === 'I' && slotsFor(item).includes(slot)) equip(item, slot);
+    },
+    null,
+    slot,
+  );
+}
+function gearPickerRow(item, slot, terms) {
+  const other = slot === 'main' ? 'off' : 'main';
+  const conflictItem = conflict(item, slot) && byId.get(build.gear[other]);
+  const mods = displayMods(item);
+  const matches = mods.filter((line) => terms.some((word) => norm(line).includes(word)));
+  const summary = Array.from(new Set([...matches, ...mods])).slice(0, 2);
+  return `<div class="gearPickRow"><button data-pick-one="${attr(item.id)}" title="${attr(mods.join(' · '))}">
+  <span class="tiny">${pic(item)}</span>
+  <span translate="no"><b>${esc(item.n)}</b><small class="gearBase">${esc(item.b)}${item.uiReq || item.r ? ' · ' + esc(item.uiReq || item.r) : ''}</small>
+  <small class="gearSummary">${esc(summary.join(' · '))}</small>
+  ${conflictItem ? '<strong class="gearWarn">' + esc(localeText('Remover')) + ' · ' + esc(conflictItem.n) + '</strong>' : ''}</span>${icon('plus')}</button>
+  ${mods.length > 2 ? `<details><summary>${localeText('Efeitos')} · ${mods.length}</summary><div translate="no">${mods.map((m) => '<div>' + esc(m) + '</div>').join('')}</div></details>` : ''}</div>`;
+}
+function showGemPicker(available, support, chooseOne, target, slot) {
   const dialog = $('supportPicker'),
     input = $('supportSearch'),
     list = $('supportOptions');
-  $('supportTitle').textContent = localeText(support ? 'Gemas de suporte' : 'Adicionar gema');
+  const equipped = slot && byId.get(build.gear[slot]);
+  dialog.classList.toggle('gearPicking', !!slot);
+  const heading = slot ? localeText(slotName(slot)) : '';
+  $('supportTitle').textContent = slot
+    ? heading
+    : localeText(support ? 'Gemas de suporte' : 'Adicionar gema');
   input.placeholder = localeText(
     support ? 'Buscar nome ou efeito do suporte…' : 'Buscar nome, descrição ou efeito…',
   );
-  input.setAttribute('aria-label', localeText(support ? 'Buscar suporte' : 'Buscar habilidades'));
+  input.setAttribute(
+    'aria-label',
+    slot ? heading : localeText(support ? 'Buscar suporte' : 'Buscar habilidades'),
+  );
   available.sort((a, b) => cmp(a.n, b.n));
   function search() {
     const terms = words(input.value);
-    list.innerHTML =
-      available
-        .filter((s) => contains(s.full, terms))
-        .map(
-          (s) =>
-            '<button data-pick-one="' +
-            attr(s.id) +
-            '"><span class="tiny">' +
-            pic(s) +
-            '</span><span><b translate="no">' +
-            esc(s.n) +
-            '</b><small>' +
-            esc(s.d) +
-            '</small>' +
-            (target ? '<span data-impact="' + attr(s.id) + '"></span>' : '') +
-            '</span>' +
-            icon('plus') +
-            '</button>',
-        )
-        .join('') || '<p class="helper">' + localeText('Nenhum resultado') + '</p>';
+    const choices = available.filter((s) => contains(s.full, terms));
+    const empty = '<p class="helper">' + localeText('Nenhum resultado') + '</p>';
+    if (slot) {
+      $('supportTitle').textContent = heading + ' · ' + choices.length;
+      const currentRow = equipped
+        ? `<button class="gearPresent" data-current-item="${attr(equipped.id)}"><span class="tiny">${pic(equipped)}</span><span><small>${localeText('Na build')}</small><b translate="no">${esc(equipped.n)}</b></span>${icon('chevron-right')}</button>`
+        : '';
+      list.innerHTML =
+        currentRow + (choices.map((item) => gearPickerRow(item, slot, terms)).join('') || empty);
+    } else
+      list.innerHTML =
+        choices
+          .map(
+            (s) =>
+              '<button data-pick-one="' +
+              attr(s.id) +
+              '"><span class="tiny">' +
+              pic(s) +
+              '</span><span><b translate="no">' +
+              esc(s.n) +
+              '</b><small>' +
+              esc(s.d) +
+              '</small>' +
+              (target ? '<span data-impact="' + attr(s.id) + '"></span>' : '') +
+              '</span>' +
+              icon('plus') +
+              '</button>',
+          )
+          .join('') || '<p class="helper">' + localeText('Nenhum resultado') + '</p>';
     list.scrollTop = 0;
     hydrate(list);
     if (target) previewImpacts(list, target);
   }
   input.value = '';
   input.oninput = search;
+  input.onkeydown = (e) => {
+    if (e.key === 'Enter' && !e.isComposing) {
+      e.preventDefault();
+      list.querySelector('[data-pick-one]')?.click();
+    }
+  };
   list.onclick = (e) => {
+    if (e.target.closest('[data-current-item]') && equipped) {
+      dialog.close();
+      sheet(equipped);
+      return;
+    }
     const id = e.target.closest('[data-pick-one]')?.dataset.pickOne;
     if (!id || !dialog.open) return;
     dialog.close();

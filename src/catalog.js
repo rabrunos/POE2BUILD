@@ -1225,7 +1225,7 @@ document.addEventListener('click', async (e) => {
     }
   }
   if ('add' in a) addToPlan(byId.get(a.add));
-  if ('slotpick' in a) browse('I', { slot: a.slotpick });
+  if ('slotpick' in a) showGearPicker(a.slotpick);
   if ('pickgem' in a) showSkillPicker();
   if ('targetskill' in a) linkSupport(a.targetskill, a.sup);
   if ('equip' in a) equip(byId.get(a.equip), a.slot);

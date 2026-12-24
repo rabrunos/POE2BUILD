@@ -1364,3 +1364,81 @@ aside .classHint,
   line-height: 1.5;
   max-width: 310px;
 }
+#supportPicker.gearPicking {
+  width: 570px;
+}
+#supportPicker.gearPicking .dhead h2 {
+  font-size: 18px;
+}
+.gearPickRow {
+  border-bottom: 1px solid var(--line);
+}
+#supportOptions .gearPickRow button {
+  border: 0;
+  padding-bottom: 9px;
+  align-items: center;
+}
+#supportOptions .gearPickRow b {
+  color: #ebbd84;
+  font-size: 14px;
+}
+#supportOptions .gearBase {
+  color: #8ccbbf;
+}
+#supportOptions .gearSummary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+}
+.gearPickRow details {
+  font-size: 12px;
+  margin: 0 0 9px 51px;
+  color: #c7ced6;
+  line-height: 1.55;
+}
+.gearPickRow summary {
+  color: var(--muted);
+  cursor: pointer;
+  width: fit-content;
+}
+.gearPickRow summary:hover {
+  color: var(--mint);
+}
+.gearPickRow details[open] > div {
+  padding: 7px 8px;
+  margin: 4px 0;
+  background: #12171b;
+  border-radius: 6px;
+}
+#supportOptions .gearPresent {
+  border: 1px solid #38534d;
+  border-radius: 6px;
+  padding: 7px 10px;
+  margin: 6px 0;
+  background: #1c2b28;
+}
+#supportOptions .gearPresent small {
+  color: var(--mint);
+  margin: 0;
+}
+#supportOptions .gearWarn {
+  display: block;
+  margin-top: 5px;
+  color: #efaf88;
+  font-size: 12px;
+  font-weight: 600;
+}
+#supportOptions .gearPickRow .tiny,
+#supportOptions .gearPresent .tiny {
+  height: 48px;
+  width: 37px;
+}
+#supportOptions .gearPickRow .tiny img,
+#supportOptions .gearPresent .tiny img {
+  object-fit: contain;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+}
