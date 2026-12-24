@@ -1,0 +1,372 @@
+'use strict';
+const bound = (n, a, b) => Math.min(b, Math.max(a, +n || 0)),
+  gearKey = (s, i, j) => s + '.' + build.gear[s] + '.' + i + '.' + j;
+const baseName = (x) => data.raw[x.v[0]]?.[3] || x.b;
+function itemRolls(x, s) {
+  const parts = [];
+  const values = x.en.map((line, i) => {
+    let j = 0;
+    return line
+      .replace(/\(([+-]?\d+(?:\.\d+)?)[—–-]([+-]?\d+(?:\.\d+)?)\)/g, (all, a, b) => {
+        const k = gearKey(s, i, j++),
+          lo = Math.min(+a, +b),
+          hi = Math.max(+a, +b);
+        const val = bound(build.rolls?.[k] ?? lo, lo, hi);
+        parts.push({ i, k, lo, hi, val });
+        return String(val);
+      })
+      .replace('+-', '-');
+  });
+  return { values, parts };
+}
+const profileList = {
+  spirit: 'Espírito',
+  life: 'Vida',
+  mana: 'Mana',
+  attack: 'Veloc. de ataque (%)',
+  cast: 'Veloc. de conjuração (%)',
+  eff: 'Eficiência da reserva (%)',
+  damage: 'Dano aumentado (%)',
+  area: 'Área de efeito (%)',
+};
+const metricLabels = {
+  Armour: 'Armadura',
+  Evasion: 'Evasão',
+  EnergyShield: 'Escudo de energia',
+  BlockChance: 'Bloqueio local %',
+  life: 'Vida',
+  mana: 'Mana',
+  str: 'Força',
+  dex: 'Destreza',
+  int: 'Inteligência',
+  fire: 'Resistência a fogo %',
+  cold: 'Resistência a frio %',
+  lightning: 'Resistência elétrica %',
+  chaos: 'Resistência a caos %',
+  attack: 'Veloc. de ataque %',
+  cast: 'Veloc. de conjuração %',
+  move: 'Movimento %',
+  cooldown: 'Recarga %',
+  lifeLeech: 'Roubo de vida · ataque físico %',
+  spellLeech: 'Roubo de vida · magia %',
+  manaLeech: 'Roubo de mana · ataque físico %',
+  lifeRegen: 'Regeneração de vida /s',
+  manaRegen: 'Regeneração de mana %',
+  eff: 'Eficiência de reserva %',
+  acc: 'Precisão',
+  stun: 'Limite de atordoamento',
+  rarity: 'Raridade %',
+  crit: 'Chance de crítico aumentada %',
+  critDmg: 'Bônus de crítico aumentado %',
+  damage: 'Dano %',
+  spell: 'Dano de magia %',
+  melee: 'Dano corpo a corpo %',
+  attackDmg: 'Dano de ataques %',
+  physical: 'Dano físico %',
+  elemental: 'Dano elemental %',
+  fireDmg: 'Dano de fogo %',
+  coldDmg: 'Dano de frio %',
+  lightningDmg: 'Dano elétrico %',
+  chaosDmg: 'Dano de caos %',
+  minion: 'Dano de lacaio %',
+  area: 'Área de efeito %',
+  allyLife: 'Vida de aliados /s · presença',
+  allyMana: 'Mana de aliados /s · presença',
+  onKill: 'Vida ao matar',
+  manaKill: 'Mana ao matar',
+  light: 'Raio de luz %',
+  charges: 'Cargas de frasco %',
+  esRate: 'Recarga do escudo %',
+  hpMult: 'Vida aumentada %',
+  mpMult: 'Mana aumentado %',
+  lifePct: 'Regeneração de vida %/s',
+  buffEff: 'Eficiência de bônus %',
+};
+const defKeys = ['Armour', 'Evasion', 'EnergyShield'],
+  elements = ['Physical', 'Cold', 'Fire', 'Lightning', 'Chaos'];
+const rates = {
+  'attack speed': 'attack',
+  'cast speed': 'cast',
+  'movement speed': 'move',
+  'mana regeneration rate': 'manaRegen',
+  'cooldown recovery rate': 'cooldown',
+  'rarity of items found': 'rarity',
+  'critical hit chance': 'crit',
+  'critical damage bonus': 'critDmg',
+  'spell damage': 'spell',
+  'elemental damage': 'elemental',
+  'physical damage': 'physical',
+  'melee damage': 'melee',
+  'attack damage': 'attackDmg',
+  damage: 'damage',
+  'fire damage': 'fireDmg',
+  'cold damage': 'coldDmg',
+  'lightning damage': 'lightningDmg',
+  'chaos damage': 'chaosDmg',
+  'area of effect': 'area',
+  'accuracy rating': 'accInc',
+  'maximum life': 'hpMult',
+  'maximum mana': 'mpMult',
+  'spirit reservation efficiency of skills': 'eff',
+  'light radius': 'light',
+  'flask charges gained': 'charges',
+  'energy shield recharge rate': 'esRate',
+};
+function gearTotals() {
+  const t = Object.fromEntries(Object.keys(metricLabels).map((k) => [k, 0]));
+  Object.assign(t, {
+    spirit: 0,
+    spiritInc: 0,
+    resMore: 1,
+    spellMore: 1,
+    accInc: 0,
+    allyLifePct: 0,
+    allyManaPct: 0,
+    levels: [],
+    items: [],
+    weapons: [],
+    flat: {},
+    noSpirit: false,
+    buffByLife: 0,
+  });
+  for (let k in profileList) t[k] = +build.profile?.[k] || 0;
+  const inc = { Armour: 0, Evasion: 0, EnergyShield: 0 };
+  for (const [slot, id] of Object.entries(build.gear)) {
+    const x = byId.get(id);
+    if (!x) continue;
+    const base = data.bases[baseName(x)] || {},
+      w = !!base.AttackRateBase,
+      def = defKeys.some((k) => base[k]),
+      c = !!base.spirit;
+    const { values, parts } = itemRolls(x, slot),
+      inactive = /^(charm|life|mana|other)/.test(slot);
+    const local = { ...base },
+      sc = {
+        Armour: 0,
+        Evasion: 0,
+        EnergyShield: 0,
+        BlockChance: 0,
+        spirit: 0,
+        physical: 0,
+        attack: 0,
+        crit: 0,
+      };
+    const row = { slot, x, values, parts, local, off: [], summary: [], inactive, spirit: 0, w, def };
+    t.items.push(row);
+    if (inactive) {
+      row.off = values.map((v, i) => i);
+      continue;
+    }
+    const quality = bound(build.quality?.[slot + '.' + id], 0, 30);
+    function parse(str) {
+      const a = flat(str),
+        n = +(a.match(/[+-]?\d+(?:\.\d+)?/)?.[0] || 0);
+      let m;
+      const k = a.replace(/^[+-]?[\d.]+%? (?:to )?/, '');
+      if (/^grants skill:/.test(a)) return x.keys.length > 0;
+      if (a === 'you have no spirit') {
+        t.noSpirit = true;
+        return true;
+      }
+      if (a === 'has no spirit' && c) {
+        local.spirit = 0;
+        return true;
+      }
+      if (k === 'spirit') {
+        if (c) local.spirit += n;
+        else row.spirit += n;
+        return true;
+      }
+      if (k === 'increased spirit' || k === 'reduced spirit') {
+        let v = k.startsWith('reduced') ? -n : n;
+        if (c) sc.spirit += v;
+        else t.spiritInc += v;
+        return true;
+      }
+      if (/^skills reserve [\d.]+% less spirit$/.test(a)) {
+        t.resMore *= 1 - n / 100;
+        return true;
+      }
+      if (k === 'increased spirit reservation efficiency of buff skills per 100 maximum life') {
+        t.buffByLife += n;
+        return true;
+      }
+      if ((m = a.match(/^\+?(\d+) to level of all (.*?)\s*skills$/))) {
+        t.levels.push([m[2].trim(), n]);
+        return true;
+      }
+      if (k === 'more spell damage') {
+        t.spellMore *= 1 + n / 100;
+        return true;
+      }
+      if (k === 'less spell damage') {
+        t.spellMore *= 1 - n / 100;
+        return true;
+      }
+      if (/^minions deal [\d.]+% increased damage$/.test(a)) {
+        t.minion += n;
+        return true;
+      }
+      if (/^leech(?:es)? [\d.]+% of physical (?:attack )?damage as (life|mana)$/.test(a)) {
+        const prop = a.endsWith('life') ? 'lifeLeech' : 'manaLeech';
+        if (w && a.startsWith('leeches')) local[prop] = (local[prop] || 0) + n;
+        else t[prop] += n;
+        return true;
+      }
+      if (k === 'of spell damage leeched as life') {
+        t.spellLeech += n;
+        return true;
+      }
+      if (/^allies in your presence regenerate [\d.]+ life per second$/.test(a)) {
+        t.allyLife += n;
+        return true;
+      }
+      if (
+        /^allies in your presence regenerate (life|mana) equal to [\d.]+% of your maximum \1 per second$/.test(
+          a,
+        )
+      ) {
+        t[a.includes('life') ? 'allyLifePct' : 'allyManaPct'] += n;
+        return true;
+      }
+      if (/^gain [\d.]+ (life|mana) per enemy killed$/.test(a)) {
+        t[a.includes('life') ? 'onKill' : 'manaKill'] += n;
+        return true;
+      }
+      if (k === 'life regeneration per second') {
+        t.lifeRegen += n;
+        return true;
+      }
+      if (/^regenerate [\d.]+% of maximum life per second$/.test(a)) {
+        t.lifePct += n;
+        return true;
+      }
+      if (
+        (m = a.match(
+          /^adds (\d+(?:\.\d+)?) to (\d+(?:\.\d+)?) (physical|cold|fire|lightning|chaos) damage( to attacks)?$/,
+        ))
+      ) {
+        if (!w && !m[4]) return false;
+        const o = m[4] ? t.flat : local,
+          key = m[3][0].toUpperCase() + m[3].slice(1);
+        o[key + 'Min'] = (o[key + 'Min'] || 0) + Number(m[1]);
+        o[key + 'Max'] = (o[key + 'Max'] || 0) + Number(m[2]);
+        return true;
+      }
+      if (!/^[+-]?[\d.]+/.test(a)) return false;
+      if (
+        /^(?:strength|intelligence|dexterity)(?: and (?:strength|intelligence|dexterity))?$/.test(k) ||
+        k === 'all attributes'
+      ) {
+        for (let att of ['str', 'int', 'dex']) if (k.includes(att) || k === 'all attributes') t[att] += n;
+        return true;
+      }
+      if (k === 'all elemental resistances') {
+        for (let el of ['fire', 'cold', 'lightning']) t[el] += n;
+        return true;
+      }
+      if (/^(fire|lightning|cold|chaos) resistance$/.test(k)) {
+        t[k.split(' ')[0]] += n;
+        return true;
+      }
+      const fixed = {
+        'maximum life': 'life',
+        'maximum mana': 'mana',
+        'accuracy rating': 'acc',
+        'stun threshold': 'stun',
+      }[k];
+      if (fixed) {
+        t[fixed] += n;
+        return true;
+      }
+      if (k === 'critical hit chance' && w) {
+        local.CritChanceBase += n;
+        return true;
+      }
+      if (['armour', 'evasion rating', 'maximum energy shield'].includes(k)) {
+        const name = k === 'armour' ? 'Armour' : k === 'evasion rating' ? 'Evasion' : 'EnergyShield',
+          o = def ? local : t;
+        o[name] = (o[name] || 0) + n;
+        return true;
+      }
+      if (!/^(increased|reduced) /.test(k)) return false;
+      const desc = k.replace(/^\w+ /, ''),
+        v = k.startsWith('reduced') ? -n : n;
+      if (
+        /^(?:armour|evasion(?: rating)?|energy shield)(?: and (?:evasion(?: rating)?|energy shield))?$/.test(
+          desc,
+        )
+      ) {
+        const o = def ? sc : inc;
+        for (let name of defKeys) if (desc.replaceAll(' ', '').includes(name.toLowerCase())) o[name] += v;
+        return true;
+      }
+      if (desc === 'block chance' && local.BlockChance) {
+        sc.BlockChance += v;
+        return true;
+      }
+      const code = rates[desc];
+      if (!code) return false;
+      const o = w && ['physical', 'attack', 'crit'].includes(code) ? sc : t;
+      o[code] += v;
+      return true;
+    }
+    values.forEach((v, i) => {
+      if (!parse(v)) row.off.push(i);
+    });
+    if (c) {
+      row.spirit = Math.max(0, Math.round(local.spirit * (1 + sc.spirit / 100) + 1e-7));
+      row.summary.push(
+        (local.spirit || 0) + ' base × ' + fmtNum(1 + sc.spirit / 100) + ' → ' + row.spirit + ' espírito',
+      );
+    } else if (row.spirit) row.summary.push('+' + row.spirit + ' espírito');
+    t.spirit += row.spirit;
+    for (let k of [...defKeys, 'BlockChance'])
+      if (local[k]) {
+        const val = Math.round(
+          local[k] * (1 + sc[k] / 100) * (1 + (k === 'BlockChance' ? 0 : quality) / 100),
+        );
+        row.summary.push(metricLabels[k] + ' ' + val);
+        t[k] += val;
+      }
+    if (w) {
+      local.rate = Math.round(local.AttackRateBase * (1 + sc.attack / 100) * 100) / 100;
+      local.crit = local.CritChanceBase * (1 + sc.crit / 100);
+      row.summary.push(fmtNum(local.rate) + ' ataques/s', fmtNum(local.crit) + '% crítico');
+      for (let el of elements)
+        if (local[el + 'Max']) {
+          if (el === 'Physical')
+            for (let end of ['Min', 'Max'])
+              local[el + end] = Math.round(local[el + end] * (1 + sc.physical / 100) * (1 + quality / 100));
+          row.summary.push(
+            { Physical: 'Físico', Cold: 'Frio', Lightning: 'Elétrico', Fire: 'Fogo', Chaos: 'Caos' }[el] +
+              ' ' +
+              local[el + 'Min'] +
+              '–' +
+              local[el + 'Max'],
+          );
+        }
+      for (let [key, l] of [
+        ['lifeLeech', 'vida'],
+        ['manaLeech', 'mana'],
+      ])
+        if (local[key]) row.summary.push('Roubo de ' + l + ' local ' + local[key] + '%');
+      t.weapons.push(row);
+    }
+  }
+  t.spiritBase = t.spirit;
+  t.spirit = t.noSpirit ? 0 : Math.max(0, Math.round(t.spirit * (1 + t.spiritInc / 100)));
+  t.life = Math.round((t.life + 2 * t.str) * (1 + t.hpMult / 100));
+  t.mana = Math.round((t.mana + 2 * t.int) * (1 + t.mpMult / 100));
+  t.allyLife += (t.life * t.allyLifePct) / 100;
+  t.allyMana += (t.mana * t.allyManaPct) / 100;
+  t.lifeRegen += (t.life * t.lifePct) / 100;
+  t.accBase = t.acc + 6 * t.dex;
+  t.acc = Math.round(t.accBase * (1 + t.accInc / 100));
+  t.buffEff = t.buffByLife * Math.floor(t.life / 100);
+  for (let k of defKeys) t[k] = Math.round(t[k] * (1 + inc[k] / 100));
+  for (let row of t.weapons) {
+    for (let k of ['lifeLeech', 'manaLeech']) row[k] = t[k] + (row.local[k] || 0);
+  }
+  return t;
+}

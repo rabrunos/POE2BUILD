@@ -1,0 +1,458 @@
+'use strict';
+const storageKey = 'poe2-montador-2';
+const emptyPlan = (name = 'Minha build') => ({ name, gear: {}, gems: [], supports: {}, notes: '' });
+let saved = localRead(storageKey, null);
+if (!saved?.list?.length) saved = { list: [emptyPlan()], index: 0 };
+let build = saved.list[saved.index] || saved.list[0];
+const slots = {
+  main: 'Mão principal',
+  off: 'Mão secundária',
+  helm: 'Elmo',
+  body: 'Peitoral',
+  gloves: 'Luvas',
+  boots: 'Botas',
+  neck: 'Amuleto',
+  belt: 'Cinto',
+  ring1: 'Anel 1',
+  ring2: 'Anel 2',
+  life: 'Frasco de vida',
+  mana: 'Frasco de mana',
+  charm1: 'Patuá 1',
+  charm2: 'Patuá 2',
+  charm3: 'Patuá 3',
+  jewel1: 'Joia 1',
+  jewel2: 'Joia 2',
+  jewel3: 'Joia 3',
+  other: 'Extra',
+};
+function slotName(k) {
+  return slots[k] || 'Extra';
+}
+function two(x) {
+  return (
+    !!x && (/Duas Mãos/.test(x.t) || ['Cajados', 'Bastões', 'Arcos', 'Bestas', 'Talismãs'].includes(x.t))
+  );
+}
+function slotsFor(x) {
+  let t = x.t;
+  return (
+    {
+      Anéis: ['ring1', 'ring2'],
+      Amuletos: ['neck'],
+      Cintos: ['belt'],
+      Elmos: ['helm'],
+      Peitorais: ['body'],
+      Luvas: ['gloves'],
+      Botas: ['boots'],
+      Patuás: ['charm1', 'charm2', 'charm3'],
+      Joias: ['jewel1', 'jewel2', 'jewel3'],
+      'Frascos de Vida': ['life'],
+      'Frascos de Mana': ['mana'],
+    }[t] ||
+    (/Escudos|Tarjas|Broquéis|Aljavas|Focos/.test(t)
+      ? ['off']
+      : x.c === 'Armas' || two(x)
+        ? two(x)
+          ? ['main']
+          : ['main', 'off']
+        : ['other'])
+  );
+}
+function conflict(x, slot, gear = build.gear) {
+  const a = slot === 'main' ? x : byId.get(gear.main),
+    b = slot === 'off' ? x : byId.get(gear.off);
+  return (
+    (slot === 'main' || slot === 'off') &&
+    a &&
+    b &&
+    ((two(a) && !(a.t === 'Arcos' && b.t === 'Aljavas')) || (b.t === 'Aljavas' && a.t !== 'Arcos'))
+  );
+}
+function nativeSkills() {
+  let h = new Map();
+  for (let id of Object.values(build.gear)) {
+    const x = byId.get(id);
+    if (!x) continue;
+    for (let k of x.keys) {
+      const key = idOf(k),
+        old = h.get(key) || { lev: 0, names: [] };
+      old.lev = Math.max(old.lev, x.s[k]);
+      old.names.push(x.n);
+      h.set(key, old);
+    }
+  }
+  return h;
+}
+function allBuildIDs() {
+  return new Set([
+    ...Object.values(build.gear),
+    ...nativeSkills().keys(),
+    ...build.gems,
+    ...Object.values(build.supports).flat(),
+  ]);
+}
+function savePlan() {
+  const live = new Set([...nativeSkills().keys(), ...build.gems]);
+  for (let k of Object.keys(build.supports)) if (!live.has(k)) delete build.supports[k];
+  if (!saveLocal(storageKey, saved)) say('Armazenamento indisponível. Exporte sua build para preservá-la.');
+  nav();
+  if (buildMode) drawBuild();
+  else {
+    const top = $('list').scrollTop;
+    if ($('inBuild').checked) render(true);
+    else {
+      allBuildSet = allBuildIDs();
+      let n = rendered;
+      $('list').innerHTML = '';
+      rendered = 0;
+      do {
+        addRows();
+      } while (rendered < n && rendered < results.length);
+      $('list').scrollTop = top;
+      detail();
+    }
+  }
+}
+function compatible(g, s) {
+  return (
+    g &&
+    s &&
+    s.kind === 'S' &&
+    (g.target.has(s.u) || g.alt?.some((a) => a.allow.includes(s.u)) || (!g.target.size && !g.excluded))
+  );
+}
+function slotPicker(x) {
+  const sl = slotsFor(x);
+  if (filterSlot && sl.includes(filterSlot) && !build.gear[filterSlot] && !conflict(x, filterSlot))
+    return equip(x, filterSlot);
+  if (sl.length === 1 && !build.gear[sl[0]] && !conflict(x, sl[0])) return equip(x, sl[0]);
+  showGeneral(
+    'Equipar ' + x.n,
+    '<p>Escolha a posição. Ao trocar a peça, os suportes de habilidades que saírem da build também serão retirados.</p>' +
+      sl
+        .map((s) => {
+          const other = s === 'main' ? 'off' : 'main';
+          return (
+            '<button class="pick" data-equip="' +
+            attr(x.id) +
+            '" data-slot="' +
+            s +
+            '"><b>' +
+            slotName(s) +
+            '</b><span>' +
+            esc(build.gear[s] ? 'Trocar ' + byId.get(build.gear[s]).n : 'Livre') +
+            (conflict(x, s) ? '<br>Retira ' + esc(byId.get(build.gear[other]).n) : '') +
+            '</span>' +
+            icon('chevron-right') +
+            '</button>'
+          );
+        })
+        .join(''),
+  );
+}
+function equip(x, s) {
+  if (!slotsFor(x).includes(s)) return;
+  if (conflict(x, s)) delete build.gear[s === 'main' ? 'off' : 'main'];
+  build.gear[s] = x.id;
+  $('general').close();
+  savePlan();
+  say(x.n + ' · ' + slotName(s));
+  if ($('sheetModal').open) sheet(x, 0, 0, false);
+}
+const skillListBuild = () =>
+  [...nativeSkills().keys(), ...build.gems].map((id) => byId.get(id)).filter(Boolean);
+function connect(s) {
+  const targets = skillListBuild();
+  if (!targets.length)
+    return showGeneral(
+      'Vincular suporte',
+      '<p>Adicione uma gema de habilidade ou equipe um item com habilidade. Depois escolha qual vai receber o suporte.</p><button class="primary" data-links="' +
+        attr(s.id) +
+        '">Ver habilidades compatíveis</button>',
+    );
+  const ok = targets.filter((g) => compatible(g, s));
+  if (!ok.length)
+    return showGeneral(
+      'Vincular suporte',
+      '<p>Nenhuma habilidade da build está na lista de compatibilidade deste suporte.</p><button class="primary" data-links="' +
+        attr(s.id) +
+        '">Ver compatíveis</button>',
+    );
+  showGeneral(
+    'Vincular ' + s.n,
+    '<p>Escolha qual habilidade recebe o suporte. A lista combina os vínculos do PoE2DB e as restrições de tipo disponíveis no PoB.</p>' +
+      ok
+        .map((g) => {
+          const ls = build.supports[g.id] || [],
+            has = ls.includes(s.id),
+            disabled = canLink(g, s);
+          return (
+            '<button class="pick" data-targetskill="' +
+            attr(g.id) +
+            '" data-sup="' +
+            attr(s.id) +
+            '" ' +
+            (disabled ? 'disabled' : '') +
+            '><span class="tiny">' +
+            pic(g) +
+            '</span><b>' +
+            esc(g.n) +
+            '</b><small>' +
+            (has
+              ? 'Retirar'
+              : disabled
+                ? esc(disabled)
+                : g.target.size
+                  ? 'Vincular · ' + ls.length + '/5'
+                  : 'Compatibilidade não verificada') +
+            '</small>' +
+            icon(has ? 'minus' : 'plus') +
+            '</button>'
+          );
+        })
+        .join(''),
+  );
+}
+function linkSupport(a, b) {
+  let ar = (build.supports[a] ??= []);
+  if (ar.includes(b)) ar.splice(ar.indexOf(b), 1);
+  else if (!canLink(byId.get(a), byId.get(b))) ar.push(b);
+  else return;
+  $('general').close();
+  savePlan();
+  say('Vínculos de ' + byId.get(a).n + ' atualizados');
+}
+function addToPlan(x) {
+  if (x.kind === 'I') return slotPicker(x);
+  if (x.kind === 'S') return connect(x);
+  if (x.kind === 'G') {
+    if (build.gems.includes(x.id)) return goBuild();
+    build.gems.push(x.id);
+    savePlan();
+    say(x.n + ' adicionada à build');
+    if ($('sheetModal').open) sheet(x, 0, 0, false);
+  }
+}
+function skillPlan(x, h) {
+  const a = build.supports[x.id] || [];
+  return (
+    '<div class="buildskill"><div class="flex">' +
+    linkRecord(
+      x,
+      h ? (h.lev ? 'Nv. ' + h.lev + ' · ' : '') + h.names.join(', ') : 'Gema de habilidade',
+      h?.lev || 0,
+    ) +
+    (h
+      ? ''
+      : '<button class="quiet" title="Remover gema" data-ungem="' +
+        attr(x.id) +
+        '">' +
+        icon('x') +
+        '</button>') +
+    '</div><div class="supers">' +
+    a
+      .map(
+        (id) =>
+          '<span class="sup"><button data-open="' +
+          attr(id) +
+          '">' +
+          esc(byId.get(id)?.n || '') +
+          '</button><button aria-label="Remover suporte" data-targetskill="' +
+          attr(x.id) +
+          '" data-sup="' +
+          attr(id) +
+          '">' +
+          icon('x') +
+          '</button></span>',
+      )
+      .join('') +
+    '</div>' +
+    planStats(x, a) +
+    '</div>'
+  );
+}
+function drawBuild() {
+  const h = nativeSkills(),
+    g = build.gear;
+  const skills = skillListBuild(),
+    supports = Object.values(build.supports).flat().length;
+  const slotHTML = Object.keys(slots)
+    .map((k) => {
+      const x = byId.get(g[k]);
+      return (
+        '<div class="slot ' +
+        (x ? 'used' : '') +
+        '"><button ' +
+        (x ? 'data-open="' + attr(x.id) + '"' : 'data-slotpick="' + k + '"') +
+        '><span class="tiny">' +
+        (x ? pic(x) : icon('plus')) +
+        '</span><span><small>' +
+        slotName(k) +
+        '</small><b>' +
+        esc(x?.n || 'Escolher') +
+        '</b></span></button>' +
+        (x
+          ? '<div><button data-slotpick="' +
+            k +
+            '" title="Trocar">' +
+            icon('arrows-exchange') +
+            '</button><button data-unequip="' +
+            k +
+            '" title="Remover">' +
+            icon('x') +
+            '</button></div>'
+          : '') +
+        '</div>'
+      );
+    })
+    .join('');
+  $('plan').innerHTML =
+    '<div class="planhead"><div><label for="whichBuild" class="sub">Build atual</label><div class="flex"><select id="whichBuild">' +
+    saved.list
+      .map(
+        (x, j) =>
+          '<option value="' +
+          j +
+          '" ' +
+          (j === saved.index ? 'selected' : '') +
+          '>' +
+          esc(x.name) +
+          '</option>',
+      )
+      .join('') +
+    '</select><button class="quiet" title="Renomear" data-name>' +
+    icon('edit') +
+    '</button></div></div><div class="planbuttons"><button class="primary" data-new>' +
+    icon('plus') +
+    'Nova build</button><button class="secondary" data-export>' +
+    icon('download') +
+    'Exportar</button><button class="secondary" data-pob title="Levar ao Path of Building">PoB · XML</button><button class="secondary" data-import>' +
+    icon('upload') +
+    'Importar</button><button class="quiet" data-delete title="Excluir build">' +
+    icon('trash') +
+    '</button></div></div>' +
+    '<div class="planbody"><section class="box"><div class="flex"><h2>Equipamentos</h2><small>' +
+    qty(Object.keys(g).length, 'selecionado', 'selecionados') +
+    '</small></div><div class="slotgrid">' +
+    slotHTML +
+    '</div></section>' +
+    '<section class="box"><div class="flex"><h2>Habilidades e suportes</h2><button class="link" data-pickgem>' +
+    icon('plus') +
+    'Adicionar gema</button></div><p class="note">' +
+    qty(h.size, 'habilidade de item', 'habilidades de itens') +
+    ' · ' +
+    qty(build.gems.length, 'gema ativa', 'gemas ativas') +
+    ' · ' +
+    qty(supports, 'suporte', 'suportes') +
+    '</p>' +
+    (skills.length
+      ? skills.map((x) => skillPlan(x, h.get(x.id))).join('')
+      : empty(
+          'Escolha uma habilidade',
+          'Equipe um item ou adicione uma gema. Seus vínculos de suporte aparecerão aqui.',
+          '<button class="secondary" data-pickgem>Explorar gemas</button>',
+        )) +
+    '<label class="sub" for="notes">Anotações</label><textarea id="notes" placeholder="Classe, ascensão, estratégia, passivas…">' +
+    esc(build.notes) +
+    '</textarea><p class="note">Planejamento de equipamento e vínculos. Valores parciais. Confira requisitos e efeitos condicionais no jogo. Exporte a build para usá-la em outro navegador.</p></section></div>';
+  $('plan').querySelector('.planbody').insertAdjacentHTML('beforebegin', gearHTML());
+  hydrate($('plan'));
+  $('whichBuild').onchange = (e) => {
+    saved.index = +e.target.value;
+    build = saved.list[saved.index];
+    savePlan();
+  };
+  $('notes').oninput = (e) => {
+    build.notes = e.target.value;
+    saveLocal(storageKey, saved);
+  };
+  nav();
+}
+function goBuild() {
+  closeAll();
+  buildMode = true;
+  onlyFav = false;
+  $('app').hidden = true;
+  $('plan').hidden = false;
+  drawBuild();
+}
+function renamePlan(isNew) {
+  showGeneral(
+    isNew ? 'Criar build' : 'Renomear build',
+    '<form id="planForm"><label class="search"><input id="planName" maxlength="80" required placeholder="Nome da build" value="' +
+      (isNew ? '' : esc(build.name)) +
+      '"></label><button class="primary wide">Salvar</button></form>',
+  );
+  $('planName').focus();
+  $('planForm').onsubmit = (e) => {
+    e.preventDefault();
+    const val = $('planName').value.trim();
+    if (!val) return;
+    if (isNew) {
+      build = emptyPlan(val);
+      saved.index = saved.list.push(build) - 1;
+    } else build.name = val;
+    $('general').close();
+    savePlan();
+  };
+}
+function downloadBlob(file, content, type = 'application/json') {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type }));
+  a.download = file;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3200);
+}
+function exportBuild() {
+  const names = Object.fromEntries([...allBuildIDs()].map((k) => [k, byId.get(k)?.e]));
+  downloadBlob(
+    'PoE2-' + build.name.replace(/[^a-z0-9À-ÿ-]+/gi, '-') + '.json',
+    JSON.stringify({ format: 'atlas-poe2-build-1', version: data.version, plan: build, names }, null, 2),
+  );
+}
+async function importPlan(f) {
+  try {
+    if (!f || f.size > 1200000) throw Error();
+    const imp = JSON.parse(await f.text()),
+      v = imp.plan;
+    if (
+      imp.format !== 'atlas-poe2-build-1' ||
+      !v.name ||
+      typeof v.name !== 'string' ||
+      typeof v.notes !== 'string' ||
+      !Array.isArray(v.gems)
+    )
+      throw Error();
+    const tmp = emptyPlan(v.name.slice(0, 80));
+    tmp.notes = v.notes.slice(0, 50000);
+    for (const [slot, id] of Object.entries(v.gear)) {
+      let x = byId.get(id);
+      if (!Object.hasOwn(slots, slot) || x?.kind !== 'I' || !slotsFor(x).includes(slot)) throw Error();
+      tmp.gear[slot] = id;
+    }
+    for (const k of v.gems) {
+      if (byId.get(k)?.kind !== 'G') throw Error();
+      if (!tmp.gems.includes(k)) tmp.gems.push(k);
+    }
+    const live = new Set([
+      ...tmp.gems,
+      ...Object.values(tmp.gear).flatMap((id) => byId.get(id).keys.map(idOf)),
+    ]);
+    for (const [k, ar] of Object.entries(v.supports)) {
+      if (!live.has(k) || !Array.isArray(ar) || ar.length > 5 || ar.some((id) => byId.get(id)?.kind !== 'S'))
+        throw Error();
+      tmp.supports[k] = [...new Set(ar)];
+    }
+    importSettings(tmp, v, live);
+    build = tmp;
+    saved.index = saved.list.push(build) - 1;
+    savePlan();
+    say('Build importada como nova cópia');
+  } catch {
+    say('Arquivo inválido ou com registros ausentes nesta base. Sua build foi preservada.');
+  }
+}
+$('restore').onchange = async (e) => {
+  if (e.target.files[0]) await importPlan(e.target.files[0]);
+  e.target.value = '';
+};

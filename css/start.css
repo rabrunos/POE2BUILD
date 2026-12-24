@@ -1,0 +1,28 @@
+body[aria-busy='true'] > :not(#loading) {
+  visibility: hidden;
+}
+#loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100dvh;
+  padding: 18px;
+  text-align: center;
+}
+#loading .seal {
+  margin-bottom: 15px;
+}
+#loading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+#loading progress {
+  width: min(240px, 70vw);
+  height: 5px;
+  accent-color: var(--gold);
+}
+img[data-picture]:not([src]) {
+  opacity: 0;
+}

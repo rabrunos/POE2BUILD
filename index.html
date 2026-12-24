@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#111316" />
+    <title>Atlas de Builds • Path of Exile 2</title>
+    <meta
+      name="description"
+      content="Explore itens únicos, habilidades e gemas de suporte de Path of Exile 2. Monte sua build e compare os efeitos de equipamentos e suportes."
+    />
+    <link rel="icon" type="image/svg+xml" href="./assets/atlas.svg" />
+    <link rel="preload" href="./assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./data/catalog.json" as="fetch" crossorigin />
+    <link rel="stylesheet" href="./css/fonts.css" />
+    <link rel="stylesheet" href="./css/catalog.css" />
+    <link rel="stylesheet" href="./css/build.css" />
+    <link rel="stylesheet" href="./css/planner.css" />
+    <link rel="stylesheet" href="./css/start.css" />
+    <script defer src="./src/start.js"></script>
+  </head>
+  <body aria-busy="true">
+    <section id="loading" role="status">
+      <div class="seal"><i class="ti ico-crown"></i></div>
+      <h1>Atlas de Builds</h1>
+      <p id="loadState">Carregando o catálogo…</p>
+      <progress id="progress"></progress>
+      <button hidden class="secondary" id="retry">Tentar novamente</button>
+      <noscript>Ative o JavaScript para consultar o catálogo.</noscript>
+    </section>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <div class="seal"><i class="ti ico-crown"></i></div>
+          <div>
+            <div class="eyebrow">Path of Exile 2</div>
+            <h1>Atlas de Builds</h1>
+          </div>
+        </div>
+        <nav aria-label="Seções">
+          <button class="nav on" id="catalog"><i class="ti ico-layout-list"></i>Explorar</button
+          ><button class="nav" id="favorites">
+            <i class="ti ico-star"></i>Favoritos <small id="favcount">0</small></button
+          ><button class="nav" id="builder">
+            <i class="ti ico-sword"></i>Minha build <small id="bcount">0</small>
+          </button>
+        </nav>
+        <div class="righttools">
+          <button id="refresh" title="Atualizações">
+            <i class="ti ico-refresh"></i><span>Atualizações</span></button
+          ><button id="about" aria-label="Sobre os dados"><i class="ti ico-database"></i></button>
+        </div>
+      </div>
+    </header>
+    <div id="app">
+      <div class="toolbar">
+        <label class="search"
+          ><i class="ti ico-search"></i
+          ><input
+            id="query"
+            type="search"
+            autocomplete="off"
+            aria-label="Buscar em tudo"
+            placeholder="Buscar em tudo por nome, descrição ou efeito em português e inglês…"
+          /><kbd>/</kbd></label
+        >
+        <button id="openSkills" title="Filtrar itens por habilidades concedidas" class="secondary">
+          <i class="ti ico-sparkles"></i>Itens por habilidade <span id="nsk"></span>
+        </button>
+        <button class="filterToggle" id="filterToggle" aria-expanded="false">
+          <i class="ti ico-adjustments-horizontal"></i>Filtros
+        </button>
+      </div>
+      <div id="chips" hidden></div>
+      <main>
+        <aside id="filters" class="box">
+          <div class="flex title">
+            <h2><i class="ti ico-adjustments-horizontal"></i> Filtros</h2>
+            <button class="link" data-reset>Limpar</button>
+          </div>
+          <div id="kinds"></div>
+          <hr />
+          <label class="label" for="category">Categoria</label>
+          <select id="category"></select>
+          <label class="label" for="type">Tipo ou marcador</label>
+          <select id="type"></select>
+          <label class="label" for="hist">Histórico</label>
+          <select id="hist">
+            <option value="">Todos os registros</option>
+            <option value="yes">Com alterações</option>
+            <option value="no">Sem alteração registrada</option>
+            <option value="patch">Com versão do jogo</option>
+            <option value="new">Novos na última base</option>
+            <option value="changed">Alterados na última base</option>
+          </select>
+          <div class="levelarea">
+            <div class="flex level">
+              <label for="level">Nível máximo do item</label><output for="level" id="levelText">Todos</output>
+            </div>
+            <input type="range" id="level" min="1" max="91" value="91" aria-label="Nível máximo do item" />
+            <label class="toggle"
+              ><input id="withSkill" type="checkbox" /><span></span>Só itens com habilidade</label
+            >
+          </div>
+          <label class="toggle"><input id="inBuild" type="checkbox" /><span></span>Na minha build</label>
+          <button class="primary" id="doneFilters">Ver resultados</button>
+        </aside>
+        <section id="results" class="box" aria-label="Resultados">
+          <div class="flex resulttop">
+            <h2 id="count" aria-live="polite"></h2>
+            <div class="order">
+              <i class="ti ico-arrows-sort"></i
+              ><select id="sort" aria-label="Ordenação">
+                <option value="date">Mais recentes</option>
+                <option value="last">Última alteração</option>
+                <option value="old">Mais antigos</option>
+                <option value="alpha">Nome A–Z</option>
+                <option value="asc">Menor nível</option>
+                <option value="desc">Maior nível</option>
+              </select>
+            </div>
+          </div>
+          <div id="list" tabindex="0" aria-label="Lista de resultados"></div>
+        </section>
+        <section id="detail" class="box" aria-label="Ficha" tabindex="-1"></section>
+      </main>
+    </div>
+    <div id="plan" hidden></div>
+    <dialog id="simulation" aria-labelledby="simName">
+      <div class="flex dhead">
+        <h2 id="simName"></h2>
+        <button class="quiet" data-close aria-label="Fechar"><i class="ti ico-x"></i></button>
+      </div>
+      <div id="simBody"></div>
+    </dialog>
+    <dialog id="general">
+      <div class="dhead flex">
+        <h2 id="titleG"></h2>
+        <button data-close class="quiet" aria-label="Fechar"><i class="ti ico-x"></i></button>
+      </div>
+      <div class="info" id="contentG"></div>
+    </dialog>
+    <dialog id="sheetModal">
+      <div class="flex mobilebar">
+        <button class="link" data-close><i class="ti ico-arrow-left"></i> Voltar</button
+        ><button class="quiet" data-close aria-label="Fechar"><i class="ti ico-x"></i></button>
+      </div>
+      <div id="sheetContent"></div>
+    </dialog>
+    <input type="file" id="restore" accept=".json,application/json" hidden />
+    <dialog id="itemModal" aria-label="Ficha">
+      <div class="flex mobilebar">
+        <button class="link" data-close><i class="ti ico-arrow-left"></i> Voltar à lista</button
+        ><button class="quiet" data-close aria-label="Fechar"><i class="ti ico-x"></i></button>
+      </div>
+    </dialog>
+    <dialog id="skillModal" aria-labelledby="skillTitle">
+      <div class="dhead">
+        <div class="flex">
+          <h2 id="skillTitle"><i class="ti ico-sparkles"></i> Itens por habilidade</h2>
+          <button class="quiet" aria-label="Fechar" data-close><i class="ti ico-x"></i></button>
+        </div>
+        <p>Selecione as habilidades que o item concede ou ativa. Busque também pelo efeito.</p>
+        <label class="search"
+          ><i class="ti ico-search"></i
+          ><input
+            type="search"
+            id="skillQuery"
+            autocomplete="off"
+            placeholder="Ex. Legado Duradouro, Firebolt, regeneração"
+            aria-label="Buscar habilidades"
+        /></label>
+        <div class="flex mode">
+          <div class="segments">
+            <button id="any">Qualquer uma</button><button id="all">Todas juntas</button>
+          </div>
+          <button id="clearSkills" class="link">Desmarcar</button>
+        </div>
+        <div id="chosen" hidden></div>
+      </div>
+      <div id="skillList"></div>
+      <div class="dfoot flex">
+        <span id="summary" aria-live="polite"></span><button class="primary" id="applySkills">Aplicar</button>
+      </div>
+    </dialog>
+    <dialog id="dataModal" aria-labelledby="dataTitle">
+      <div class="dhead">
+        <div class="flex">
+          <h2 id="dataTitle">Sobre os dados</h2>
+          <button class="quiet" aria-label="Fechar" data-close><i class="ti ico-x"></i></button>
+        </div>
+      </div>
+      <div class="info">
+        <div class="totals">
+          <div><b id="ni">524</b>itens</div>
+          <div><b id="ng">291</b>gemas ativas</div>
+          <div><b id="ns">642</b>suportes</div>
+        </div>
+        <h3>Base inicial de 22 de dezembro de 2026</h3>
+        <p>
+          A API de comércio do Path of Exile 2 trouxe 846 registros. O catálogo agrupa 277 variantes rúnicas e
+          15 de legado nas 524 fichas principais. Outros 29 registros incompletos e uma versão antiga de
+          Guiding Palm ficaram sem ficha. Atributos de variantes podem diferir. Consulte também o registro
+          original abaixo.
+        </p>
+        <button id="apiBtn" class="secondary">
+          <i class="ti ico-database"></i>Consultar os 846 registros <i class="ti ico-arrow-right"></i>
+        </button>
+        <h3>Habilidades e suportes</h3>
+        <p>
+          As fichas iniciais do PoE2DB incluem 135 habilidades concedidas ou ativadas por itens, 291 gemas de
+          habilidade e de espírito e 642 suportes. Gemas e habilidades concedidas podem ter versões distintas.
+          Os requisitos e valores aparecem conforme os dados disponíveis. A tabela de níveis serve de
+          referência e não inclui os bônus da build.
+        </p>
+        <p>
+          O montador organiza itens, habilidades e suportes. A compatibilidade cruza as listas do PoE2DB com
+          as condições de tipo disponíveis no PoB para a habilidade principal. Efeitos secundários e
+          combinações específicas podem mudar as opções. O cálculo é parcial. Ele combina os atributos
+          reconhecidos dos equipamentos, a reserva e os suportes com as tabelas por nível. Não simula toda a
+          árvore passiva, o DPS contra inimigos ou todas as condições e requisitos. Em Minha build, confira os
+          efeitos fora da conta e ajuste os valores de cada peça. Builds e favoritos ficam neste navegador.
+          Exporte o JSON para guardar uma cópia.
+        </p>
+        <h3>Trazer uma build do HTML antigo</h3>
+        <p>
+          No arquivo anterior, abra Minha build e escolha Exportar. Depois, neste site, abra Minha build,
+          clique em Importar e selecione o arquivo JSON. A build será adicionada como uma nova cópia.
+        </p>
+        <h3>Datas e alterações</h3>
+        <p>
+          “Mais recentes” usa a primeira aparição nas amostras do Path of Building (PoB). “Última alteração”
+          usa a última diferença observada entre essas amostras. Essas datas são das publicações do PoB, podem
+          incluir correções da base e não confirmam a estreia nem a data da mudança no jogo. Registros sem
+          data aparecem no fim.
+        </p>
+        <p>
+          Foram comparadas as edições 0.5.0, 0.8.0, 0.12.2, 0.15.0, 0.23.1 e 0.27.0 do PoB. As versões do jogo
+          aparecem separadas quando há modificadores antigos ou notas de patch identificadas. A consulta
+          abrange notas selecionadas das versões 0.3.0 a 1.0.0. O histórico pode ter lacunas. Valores
+          separados por reticências representam os extremos de uma progressão.
+        </p>
+        <h3>Atualização online</h3>
+        <p>
+          A sincronização consulta versões públicas do PoB no GitHub. Ela cobre os registros reconhecidos pelo
+          leitor, preserva traduções compatíveis e usa inglês para novidades. As tabelas por nível, os ícones,
+          as bases de equipamentos, as regras de compatibilidade, a lista bruta de comércio e os vínculos de
+          suporte do PoE2DB são da cópia inicial. Consulte a fonte para validar regras recém-alteradas.
+        </p>
+        <div class="sources">
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases"
+            >Path of Building ↗</a
+          ><a target="_blank" rel="noopener noreferrer" href="https://poe2db.tw/pt/Gem">Gemas ↗</a>
+        </div>
+        <h3>Fontes</h3>
+        <div class="sources">
+          <a target="_blank" rel="noopener noreferrer" href="https://br.pathofexile.com/api/trade2/data/items"
+            >API de comércio · PT <i class="ti ico-external-link"></i></a
+          ><a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://www.pathofexile.com/api/trade2/data/items"
+            >API de comércio · EN <i class="ti ico-external-link"></i></a
+          ><a target="_blank" rel="noopener noreferrer" href="https://poe2db.tw/pt/Unique_item"
+            >PoE2DB <i class="ti ico-external-link"></i
+          ></a>
+        </div>
+        <p class="fine">
+          Path of Exile 2 e as ilustrações dos itens pertencem à Grinding Gear Games. Dados e imagens via
+          PoE2DB e Grinding Gear Games. Este aplicativo não é oficial.
+          <a target="_blank" rel="noopener noreferrer" href="https://github.com/rabrunos/POE2BUILD#créditos"
+            >Fontes e licenças</a
+          >. Os links externos exigem internet.
+        </p>
+      </div>
+    </dialog>
+    <dialog id="rawModal" aria-labelledby="rawTitle">
+      <div class="dhead">
+        <div class="flex">
+          <h2 id="rawTitle">Registros da API</h2>
+          <button class="quiet" aria-label="Fechar" data-close><i class="ti ico-x"></i></button>
+        </div>
+        <p>Abra um registro para consultar a ficha da base principal, quando disponível.</p>
+        <label class="search"
+          ><i class="ti ico-search"></i
+          ><input
+            type="search"
+            id="rawQuery"
+            autocomplete="off"
+            aria-label="Pesquisar na API"
+            placeholder="Nome ou base em PT e EN"
+        /></label>
+        <div class="flex rawfilter">
+          <span id="rawCount"></span
+          ><select id="rawType" aria-label="Tipo de registro">
+            <option value="">Todos os registros</option>
+            <option>Principal</option>
+            <option>Variante</option>
+            <option>Legado</option>
+            <option>Incompleto</option>
+          </select>
+        </div>
+      </div>
+      <div id="rawList"></div>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

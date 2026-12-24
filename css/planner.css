@@ -1,0 +1,586 @@
+.overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 19px 22px;
+}
+.overview .spiritpanel {
+  min-width: 255px;
+  width: 27%;
+}
+.spiritpanel {
+  color: var(--mint);
+  font-size: 13px;
+}
+.spiritpanel strong {
+  font-weight: 600;
+  font-size: 15px;
+}
+.spiritpanel small,
+.briefstats small,
+.helper,
+.summarynote,
+.resultrow span:nth-child(2),
+.gempick small,
+.statinput,
+.showall {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 430;
+}
+.spiritpanel .ti {
+  margin-right: 3px;
+  font-size: 17px;
+}
+.gauge {
+  background: #303b3b;
+  height: 5px;
+  overflow: hidden;
+  margin: 9px 0 6px;
+  border-radius: 5px;
+}
+.gauge div {
+  height: 100%;
+  background: currentColor;
+}
+.short {
+  color: #fa9d89;
+}
+.briefstats {
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+  justify-content: space-around;
+  gap: 15px;
+}
+.briefstats b {
+  display: block;
+  font-size: 19px;
+  font-weight: 570;
+  margin-top: 4px;
+}
+.summarynote {
+  margin: 8px 0 17px 6px;
+}
+.summarynote button {
+  font-size: 12px;
+  margin-left: 6px;
+}
+.sline,
+.shorthand,
+.nums,
+.polar,
+.sockets,
+.simfields,
+.showall,
+.sline label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.sline {
+  justify-content: space-between;
+}
+.sline button {
+  min-height: 34px;
+  font-size: 12px;
+  color: var(--gold);
+  padding: 6px 11px;
+}
+.sline label {
+  font-size: 12px;
+  color: var(--mint);
+  cursor: pointer;
+}
+.sline input,
+.showall input {
+  margin: 0;
+  accent-color: var(--mint);
+}
+.shorthand {
+  gap: 4px 18px;
+  color: var(--muted);
+  font-size: 11.5px;
+  margin: 9px 0 4px;
+}
+.shorthand b {
+  font-weight: 500;
+  color: #edeae2;
+}
+.pending {
+  color: var(--gold);
+}
+#simulation {
+  width: 1080px;
+  height: min(90dvh, 840px);
+  min-height: 0;
+}
+#simulation .dhead {
+  flex: none;
+  padding: 15px 22px;
+}
+#simBody,
+.adjust,
+.simgrid,
+.gemchooser,
+#workbench,
+.rolls,
+#statTotals {
+  min-height: 0;
+  min-width: 0;
+}
+#simBody {
+  flex: 1;
+  overflow: hidden;
+}
+.adjust,
+.simgrid {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.07fr;
+}
+.adjust {
+  grid-template-columns: 0.9fr 1.15fr;
+}
+#statTotals,
+#workbench,
+.rolls,
+.gemchooser {
+  padding: 20px 24px 28px;
+  overflow: auto;
+}
+#statTotals,
+#workbench {
+  border-right: 1px solid var(--line);
+  background: var(--darker);
+}
+.rolls,
+.gemchooser {
+  background: var(--panel);
+}
+#statTotals h2,
+.rolls h2:not(:first-child) {
+  margin-top: 22px;
+}
+#statTotals h3 {
+  margin: 24px 0 8px;
+}
+#statTotals .spiritpanel,
+#workbench .spiritpanel {
+  padding: 14px 16px;
+  border: 1px solid #2b413e;
+  border-radius: 9px;
+  background: #142120;
+}
+.balance {
+  margin-top: 10px;
+}
+.totalrow,
+.modrow,
+.gempick,
+.resultrow,
+.piece summary {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.totalrow,
+.modrow {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.totalrow span {
+  color: #c7cbd0;
+}
+.totalrow b {
+  font-variant-numeric: tabular-nums;
+  font-weight: 560;
+  color: var(--mint);
+  white-space: nowrap;
+}
+.helper {
+  margin: 10px 0 14px;
+  line-height: 1.6;
+}
+.nums {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 16px;
+}
+.statinput {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 5px;
+  min-width: 0;
+}
+.statinput input,
+.statinput select {
+  min-width: 0;
+  width: 100%;
+  padding: 7px 9px;
+  font-size: 14px;
+  color: var(--fg);
+  background: #0e1114;
+  border: 1px solid #383e45;
+  border-radius: 6px;
+  height: 37px;
+}
+.statinput select {
+  width: auto;
+  min-width: 84px;
+  padding-right: 26px;
+}
+.nums input {
+  background: var(--darker);
+}
+.piece,
+.unmapped,
+.reserveedit {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+.piece summary,
+.unmapped summary,
+.reserveedit summary {
+  cursor: pointer;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 560;
+}
+.piece summary:before {
+  content: '›';
+  font-size: 17px;
+}
+.piece[open] summary:before {
+  transform: rotate(90deg);
+}
+.piece summary small {
+  margin-left: auto;
+  color: var(--muted);
+}
+.local {
+  color: var(--mint);
+  margin: 6px 0 12px;
+  line-height: 1.7;
+}
+.polar {
+  justify-content: flex-end;
+}
+.polar .link {
+  font-size: 12px;
+}
+.piece input {
+  max-width: 92px;
+}
+.modrow {
+  font-size: 12px;
+  line-height: 1.55;
+}
+.modrow:last-child {
+  border: none;
+}
+.modrow > div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.modrow .statinput {
+  width: 82px;
+}
+.modrow .statinput span {
+  font-size: 11px;
+}
+.gemchooser {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.gemchooser .search {
+  flex: none;
+  height: 42px;
+  margin: 13px 0 8px;
+}
+#matches {
+  overflow: auto;
+  flex: 1;
+  padding-right: 8px;
+}
+.gempick {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 8px;
+}
+.gempick > button:first-child {
+  display: flex;
+  gap: 12px;
+  text-align: left;
+  flex: 1;
+  justify-content: flex-start;
+}
+.gempick small {
+  margin-top: 4px;
+  display: block;
+  line-height: 1.48;
+}
+.gempick b {
+  font-weight: 590;
+  font-size: 13px;
+}
+.gempick em {
+  font-size: 11.5px;
+  display: block;
+  color: var(--gold);
+  margin-top: 3px;
+  font-style: normal;
+}
+.socketaction {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  background: #24292e;
+  border: 1px solid #3a4449;
+  border-radius: 8px;
+  color: var(--mint);
+}
+.socketaction:hover,
+.linked .socketaction {
+  background: #28433f;
+}
+.socketaction:disabled {
+  opacity: 0.28;
+}
+.linked b {
+  color: var(--mint);
+}
+.gemstate {
+  justify-content: start;
+  gap: 18px;
+}
+.gemstate > .tiny {
+  width: 64px;
+  height: 68px;
+  border-color: #625139;
+  background: #201e1b;
+}
+.gemstate > .tiny img {
+  max-width: 59px;
+  max-height: 59px;
+}
+.sockets {
+  margin-top: 7px;
+  gap: 12px;
+}
+.sockets > div {
+  position: relative;
+}
+.sockets > div > button:last-child {
+  position: absolute;
+  border-radius: 50%;
+  background: #403732;
+  color: var(--gold);
+  height: 19px;
+  width: 19px;
+  top: -5px;
+  right: -6px;
+}
+.sockets > div > button:last-child i {
+  font-size: 12px;
+}
+.vacant,
+.sockets .tiny {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+.vacant {
+  color: #898f99;
+  border: 1px dashed #444c53;
+  background: #181b20;
+}
+.sockets .tiny {
+  border: 1px solid #44786c;
+  background: #152524;
+}
+.simfields {
+  margin: 15px 0 18px;
+  gap: 12px;
+  align-items: end;
+}
+.simfields .showall {
+  height: 37px;
+}
+.simfields input[type='number'] {
+  width: 86px;
+}
+.resultrow {
+  display: grid;
+  grid-template-columns: 1.38fr 0.78fr 0.86fr;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.42;
+  border-bottom: 1px solid var(--line);
+  padding: 9px 5px;
+  font-variant-numeric: tabular-nums;
+}
+.resultrow.cap,
+.resultrow.cap span {
+  color: var(--gold);
+  font-weight: 560;
+}
+.resultrow > *:not(:first-child) {
+  text-align: right;
+}
+.resultrow b {
+  font-weight: 580;
+}
+.bumped b {
+  color: var(--mint);
+}
+.bumped {
+  background: linear-gradient(90deg, transparent, #1c2e2b88);
+}
+.unmapped p {
+  font-size: 12px;
+  color: #c6c5c1;
+  margin-top: 9px;
+}
+@media (max-width: 1030px) {
+  .overview {
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .overview .spiritpanel {
+    flex: 1;
+  }
+  .briefstats {
+    flex: 1 1 55%;
+  }
+  .adjust,
+  .simgrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  #statTotals,
+  #workbench,
+  .rolls,
+  .gemchooser {
+    padding: 16px;
+  }
+}
+@media (max-width: 754px) {
+  .overview {
+    padding: 15px;
+    gap: 15px;
+  }
+  .overview .spiritpanel,
+  .overview .secondary {
+    width: 100%;
+    flex: auto;
+    min-width: 0;
+  }
+  .briefstats {
+    gap: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .briefstats span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .briefstats small {
+    font-size: 11px;
+  }
+  .briefstats b {
+    font-size: 14px;
+    margin: 0;
+  }
+  #simulation {
+    height: 96dvh;
+  }
+  #simulation .dhead {
+    padding: 10px 13px;
+  }
+  #simulation .dhead h2 {
+    font-size: 15px;
+  }
+  #simBody {
+    overflow: auto;
+  }
+  .simgrid,
+  .adjust {
+    height: auto;
+    display: block;
+  }
+  #statTotals,
+  #workbench,
+  .rolls,
+  .gemchooser {
+    padding: 14px 13px;
+    overflow: visible;
+  }
+  .gemchooser {
+    height: 72dvh;
+    overflow: hidden;
+  }
+  .gemstate {
+    gap: 10px;
+  }
+  .gemstate > .tiny {
+    width: 48px;
+    height: 52px;
+  }
+  .gemstate > .tiny img {
+    max-width: 44px;
+    max-height: 48px;
+  }
+  .sockets {
+    gap: 8px;
+  }
+  .vacant,
+  .sockets .tiny {
+    width: 33px;
+    height: 33px;
+  }
+  .sockets img {
+    width: 30px;
+  }
+  .statinput input,
+  .statinput select {
+    font-size: 16px;
+  }
+  .resultrow,
+  .resultrow span:nth-child(2) {
+    font-size: 11.5px;
+  }
+  .simfields .statinput {
+    max-width: 130px;
+  }
+  .gempick > button:first-child {
+    gap: 8px;
+  }
+  #workbench .sockets > div > button:last-child {
+    right: -5px;
+  }
+}
+#poCode {
+  width: 100%;
+  resize: vertical;
+  min-height: 100px;
+  word-break: break-all;
+}
+#general .planbuttons {
+  display: flex;
+}
+.planbuttons {
+  row-gap: 8px;
+}

@@ -1,0 +1,198 @@
+@font-face {
+  font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/inter.woff2') format('woff2');
+}
+@font-face {
+  font-family: Cinzel;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/cinzel.woff2') format('woff2');
+}
+@font-face {
+  font-family: Tabler;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/tabler.woff2') format('woff2');
+}
+.ti.ico-activity:before {
+  content: '\ed23';
+}
+.ti.ico-adjustments-horizontal:before {
+  content: '\ec38';
+}
+.ti.ico-arrow-back:before {
+  content: '\ea0c';
+}
+.ti.ico-arrow-left:before {
+  content: '\ea19';
+}
+.ti.ico-arrow-right:before {
+  content: '\ea1f';
+}
+.ti.ico-arrow-up:before {
+  content: '\ea25';
+}
+.ti.ico-arrows-exchange:before {
+  content: '\f1f4';
+}
+.ti.ico-arrows-sort:before {
+  content: '\eb5a';
+}
+.ti.ico-backpack:before {
+  content: '\ef47';
+}
+.ti.ico-bolt:before {
+  content: '\ea38';
+}
+.ti.ico-book:before {
+  content: '\ea39';
+}
+.ti.ico-book-2:before {
+  content: '\efc5';
+}
+.ti.ico-calendar:before {
+  content: '\ea53';
+}
+.ti.ico-calendar-event:before {
+  content: '\ea52';
+}
+.ti.ico-check:before {
+  content: '\ea5e';
+}
+.ti.ico-chevron-down:before {
+  content: '\ea5f';
+}
+.ti.ico-chevron-right:before {
+  content: '\ea61';
+}
+.ti.ico-circles:before {
+  content: '\ece5';
+}
+.ti.ico-copy:before {
+  content: '\ea7a';
+}
+.ti.ico-crown:before {
+  content: '\ed12';
+}
+.ti.ico-database:before {
+  content: '\ea88';
+}
+.ti.ico-database-off:before {
+  content: '\ee70';
+}
+.ti.ico-device-floppy:before {
+  content: '\eb62';
+}
+.ti.ico-diamond:before {
+  content: '\eb65';
+}
+.ti.ico-dots:before {
+  content: '\ea95';
+}
+.ti.ico-download:before {
+  content: '\ea96';
+}
+.ti.ico-edit:before {
+  content: '\ea98';
+}
+.ti.ico-external-link:before {
+  content: '\ea99';
+}
+.ti.ico-filter:before {
+  content: '\eaa5';
+}
+.ti.ico-flag:before {
+  content: '\eaa6';
+}
+.ti.ico-flame:before {
+  content: '\ec2c';
+}
+.ti.ico-heart-plus:before {
+  content: '\f142';
+}
+.ti.ico-heartbeat:before {
+  content: '\ef92';
+}
+.ti.ico-history:before {
+  content: '\ebea';
+}
+.ti.ico-layers-intersect:before {
+  content: '\eac9';
+}
+.ti.ico-layout-list:before {
+  content: '\ec14';
+}
+.ti.ico-link:before {
+  content: '\eade';
+}
+.ti.ico-minus:before {
+  content: '\eaf2';
+}
+.ti.ico-plus:before {
+  content: '\eb0b';
+}
+.ti.ico-refresh:before {
+  content: '\eb13';
+}
+.ti.ico-relation-one-to-many:before {
+  content: '\ed80';
+}
+.ti.ico-search:before {
+  content: '\eb1c';
+}
+.ti.ico-search-off:before {
+  content: '\f19c';
+}
+.ti.ico-shield:before {
+  content: '\eb24';
+}
+.ti.ico-shield-check:before {
+  content: '\eb22';
+}
+.ti.ico-shield-half:before {
+  content: '\f358';
+}
+.ti.ico-skull:before {
+  content: '\f292';
+}
+.ti.ico-sparkles:before {
+  content: '\f6d7';
+}
+.ti.ico-stack:before {
+  content: '\eb2d';
+}
+.ti.ico-stack-2:before {
+  content: '\eef7';
+}
+.ti.ico-star:before {
+  content: '\eb2e';
+}
+.ti.ico-star-filled:before {
+  content: '\f6a6';
+}
+.ti.ico-star-off:before {
+  content: '\ed62';
+}
+.ti.ico-sword:before {
+  content: '\f030';
+}
+.ti.ico-trash:before {
+  content: '\eb41';
+}
+.ti.ico-trophy:before {
+  content: '\eb45';
+}
+.ti.ico-upload:before {
+  content: '\eb47';
+}
+.ti.ico-users-group:before {
+  content: '\fa21';
+}
+.ti.ico-wand:before {
+  content: '\ebcb';
+}
+.ti.ico-x:before {
+  content: '\eb55';
+}

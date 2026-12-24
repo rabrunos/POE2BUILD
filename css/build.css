@@ -1,0 +1,443 @@
+#plan {
+  width: min(100%, 1460px);
+  margin: 0 auto;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 25px clamp(15px, 3vw, 52px) 48px;
+}
+.planhead {
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.planhead label {
+  display: block;
+  margin-bottom: 7px;
+}
+.planbuttons {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#whichBuild {
+  width: 264px;
+  font-size: 17px;
+  font-weight: 550;
+  background: var(--panel);
+  color: var(--gold);
+}
+.planbody {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.planbody .box {
+  padding: 22px;
+}
+.planbody small {
+  color: var(--muted);
+}
+.slotgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+.slot {
+  border: 1px dashed #40454e;
+  border-radius: 9px;
+  min-height: 67px;
+  background: #14171c;
+}
+.slot > button {
+  flex: 1;
+  gap: 12px;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 10px 9px;
+  height: 100%;
+  min-width: 0;
+}
+.slot b {
+  display: block;
+  font-size: 13px;
+  font-weight: 510;
+  color: #b8c1cb;
+}
+.slot small {
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+.slot > div {
+  flex-direction: column;
+  padding-right: 5px;
+}
+.slot > div button {
+  padding: 5px;
+}
+.slot > div .ti {
+  font-size: 16px;
+}
+.slot.used {
+  border: 1px solid #514230;
+  background: #27221d;
+}
+.used b {
+  color: #e7b881;
+}
+.slot:hover {
+  border-color: #a1875c;
+}
+.buildskill {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.buildskill .rel {
+  background: none;
+  border: 0;
+  padding: 3px 0;
+}
+.supers {
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+.sup,
+.dashed {
+  font-size: 12px;
+  color: #dbc4f0;
+  border: 1px solid #513f68;
+  background: #2e263d;
+  border-radius: 7px;
+  padding: 5px 9px;
+  gap: 8px;
+}
+.sup i,
+.dashed i {
+  font-size: 14px;
+}
+.dashed {
+  background: none;
+  border: 1px dashed #656770;
+  color: #bbc0ca;
+}
+#notes {
+  width: 100%;
+  resize: vertical;
+  min-height: 103px;
+  border-radius: 9px;
+  padding: 12px;
+  background: #111419;
+  border: 1px solid #383d44;
+  font: inherit;
+  display: block;
+  margin-top: 9px;
+}
+#plan .empty {
+  margin: 25px 0 35px;
+  padding: 32px 0;
+  border: 1px dashed #383c42;
+  border-radius: 8px;
+}
+#general {
+  width: 610px;
+}
+#general .info {
+  padding-top: 12px;
+}
+#contentG .toggle {
+  margin: 16px 0;
+}
+#contentG h3 {
+  margin: 20px 0 12px;
+}
+#toast {
+  width: max-content;
+  max-width: 90%;
+  text-align: center;
+}
+@media (min-width: 1051px) and (max-width: 1250px) {
+  main {
+    grid-template-columns: 232px minmax(337px, 1fr) minmax(340px, 1fr);
+    gap: 12px;
+  }
+  .bar {
+    gap: 27px;
+  }
+  .righttools {
+    gap: 14px;
+  }
+  .righttools span {
+    display: none;
+  }
+  .row .item {
+    gap: 10px;
+    padding: 11px;
+  }
+  .lv {
+    display: none;
+  }
+  .row {
+    padding-right: 4px;
+  }
+  .sheet {
+    padding: 14px;
+  }
+}
+@media (max-width: 1050px) {
+  main {
+    grid-template-columns: minmax(360px, 1fr) minmax(345px, 1fr);
+    gap: 12px;
+  }
+  #app {
+    padding-top: 13px;
+  }
+  .righttools span {
+    display: none;
+  }
+  .righttools {
+    gap: 15px;
+  }
+  .bar {
+    gap: 21px;
+  }
+  nav {
+    gap: 16px;
+  }
+  #filters {
+    top: 69px;
+  }
+  .planbody {
+    grid-template-columns: 1fr 1fr;
+  }
+  .slotgrid {
+    grid-template-columns: 1fr;
+  }
+  .planbody .box {
+    padding: 16px;
+  }
+  .lv {
+    display: none;
+  }
+  #whichBuild {
+    width: 204px;
+  }
+}
+@media (max-width: 850px) {
+  nav {
+    gap: 14px;
+  }
+  .nav {
+    font-size: 13px;
+  }
+  .nav .ti {
+    display: none;
+  }
+  .bar {
+    gap: 19px;
+  }
+  .righttools {
+    gap: 11px;
+  }
+}
+@media (max-width: 754px) {
+  main {
+    display: flex;
+  }
+  #app {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+  .righttools {
+    order: 2;
+    gap: 13px;
+  }
+  .bar {
+    gap: 0;
+  }
+  #about {
+    padding: 6px;
+  }
+  nav {
+    gap: 4px;
+  }
+  nav .nav {
+    font-size: 13px;
+    white-space: nowrap;
+    gap: 4px;
+  }
+  #filters {
+    top: 109px;
+  }
+  #openSkills {
+    padding: 0 10px;
+  }
+  .row .item {
+    padding: 10px 7px 10px 11px;
+    gap: 10px;
+  }
+  .row {
+    padding-right: 6px;
+  }
+  .planhead {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .planbuttons {
+    gap: 7px;
+  }
+  .planbuttons button {
+    padding: 0 10px;
+    font-size: 12px;
+    min-height: 38px;
+  }
+  .planbuttons i {
+    font-size: 15px;
+  }
+  .planbody {
+    display: flex;
+    flex-direction: column;
+  }
+  .planbody .box {
+    width: 100%;
+    padding: 14px;
+  }
+  .slotgrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .slot > button {
+    gap: 7px;
+    padding: 8px 6px;
+  }
+  .slot .tiny {
+    width: 28px;
+    height: 32px;
+  }
+  .slot .tiny img {
+    max-width: 25px;
+    max-height: 29px;
+  }
+  .slot small {
+    font-size: 10px;
+  }
+  .slot b {
+    font-size: 12px;
+  }
+  .slot > div {
+    padding: 0;
+  }
+  #whichBuild {
+    width: calc(100vw - 95px);
+  }
+  #sheetModal {
+    width: 100%;
+    max-width: 100%;
+    max-height: 100dvh;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+  }
+  #sheetContent {
+    flex: 1;
+  }
+  #count {
+    font-size: 14px;
+  }
+  .resulttop {
+    padding: 0 11px;
+  }
+  .sheet {
+    padding: 14px;
+  }
+  #detail .hero .sub,
+  .hero .sub {
+    font-size: 9px;
+  }
+  .nameblock small {
+    font-size: 11px;
+  }
+}
+@media (max-width: 395px) {
+  .nav {
+    font-size: 12px !important;
+  }
+  .nav small {
+    padding: 1px 4px;
+  }
+  .toolbar button {
+    font-size: 12px;
+    padding: 0 9px;
+    gap: 6px;
+  }
+  .slotgrid {
+    grid-template-columns: 1fr;
+  }
+  #count {
+    font-size: 13px;
+  }
+  .order select {
+    max-width: 115px;
+  }
+  .order .ti {
+    display: none;
+  }
+  #openSkills {
+    gap: 5px;
+  }
+}
+.art img {
+  border-radius: 7px;
+}
+#sheetModal .mobilebar {
+  padding: 10px 18px;
+}
+#sheetContent .art {
+  height: 95px;
+}
+#sheetContent .hero {
+  padding-top: 13px;
+}
+#sheetContent .hero h2 {
+  font-size: 21px;
+}
+#sheetContent .hero:not(.heroI) img {
+  border-radius: 50%;
+  width: 78px;
+  height: 78px;
+}
+#sheetContent .sheet {
+  padding-top: 12px;
+}
+#sheetContent .art:before {
+  width: 89px;
+  height: 89px;
+}
+#sheetContent .hero:not(.heroI) .art:after {
+  width: 72px;
+  height: 72px;
+}
+@media (max-width: 430px) {
+  .order select {
+    max-width: 139px;
+  }
+  .order .ti {
+    display: none;
+  }
+  .resulttop {
+    gap: 4px;
+  }
+}
+@media (max-width: 350px) {
+  .order select {
+    max-width: 123px;
+  }
+  .resulttop {
+    padding: 0 6px;
+  }
+  #openSkills,
+  #filterToggle {
+    font-size: 11px;
+  }
+}

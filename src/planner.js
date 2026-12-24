@@ -1,0 +1,789 @@
+'use strict';
+function importSettings(tmp, v, live) {
+  for (const group of ['profile', 'rolls', 'quality']) {
+    tmp[group] = {};
+    for (const [k, val] of Object.entries(v[group] || {})) {
+      if (group === 'profile' ? !Object.hasOwn(profileList, k) : !/^[a-z]+\d*\.I:[a-zA-Z0-9_.:-]+$/.test(k))
+        continue;
+      if (typeof val === 'number' && Number.isFinite(val))
+        tmp[group][k] = bound(val, group === 'rolls' ? -999999 : 0, 999999);
+    }
+  }
+  tmp.tuning = {};
+  for (let id of live) {
+    const p = v.tuning?.[id];
+    if (!p) continue;
+    const x = byId.get(id),
+      cfg = (tmp.tuning[id] = { enabled: p.enabled !== false });
+    for (let [k, max] of Object.entries({
+      lv: 100,
+      variant: x.alt.length,
+      banners: 5,
+      count: 99,
+      manual: 99999,
+    }))
+      if (Number.isInteger(p[k])) cfg[k] = bound(p[k], 0, max);
+  }
+}
+const field = (a, name, v, min = 0, max = 100000, step = 1, placeholder = '0') =>
+  '<label class="statinput"><span>' +
+  esc(name) +
+  '</span><input type="number" ' +
+  a +
+  ' min="' +
+  min +
+  '" max="' +
+  max +
+  '" step="' +
+  step +
+  '" value="' +
+  (v ?? '') +
+  '" placeholder="' +
+  placeholder +
+  '"></label>';
+function budget(t = gearTotals()) {
+  let used = 0,
+    unknown = 0,
+    hp = 0,
+    mp = 0,
+    charges = [];
+  for (let g of skillListBuild()) {
+    const m = statEngine(g, undefined, t);
+    if (m.enabled) {
+      used += m.live;
+      unknown += +m.missing;
+      hp += m.hp;
+      mp += m.mp;
+    }
+    if (m.hasRes) charges.push({ g, m });
+  }
+  return { used, unknown, charges, hp, mp, free: t.spirit - used };
+}
+function spiritPanel(t, b) {
+  let smallText = b.unknown
+    ? ' · ' + b.unknown + ' sem valor'
+    : b.free < 0
+      ? ' · faltam ' + fmtNum(-b.free)
+      : '';
+  return (
+    '<div class="spiritpanel ' +
+    (b.free < 0 ? 'short' : '') +
+    '"><div class="flex"><span>' +
+    icon('sparkles') +
+    ' Espírito' +
+    smallText +
+    '</span><strong>' +
+    fmtNum(b.free) +
+    ' livre' +
+    (b.free === 1 ? '' : 's') +
+    '</strong></div><div class="gauge"><div style="width:' +
+    bound((100 * b.used) / (t.spirit || 1), 0, 100) +
+    '%"></div></div><small>' +
+    fmtNum(b.used) +
+    ' reservado · ' +
+    fmtNum(t.spirit) +
+    ' total</small></div>'
+  );
+}
+function gearHTML() {
+  const t = gearTotals(),
+    b = budget(t);
+  let count = t.items.reduce((n, r) => n + r.off.length, 0);
+  let metrics = [
+    ['Armadura', t.Armour],
+    ['Evasão', t.Evasion],
+    ['Escudo de energia', t.EnergyShield],
+    ['Vida /s', t.lifeRegen + (t.life * b.hp) / 100],
+  ];
+  if (t.attack || t.cast)
+    metrics[3] = t.attack ? ['Veloc. de ataque', t.attack, '%'] : ['Veloc. de conjuração', t.cast, '%'];
+  return (
+    '<section class="box overview">' +
+    spiritPanel(t, b) +
+    '<div class="briefstats">' +
+    metrics
+      .map(([k, v, s]) => '<span><small>' + k + '</small><b>' + fmtNum(v) + (s || '') + '</b></span>')
+      .join('') +
+    '</div><button class="secondary" data-gear>' +
+    icon('activity') +
+    'Atributos e ajustes</button></section><div class="summarynote">Cálculo parcial · Intervalos começam no mínimo. Ajuste cada peça em Atributos e ajustes.' +
+    (count
+      ? ' <button class="link" data-gear>' +
+        qty(count, 'efeito fora da conta', 'efeitos fora da conta') +
+        '</button>'
+      : '') +
+    '</div>'
+  );
+}
+function planStats(x, ar) {
+  const r = statEngine(x),
+    id = attr(x.id),
+    pairs = r.rows
+      .filter((a) => a[0] !== 'Reserva de espírito' && a[0] !== 'Nível da habilidade')
+      .slice(0, 2);
+  return (
+    '<div class="sline">' +
+    (r.hasRes
+      ? '<label><input type="checkbox" data-active="' +
+        id +
+        '" ' +
+        (r.enabled ? 'checked' : '') +
+        '> ' +
+        (r.enabled
+          ? r.missing
+            ? 'Reserva pendente'
+            : fmtNum(r.spirit) + ' espírito'
+          : 'Reserva desligada') +
+        '</label>'
+      : '') +
+    '<button class="secondary" data-sim="' +
+    id +
+    '">' +
+    icon('stack-2') +
+    'Suportes e valores · ' +
+    ar.length +
+    '/5</button></div><div class="shorthand">' +
+    pairs
+      .map(
+        ([title, base, value, c]) =>
+          '<span>' + esc(title) + ' <b>' + (c ? esc(base) + ' → ' : '') + esc(value) + '</b></span>',
+      )
+      .join('') +
+    (r.rest.length
+      ? '<span class="pending">' + qty(r.rest.length, 'efeito à parte', 'efeitos à parte') + '</span>'
+      : '') +
+    '</div>'
+  );
+}
+function openStats() {
+  const t = gearTotals(),
+    b = budget(t);
+  $('simName').textContent = 'Atributos e ajustes';
+  $('simBody').innerHTML =
+    '<div class="adjust"><div id="statTotals"></div><div class="rolls"><h2>Valores sem os equipamentos</h2><p class="helper">Informe o que seu personagem já tem por nível, campanha e passivas. Deixe em zero para medir apenas as contribuições da build.</p><div class="nums">' +
+    Object.entries(profileList)
+      .map(([k, label]) =>
+        field('data-profile="' + k + '"', label, build.profile?.[k] ?? '', 0, 999999, 'any'),
+      )
+      .join('') +
+    '</div><h2>Valores de cada peça</h2><p class="helper">Cada intervalo começa no mínimo. Use o número do seu item. As linhas em dourado ficam fora do cálculo.</p>' +
+    t.items
+      .map(({ x, slot, parts, off, def, w, values, inactive }) => {
+        const ky = slot + '.' + x.id;
+        return (
+          '<details class="piece" ' +
+          (t.items.length < 3 ? 'open' : '') +
+          '><summary>' +
+          esc(x.n) +
+          '<small>' +
+          slotName(slot) +
+          '</small></summary><div id="base-' +
+          slot +
+          '" class="local"></div>' +
+          (inactive
+            ? '<p class="helper">Item de uso temporário ou especial, sem bônus permanente aplicado.</p>'
+            : (def || w
+                ? field(
+                    'data-quality="' + attr(ky) + '"',
+                    'Qualidade padrão (%)',
+                    build.quality?.[ky] || 0,
+                    0,
+                    30,
+                  )
+                : '') +
+              (parts.length
+                ? '<div class="polar"><button class="link" data-extreme="lo" data-where="' +
+                  slot +
+                  '">Mínimos</button><button class="link" data-extreme="hi" data-where="' +
+                  slot +
+                  '">Máximos</button></div>'
+                : '')) +
+          values
+            .map(
+              (v, i) =>
+                '<div class="modrow ' +
+                (off.includes(i) ? 'pending' : '') +
+                '"><span>' +
+                (off.includes(i) ? '◇ ' : '') +
+                esc(x.m[i] || v) +
+                '</span><div>' +
+                (!inactive
+                  ? parts
+                      .filter((q) => q.i === i)
+                      .map((q) =>
+                        field(
+                          'data-roll="' + attr(q.k) + '"',
+                          q.lo + ' a ' + q.hi,
+                          q.val,
+                          q.lo,
+                          q.hi,
+                          Number.isInteger(q.lo) && Number.isInteger(q.hi) ? 1 : 0.01,
+                        ),
+                      )
+                      .join('')
+                  : '') +
+                '</div></div>',
+            )
+            .join('') +
+          '</details>'
+        );
+      })
+      .join('') +
+    (!t.items.length ? '<p class="helper">Equipe um item para ajustar seus valores aqui.</p>' : '') +
+    '</div></div>';
+  updateTotals();
+  if (!$('simulation').open) $('simulation').showModal();
+}
+function updateTotals() {
+  const t = gearTotals(),
+    b = budget(t);
+  const lines = (label, value) =>
+    '<div class="totalrow"><span>' + esc(label) + '</span><b>' + esc(value) + '</b></div>';
+  let s =
+    spiritPanel(t, b) +
+    '<div class="balance">' +
+    lines('Campanha e passivas', fmtNum(build.profile?.spirit || 0));
+  for (const row of t.items) {
+    if (row.spirit || row.local.spirit != null) s += lines(row.x.n, '+' + fmtNum(row.spirit));
+    if ($('base-' + row.slot)) $('base-' + row.slot).textContent = row.summary.join(' · ');
+  }
+  if (t.spiritInc) s += lines('Bônus global', fmtNum(t.spiritInc) + '%');
+  if (t.noSpirit) s += lines('Sem espírito', '0');
+  for (const { g, m } of b.charges)
+    s += lines(g.n, m.enabled ? (m.missing ? 'Pendente' : '−' + m.spirit) : 'Desligada');
+  t.manaRegen += b.mp;
+  t.lifeRegen += (b.hp * t.life) / 100;
+  s +=
+    '</div><h2>Atributos calculados</h2><p class="helper">Valores parciais, sem limites de resistência nem penalidades da campanha. Os atributos das peças já incluem 2 de vida por Força e 2 de mana por Inteligência.</p>';
+  for (const [k, n] of Object.entries(metricLabels)) if (t[k]) s += lines(n, fmtNum(t[k]));
+  if (b.hp) s += lines('Vida por segundo · suportes ativos', fmtNum(b.hp) + '%');
+  if (t.resMore !== 1) s += lines('Reserva · fator', fmtNum(t.resMore) + '×');
+  if (t.spellMore !== 1) s += lines('Dano de magia · fator', fmtNum(t.spellMore) + '×');
+  for (const [k, n] of t.levels) s += lines('Níveis · ' + (k || 'todas as habilidades'), '+' + n);
+  for (const row of t.weapons) {
+    s +=
+      '<h3>' +
+      esc(slotName(row.slot)) +
+      '</h3>' +
+      lines('Ataques/s da arma', fmtNum(row.local.rate)) +
+      lines('Crítico da arma', fmtNum(row.local.crit) + '%');
+    if (row.lifeLeech) s += lines('Roubo de vida · físico total', row.lifeLeech + '%');
+    if (row.manaLeech) s += lines('Roubo de mana · físico total', row.manaLeech + '%');
+  }
+  if (t.allyLifePct || t.allyManaPct)
+    s +=
+      '<p class="helper">A regeneração dos aliados usa as reservas máximas de vida e mana informadas, incluindo as peças.</p>';
+  if (t.items.some((q) => q.off.length))
+    s +=
+      '<h3>Fora da conta</h3>' +
+      t.items
+        .filter((q) => q.off.length)
+        .map(
+          (q) =>
+            '<details class="unmapped"><summary>' +
+            esc(q.x.n) +
+            ' · ' +
+            q.off.length +
+            '</summary>' +
+            q.off.map((i) => '<p>' + esc(q.x.m[i] || q.values[i]) + '</p>').join('') +
+            '</details>',
+        )
+        .join('');
+  $('statTotals').innerHTML =
+    s +
+    '<p class="helper">A precisão inclui 6 por ponto de Destreza das peças. O roubo de vida indica a fração do dano elegível. A recuperação real também depende do alvo, do dano causado e das regras de recuperação. Bônus por condição, conversões e exceções podem mudar o resultado.</p>';
+}
+let activeSim = '',
+  sQuery = '',
+  allSup = false;
+function openSim(id) {
+  activeSim = id;
+  sQuery = '';
+  allSup = false;
+  const g = byId.get(id);
+  $('simName').textContent = g.n + ' · Suportes e valores';
+  $('simBody').innerHTML =
+    '<div class="simgrid"><div id="workbench"></div><div class="gemchooser"><div class="flex"><h2 id="supNum"></h2><label class="showall"><input type="checkbox" id="allSup"> Todas</label></div><label class="search">' +
+    icon('search') +
+    '<input type="search" id="findSup" placeholder="Buscar nome ou efeito do suporte…"></label><div id="matches"></div></div></div>';
+  $('findSup').oninput = (e) => {
+    sQuery = e.target.value;
+    listSupport(false);
+  };
+  $('allSup').onchange = (e) => {
+    allSup = e.target.checked;
+    listSupport(false);
+  };
+  refreshSim();
+  if (!$('simulation').open) $('simulation').showModal();
+}
+function refreshSim() {
+  const g = byId.get(activeSim),
+    cfg = cfgOf(g),
+    t = gearTotals(),
+    m = statEngine(g, undefined, t),
+    p = build.tuning?.[g.id] || {},
+    a = m.sup;
+  const pos = $('workbench').scrollTop;
+  const opts = (arr, current) =>
+    arr
+      .map(
+        (entry) =>
+          '<option value="' +
+          entry[0] +
+          '" ' +
+          (current === entry[0] ? 'selected' : '') +
+          '>' +
+          esc(entry[1]) +
+          '</option>',
+      )
+      .join('');
+  let sockets = Array.from({ length: 5 }, (_, i) =>
+    a[i]
+      ? '<div><button class="tiny" title="' +
+        attr(a[i].n) +
+        '" data-opensup="' +
+        attr(a[i].id) +
+        '">' +
+        pic(a[i]) +
+        '</button><button data-socket="' +
+        attr(a[i].id) +
+        '" title="Remover ' +
+        attr(a[i].n) +
+        '">' +
+        icon('x') +
+        '</button></div>'
+      : '<button class="vacant" data-focusgem aria-label="Buscar suporte">' + icon('plus') + '</button>',
+  ).join('');
+  let stat =
+    '<div class="resultrow cap"><span>Estatística</span><span>Base</span><span>Com a build</span></div>' +
+    m.rows
+      .map(
+        ([n, b, v, changed, note]) =>
+          '<div class="resultrow ' +
+          (changed ? 'bumped' : '') +
+          '" title="' +
+          attr(note) +
+          '"><span>' +
+          esc(n) +
+          '</span><span>' +
+          esc(b) +
+          '</span><b>' +
+          esc(v) +
+          '</b></div>',
+      )
+      .join('');
+  if (!m.rows.length)
+    stat +=
+      '<p class="helper">Não há valores calculáveis para essa combinação. Veja a ficha e os efeitos abaixo.</p>';
+  let html =
+    '<div class="flex gemstate"><span class="tiny">' +
+    pic(g) +
+    '</span><div><h3>Encaixes · ' +
+    a.length +
+    ' de 5</h3><div class="sockets">' +
+    sockets +
+    '</div></div></div><div class="simfields">' +
+    (cfg.tiers.length
+      ? '<label class="statinput">Nível base<select data-tune="lv" ' +
+        (cfg.grant ? 'disabled' : '') +
+        '>' +
+        opts(
+          cfg.tiers.map((v) => [v, v]),
+          cfg.base,
+        ) +
+        '</select></label>'
+      : '') +
+    (g.alt.length
+      ? '<label class="statinput">Variante<select data-tune="variant">' +
+        opts(
+          [g, ...g.alt].map((z, i) => [i, i ? 'Variante ' + (i + 1) : 'Principal']),
+          cfg.v,
+        ) +
+        '</select></label>'
+      : '') +
+    (m.summon ? field('data-tune="count"', 'Lacaios', m.count, 1, 99) : '') +
+    (m.isLegacy ? field('data-tune="banners"', 'Estandartes', p.banners || 1, 1, 5) : '') +
+    (m.hasRes
+      ? '<label class="showall"><input type="checkbox" data-tune="enabled" ' +
+        (m.enabled ? 'checked' : '') +
+        '> Reservar</label>'
+      : '') +
+    '</div>';
+  if (g.weapons?.length)
+    html +=
+      '<p class="helper">Armas aceitas · ' +
+      g.weapons
+        .map((w) =>
+          esc(
+            {
+              'One Hand Sword': 'Espada de uma mão',
+              'Two Hand Sword': 'Espada de duas mãos',
+              'One Hand Mace': 'Maça de uma mão',
+              'Two Hand Mace': 'Maça de duas mãos',
+              Spear: 'Lança',
+              Quarterstaff: 'Bastão',
+              Crossbow: 'Besta',
+              Bow: 'Arco',
+              Staff: 'Cajado',
+              Wand: 'Varinha',
+              Dagger: 'Adaga',
+              Shield: 'Escudo',
+              Unarmed: 'Desarmado',
+              Talisman: 'Talismã',
+            }[w] || w,
+          ),
+        )
+        .join(', ') +
+      '</p>';
+  if (m.hasRes)
+    html +=
+      spiritPanel(t, budget(t)) +
+      '<details class="reserveedit"><summary>Conferir reserva</summary><p class="helper">' +
+      esc(m.reserveNote) +
+      '</p>' +
+      field(
+        'data-tune="manual"',
+        'Reserva total manual (apague para recalcular)',
+        p.manual,
+        0,
+        99999,
+        1,
+        'Auto',
+      ) +
+      '</details>';
+  const req = Object.entries(m.req)
+    .filter(([k, v]) => v)
+    .map(([k, v]) => '+' + v + ' ' + k)
+    .join(' · ');
+  if (req) html += '<p class="helper">Requisitos dos suportes · ' + req + '</p>';
+  html +=
+    stat +
+    '<p class="helper">Prévia parcial. A base usa o nível selecionado. A coluna final inclui os modificadores reconhecidos. Os requisitos ainda precisam ser conferidos no jogo. Passe o mouse sobre uma linha para conferir o escopo.</p>';
+  if (a.length)
+    html +=
+      '<div class="supers">' +
+      a
+        .map(
+          (s) =>
+            '<span class="sup"><button data-opensup="' +
+            attr(s.id) +
+            '">' +
+            esc(s.n) +
+            '</button><button data-socket="' +
+            attr(s.id) +
+            '" aria-label="Remover">' +
+            icon('x') +
+            '</button></span>',
+        )
+        .join('') +
+      '</div>';
+  if (m.rest.length)
+    html +=
+      '<details class="unmapped" open><summary>Fora da conta · ' +
+      m.rest.length +
+      '</summary>' +
+      m.rest.map(([n, v]) => '<p><b>' + esc(n) + '</b> · ' + esc(v) + '</p>').join('') +
+      '</details>';
+  if (m.notes.length) html += m.notes.map((n) => '<p class="helper">' + esc(n) + '</p>').join('');
+  html +=
+    '<details class="unmapped"><summary>Como a conta funciona</summary><p>Os aumentos e reduções aplicáveis à mesma estatística são somados. Os fatores de mais e menos são multiplicados separadamente. Por exemplo, 100 com 10% e 20% de aumento e 10% menos resulta em 100 × 1,30 × 0,90 = 117.</p><p>Sem cálculo completo de árvore, condições de combate, qualidade das gemas, efeitos do alvo ou DPS. Confira também os efeitos das peças em Atributos e ajustes.</p></details>';
+  $('workbench').innerHTML = html;
+  hydrate($('workbench'));
+  $('workbench').scrollTop = pos;
+  listSupport(true);
+}
+function listSupport(keep) {
+  const g = byId.get(activeSim),
+    allowed = accepted(g, cfgOf(g).v),
+    terms = words(sQuery),
+    a = build.supports[g.id] || [],
+    el = $('matches'),
+    pos = keep ? el.scrollTop : 0;
+  const list = gems
+    .filter(
+      (z) => z.kind === 'S' && (allSup || allowed.has(z.u) || a.includes(z.id)) && contains(z.full, terms),
+    )
+    .sort((x, y) => cmp(x.n, y.n));
+  $('supNum').textContent = list.length + (allSup ? ' suportes' : ' compatíveis');
+  el.innerHTML =
+    list
+      .map((s) => {
+        const reason = canLink(g, s, a),
+          on = a.includes(s.id),
+          notes = s.lines
+            .filter((l) => l[0] === 'm' || /^(Multiplicador|Reserva)/.test(l[1]))
+            .map((t) => t[1]);
+        return (
+          '<div class="gempick ' +
+          (on ? 'linked' : '') +
+          '"><button data-opensup="' +
+          attr(s.id) +
+          '" title="Ver ficha"><span class="tiny">' +
+          pic(s) +
+          '</span><span><b>' +
+          esc(s.n) +
+          '</b><small>' +
+          esc(notes.join(' · ') || s.d) +
+          '</small>' +
+          (reason ? '<em>' + esc(reason) + '</em>' : '') +
+          '</span></button><button class="socketaction" data-socket="' +
+          attr(s.id) +
+          '" ' +
+          (reason ? 'disabled' : '') +
+          ' aria-label="' +
+          (on ? 'Remover ' : 'Encaixar ') +
+          attr(s.n) +
+          '">' +
+          icon(on ? 'minus' : 'plus') +
+          '</button></div>'
+        );
+      })
+      .join('') ||
+    '<p class="helper">' +
+      (allowed.size
+        ? 'Nenhum suporte para essa busca.'
+        : 'Sem lista publicada para esta habilidade. Marque Todas para consultar as fichas.') +
+      '</p>';
+  hydrate(el);
+  el.scrollTop = pos;
+}
+function setting(id) {
+  return ((build.tuning ??= {})[id] ??= {});
+}
+function persistSim() {
+  savePlan();
+  refreshSim();
+}
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('button');
+  if (!el) return;
+  const a = el.dataset;
+  if ('gear' in a) openStats();
+  if ('sim' in a) openSim(a.sim);
+  if ('focusgem' in a) $('findSup').focus();
+  if ('opensup' in a) {
+    const s = byId.get(a.opensup);
+    showGeneral(s.n, card(s));
+    const btn = $('contentG').querySelector('[data-add]');
+    if (btn) {
+      delete btn.dataset.add;
+      btn.dataset.chosen = s.id;
+      const g = byId.get(activeSim),
+        reason = canLink(g, s);
+      btn.disabled = !!reason;
+      btn.textContent =
+        reason || ((build.supports[activeSim] || []).includes(s.id) ? 'Retirar de ' : 'Vincular a ') + g.n;
+    }
+  }
+  if ('chosen' in a) {
+    $('general').close();
+    a.socket = a.chosen;
+  }
+  if ('socket' in a) {
+    const g = byId.get(activeSim),
+      s = byId.get(a.socket),
+      ar = (build.supports[g.id] ??= []);
+    if (ar.includes(s.id)) ar.splice(ar.indexOf(s.id), 1);
+    else if (!canLink(g, s, ar)) ar.push(s.id);
+    persistSim();
+  }
+  if ('extreme' in a) {
+    const row = gearTotals().items.find((r) => r.slot === a.where);
+    for (const v of row.parts) (build.rolls ??= {})[v.k] = v[a.extreme];
+    for (const inp of el.closest('.piece').querySelectorAll('[data-roll]'))
+      inp.value = build.rolls[inp.dataset.roll];
+    savePlan();
+    updateTotals();
+  }
+});
+document.addEventListener('change', (e) => {
+  const el = e.target,
+    a = el.dataset;
+  if ('active' in a) {
+    setting(a.active).enabled = el.checked;
+    savePlan();
+    return;
+  }
+  if ('tune' in a) {
+    const g = byId.get(activeSim),
+      p = setting(g.id),
+      key = a.tune;
+    if (key === 'manual' && el.value === '') delete p.manual;
+    else
+      p[key] =
+        el.type === 'checkbox'
+          ? el.checked
+          : el.tagName === 'SELECT'
+            ? +el.value
+            : bound(Math.round(+el.value), +el.min, +el.max);
+    if (key === 'variant') {
+      const allowed = accepted(g, p.variant);
+      build.supports[g.id] = (build.supports[g.id] || []).filter((id) => allowed.has(byId.get(id).u));
+    }
+    persistSim();
+  }
+  for (const k of ['profile', 'roll', 'quality'])
+    if (k in a) {
+      const group = k === 'roll' ? 'rolls' : k;
+      let n = bound(el.value, +el.min, +el.max);
+      if (el.step === '1') n = Math.round(n);
+      el.value = n;
+      (build[group] ??= {})[a[k]] = n;
+      savePlan();
+      updateTotals();
+    }
+});
+function pobXML(lvl) {
+  const slotMap = {
+    main: 'Weapon 1',
+    off: 'Weapon 2',
+    body: 'Body Armour',
+    helm: 'Helmet',
+    gloves: 'Gloves',
+    boots: 'Boots',
+    belt: 'Belt',
+    ring1: 'Ring 1',
+    ring2: 'Ring 2',
+    neck: 'Amulet',
+    charm1: 'Charm 1',
+    charm2: 'Charm 2',
+    charm3: 'Charm 3',
+    life: 'Flask 1',
+    mana: 'Flask 2',
+  };
+  const t = gearTotals(),
+    links = [],
+    w = [],
+    nodes = [],
+    sources = {},
+    groups = [];
+  const xml = (s) =>
+    esc(String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')).replaceAll('&#39;', '&apos;');
+  for (const { x, slot, values } of t.items) {
+    if (slot === 'other') {
+      w.push(x.n);
+      continue;
+    }
+    const n = nodes.length + 1,
+      bn = baseName(x),
+      title = x.e + ', ' + bn;
+    let raw = [
+      'Rarity: UNIQUE',
+      x.e,
+      bn,
+      'Quality: ' + (build.quality?.[slot + '.' + x.id] || 0),
+      'Implicits: 0',
+      ...values,
+    ].join('\n');
+    nodes.push('<Item id="' + n + '">\n' + xml(raw) + '\n</Item>');
+    if (slotMap[slot]) {
+      links.push('<Slot name="' + slotMap[slot] + '" itemId="' + n + '"/>');
+      for (const k of x.keys) sources[idOf(k)] = { slot: slotMap[slot], src: 'Item:' + n + ':' + title };
+    }
+  }
+  function gem(x, level) {
+    if (!x.pob) {
+      w.push(x.n);
+      return '';
+    }
+    const [game, variant, skill] = x.pob;
+    return (
+      '<Gem enabled="true" nameSpec="' +
+      xml(x.e) +
+      '" skillId="' +
+      xml(skill) +
+      '" ' +
+      (game ? 'gemId="' + xml(game) + '" variantId="' + xml(variant) + '" ' : '') +
+      'level="' +
+      (level || 1) +
+      '" quality="0" count="1" enableGlobal1="true" enableGlobal2="true"/>'
+    );
+  }
+  const active = [...build.gems, ...nativeSkills().keys()];
+  for (const id of active) {
+    let g = byId.get(id);
+    if (!g) continue;
+    const source = sources[id],
+      opt = build.tuning?.[id] || {},
+      supports = build.supports[id] || [];
+    if (g.kind === 'H' && !supports.length) continue;
+    if (g.kind === 'H' && !source) {
+      w.push(g.n);
+      continue;
+    }
+    const main = gem(g, cfgOf(g).base);
+    if (!main) continue;
+    groups.push(
+      '<Skill enabled="' +
+        (opt.enabled !== false) +
+        '" ' +
+        (source ? 'source="' + xml(source.src) + '" slot="' + xml(source.slot) + '" ' : '') +
+        (opt.count ? 'groupCount="' + opt.count + '" ' : '') +
+        'mainActiveSkill="1" set1="true" set2="true" set3="true">' +
+        main +
+        supports.map((k) => gem(byId.get(k), 1)).join('') +
+        '</Skill>',
+    );
+  }
+  const s =
+    '<?xml version="1.0" encoding="UTF-8"?>\n<PathOfBuilding2>\n<Build targetVersion="0_1" viewMode="SKILLS" level="' +
+    bound(Math.round(lvl), 1, 100) +
+    '" mainSocketGroup="1" characterLevelAutoMode="false"/>\n<Items activeItemSet="1" weaponSet="1">' +
+    nodes.join('\n') +
+    '<ItemSet id="1" weaponSet="1">' +
+    links.join('') +
+    '</ItemSet></Items>\n<Skills activeSkillSet="1"><SkillSet id="1">' +
+    groups.join('') +
+    '</SkillSet></Skills>\n<Notes>' +
+    xml(build.notes) +
+    '</Notes>\n</PathOfBuilding2>';
+  return { s, w };
+}
+function pobPrompt() {
+  const { w } = pobXML(90);
+  showGeneral(
+    'Path of Building · PoE 2',
+    '<p>Exporte as peças ajustadas, as gemas, os vínculos reconhecidos e as anotações. No Path of Building Community para PoE 2, use a tela de importação de builds para colar o código.</p>' +
+      field('id="pobLevel"', 'Nível do personagem', 90, 1, 100) +
+      '<p class="fine">Exportação experimental. Confira classe, árvore, joias, habilidades de itens, tipos de arma e condições dentro do PoB. Ajustes manuais de atributos e reserva do Atlas ficam apenas no JSON.</p>' +
+      (w.length
+        ? '<p class="warn">Sem correspondência para exportar · ' +
+          w.map((xmlName) => esc(xmlName)).join(', ') +
+          '</p>'
+        : '') +
+      '<div class="planbuttons"><button class="primary" data-pobcode>' +
+      icon('copy') +
+      'Copiar código</button><button class="secondary" data-pobxml>' +
+      icon('download') +
+      'Baixar XML</button></div><div id="pobOut"></div>',
+  );
+}
+document.addEventListener('click', async (e) => {
+  const a = e.target.closest('button')?.dataset;
+  if (!a) return;
+  if ('pob' in a) return pobPrompt();
+  if (!('pobxml' in a || 'pobcode' in a)) return;
+  const { s } = pobXML(+$('pobLevel').value);
+  if ('pobxml' in a)
+    return downloadBlob('PoB2-' + build.name.replace(/[^a-z0-9À-ÿ-]+/gi, '-') + '.xml', s, 'application/xml');
+  try {
+    const stream = new Blob([s]).stream().pipeThrough(new CompressionStream('deflate'));
+    const bytes = new Uint8Array(await new Response(stream).arrayBuffer());
+    let code = '';
+    for (let b of bytes) code += String.fromCharCode(b);
+    code = btoa(code).replaceAll('+', '-').replaceAll('/', '_');
+    if (!$('pobOut')) return;
+    $('pobOut').innerHTML = '<p>Código para importar</p><textarea id="poCode" readonly></textarea>';
+    $('poCode').value = code;
+    $('poCode').select();
+    try {
+      await navigator.clipboard.writeText(code);
+      say('Código copiado');
+    } catch {
+      say('Use Ctrl+C para copiar o código');
+    }
+  } catch {
+    say('Compactação indisponível neste navegador. Use o XML.');
+  }
+});
