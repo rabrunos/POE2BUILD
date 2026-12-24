@@ -249,7 +249,7 @@ function updateEffects() {
   $('effectChosen').hidden = !pendingEffects.size;
   for (const b of $('effectList').querySelectorAll('[data-effect]'))
     b.setAttribute('aria-pressed', pendingEffects.has(b.dataset.effect));
-  const n = matching(chosen, all, false, pendingEffects, pendingEvery).length;
+  const n = matching(chosen, all, scope, pendingEffects, pendingEvery).length;
   $('effectApply').textContent = localeText('Ver') + ' ' + qty(n, 'resultado', 'resultados');
 }
 $('openEffects').onclick = () => {

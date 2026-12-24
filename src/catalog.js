@@ -78,7 +78,7 @@ const singular = { I: 'Único', G: 'Habilidade', S: 'Suporte', H: 'De item' },
   glyph = { A: 'layout-list', I: 'sword', G: 'diamond', S: 'stack-2', H: 'sparkles' };
 const when = (ver) => data.dates[ver]?.split('-').reverse().join('/') || 'Sem data';
 const uniqueId = (x) => (x.kind === 'I' && !x.extra ? x.u + '/' + raw[x.v[0]][3] : x.id);
-const kindButton = (k) =>
+const kindButton = (k, count) =>
   '<button class="topic" data-kind="' +
   k +
   '" aria-pressed="' +
@@ -87,7 +87,7 @@ const kindButton = (k) =>
   icon(glyph[k]) +
   labels[k] +
   '<small>' +
-  numbers[k] +
+  count +
   '</small></button>';
 const key = 'poe2-atlas-favoritos-v1',
   localRead = (k, d) => {
@@ -288,7 +288,7 @@ const fits = (x, t) =>
   (t === 'new' && x.first === data.version) ||
   (t === 'changed' && x.last === data.version) ||
   (t === 'patch' && !!x.patches?.length);
-function matching(sk = chosen, mode = all, preview = false, effectSet = activeEffects, every = matchEvery) {
+function matching(sk = chosen, mode = all, kind = scope, effectSet = activeEffects, every = matchEvery) {
   const q = words($('query').value),
     cat = $('category').value,
     type = $('type').value,
@@ -303,7 +303,7 @@ function matching(sk = chosen, mode = all, preview = false, effectSet = activeEf
   const matchingCharge = concept && effectIndex.get('group:' + concept);
   return catalog.filter(
     (x) =>
-      (preview ? x.kind === 'I' : scope === 'A' || scope === x.kind) &&
+      (kind === 'A' || kind === x.kind) &&
       (!onlyFav || favs.has(uniqueId(x))) &&
       (!building || own.has(x.id)) &&
       (!cat || x.cat === cat) &&
@@ -319,9 +319,9 @@ function matching(sk = chosen, mode = all, preview = false, effectSet = activeEf
       (matchingCharge ? matchingCharge.ids.has(x.id) : contains(x.full, q)),
   );
 }
-function filters() {
+function filters(totals) {
   quickCategories();
-  $('kinds').innerHTML = Object.keys(labels).map(kindButton).join('');
+  $('kinds').innerHTML = Object.keys(labels).map((k) => kindButton(k, totals[k])).join('');
   const lev = +$('level').value;
   $('levelText').textContent = lev === 91 ? 'Todos' : lev;
   $('level').setAttribute('aria-valuetext', $('levelText').textContent);
@@ -437,7 +437,11 @@ function render(keep = false) {
   allBuildSet = allBuildIDs();
   const score = (x) => (!q ? 0 : norm(x.n) === q || norm(x.e) === q ? 0 : x.title.includes(q) ? 1 : 2);
   const collator = new Intl.Collator(uiLanguage, { sensitivity: 'base', numeric: true });
-  results = matching();
+  // Count every tab before narrowing the list to the current tab.
+  const matches = matching(chosen, all, 'A');
+  const totals = { A: matches.length, I: 0, G: 0, S: 0, H: 0 };
+  for (const x of matches) totals[x.kind]++;
+  results = scope === 'A' ? matches : matches.filter((x) => x.kind === scope);
   for (const x of results) x.score = score(x);
   results.sort((a, b) => {
     const dates = (v) => data.dates[v] || '';
@@ -457,7 +461,7 @@ function render(keep = false) {
   });
   results.forEach((x, i) => (x.pos = i));
   nav();
-  filters();
+  filters(totals);
   renderRack();
   $('count').textContent = qty(results.length, 'resultado', 'resultados');
   const list = $('list');
@@ -878,7 +882,7 @@ function setKind(k) {
     filterSlot = '';
   }
   if (k !== 'S') supportFor = '';
-  fillTypes();
+  fillTypes(true);
   render();
 }
 function browse(k = 'A', options = {}) {
@@ -902,7 +906,7 @@ function updateSkills() {
   $('chosen').hidden = !draft.size;
   $('chosen').innerHTML = [...draft].map((k) => tag(skills[k][0], 'draft', k)).join('');
   $('summary').textContent = qty(draft.size, 'selecionada', 'selecionadas');
-  $('applySkills').textContent = 'Ver ' + qty(matching(draft, andDraft, true).length, 'item', 'itens');
+  $('applySkills').textContent = 'Ver ' + qty(matching(draft, andDraft, 'I').length, 'item', 'itens');
 }
 function listSkills() {
   const terms = words($('skillQuery').value);
