@@ -59,7 +59,9 @@ function compactSpirit(t, b) {
     fmtNum(b.used) + ' ' + localeText('reservado') + ' · ' + fmtNum(t.spirit) + ' ' + localeText('total'),
     b.unknown ? b.unknown + ' ' + localeText('sem valor') : '',
     localeText('Atributos e ajustes'),
-  ].filter(Boolean).join('\n');
+  ]
+    .filter(Boolean)
+    .join('\n');
   const reserved = bound((100 * b.used) / (t.spirit || 1), 0, 100);
   return `<button class="budgetButton${b.free < 0 ? ' short' : ''}" data-gear
     title="${attr(info)}" aria-label="${attr(info)}">
@@ -193,7 +195,9 @@ function rackSkill(g, granted) {
   const id = attr(g.id),
     name = attr(g.n),
     remove = attr(localeText('Remover gema') + ' · ' + g.n);
-  const actions = granted ? '' : `<span class="gemActions">
+  const actions = granted
+    ? ''
+    : `<span class="gemActions">
     <button data-ungem="${id}" aria-label="${remove}" title="${remove}" aria-expanded="false">${icon('x')}</button>
     <button data-confirm-gem="${id}" hidden aria-label="${remove}">${localeText('Remover')}</button>
   </span>`;
@@ -216,7 +220,9 @@ function rackSkill(g, granted) {
     name +
     '">' +
     esc(g.n) +
-    '</button>' + actions + '</h3>' +
+    '</button>' +
+    actions +
+    '</h3>' +
     '<div class="sockets">' +
     skillSockets(g, true) +
     '</div></div></div>'
@@ -225,23 +231,30 @@ function rackSkill(g, granted) {
 function showSupportPicker(g, index) {
   const links = build.supports[g.id] || [];
   const available = gems.filter((s) => s.kind === 'S' && !links.includes(s.id) && !canLink(g, s, links));
-  showGemPicker(available, true, (id) => {
-    if (build.supports[g.id]?.includes(id) || canLink(g, byId.get(id)) || socketsFor(g.id)[index] !== null)
-      return;
-    linkSupport(g.id, id, index);
-  });
+  showGemPicker(
+    available,
+    true,
+    (id) => {
+      if (build.supports[g.id]?.includes(id) || canLink(g, byId.get(id)) || socketsFor(g.id)[index] !== null)
+        return;
+      linkSupport(g.id, id, index);
+    },
+    g,
+  );
 }
 function showSkillPicker() {
   const equipped = allBuildIDs();
   const available = gems.filter((g) => g.kind === 'G' && !equipped.has(g.id));
   showGemPicker(available, false, (id) => addToPlan(byId.get(id)));
 }
-function showGemPicker(available, support, chooseOne) {
+function showGemPicker(available, support, chooseOne, target) {
   const dialog = $('supportPicker'),
     input = $('supportSearch'),
     list = $('supportOptions');
   $('supportTitle').textContent = localeText(support ? 'Gemas de suporte' : 'Adicionar gema');
-  input.placeholder = localeText(support ? 'Buscar nome ou efeito do suporte…' : 'Buscar nome, descrição ou efeito…');
+  input.placeholder = localeText(
+    support ? 'Buscar nome ou efeito do suporte…' : 'Buscar nome, descrição ou efeito…',
+  );
   input.setAttribute('aria-label', localeText(support ? 'Buscar suporte' : 'Buscar habilidades'));
   available.sort((a, b) => cmp(a.n, b.n));
   function search() {
@@ -259,13 +272,16 @@ function showGemPicker(available, support, chooseOne) {
             esc(s.n) +
             '</b><small>' +
             esc(s.d) +
-            '</small></span>' +
+            '</small>' +
+            (target ? '<span data-impact="' + attr(s.id) + '"></span>' : '') +
+            '</span>' +
             icon('plus') +
             '</button>',
         )
         .join('') || '<p class="helper">' + localeText('Nenhum resultado') + '</p>';
     list.scrollTop = 0;
     hydrate(list);
+    if (target) previewImpacts(list, target);
   }
   input.value = '';
   input.oninput = search;
@@ -323,7 +339,9 @@ function renderRack() {
     )
     .join('');
   const granted = nativeSkills();
-  const list = skillListBuild().map((g) => rackSkill(g, granted.has(g.id))).join('');
+  const list = skillListBuild()
+    .map((g) => rackSkill(g, granted.has(g.id)))
+    .join('');
   el.innerHTML =
     '<div class="rackhead"><div>' +
     icon('shield') +

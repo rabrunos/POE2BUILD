@@ -15,10 +15,16 @@ function importSettings(tmp, v, live) {
     if (!p) continue;
     const x = byId.get(id),
       cfg = (tmp.tuning[id] = { enabled: p.enabled !== false });
+    for (const key of ['enemyLow', 'selfLow', 'charge', 'infusion']) if (p[key] === true) cfg[key] = true;
+    if (Number.isFinite(p.frequency)) cfg.frequency = bound(p.frequency, 0, 1000);
     for (let [k, max] of Object.entries({
       lv: 100,
       variant: x.alt.length,
       banners: 5,
+      accuracy: 100,
+      hitPart: 100,
+      hand: 1,
+      corpses: 10,
       count: 99,
       manual: 99999,
     }))
@@ -118,6 +124,7 @@ function gearHTML() {
 function planStats(x) {
   const r = statEngine(x),
     id = attr(x.id),
+    preview = damageValue(r.damage),
     pairs = r.rows
       .filter((a) => a[0] !== 'Reserva de espírito' && a[0] !== 'Nível da habilidade')
       .slice(0, 2);
@@ -137,6 +144,13 @@ function planStats(x) {
         '</label>'
       : '') +
     '</div><div class="shorthand">' +
+    (preview != null
+      ? '<span class="damageShort">' +
+        dtxt(damageMetric(r.damage)) +
+        ' <b>' +
+        damageNumber(preview) +
+        '</b></span>'
+      : '') +
     pairs
       .map(
         ([title, base, value, c]) =>
@@ -269,7 +283,11 @@ function updateTotals() {
       '<p class="helper">A regeneração dos aliados usa as reservas máximas de vida e mana informadas, incluindo as peças.</p>';
   if (t.items.some((q) => q.off.length))
     s +=
-      '<h3>Fora da conta</h3>' +
+      '<h3>' +
+      dtxt('pending') +
+      '</h3><p class="helper">' +
+      dtxt('explain') +
+      '</p>' +
       t.items
         .filter((q) => q.off.length)
         .map(
@@ -319,6 +337,7 @@ function refreshSim() {
     p = build.tuning?.[g.id] || {},
     a = m.sup;
   const pos = $('workbench').scrollTop;
+  const expanded = $('workbench').querySelector('.damageMath')?.open;
   const opts = (arr, current) =>
     arr
       .map(
@@ -388,6 +407,7 @@ function refreshSim() {
         '> Reservar</label>'
       : '') +
     '</div>';
+  html += damagePanel(g, m, t);
   if (g.weapons?.length)
     html +=
       '<p class="helper">Armas aceitas · ' +
@@ -437,15 +457,22 @@ function refreshSim() {
       '</div>';
   if (m.rest.length)
     html +=
-      '<details class="unmapped" open><summary>Fora da conta · ' +
+      '<details class="unmapped"><summary>' +
+      dtxt('pending') +
+      ' · ' +
       m.rest.length +
       '</summary>' +
+      '<p>' +
+      dtxt('explain') +
+      '</p>' +
       m.rest.map(([n, v]) => '<p><b>' + esc(n) + '</b> · ' + esc(v) + '</p>').join('') +
       '</details>';
   if (m.notes.length) html += m.notes.map((n) => '<p class="helper">' + esc(n) + '</p>').join('');
   html +=
-    '<details class="unmapped"><summary>Como a conta funciona</summary><p>Os aumentos e reduções aplicáveis à mesma estatística são somados. Os fatores de mais e menos são multiplicados separadamente. Por exemplo, 100 com 10% e 20% de aumento e 10% menos resulta em 100 × 1,30 × 0,90 = 117.</p><p>Sem cálculo completo de árvore, condições de combate, qualidade das gemas, efeitos do alvo ou DPS. Confira também os efeitos das peças em Atributos e ajustes.</p></details>';
+    '<details class="unmapped"><summary>Como a conta funciona</summary><p>Os aumentos e reduções aplicáveis à mesma estatística são somados. Os fatores de mais e menos são multiplicados separadamente. Por exemplo, 100 com 10% e 20% de aumento e 10% menos resulta em 100 × 1,30 × 0,90 = 117.</p><p>Sem cálculo completo de árvore, condições de combate, qualidade das gemas ou defesas do alvo. Confira também os efeitos das peças em Atributos e ajustes.</p></details>';
   $('workbench').innerHTML = html;
+  if (expanded && $('workbench').querySelector('.damageMath'))
+    $('workbench').querySelector('.damageMath').open = true;
   hydrate($('workbench'));
   $('workbench').scrollTop = pos;
   listSupport(true);
@@ -483,6 +510,7 @@ function listSupport(keep) {
           '</b><small>' +
           esc(notes.join(' · ') || s.d) +
           '</small>' +
+          (!reason ? '<span data-impact="' + attr(s.id) + '"></span>' : '') +
           (reason ? '<em>' + esc(reason) + '</em>' : '') +
           '</span></button><button class="socketaction" data-socket="' +
           attr(s.id) +
@@ -504,6 +532,7 @@ function listSupport(keep) {
       '</p>';
   hydrate(el);
   el.scrollTop = pos;
+  previewImpacts(el, g);
 }
 function setting(id) {
   return ((build.tuning ??= {})[id] ??= {});
@@ -567,6 +596,7 @@ document.addEventListener('change', (e) => {
       p = setting(g.id),
       key = a.tune;
     if (key === 'manual' && el.value === '') delete p.manual;
+    else if (key === 'frequency') p.frequency = bound(el.value, 0, 1000);
     else
       p[key] =
         el.type === 'checkbox'
@@ -574,7 +604,9 @@ document.addEventListener('change', (e) => {
           : el.tagName === 'SELECT'
             ? +el.value
             : bound(Math.round(+el.value), +el.min, +el.max);
+    if (key === 'hitPart' || key === 'variant' || key === 'hand') delete p.frequency;
     if (key === 'variant') {
+      delete p.hitPart;
       const allowed = accepted(g, p.variant);
       build.supports[g.id] = (build.supports[g.id] || []).filter((id) => allowed.has(byId.get(id).u));
     }

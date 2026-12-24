@@ -58,7 +58,6 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
     bolts = 0,
     chain = 0,
     bleed = 0,
-    heft = 1,
     guard = 0,
     lplus = 0,
     mana = 1,
@@ -69,7 +68,6 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
     areaInc = 0,
     area = 1,
     duration = 1,
-    aoeDmg = 1,
     attackInc = 0,
     attack = 1,
     castInc = 0,
@@ -78,15 +76,11 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
     cdInc = 0,
     cd = 1,
     forceCD = 0,
-    dmg = 1,
-    elem = 1,
     crit = 1,
     critBonus = 1,
     critInc = 0,
     critOff = false,
-    meleePhys = 1,
     proj = 1,
-    projDmg = 1,
     shots = 0,
     echo = 0,
     pet = 1,
@@ -103,7 +97,7 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
   const rest = [],
     rows = [],
     req = { For: 0, Des: 0, Int: 0 },
-    extraDmg = [];
+    rules = [];
   const notes = [],
     apply = (r) => 1 + Number(r) / 100;
   const tags = flat(g.te)
@@ -128,18 +122,6 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
   areaInc = tagged('aoe') ? gear.area : 0;
   cdInc = gear.cooldown;
   if (isPet) pet *= apply(gear.minion);
-  let genInc = gear.damage + (isSpell ? gear.spell : 0) + (isAttack ? gear.attackDmg : 0);
-  if (isSpell) dmg *= gear.spellMore;
-  const power = (el, melee = false) =>
-    apply(
-      genInc +
-        (melee ? gear.melee : 0) +
-        (el === 'physical'
-          ? gear.physical
-          : el === 'chaos'
-            ? gear.chaosDmg
-            : gear.elemental + (gear[el + 'Dmg'] || 0)),
-    );
   for (const s of sup) {
     const only = { Uhtreds_Exodus: 1, Uhtreds_Omen: 2, Uhtreds_Augury: 3 }[s.u];
     if (!g.target.size && !g.alt?.some((t) => t.allow.length)) {
@@ -166,6 +148,11 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
         rest.push([s.n, str]);
         continue;
       }
+      const rule = supportDamageRule(s, t, first);
+      if (rule) {
+        rules.push({ ...rule, id: s.id, source: s.n, text: str });
+        continue;
+      }
       if (only) {
         if (only === ar.length) lplus += first;
         else notes.push(s.n + ' inativo com ' + ar.length + ' suportes.');
@@ -190,12 +177,6 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
         cdInc += first;
       else if (/^habilidades reforcadas tem [+-]\d+% de velocidade de recarga$/.test(t)) cd *= apply(first);
       else if (/^habilidades reforcadas tem [\d.]+ s de recarga$/.test(t)) forceCD = Math.max(forceCD, first);
-      else if (/^(magias|habilidades) reforcadas causam [+-]\d+% de dano$/.test(t)) dmg *= apply(first);
-      else if (s.u === 'Controlled_Destruction' && t.includes('causam +')) dmg *= apply(first);
-      else if (/^habilidades reforcadas causam [+-]\d+% de dano elemental$/.test(t)) elem *= apply(first);
-      else if (/^habilidades reforcadas causam [+-]\d+% de dano de area$/.test(t)) aoeDmg *= apply(first);
-      else if (/^habilidades reforcadas causam [+-]\d+% de dano fisico corpo a corpo$/.test(t))
-        meleePhys *= apply(first);
       else if (/^habilidades reforcadas tem [+-]\d+% de chance de golpe critico$/.test(t))
         crit *= apply(first);
       else if (t === 'habilidades reforcadas nao causam golpes criticos') critOff = true;
@@ -205,8 +186,6 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
         critBonus *= apply(first);
       else if (/^habilidades reforcadas tem [+-]\d+% de velocidade de projetil$/.test(t))
         proj *= apply(first);
-      else if (/^projeteis de habilidades reforcadas causam [+-]\d+% de dano$/.test(t))
-        projDmg *= apply(first);
       else if (/^habilidades reforcadas disparam \d+ projeteis adicionais$/.test(t)) shots += first;
       else if (/^magias reforcadas ecoam \d+ vez/.test(t)) echo += first;
       else if (/^lacaios de habilidades reforcadas causam [+-]\d+% de dano$/.test(t)) pet *= apply(first);
@@ -224,8 +203,6 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
       else if (/^habilidades reforcadas carregam \d+ setas adicionais$/.test(t)) bolts += first;
       else if (/^habilidades reforcadas se propagam \+\d+ vezes$/.test(t)) chain += first;
       else if (/^habilidades reforcadas tem \d+% de chance de infligir sangramentos$/.test(t)) bleed += first;
-      else if (/^habilidades reforcadas causam \+\d+% de dano de ataque fisico maximo$/.test(t))
-        heft *= apply(first);
       else if (s.u === 'Arbiters_Reach') guard += first;
       else if (
         /^regenera [\d.]+% de vida maxima por segundo enquanto uma habilidade reforcada esta ativa$/.test(t)
@@ -249,8 +226,6 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
         kill += first;
       else if (/^precisao aumentada em \d+% enquanto uma habilidade reforcada esta ativa$/.test(t))
         acc += first;
-      else if (/^habilidades reforcadas ganham \d+% (?:do|de) dano como dano .+ adicional$/.test(t))
-        extraDmg.push([str.match(/como dano (.+) adicional/i)?.[1], first]);
       else rest.push([s.n, str]);
     }
   }
@@ -371,7 +346,7 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
   if (chain) add('Propagações adicionais', 0, chain);
   if (bolts) add('Setas adicionais carregadas', 0, bolts);
   if (rage) add('Fúria por ataque corpo a corpo', 0, rage);
-  if (heft !== 1) ratio('Dano físico máximo de ataque', heft);
+
   if (guard) {
     add(
       'Guarda dos aliados a cada 6 s',
@@ -438,9 +413,14 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
   const crit1 = num(/^chance de golpe critico:/, base),
     crit2 = num(/^chance de golpe critico:/, level);
   if (crit2 != null)
-    add('Chance de crítico', crit1, critOff ? 0 : Math.min(100, crit2 * crit * apply(gear.crit)), '%');
+    add(
+      'Chance de crítico',
+      crit1,
+      critOff ? 0 : Math.min(100, (crit2 + gear.baseCrit) * crit * apply(gear.crit)),
+      '%',
+    );
   else if (critOff || crit !== 1) ratio('Chance de crítico · fator', critOff ? 0 : crit);
-  ratio('Bônus de dano crítico', critBonus * apply(critInc + gear.critDmg));
+  ratio('Bônus de dano crítico', critBonus * apply(critInc + gear.critDmg) * apply(gear.bonusCrit));
   let projV = num(/^velocidade de projetil:/, level);
   if (projV != null) add('Velocidade do projétil', projV, projV * proj, ' m/s');
   else ratio('Velocidade de projétil', proj);
@@ -452,13 +432,7 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
   const coef1 = col(/^dano base$/, a),
     coef2 = col(/^dano base$/, b);
   if (coef2 != null)
-    add(
-      'Dano de ataque · base',
-      coef1,
-      coef2 * dmg * apply(genInc),
-      '%',
-      'Coeficiente da habilidade. Modificadores específicos aparecem abaixo.',
-    );
+    add('Dano de ataque · base', coef1, coef2, '%', 'Coeficiente publicado para o nível da gema.');
   if ((isAttack && !gear.weapons.length) || isPet) {
     const leechBase = isPet ? 0 : gear.lifeLeech,
       manaL = isPet ? 0 : gear.manaLeech;
@@ -467,22 +441,34 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
     if (manaDrain || manaL)
       add('Roubo de mana · ataque físico' + (isPet ? ' do lacaio' : ''), 0, manaL + manaDrain, '%');
   }
+  const damage = damageModel({
+    g,
+    z,
+    cfg,
+    gear,
+    head,
+    b,
+    rules,
+    tagged,
+    isAttack,
+    isSpell,
+    isPet,
+    asp,
+    time,
+    atRate,
+    castRate,
+    cd: Math.max(forceCD, cd2 || 0) / ((1 + cdInc / 100) * cd),
+    crit,
+    critOff,
+    critBonus,
+    critInc,
+    spellCrit: crit2 || 0,
+  });
   if (isAttack && !isPet) {
-    for (const { local: l, slot, lifeLeech, manaLeech, x } of gear.weapons) {
+    for (const { slot, lifeLeech, manaLeech, x } of gear.weapons) {
       const wtype = data.weaponType[baseName(x)];
-      if (g.weapons?.length && wtype && !g.weapons.includes(wtype)) {
-        notes.push(x.n + ' não consta entre as armas aceitas. Essa mão ficou fora do cálculo.');
-        continue;
-      }
+      if (g.weapons?.length && !g.weapons.includes(wtype)) continue;
       const hand = slot === 'main' ? 'Principal' : 'Secundária';
-      add(
-        hand + ' · ataques/s',
-        (l.rate * (asp ?? 100)) / 100,
-        ((l.rate * (asp ?? 100)) / 100) * atRate,
-        '',
-        'Se a arma for compatível, sem tempos fixos, cargas ou recargas.',
-      );
-      add(hand + ' · crítico', l.crit, critOff ? 0 : Math.min(100, l.crit * apply(gear.crit) * crit), '%');
       if (lifeLeech || lifeDrain)
         add(
           hand + ' · roubo de vida físico',
@@ -496,102 +482,12 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
             '%. A recuperação depende do dano físico elegível e do inimigo.',
         );
       if (manaLeech || manaDrain) add(hand + ' · roubo de mana físico', 0, manaLeech + manaDrain, '%');
-      if (coef2 != null)
-        for (const el of elements) {
-          let lo = l[el + 'Min'] || 0,
-            hi = l[el + 'Max'] || 0,
-            p = gear.flat[el + 'Min'] || 0,
-            q = gear.flat[el + 'Max'] || 0;
-          if (!hi && !q) continue;
-          const elemental = el !== 'Physical' && el !== 'Chaos',
-            melee = tagged('melee');
-          const mult =
-            dmg *
-            power(el.toLowerCase(), melee) *
-            (elemental ? elem : 1) *
-            (melee && el === 'Physical' ? meleePhys : 1);
-          const label = {
-            Physical: 'físico',
-            Cold: 'frio',
-            Lightning: 'elétrico',
-            Fire: 'fogo',
-            Chaos: 'caos',
-          }[el];
-          add(
-            hand + ' · ' + label,
-            [lo, hi].map((v) => fmtNum((v * coef1) / 100)).join(' – '),
-            [lo + p, hi + q]
-              .map((v, i) => fmtNum(((v * coef2) / 100) * mult * (i && el === 'Physical' ? heft : 1)))
-              .join(' – '),
-            '',
-            'Referência por golpe da arma, se compatível, antes das conversões, efeitos de área, projéteis, crítico e defesa do alvo.',
-          );
-        }
     }
-    if (gear.weapons.length)
-      notes.push(
-        'Os valores por mão supõem uma arma compatível e um acerto simples, sem conversões, tempos fixos ou efeitos secundários.',
-      );
   }
   if (isSpell && gear.spellLeech) add('Roubo de vida · magia', 0, gear.spellLeech, '%');
-  let damageShown = false;
-  const mainIdx = head.findIndex((t) =>
-    /^causa de § a § de dano (de fogo|de frio|eletrico|fisico|de caos)$/i.test(flat(t)),
-  );
-  if (mainIdx >= 0) {
-    const range = (r) => String(r[mainIdx]).split(/,\s+/).map(Number),
-      r1 = range(a),
-      r2 = range(b);
-    if (r1.length === 2 && r2.length === 2 && [...r1, ...r2].every(Number.isFinite)) {
-      let title = head[mainIdx].split(' de dano ')[1] || '',
-        mult =
-          dmg *
-          power(
-            {
-              'de fogo': 'fire',
-              'de frio': 'cold',
-              eletrico: 'lightning',
-              fisico: 'physical',
-              'de caos': 'chaos',
-            }[flat(title)],
-          ) *
-          (/de fogo|de frio|elétrico/i.test(title) ? elem : 1);
-      const rangeText = (r, f) => r.map((v) => fmtNum(v * f)).join(' – ');
-      add(
-        'Dano ' + title + ' · acerto',
-        rangeText(r1, 1),
-        rangeText(r2, mult),
-        '',
-        'Primeira faixa de dano da tabela. Sem resistências, crítico, conversões e efeitos secundários.',
-      );
-      damageShown = true;
-      if (aoeDmg !== 1) add('Se for dano de área', rangeText(r1, 1), rangeText(r2, mult * aoeDmg));
-      if (projDmg !== 1) add('Se for dano de projétil', rangeText(r1, 1), rangeText(r2, mult * projDmg));
-    }
+  if (damage.reason) {
+    for (const rule of rules) if (rule.kind !== 'corpseCost') rest.push([rule.source, rule.text]);
   }
-  if (coef2 == null && !damageShown) ratio('Fator geral de dano', dmg);
-  if (!damageShown) ratio('Dano elemental', elem);
-  if (!damageShown) ratio('Dano de área', aoeDmg);
-  if (!damageShown) ratio('Dano de projétil', projDmg);
-  if (meleePhys !== 1) {
-    if (coef2 != null)
-      add(
-        'Se for físico corpo a corpo',
-        coef1,
-        coef2 * dmg * meleePhys * power('physical', true),
-        '%',
-        'Coeficiente somente para a parte física de corpo a corpo.',
-      );
-    else ratio('Físico corpo a corpo', meleePhys);
-  }
-  for (const [t, n] of extraDmg)
-    add(
-      'Extra · ' + t,
-      0,
-      n,
-      '%',
-      'Fração do dano base ganha como um tipo adicional, sem somar ao acerto principal.',
-    );
   ratio('Dano dos lacaios', pet);
   ratio('Dano recebido pelos lacaios', petIn);
   ratio('Área de efeito', af);
@@ -647,11 +543,12 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
         fmtNum((asp ?? 100) * atRate) +
         '% da velocidade da arma.',
     );
-  if (sup.length && rest.length) notes.push('Os efeitos listados à parte não entram nos resultados acima.');
+
   if (g.stale) notes.push('Tabela por nível da base inicial. Há alterações mais recentes no histórico.');
   if (!g.target.size) notes.push('Sem lista de compatibilidade publicada para esta habilidade.');
   rows.sort((a, b) => Number(b[3]) - Number(a[3]));
   return {
+    damage,
     rows,
     req,
     rest,

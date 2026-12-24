@@ -35,6 +35,17 @@ The scheduled **Refresh skill videos** workflow checks one seventh of the skill 
 3. Enter your baseline stats, campaign Spirit, actual item rolls and quality in **Stats and settings**. Ranges start at their minimum. Check reserved Spirit and the list of effects excluded from the estimate.
 4. Builds, notes and favorites are stored in this browser. Export a JSON backup to move a build to another device or import from the original standalone HTML. Importing adds a copy. Path of Building XML export is experimental.
 
+### Damage estimates
+
+Open a skill in **My build**. The estimate covers one selected component against one target before mitigation. It uses the local catalog’s gem level tables and variant lines, weapon bases and rolls, and recognised equipment and support modifiers. The support list compares adding a gem to the current setup. For linked gems, each delta compares the current setup with the same build minus that one gem. Deltas interact and should not be added together. A pending bonus can still change the resource cost. Unmodelled effects may work in the game.
+
+The calculator follows the community [Path of Building 2 offence implementation](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/4ca8cb203a5220c38c9be970bf7124c62391b790/src/Modules/CalcOffence.lua) and [player constants](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/4ca8cb203a5220c38c9be970bf7124c62391b790/src/Data/Misc.lua#L297). These are estimates. The [official developer reference](https://www.pathofexile.com/developer/docs/reference) does not provide the full in-game simulator.
+
+1. Use weapon and added attack ranges times the selected coefficient for attacks, or the spell’s own level range. Apply skill conversion, then global conversion. Each extra gain reads the same converted pool before scaling. Apply increased and reduced modifiers additively and more and less modifiers multiplicatively by final damage type. Suppressed types deal zero.
+2. Average the non-critical ranges and multiply by one plus effective critical chance times the critical bonus (100% base). The default hit chance is 100%. A lower attack hit chance also affects critical confirmation.
+3. Multiply by hit chance and attempts per second. Speed, additional attack time and cooldown limit the automatic rate. A manual rate overrides that rate for a specific part or hand, including repeats. Change it if attack speed or conditions change. Direct damage over time is a separate, single-instance estimate.
+4. No automatic projectile overlap, ailments, full rotations, enemy mitigation, triggered frequency, minion or totem simulation. Verify conditional mechanics, gem quality and unrecognised effects in game. The model can lag a patch when catalog tables are missing or stale.
+
 ### Build versions
 
 The version badge opens the app credits and [project repository](https://github.com/rabrunos/POE2BUILD). The app was created by [rabrunos](https://github.com/rabrunos).

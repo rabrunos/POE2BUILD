@@ -27,6 +27,17 @@ const profileList = {
   cast: 'Veloc. de conjuração (%)',
   eff: 'Eficiência da reserva (%)',
   damage: 'Dano aumentado (%)',
+  physical: 'Dano físico aumentado (%)',
+  elemental: 'Dano elemental aumentado (%)',
+  chaosDmg: 'Dano de caos aumentado (%)',
+  fireDmg: 'Dano de fogo aumentado (%)',
+  coldDmg: 'Dano de frio aumentado (%)',
+  lightningDmg: 'Dano elétrico aumentado (%)',
+  spell: 'Dano de magia aumentado (%)',
+  melee: 'Dano corpo a corpo aumentado (%)',
+  attackDmg: 'Dano de ataque aumentado (%)',
+  crit: 'Chance de crítico aumentada (%)',
+  critDmg: 'Bônus crítico aumentado (%)',
   area: 'Área de efeito (%)',
 };
 const metricLabels = {
@@ -125,6 +136,9 @@ function gearTotals() {
     levels: [],
     items: [],
     weapons: [],
+    baseCrit: 0,
+    bonusCrit: 0,
+    damageRules: [],
     flat: {},
     noSpirit: false,
     buffByLife: 0,
@@ -163,6 +177,23 @@ function gearTotals() {
         n = +(a.match(/[+-]?\d+(?:\.\d+)?/)?.[0] || 0);
       let m;
       const k = a.replace(/^[+-]?[\d.]+%? (?:to )?/, '');
+      const rule = itemDamageRule(a);
+      if (rule) {
+        t.damageRules.push({ ...rule, source: x.n, text: str });
+        return true;
+      }
+      if (a === 'no physical damage' && w) {
+        local.noPhysical = true;
+        return true;
+      }
+      if (k === 'critical damage bonus' && /^[+-]/.test(a)) {
+        t.bonusCrit += n;
+        return true;
+      }
+      if (k === 'critical hit chance' && !w && /^[+-]/.test(a)) {
+        t.baseCrit += n;
+        return true;
+      }
       if (/^grants skill:/.test(a)) return x.keys.length > 0;
       if (a === 'you have no spirit') {
         t.noSpirit = true;
@@ -330,6 +361,7 @@ function gearTotals() {
         t[k] += val;
       }
     if (w) {
+      if (local.noPhysical) local.PhysicalMin = local.PhysicalMax = 0;
       local.rate = Math.round(local.AttackRateBase * (1 + sc.attack / 100) * 100) / 100;
       local.crit = local.CritChanceBase * (1 + sc.crit / 100);
       row.summary.push(fmtNum(local.rate) + ' ataques/s', fmtNum(local.crit) + '% crítico');

@@ -584,3 +584,176 @@
 .planbuttons {
   row-gap: 8px;
 }
+.dpsBox {
+  margin: 14px 0 10px;
+  padding: 13px;
+  border: 1px solid #30514a;
+  background: linear-gradient(145deg, #162927, #131b1d 74%);
+  border-radius: 9px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.damageLead,
+.damageRow,
+.dmgType,
+.impactList > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  line-height: 1.4;
+}
+.damageLead > div {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.damageLead span,
+.damageLead strong,
+.bonusImpact.up,
+.damageShort b {
+  color: var(--mint);
+}
+.damageLead span {
+  font-size: 12px;
+  font-weight: 600;
+}
+.damageLead strong {
+  font-size: 24px;
+  font-weight: 630;
+  letter-spacing: -0.7px;
+}
+.damageLead small {
+  text-align: right;
+  color: #b9c9c6;
+  max-width: 43%;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+.damageChips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 10px 0;
+  gap: 5px;
+}
+.damageChips > div {
+  background: #0b121676;
+  border-radius: 5px;
+  padding: 7px 8px;
+  color: #b2bebf;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.damageChips b {
+  display: block;
+  color: #eff4f2;
+  font-size: 14px;
+  font-weight: 560;
+  margin-top: 3px;
+}
+.dmgTypes {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.dmgType {
+  padding: 4px 7px;
+  background: #ffffff09;
+  border-radius: 4px;
+}
+.dmgType[data-element='Chaos'] span {
+  color: #ddb1ff;
+}
+.dmgType[data-element='Fire'] span {
+  color: #ffad88;
+}
+.dmgType[data-element='Cold'] span {
+  color: #9acfff;
+}
+.dmgType[data-element='Lightning'] span {
+  color: #ffde81;
+}
+.damageRow {
+  font-size: 11.5px;
+  color: #c1cece;
+  border-top: 1px solid #ffffff12;
+  padding: 5px 0;
+  overflow-wrap: anywhere;
+}
+.damageRow b,
+.dmgType b {
+  color: #f2f4f6;
+  text-align: right;
+  font-weight: 550;
+}
+.damageMath {
+  margin: 9px 0 0;
+}
+.damageMath summary {
+  color: var(--mint);
+  cursor: pointer;
+  padding-block: 5px;
+}
+.damageMath a {
+  color: var(--mint);
+}
+.scopeNote,
+.impactList small {
+  font-size: 11px;
+  color: #aebdc1;
+  display: block;
+  line-height: 1.45;
+  margin-top: 4px;
+}
+.damageFields {
+  display: flex;
+  gap: 9px;
+  align-items: end;
+  flex-wrap: wrap;
+  margin-bottom: 9px;
+}
+.dpsBox .damageFields .statinput {
+  flex: 1;
+  min-width: min(128px, 100%);
+  max-width: 100%;
+}
+.dpsBox .damageFields :is(select, input[type='number']) {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 32px;
+}
+.impactList {
+  margin: 13px 0;
+}
+.impactList > div {
+  padding: 6px 0;
+  border-top: 1px solid #ffffff16;
+}
+.impactList button {
+  color: #e5e4ed;
+  font-size: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.bonusImpact {
+  display: block;
+  color: #b8cbde;
+  font-size: 11.5px;
+  font-weight: 530;
+  line-height: 1.45;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.impactList .bonusImpact {
+  max-width: 62%;
+  text-align: right;
+  margin: 0;
+}
+.bonusImpact.wait {
+  color: #efc380;
+}
+.bonusImpact.down {
+  color: #ffab9a;
+}
