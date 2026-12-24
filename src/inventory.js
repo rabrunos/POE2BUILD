@@ -52,7 +52,22 @@ function slotIcon(slot) {
 function dragMarkup(x) {
   return x.kind === 'H' ? '' : 'draggable="true" data-drag="' + attr(x.id) + '"';
 }
-function inventoryHTML(compact) {
+function compactSpirit(t, b) {
+  const label = localeText('Espírito') + ' ' + localeText('livre');
+  const info = [
+    label + ' · ' + fmtNum(b.free),
+    fmtNum(b.used) + ' ' + localeText('reservado') + ' · ' + fmtNum(t.spirit) + ' ' + localeText('total'),
+    b.unknown ? b.unknown + ' ' + localeText('sem valor') : '',
+    localeText('Atributos e ajustes'),
+  ].filter(Boolean).join('\n');
+  const reserved = bound((100 * b.used) / (t.spirit || 1), 0, 100);
+  return `<button class="budgetButton${b.free < 0 ? ' short' : ''}" data-gear
+    title="${attr(info)}" aria-label="${attr(info)}">
+    <span>${esc(label)}</span><strong>${fmtNum(b.free)}${b.unknown ? ' ?' : ''}</strong>
+    <span class="gauge"><span style="width:${reserved}%"></span></span>
+  </button>`;
+}
+function inventoryHTML(compact, meter = '') {
   const count = Object.keys(build.gear).length;
   const board = Object.entries(equipmentLayout)
     .map(([slot, [left, top, width, height]]) => {
@@ -108,6 +123,7 @@ function inventoryHTML(compact) {
     '<div class="loadout ' +
     (compact ? 'mini' : 'large') +
     '"><div class="board"><div class="sigil"></div>' +
+    meter +
     board +
     '</div></div>' +
     '<div class="gearLegend"><span>' +
@@ -285,12 +301,7 @@ function renderRack() {
     localeText('Abrir') +
     icon('arrow-right') +
     '</button></div>' +
-    inventoryHTML(true) +
-    '<button class="budgetButton" data-gear title="' +
-    attr(localeText('Atributos e ajustes')) +
-    '">' +
-    spiritPanel(t, b) +
-    '</button>' +
+    inventoryHTML(true, compactSpirit(t, b)) +
     '<div class="miniskills" data-gem-zone><div class="flex"><h3>' +
     localeText('Habilidades') +
     '</h3><button class="link" data-pickgem>' +
