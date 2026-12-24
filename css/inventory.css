@@ -597,6 +597,36 @@
   width: 25px;
   height: 25px;
 }
+.relFold {
+  margin: 3px 0 10px;
+  padding: 0;
+  border: 0;
+}
+.relFold summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 9px;
+  background: #1d2428;
+  color: #acc9d9;
+  border: 1px solid #414a50;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.relFold summary::-webkit-details-marker {
+  display: none;
+}
+.relFold summary:hover {
+  border-color: var(--mint);
+}
+.relFold[open] .ico-chevron-down {
+  transform: rotate(180deg);
+}
+.relFold .relTags {
+  margin: 8px 0 0;
+}
 .relTags {
   flex-wrap: wrap;
   gap: 5px;

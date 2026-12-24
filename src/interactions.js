@@ -349,6 +349,17 @@ function interactionHTML(x) {
       )
       .join('') +
     '</div>';
+  if (x.arms.length + x.tracks.length > 2) {
+    const classes = { pt: 'Classes', en: 'Classes', es: 'Clases', fr: 'Classes', de: 'Klassen' };
+    const plural = (count, label) =>
+      count + ' ' + (uiLanguage === 'de' ? label : label.toLocaleLowerCase(uiLanguage));
+    const summary = [
+      x.arms.length && (x.arms.length === 1 ? weaponLabel(x.arms[0]) : plural(x.arms.length, localeText('Armas'))),
+      x.tracks.length && (x.tracks.length === 1 ? classLabel(x.tracks[0]) : plural(x.tracks.length, classes[uiLanguage])),
+    ].filter(Boolean).join(' · ');
+    out = '<details class="relFold"><summary>' + icon('sword') +
+      '<span>' + esc(summary) + '</span>' + icon('chevron-down') + '</summary>' + out + '</details>';
+  }
   if (!x.related?.size) return x.arms.length || x.tracks.length ? out : '';
   const links = [...x.related].map(([id, rel]) =>
     linkRecord(byId.get(id), (rel.direct ? '' : localeText('Possível') + ' · ') + localeText(rel.reason)),
