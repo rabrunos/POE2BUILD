@@ -12,6 +12,7 @@ const appScripts = [
   'equipment',
   'skill-stats',
   'planner',
+  'synergies',
   'interactions',
   'effects',
   'videos',

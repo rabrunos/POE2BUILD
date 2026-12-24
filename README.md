@@ -9,8 +9,16 @@ Search unique equipment, skill gems, item skills and supports. Plan builds in yo
 - Start in **Explore**. Choose **Quarterstaff** to see skills that list it as an accepted weapon. Use **Weapon-exclusive** for skills with just one weapon type. Select the item or support tab to search those records instead. Skills without a documented weapon requirement are omitted from weapon-specific results.
 - **Class** follows recommended gemcutting groups. Class associations derived from weapon types are suggestions. Other classes may use the same gems.
 - Open **Stats** and pick **Power charges**, **Life regeneration** or a specific modifier. Combine multiple selections with **All terms** or **Any term**. Counts on individual filters refer to the entire catalog. The apply button counts matches with the current filters. A number sign represents a variable roll.
-- Open **Twister** and follow **Whirling Slash** or **Whirlwind Lance** under **Synergies**. The former consumes a whirlwind, the latter two create one. Other examples include **Ice Nova** and **Frostbolt**, or **Tempest Bell** and **Gathering Storm**.
+- Open **Twister** and follow **Whirling Slash** or **Whirlwind Lance** under **Possible synergies**. The former consumes a whirlwind, the latter two create one. Other examples include **Ice Nova** and **Frostbolt**, or **Tempest Bell** and **Gathering Storm**.
 - Skill links distinguish names explicitly mentioned in descriptions from suggested interactions detected through mechanics, such as charges, combo, infusions and detonators. Check conditions, timing, elements and weapon requirements in game. A suggestion does not guarantee a working combo.
+
+### How the detector works
+
+When a catalog loads or a Path of Building update is applied, the app rebuilds relationships between active gems and item-granted skills. It uses English descriptions, skill types and modifier lines independently of the display language. A named reference ranks first. The remaining suggestions pair complementary roles, for example applying Impale with Cluster Trap and extracting it with Freezing Trap. A shared damage type alone is insufficient. Suggestions marked **Tactic** depend on positioning or encounter conditions.
+
+The detail grid shows up to four suggestions and the role of each suggested skill. A sword indicates an item-granted skill. Expand the grid to browse in place or use **View all** to see the results in the catalog. Multiple reasons for the same pair share one card. Support compatibility is checked separately in the socket picker.
+
+To add a mechanic, define complementary predicates in `src/synergies.js` and supply labels for both directions in Portuguese, English, Spanish, French and German. Restrict ambiguous matches with a pair predicate. Add a positive case and a counterexample in `tests/discovery.test.mjs`. Run `node --test tests/*.mjs`. Existing rules apply to future data automatically. Unknown named resources can match when descriptions use creation and consumption verbs. New mechanics or ambiguous wording may still require manual rules.
 
 ## Watch skill demonstrations
 
@@ -56,7 +64,7 @@ node --test tests/*.test.mjs
 | `index.html`, `css/` | Responsive layout, inventory and dialogs |
 | `src/start.js`, `src/catalog.js` | Startup, lazy artwork, search, details and history |
 | `src/inventory.js`, `src/build.js`, `src/planner.js` | Equipment slots, drag and drop, build storage, gem links and export |
-| `src/interactions.js`, `src/effects.js` | Weapon and class filters, interaction graph, generated stat index |
+| `src/interactions.js`, `src/synergies.js`, `src/effects.js` | Weapon and class filters, interaction graph, generated stat index |
 | `src/i18n.js`, `locales/` | Language selection, interface dictionary and catalog translations |
 | `src/equipment.js`, `src/skill-stats.js` | Equipment stats, reservations, costs and recognized modifiers |
 | `src/pob-reader.js`, `src/changes.js`, `src/updates.js` | Release discovery, parsing, comparisons and local updates |

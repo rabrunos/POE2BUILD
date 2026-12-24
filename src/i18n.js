@@ -139,7 +139,11 @@ async function setupLanguage() {
     }
   };
   document.documentElement.lang = uiLanguage === 'pt' ? 'pt-BR' : uiLanguage;
-  if (uiLanguage === 'pt') return;
+  if (uiLanguage === 'pt') {
+    // Secondary skill mechanics use the same source lines in every language.
+    english.details = await readResource('locales/en/details.json').catch(() => ({}));
+    return;
+  }
   const resource = async (loc, key) => {
     try {
       return await readResource('locales/' + loc + '/' + key + '.json');

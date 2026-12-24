@@ -642,62 +642,133 @@
   color: #acc9d9;
 }
 .relations {
-  margin: 13px 0;
-  padding: 12px;
-  border-radius: 8px;
-  border: 1px solid #395047;
-  background: #15201e;
+  container-type: inline-size;
+  padding: 10px;
+  margin: 12px 0;
+  border: 1px solid #375048;
+  border-radius: 9px;
+  background: #141f1e;
 }
 .relations h3 {
   margin: 0;
   color: var(--mint);
 }
-.relations p,
-.relations small,
-.relInfo {
-  color: #acbdb7;
-  font-size: 11.5px;
-  line-height: 1.48;
-}
-.relations button {
-  width: 100%;
-  justify-content: flex-start;
-  text-align: left;
-  gap: 9px;
-  border-top: 1px solid #30433d;
-  padding: 8px 0 0;
-  margin-top: 8px;
-}
-.relations button > span:nth-child(2) {
-  flex: 1;
-  font-size: 13px;
-  overflow-wrap: anywhere;
-}
-.relations small {
-  display: block;
-  margin-top: 2px;
-  font-weight: 400;
-}
-.relations button > .ti {
-  font-size: 16px;
-  color: var(--mint);
-}
-.relations summary {
-  cursor: pointer;
-  margin-top: 8px;
+.relations [data-related] {
   color: var(--mint);
   font-size: 12px;
-}
-.relations .flex button {
-  margin: 0;
-  border: none;
-  width: auto;
-  padding: 0;
-  font-size: 11px;
-  color: var(--mint);
-}
-.relations .flex {
   gap: 5px;
+  padding: 2px 0 2px 6px;
+}
+.relations [data-related]:hover {
+  color: var(--fg);
+}
+.synGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+.synCard {
+  min-width: 0;
+  gap: 8px;
+  padding: 7px;
+  border-radius: 7px;
+  background: #1b2428;
+  border: 1px solid #303f45;
+  text-align: left;
+  justify-content: flex-start;
+}
+.synCard:hover,
+.synCard:focus-visible {
+  border-color: #619b8e;
+  background: #213332;
+}
+.synCard .tiny {
+  width: 34px;
+  height: 36px;
+}
+.synCard img {
+  max-width: 32px;
+  max-height: 33px;
+}
+.synCard > span + span {
+  min-width: 0;
+}
+.synCard b {
+  display: block;
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.synCard b .ti {
+  font-size: 13px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.synGrid > .synCard:only-child {
+  grid-column: 1 / -1;
+}
+.synCard small {
+  display: block;
+  font-size: 11.5px;
+  color: #b4c4c0;
+  line-height: 1.35;
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+.relations details {
+  padding: 0;
+  margin: 6px 0 0;
+  border: 0;
+}
+.relations summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: var(--mint);
+  line-height: 1;
+  font-size: 12px;
+  min-height: 26px;
+  background: #1b2b28;
+  border-radius: 5px;
+}
+.relations summary:hover {
+  background: #243b36;
+}
+.relations summary::-webkit-details-marker {
+  display: none;
+}
+.relations details[open] .synMore,
+.relations details:not([open]) .synLess {
+  display: none;
+}
+.relations details[open] .ico-chevron-down {
+  transform: rotate(180deg);
+}
+.relations details .synGrid {
+  max-height: min(45vh, 390px);
+  overflow: auto;
+  margin-top: 6px;
+}
+@container (max-width: 310px) {
+  .relations h3 {
+    font-size: 10px;
+    letter-spacing: .4px;
+  }
+  .relations [data-related] {
+    white-space: nowrap;
+    font-size: 11px;
+  }
+  .relations [data-related] i {
+    display: none;
+  }
+}
+@container (max-width: 389px) {
+  .synGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 aside .classHint,
 .relInfo {

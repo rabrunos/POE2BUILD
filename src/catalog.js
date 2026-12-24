@@ -392,7 +392,7 @@ function row(x) {
     '">' +
     singular[x.kind] +
     '</span> ' +
-    esc(sub(x)) +
+    esc(relatedOnly ? relationLabel(byId.get(relatedOnly).related.get(x.id)) : sub(x)) +
     '</small>' +
     (x.keys?.length
       ? '<span class="sk">' +

@@ -70,13 +70,30 @@ const weaponLabel = (k) => localeText(weaponNames[k] || k);
 const classLabel = (k) => localeText(classNames[k] || k);
 let relatedOnly = '';
 function connectSkills(pool) {
-  const add = (a, b, reason, direct = false) => {
+  const add = (a, b, reason, direct = false, priority = 2) => {
     if (a === b || a.e === b.e) return;
-    if (!a.related.has(b.id) || direct) a.related.set(b.id, { reason, direct });
+    const old = a.related.get(b.id);
+    const score = direct ? 5 : priority;
+    if (!old || old.priority < score)
+      a.related.set(b.id, { reason, direct, priority: score, reasons: [reason, ...(old?.reasons || [])] });
+    else if (!old.reasons.includes(reason)) old.reasons.push(reason);
   };
   for (const a of pool) {
     a.related = new Map();
-    a.evidence = [a.de, data.ref[a.source]?.desc].filter(Boolean).join(' ');
+    const ref = data.ref[a.source];
+    a.evidence = [...new Set([a.de, ref?.desc].filter(Boolean))].join(' ');
+    // Negative clauses are restrictions, never evidence for a positive role.
+    a.mechanicText = a.evidence.replace(
+      /\b(?:cannot|can't|does not|do not|can no longer|never)\b[^.!?;]*/gi,
+      '',
+    );
+    const detailed = a.stale || a.updatedDesc ? [] : english.details?.[a.id]?.lines || [];
+    a.mechanicStats = [
+      ...(ref?.lines || []),
+      ...detailed.filter(([type]) => type === 'm').map(([, line]) => line),
+    ]
+      .filter((line) => !/^cannot |^never |^does not /i.test(line))
+      .join('\n');
     a.traits = new Set([
       ...(a.skillTypes || data.affinities?.[a.id]?.types || []),
       ...(a.te || '').split(/,\s*/),
@@ -87,7 +104,7 @@ function connectSkills(pool) {
     if (
       !b.e ||
       (!b.e.includes(' ') &&
-        !/^(Frostbolt|Frostwall|Contagion|Bonestorm|Earthshatter|Boneshatter|Incinerate|Voltaic|Fusillade|Twister)$/.test(
+        !/^(Flameblast|Frostbolt|Frostwall|Contagion|Bonestorm|Earthshatter|Boneshatter|Incinerate|Voltaic|Fusillade|Twister)$/.test(
           b.e,
         ))
     )
@@ -96,28 +113,30 @@ function connectSkills(pool) {
       '(?:^|[^A-Za-z])' + b.e.replace(/[.*+?^$()|[\]\\]/g, '\\$&') + 's?(?:$|[^A-Za-z])',
     );
     for (const a of pool)
-      if (mentions.test(a.evidence)) {
+      if (mentions.test(a.mechanicText)) {
         add(a, b, 'Citada na descrição', true);
         add(b, a, 'Cita esta habilidade', true);
       }
   }
-  function pair(gives, uses, giver, user, qualifies = () => true) {
+  function pair(gives, uses, giver, user, qualifies = () => true, priority = 2) {
     const sources = pool.filter(gives),
       targets = pool.filter(uses);
     for (const a of sources)
       for (const b of targets)
         if (qualifies(a, b)) {
-          add(b, a, giver);
-          add(a, b, user);
+          add(b, a, giver, false, priority);
+          add(a, b, user, false, priority);
         }
   }
   const has = (t) => (g) => g.traits.has(t),
-    says = (r) => (g) => r.test(g.evidence);
+    says = (r) => (g) => r.test(g.mechanicText);
   pair(
     says(/(?:kicks? up|creat\w*|form\w*|summon\w*) (?:\w+ ){0,3}Whirlwinds?\b/i),
     says(/(?:consum\w*|touch\w*) (?:\w+ ){0,2}Whirlwinds?\b/i),
     'Cria um redemoinho',
     'Consome o redemoinho',
+    undefined,
+    4,
   );
   pair(
     says(/(?:creat\w*|call(?:s)? forth|summon\w*) [^.!?]{0,44}Ice Crystals?\b/i),
@@ -132,34 +151,25 @@ function connectSkills(pool) {
     'Requer combo de golpes',
     (a, b) => !a.arms.length || !b.arms.length || a.arms.some((w) => b.arms.includes(w)),
   );
-  pair(
-    has('Detonator'),
-    (g) => g.traits.has('CreatesGasCloud') || /Detonator Skills/i.test(g.evidence),
-    'Detonador',
-    'Pode ser detonado',
-  );
-  pair(
-    has('GeneratesInfusion'),
-    has('ConsumesInfusion'),
-    'Gera infusão · confira o elemento',
-    'Consome infusão · confira o elemento',
-  );
-  pair(
-    has('CreatesBuriedBlades'),
-    says(/(?:detonat|consum|trigger)\w* [^.!?]{0,36}Buried Blades/i),
-    'Cria lâminas enterradas',
-    'Usa lâminas enterradas',
-  );
+  inferSynergies(pool, pair);
   for (const [kind, label] of [
     ['Power', 'Cargas de poder'],
     ['Frenzy', 'Cargas de frenesi'],
     ['Endurance', 'Cargas de tolerância'],
   ]) {
     const generates = new RegExp('(?:gain|grant|generat)\\w* [^.!?]{0,32}' + kind + ' Charges?', 'i');
-    const consumes = new RegExp('consum\\w* [^.!?]{0,32}' + kind + ' Charges?', 'i');
+    const consumes = new RegExp(
+      '(?:expend|spend|consum)\\w* (?:(?:a|an|all|your|current|one|two|three|up to|[0-9]+) )*' +
+        kind +
+        ' Charges?',
+      'i',
+    );
     pair(
       says(generates),
-      (g) => g.traits.has('SkillConsumes' + kind + 'ChargesOnUse') || consumes.test(g.evidence),
+      (g) =>
+        g.traits.has('SkillConsumes' + kind + 'ChargesOnUse') ||
+        /maintaining the Buff Consumes Charges/i.test(g.evidence) ||
+        consumes.test(g.mechanicText),
       localeText('Gera') + ' · ' + localeText(label),
       localeText('Consome') + ' · ' + localeText(label),
     );
@@ -168,9 +178,11 @@ function connectSkills(pool) {
   // Require an exact capitalized resource phrase and complementary actions.
   const resources = new Map();
   for (const g of pool) {
-    for (const [, verb, term] of g.evidence.matchAll(
+    for (const [, verb, term] of g.mechanicText.matchAll(
       /\b([Cc]reates?|[Gg]enerates?|[Cc]onsumes?|[Ss]pends?) (?:a |an |the |your |all |one |two |three |[0-9]+ )?([A-Z][a-z]+(?: [A-Z][a-z]+){1,2})\b/g,
     )) {
+      // Existing families have stricter element and charge checks above.
+      if (/ (?:Charges?|Infusions?|Infusion Remnants?)$/.test(term)) continue;
       const key = term.replace(/s$/, '');
       if (!resources.has(key)) resources.set(key, { sources: new Set(), uses: new Set() });
       resources.get(key)[/^(?:create|generate)/i.test(verb) ? 'sources' : 'uses'].add(g);
@@ -179,16 +191,15 @@ function connectSkills(pool) {
   for (const [term, { sources, uses }] of resources)
     for (const a of sources)
       for (const b of uses) {
+        if (a.related.has(b.id)) continue;
         add(b, a, localeText('Gera') + ' · ' + term);
         add(a, b, localeText('Consome') + ' · ' + term);
       }
   for (const a of pool) {
     a.related = new Map(
-      [...a.related].sort(
-        ([i, r], [j, s]) => Number(s.direct) - Number(r.direct) || cmp(byId.get(i).n, byId.get(j).n),
-      ),
+      [...a.related].sort(([i, r], [j, s]) => s.priority - r.priority || cmp(byId.get(i).n, byId.get(j).n)),
     );
-    a.interactionKeywords = [...a.related.values()].flatMap((r) => [r.reason, localeText(r.reason)]);
+    a.interactionKeywords = [...a.related.values()].flatMap((r) => r.reasons.map(localeText));
   }
 }
 function prepareInteractions() {
@@ -356,20 +367,44 @@ function interactionHTML(x) {
     const plural = (count, label) =>
       count + ' ' + (uiLanguage === 'de' ? label : label.toLocaleLowerCase(uiLanguage));
     const summary = [
-      x.arms.length && (x.arms.length === 1 ? weaponLabel(x.arms[0]) : plural(x.arms.length, localeText('Armas'))),
-      x.tracks.length && (x.tracks.length === 1 ? classLabel(x.tracks[0]) : plural(x.tracks.length, classes[uiLanguage])),
-    ].filter(Boolean).join(' · ');
-    out = '<details class="relFold"><summary>' + icon('sword') +
-      '<span>' + esc(summary) + '</span>' + icon('chevron-down') + '</summary>' + out + '</details>';
+      x.arms.length &&
+        (x.arms.length === 1 ? weaponLabel(x.arms[0]) : plural(x.arms.length, localeText('Armas'))),
+      x.tracks.length &&
+        (x.tracks.length === 1 ? classLabel(x.tracks[0]) : plural(x.tracks.length, classes[uiLanguage])),
+    ]
+      .filter(Boolean)
+      .join(' · ');
+    out =
+      '<details class="relFold"><summary>' +
+      icon('sword') +
+      '<span>' +
+      esc(summary) +
+      '</span>' +
+      icon('chevron-down') +
+      '</summary>' +
+      out +
+      '</details>';
   }
   if (!x.related?.size) return x.arms.length || x.tracks.length ? out : '';
-  const links = [...x.related].map(([id, rel]) =>
-    linkRecord(byId.get(id), (rel.direct ? '' : localeText('Possível') + ' · ') + localeText(rel.reason)),
-  );
+  const links = [...x.related].map(([id, rel]) => {
+    const other = byId.get(id);
+    const title = [other.n, relationLabel(rel)].join('\n');
+    const kind = other.kind === 'H' ? icon('sword') : '';
+    return `<button class="synCard" data-open="${attr(id)}" title="${attr(title)}" aria-label="${attr(title)}">
+      <span class="tiny">${pic(other)}</span><span><b translate="no" class="tone${other.kind}">${kind}${esc(other.n)}</b>
+      <small>${esc(relationLabel(rel, true))}</small></span></button>`;
+  });
+  const count = Math.min(links.length, 4);
   return (
     out +
     '<section class="relations"><div class="flex"><h3>' +
-    localeText('Sinergias') +
+    {
+      pt: 'Sinergias possíveis',
+      en: 'Possible synergies',
+      es: 'Posibles sinergias',
+      fr: 'Synergies possibles',
+      de: 'Mögliche Synergien',
+    }[uiLanguage] +
     ' · ' +
     links.length +
     '</h3><button data-related="' +
@@ -378,12 +413,25 @@ function interactionHTML(x) {
     localeText('Ver todas') +
     icon('arrow-right') +
     '</button></div>' +
-    links.slice(0, 2).join('') +
-    (links.length > 2
-      ? '<details><summary>+ ' + (links.length - 2) + '</summary>' + links.slice(2).join('') + '</details>'
+    '<div class="synGrid">' +
+    links.slice(0, count).join('') +
+    '</div>' +
+    (links.length > count
+      ? `<details><summary><span class="synMore">+ ${links.length - count}</span><span class="synLess">${esc(localeText('Fechar'))}</span>${icon('chevron-down')}</summary>
+        <div class="synGrid">${links.slice(count).join('')}</div></details>`
       : '') +
     '</section>'
   );
+}
+function relationLabel(rel, compact = false) {
+  if (!rel) return '';
+  const prefix =
+    rel.priority < 0
+      ? { pt: 'Tática', en: 'Tactic', es: 'Táctica', fr: 'Tactique', de: 'Taktik' }[uiLanguage]
+      : rel.direct || compact
+        ? ''
+        : localeText('Possível');
+  return [...(prefix ? [prefix] : []), rel.reasons.map(localeText).join(' / ')].join(' · ');
 }
 function refineSkills() {
   if (scope === 'A' && !relatedOnly && !filterSlot && !chosen.size && !$('withSkill').checked) {

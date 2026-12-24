@@ -19,14 +19,27 @@ function harness() {
   };
   const env = {
     data,
+    englishStats: json('locales/en/details.json'),
     document: { addEventListener() {}, getElementById: field, querySelectorAll: () => [] },
     window: { addEventListener() {} },
     matchMedia: () => ({ addEventListener() {} }),
     navigator: { languages: ['pt-BR'] },
     localStorage: { getItem: () => null },
   };
-  const modules = ['i18n', 'pob-reader', 'changes', 'catalog', 'build', 'interactions', 'effects'];
-  runInNewContext(modules.map((k) => read('src/' + k + '.js')).join('\n') + '\nreindex();', env);
+  const modules = [
+    'i18n',
+    'pob-reader',
+    'changes',
+    'catalog',
+    'build',
+    'synergies',
+    'interactions',
+    'effects',
+  ];
+  runInNewContext(
+    modules.map((k) => read('src/' + k + '.js')).join('\n') + '\nenglish.details = englishStats; reindex();',
+    env,
+  );
   return (expr) => runInNewContext(expr, env);
 }
 
@@ -40,10 +53,14 @@ test('Weapon, class and supported gem filters use the same skill', () => {
 });
 test('Directional links distinguish explicit mentions from inferred mechanics', () => {
   const check = harness();
-  assert.deepEqual(Array.from(check("[...byId.get('G:Twister').related.keys()].sort()")), [
-    'G:Whirling_Slash',
-    'G:Whirlwind_Lance',
-  ]);
+  assert.deepEqual(
+    Array.from(
+      check(
+        "[...byId.get('G:Twister').related].filter(([,r])=>r.reason==='Cria um redemoinho').map(([id])=>id).sort()",
+      ),
+    ),
+    ['G:Whirling_Slash', 'G:Whirlwind_Lance'],
+  );
   assert.equal(check("byId.get('G:Whirling_Slash').related.get('G:Twister').reason"), 'Consome o redemoinho');
   assert.equal(check("byId.get('G:Tempest_Bell').related.get('G:Gathering_Storm').direct"), true);
   assert.equal(check("byId.get('G:Tempest_Bell').related.get('G:Ice_Strike').direct"), false);
@@ -90,4 +107,94 @@ test('Supported browser languages, English fallback and catalog packs', () => {
   }
   assert.ok(json('locales/en/details.json')['G:Tempest_Bell'].lines.length > 2);
   for (const cells of Object.values(json('locales/ui.json'))) assert.equal(cells.length, 4);
+});
+
+test('Trap payloads, Impale, extraction, gas, Darkness and ignition have distinct roles', () => {
+  const check = harness();
+  const link = (a, b) => check(`byId.get('G:${a}').related.get('G:${b}')`);
+  assert.equal(link('Cluster_Trap', 'Freezing_Trap').reason, 'Extrai empalamento');
+  assert.equal(link('Freezing_Trap', 'Cluster_Trap').reason, 'Aplica empalamento');
+  assert.equal(link('Freezing_Trap', 'Electrocution_Trap').reason, 'Eletrifica empalamento');
+  assert.ok(link('Freezing_Trap', 'Concussive_Trap'));
+  assert.ok(link('Fire_Trap', 'Concussive_Trap'));
+  assert.ok(link('Poison_Trap', 'Concussive_Trap'));
+  assert.ok(link('Poison_Trap', 'Herald_of_Plague'));
+  assert.ok(link('Null_Trap', 'Shadow_Extraction'));
+  assert.ok(link('Cluster_Trap', 'Weavers_Trap'));
+  assert.ok(link('Cluster_Trap', 'Detonate'));
+  assert.ok(link('Cluster_Trap', 'Contingency_Plan'));
+  assert.equal(link('Weavers_Trap', 'Detonate'), undefined);
+  assert.equal(link('Weavers_Trap', 'Contingency_Plan'), undefined);
+  assert.equal(check("gems.filter(g=>g.traits?.has('Trap')&&!g.related.size).length"), 0);
+});
+test('False positives, resource roles, weapon conditions and graph integrity', () => {
+  const check = harness();
+  const has = (a, b) => check(`byId.get('${a}').related.has('${b}')`);
+  for (const [a, b] of [
+    ['G:Frost_Bomb', 'G:Ice_Nova'],
+    ['G:Rapid_Shot', 'G:Cluster_Grenade'],
+    ['G:Essence_Drain', 'G:Contagion'],
+    ['G:Skeletal_Reaver', 'G:Bone_Offering'],
+    ['G:Twister', 'G:Ice_Nova'],
+    ['G:Slicing_Winds', 'G:Rending_Dash'],
+    ['G:Armour_Breaker', 'G:Sunder'],
+    ['H:Parry', 'G:Fangs_of_Frost'],
+    ['G:Earthshatter', 'G:Seismic_Cry'],
+    ['G:Vulnerability', 'G:Hexblast'],
+    ['G:Tempest_Bell', 'G:Ice_Strike'],
+    ['G:Blood_Rage', 'G:Barrage'],
+  ])
+    assert.ok(has(a, b), a + ' + ' + b);
+  for (const [a, b] of [
+    ['G:Blood_Rage', 'G:Combat_Frenzy'],
+    ['G:Profane_Ritual', 'G:Killing_Palm'],
+    ['G:Twister', 'G:Oil_Grenade'],
+    ['G:Frost_Bomb', 'G:Fireball'],
+    ['H:Bloodmoon_Crystals', 'G:Blood_Hunt'],
+    ['G:Tempest_Bell', 'G:Rake'],
+    ['G:Cast_on_Minion_Death', 'G:Raise_Zombie'],
+    ['G:Freezing_Trap', 'G:Bone_Offering'],
+  ])
+    assert.equal(has(a, b), false, a + ' + ' + b);
+  assert.ok(
+    check(`gems.filter(g=>g.kind!=='S').every(g=>[...g.related].every(([id,r])=>
+    g.id!==id && byId.get(id).related.has(g.id) && r.reasons.length===new Set(r.reasons).size && r.reason))`),
+  );
+});
+test('Reindex detects future payloads and new resources and drops obsolete links', () => {
+  const check = harness();
+  check(`const futureSkill=(e,desc)=>({kind:'G',src:'new.lua',e,desc,tier:1,lines:[],tags:'Attack'});
+    evolve({'G|test snare':futureSkill('Test Snare','Throws a Trap that Impales enemies. Creates a Crystal Seed.'),
+      'G|test bloom':futureSkill('Test Bloom','Consumes Crystal Seeds.')},'10.0','2026-12-24');
+    reindex();
+    const snare=gems.find(g=>g.e==='Test Snare'), bloom=gems.find(g=>g.e==='Test Bloom');`);
+  assert.ok(
+    check(
+      "snare.related.has('G:Detonate') && snare.related.has('G:Freezing_Trap') && snare.related.has(bloom.id)",
+    ),
+  );
+  check(
+    `evolve({'G|test snare':futureSkill('Test Snare','Cannot Impale enemies. Cannot create Crystal Seeds.')},'10.1','2026-12-25');reindex();`,
+  );
+  assert.equal(check('snare.related.size'), 0);
+  assert.ok(check('!bloom.related.has(snare.id)'));
+});
+
+test('Catalog synergy coverage and unpaired skills for manual review', (t) => {
+  const check = harness();
+  const report = check(`['G', 'H'].map(kind=>{
+    const skills=gems.filter(g=>g.kind===kind);
+    return {kind, total:skills.length, unmatched:skills.filter(g=>!g.related.size).map(g=>g.e)};
+  })`);
+  for (const row of report) {
+    t.diagnostic(
+      `${row.kind}: ${row.total - row.unmatched.length}/${row.total}. Unpaired: ${row.unmatched.join(', ') || 'none'}`,
+    );
+  }
+  assert.ok(
+    check(
+      "gems.filter(g=>g.related).every(g=>[...g.related.values()].every(r=>r.reasons.every(s=>s && !s.includes('|'))))",
+    ),
+  );
+  assert.equal(check("byId.get('G:Spearfield').related.get('G:Tornado').priority"), -1);
 });
