@@ -80,7 +80,19 @@ function nodeAvailable(n, plan) {
       (!lock.nodes || lock.nodes.some((id) => plan.ids.includes(id))))
   );
 }
-function passivePaths(plan, onlyAllocated = false) {
+// Retain a single tree. A common path cannot require either set, and
+// exclusive paths can only start at common or same-set allocations.
+function setView(plan, group) {
+  if (!plan?.sets) return plan;
+  const ids = plan.ids.filter((id) => !plan.sets[id] || plan.sets[id] === group);
+  return { ...plan, ids };
+}
+function setPoints(plan) {
+  const counts = [0, 0, 0, 0];
+  for (const id of plan.ids) counts[passiveData?.nodes.get(id)?.ascendancyName ? 3 : plan.sets?.[id] || 0]++;
+  return counts;
+}
+function passivePaths(plan, onlyAllocated = false, group = 0) {
   const ids = new Set(plan.ids),
     parents = new Map(),
     queue = [];
@@ -96,13 +108,14 @@ function passivePaths(plan, onlyAllocated = false) {
       if (parents.has(id) || (onlyAllocated && !ids.has(id))) continue;
       const other = passiveData.nodes.get(id);
       if (!nodeAvailable(other, plan) || other.variantRequirement || other.isOnlyWeaponSet) continue;
+      if (plan.sets?.[id] && plan.sets[id] !== group) continue;
       parents.set(id, node.id);
       queue.push(other);
     }
   }
   if (onlyAllocated) return parents;
   // Shortest additional path can start from any connected allocation.
-  const starts = passivePaths(plan, true);
+  const starts = passivePaths(plan, true, group);
   const todo = [...starts.keys()];
   for (let i = 0; i < todo.length; i++) {
     const from = todo[i];
@@ -122,12 +135,24 @@ function checkedPassives(value) {
     const n = passiveData.nodes.get(id);
     return n && !['start', 'asc'].includes(n.kind);
   });
-  for (let i = 0; i < 3; i++) {
-    const reached = passivePaths(plan, true),
-      old = plan.ids;
-    plan.ids = old.filter((id) => reached.has(id));
-    if (plan.ids.length === old.length) break;
+  const sets = {};
+  for (const id of plan.ids) {
+    const group = value.sets?.[id];
+    if ([1, 2].includes(group) && !passiveData.nodes.get(id).ascendancyName) sets[id] = group;
   }
+  if (Object.keys(sets).length) plan.sets = sets;
+  // A removed prerequisite can also lock another connected branch.
+  while (plan.ids.length) {
+    const previous = plan.ids.length;
+    const routes = [0, 1, 2].map((group) =>
+      group && !plan.sets ? null : passivePaths(setView(plan, group), true, group),
+    );
+    plan.ids = plan.ids.filter((id) => routes[sets[id] || 0].has(id));
+    if (previous === plan.ids.length) break;
+  }
+  const kept = new Set(plan.ids);
+  for (const id of Object.keys(sets)) if (!kept.has(+id)) delete sets[id];
+  if (!Object.keys(sets).length) delete plan.sets;
   for (const id of plan.ids)
     if (passiveData.nodes.get(id).kind === 'attr')
       plan.attributes[id] = ['str', 'dex', 'int'].includes(value.attributes?.[id])

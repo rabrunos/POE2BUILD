@@ -8,6 +8,7 @@ const appScripts = [
   'pob-reader',
   'changes',
   'catalog',
+  'weapon-sets',
   'build',
   'damage',
   'combat',

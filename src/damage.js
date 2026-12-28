@@ -292,6 +292,8 @@ function damageModel(ctx) {
     if (spell) more *= 1 + (gear.rageSpellMore || 0) / 100;
     if (!dot && isAttack) more *= 1 + (gear.rage || 0) / 100;
     if (gear.wildsurge && isSpell && (tagged('storm') || tagged('plant'))) more *= 1.5;
+    if (gear.heavyMore) more *= 1 + gear.heavyMore / 100;
+    if (gear.heavyMaceMore) more *= 1 + gear.heavyMaceMore / 100;
     if (gear.painMore) more *= 1 + gear.painMore / 100;
     for (const r of rules) {
       let n = r.value;

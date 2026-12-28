@@ -46,3 +46,16 @@ test('Resolve class-specific stats, prune disconnected imports and retain valid 
   assert.equal(atlas.checkedPassives({ cls: '__proto__' }), null);
   assert.equal(atlas.checkedPassives({ ...plan, asc: 'Witch' }).asc, '');
 });
+
+test('Exclusive paths cannot support common points or points in the other set', () => {
+  const cls = 'Warrior';
+  const start = atlas.passiveRoot({ cls });
+  const paths = atlas.passivePaths({ cls, ids: [] });
+  const branch = [...paths].find(([id, via]) => via && paths.get(via) === start.id && !start.links.has(id));
+  const [end, mid] = branch;
+  const ids = [mid, end];
+  for (const sets of [{ [mid]: 1 }, { [mid]: 1, [end]: 2 }])
+    assert.deepEqual(Array.from(atlas.checkedPassives({ cls, ids, sets }).ids), [mid]);
+  for (const sets of [{ [mid]: 2, [end]: 2 }, { [end]: 1 }])
+    assert.deepEqual(Array.from(atlas.checkedPassives({ cls, ids, sets }).ids), ids);
+});

@@ -56,7 +56,7 @@ function budget(t = gearTotals()) {
     hp = 0,
     mp = 0,
     charges = [];
-  for (let g of skillListBuild()) {
+  for (let g of skillListBuild().filter((g) => inSet(g.id))) {
     const m = statEngine(g, undefined, t);
     if (m.enabled) {
       used += m.live;
@@ -102,7 +102,7 @@ function gearHTML() {
     ['Armadura', t.Armour],
     ['Evasão', t.Evasion],
     ['Escudo de energia', t.EnergyShield],
-    ['Vida /s', t.lifeRegen + (t.life * b.hp) / 100],
+    ['Vida /s', t.lifeRegen + ((t.life * b.hp) / 100) * (1 + t.regenRate / 100)],
   ];
   if (t.attack || t.cast)
     metrics[3] = t.attack ? ['Veloc. de ataque', t.attack, '%'] : ['Veloc. de conjuração', t.cast, '%'];
@@ -183,7 +183,7 @@ function openStats() {
     '</div><h2>Valores de cada peça</h2><p class="helper">Cada intervalo começa no mínimo. Use o número do seu item. As linhas em dourado ficam fora do cálculo.</p>' +
     t.items
       .map(({ x, slot, parts, off, def, w, values, inactive }) => {
-        const ky = slot + '.' + x.id;
+        const ky = slotKey(slot) + '.' + x.id;
         return (
           '<details class="piece" ' +
           (t.items.length < 3 ? 'open' : '') +
@@ -566,7 +566,14 @@ document.addEventListener('click', (e) => {
   if (!el) return;
   const a = el.dataset;
   if ('gear' in a) openStats();
-  if ('sim' in a) openSim(a.sim);
+  if ('sim' in a) {
+    if (!inSet(a.sim)) {
+      swapHands(build, build.weaponSets.skills[a.sim]);
+      clearPassiveMemo();
+      savePlan();
+    }
+    openSim(a.sim);
+  }
   if ('focusgem' in a) $('findSup').focus();
   if ('opensup' in a) {
     const s = byId.get(a.opensup);
@@ -681,7 +688,7 @@ function pobXML(lvl) {
       'Rarity: UNIQUE',
       x.e,
       bn,
-      'Quality: ' + (build.quality?.[slot + '.' + x.id] || 0),
+      'Quality: ' + (build.quality?.[slotKey(slot) + '.' + x.id] || 0),
       'Implicits: 0',
       ...values,
     ].join('\n');
@@ -709,7 +716,7 @@ function pobXML(lvl) {
       '" quality="0" count="1" enableGlobal1="true" enableGlobal2="true"/>'
     );
   }
-  const active = [...build.gems, ...nativeSkills().keys()];
+  const active = [...build.gems.filter((id) => inSet(id)), ...nativeSkills().keys()];
   for (const id of active) {
     let g = byId.get(id);
     if (!g) continue;
@@ -757,6 +764,7 @@ function pobPrompt() {
     'Path of Building · PoE 2',
     '<p>Exporte as peças ajustadas, as gemas, os vínculos reconhecidos e as anotações. No Path of Building Community para PoE 2, use a tela de importação de builds para colar o código.</p>' +
       field('id="pobLevel"', 'Nível do personagem', 90, 1, 100) +
+      ('<p class="fine">' + wsText('xml') + '</p>') +
       '<p class="fine">Exportação experimental. Confira classe, árvore, joias, habilidades de itens, tipos de arma e condições dentro do PoB. Ajustes manuais de atributos e reserva do Atlas ficam apenas no JSON.</p>' +
       (w.length
         ? '<p class="warn">Sem correspondência para exportar · ' +

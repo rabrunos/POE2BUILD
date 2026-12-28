@@ -79,9 +79,11 @@ const combatSuffixes = {
   'against shocked enemies': 'shock',
   'against pinned enemies': 'pinned',
   'against heavy stunned enemies': 'stunned',
+  'against immobilised enemies': 'immobilised',
   'while on low life': 'selfLow',
 };
 function meetsCondition(key, c = build.combat || {}) {
+  if (key === 'immobilised') return !!(c.stunned || c.pinned || c.frozen);
   if (key === 'shield') return /Escudos|Tarjas/.test(byId.get(build.gear.off)?.t || '');
   if (key === 'dual')
     return ['main', 'off'].every((slot) => {

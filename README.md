@@ -28,6 +28,14 @@ Clips stream from the PoE2DB CDN when the card is visible. Playback starts muted
 
 The scheduled **Refresh skill videos** workflow checks one seventh of the skill pages each day. It reads the published video links, keeps existing entries on missing responses and commits only changes to `data/videos.json`. The browser checks the main branch index daily when automatic updates are enabled, and checks a matching filename on demand for skills without a published link. Use **Updates → Check now** for a manual index refresh. This works independently of new PoB releases. Coverage depends on PoE2DB, GitHub Actions and browser WebM support.
 
+## Weapon sets (Atlas 1.7.0)
+
+Switch between **I** and **II** above the equipment in My build or the sidebar. Only the two hands change. A gem can be bound to either set or both. Item skills follow their item. The inactive hands and links stay in the plan. Calculations, reservations and the experimental PoB export use the active set.
+
+In the passive map, select **Shared**, **I** or **II** before allocating a path. Gold is shared, blue belongs to I and coral to II. Use Move to change an existing node if both paths remain connected. The allocation selector controls editing. The calculations label shows which equipment is being simulated. Ascendancy is shared. Counts above the standard 24 set points are flagged, since some classes can change this limit.
+
+One Atlas JSON preserves everything. The v2 format keeps shared equipment and active hands in `gear`, the inactive hands in `weaponSets.other`, gem bindings in `weaponSets.skills`, and a single connected graph in `passives.ids` with optional `passives.sets` tags. Omitted bindings are shared. Existing v1 plans import with set I equipped and continue exporting as v1 until they use sets.
+
 ## Assemble a build
 
 1. On desktop, drag an item from the list or its picture onto a highlighted equipment slot in the right panel. In both **My build** and the sidebar, click an empty or occupied slot to open a searchable picker for that slot, including flasks, charms and jewels. Select an item or press Enter to equip the first match and return to the same view. Use Escape to cancel or Undo to reverse a swap. Item-granted skills follow their equipment.

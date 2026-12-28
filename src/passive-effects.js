@@ -49,7 +49,15 @@ function parsePassive(text, attribute = 'str') {
   }
   if ((m = line.match(/^([+-]?[\d.]+)% to (fire|cold|lightning|chaos|all elemental) resistance[s]?$/)))
     return effects(m[2] === 'all elemental' ? 'fire cold lightning' : m[2], +m[1]);
-  if ((m = line.match(/^regenerate ([\d.]+)% of life per second$/))) return effects('lifePct', +m[1]);
+  if ((m = line.match(/^regenerate ([\d.]+)% of (?:maximum )?life per second$/)))
+    return effects('lifePct', +m[1]);
+  if ((m = line.match(/^allies in your presence regenerate ([\d.]+)% of your maximum life per second$/)))
+    return effects('allyLifePct', +m[1]);
+  if (line === '15% more maximum life') return effects('moreMaxLife', 15);
+  if (line === '25% more damage against heavy stunned enemies')
+    return [{ key: 'heavyMore', value: 25, when: 'stunned' }];
+  if (line === '20% more damage against heavy stunned enemies with maces')
+    return [{ key: 'heavyMaceMore', value: 20, scope: 'weapon:mace', when: 'stunned' }];
   if ((m = line.match(/^minions deal ([\d.]+)% increased damage$/))) return effects('minion', +m[1]);
   if (!(m = line.match(/^([\d.]+)% (increased|reduced) (.+)$/))) return [];
   const amount = +m[1] * (m[2] === 'reduced' ? -1 : 1);
@@ -351,7 +359,7 @@ function passiveComparison(plan, node) {
 }
 function passivePreview(plan, node) {
   const { delta, stats } = passiveComparison(plan, node);
-  const skills = skillListBuild(),
+  const skills = skillListBuild().filter((g) => inSet(g.id)),
     same = [],
     changed = [];
   for (const g of skills) {

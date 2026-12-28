@@ -1,0 +1,130 @@
+.wsBar,
+#ptGroups,
+.wsBinding {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #bcc6ce;
+}
+.wsBar,
+#ptGroups {
+  padding: 10px 14px;
+  background: #151c20;
+  border: 1px solid #36434a;
+  border-radius: 10px;
+  margin: 0 0 12px;
+}
+.wsBar b,
+#ptGroups span {
+  font-weight: 600;
+  margin-right: 6px;
+}
+.wsBar button,
+#ptGroups button,
+.wsBinding button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 30px;
+  background: #20292e;
+  border: 1px solid #45545c;
+  border-radius: 6px;
+  color: #bec8cf;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.wsBar button {
+  flex: 1;
+  justify-content: flex-start;
+  max-width: 430px;
+  min-height: 36px;
+}
+.wsBar span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.wsBar [data-weapon-set='1'] {
+  --set-ink: #77c8ff;
+}
+.wsBar [data-weapon-set='2'] {
+  --set-ink: #ff9382;
+}
+.wsBar strong,
+#ptGroups button {
+  color: var(--set-ink);
+}
+.wsBar button[aria-pressed='true'],
+#ptGroups button[aria-pressed='true'],
+.wsBar button:hover,
+#ptGroups button:hover {
+  border-color: var(--set-ink);
+  background: color-mix(in srgb, var(--set-ink) 12%, #11171b);
+  color: var(--set-ink);
+}
+#rack .wsBar {
+  flex-wrap: wrap;
+  padding: 6px;
+  margin: 5px 0;
+}
+#rack .wsBar b {
+  width: 100%;
+  font-size: 11px;
+}
+#rack .wsBar button {
+  max-width: calc(50% - 4px);
+  padding: 4px 6px;
+  font-size: 11px;
+}
+.wsBinding {
+  padding: 6px 0;
+  flex-wrap: wrap;
+}
+.wsBinding select {
+  font-size: 12px;
+  width: auto;
+  min-height: 30px;
+  height: 30px;
+  padding: 3px 8px;
+}
+.wsBinding button {
+  color: #a7d7f3;
+}
+#ptGroups {
+  border-radius: 0;
+  margin: 0;
+  flex-wrap: wrap;
+  padding: 6px 14px;
+}
+#ptGroups small {
+  margin-left: auto;
+}
+#ptPoints {
+  font-variant-numeric: tabular-nums;
+}
+.ptTop {
+  flex-wrap: wrap;
+}
+@media (max-width: 700px) {
+  .wsBar {
+    flex-wrap: wrap;
+    padding: 8px;
+  }
+  .wsBar b {
+    width: 100%;
+  }
+  .wsBar button {
+    max-width: calc(50% - 4px);
+  }
+  #ptGroups {
+    gap: 4px;
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  #ptGroups button {
+    padding: 3px 7px;
+    font-size: 11px;
+  }
+}

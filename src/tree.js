@@ -102,7 +102,7 @@ const treePhrases = {
 };
 const tt = (k) => treePhrases[k]?.[supportedLanguages.indexOf(uiLanguage)] || k;
 function treeButton(plan, compact = false) {
-  return `<button data-tree class="${compact ? 'link treeQuick' : 'secondary'}" title="${tt('title')}"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M10 17V8m0 7L4 9m6 3 6-5"/><circle cx="4" cy="7" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="10" cy="5" r="2"/></svg>${tt(compact ? 'normal' : 'title')}${plan?.ids.length ? ' · ' + plan.ids.length : ''}</button>`;
+  return `<button data-tree class="${compact ? 'link treeQuick' : 'secondary'}" title="${tt('title')}"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M10 17V8m0 7L4 9m6 3 6-5"/><circle cx="4" cy="7" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="10" cy="5" r="2"/></svg>${tt(compact ? 'normal' : 'title')}${plan?.ids.length ? ' · ' + setView(plan, currentSet()).ids.length : ''}</button>`;
 }
 (() => {
   let state,
@@ -126,6 +126,10 @@ function treeButton(plan, compact = false) {
     art,
     limit,
     active = false;
+  let brush = 0,
+    preview;
+  const ink = ['#efc487', '#77c8ff', '#ff9382'];
+  const groupOf = (id) => state.sets?.[id] || 0;
   const dialog = $('passives'),
     $t = (id) => document.getElementById('pt' + id);
   const options = (values, selected) =>
@@ -188,8 +192,7 @@ function treeButton(plan, compact = false) {
     bg.addColorStop(1, '#090d11');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
-    const gold = '#efc487',
-      mint = '#76e6c5';
+    const mint = '#76e6c5';
     const connected = (n) => selection.has(n.id) || n.kind === 'start' || n.kind === 'asc';
     const hot = (n) => connected(n) || trail.has(n.id);
     for (const [a, b] of edges) {
@@ -198,13 +201,16 @@ function treeButton(plan, compact = false) {
         u = px(b),
         v = py(b);
       if (Math.min(x, u) > w || Math.max(x, u) < 0 || Math.min(y, v) > h || Math.max(y, v) < 0) continue;
-      const both = connected(a) && connected(b),
+      const both =
+          connected(a) &&
+          connected(b) &&
+          !(groupOf(a.id) && groupOf(b.id) && groupOf(a.id) !== groupOf(b.id)),
         guide = hot(a) && hot(b);
       ctx.beginPath();
       ctx.moveTo(x, y);
       ctx.lineTo(u, v);
       ctx.lineWidth = both ? 3 : guide ? 2 : Math.max(0.7, scale * 6);
-      ctx.strokeStyle = both ? gold : guide ? mint : '#485457';
+      ctx.strokeStyle = both ? ink[groupOf(a.id) || groupOf(b.id)] : guide ? mint : '#485457';
       ctx.stroke();
     }
     const marks = [];
@@ -235,7 +241,7 @@ function treeButton(plan, compact = false) {
           ctx.fill();
         }
       };
-      if (highlight || on) circle(r + Math.max(3, r * 0.27), on ? '#f6ad4138' : '#43f7c331');
+      if (highlight || on) circle(r + Math.max(3, r * 0.27), on ? ink[groupOf(n.id)] + '44' : '#43f7c331');
       if (r > 4) circle(r + 2, '#0b1012');
       circle(r, on ? '#764722' : big ? '#493b2a' : '#263b40');
       if (r >= 6 && !root && label.art && art?.naturalWidth) {
@@ -254,7 +260,7 @@ function treeButton(plan, compact = false) {
       }
       circle(
         r,
-        highlight ? mint : on ? gold : big ? '#be9963' : '#78969b',
+        on ? ink[groupOf(n.id)] : highlight ? mint : big ? '#be9963' : '#78969b',
         highlight || on ? 2.5 : big ? 1.7 : 1,
       );
       if (n === node || (match && r > 5)) circle(r + 4, mint, 1.3);
@@ -273,7 +279,7 @@ function treeButton(plan, compact = false) {
       ctx.lineWidth = 4;
       ctx.strokeStyle = '#0b1012';
       ctx.strokeText(text, x, y);
-      ctx.fillStyle = gold;
+      ctx.fillStyle = ink[0];
       ctx.fillText(text, x, y);
     }
   }
@@ -325,13 +331,22 @@ function treeButton(plan, compact = false) {
       selected = selection.has(n.id),
       path = trace(n);
     const title = isStart ? (n.classesStart ? classLabel(state.cls) : ascLabel(state.asc)) : label.name;
-    const effects = isStart ? '' : passivePreview(state, n);
+    const other = groupOf(n.id) && groupOf(n.id) !== currentSet();
+    const effects = isStart
+      ? ''
+      : other
+        ? '<small>' + wsText('sets') + ' ' + wsLabel(groupOf(n.id)) + '</small>'
+        : passivePreview(preview, n);
+    const move =
+      selected && !n.ascendancyName && groupOf(n.id) !== brush
+        ? `<button class="ptSelect" data-move-node="${n.id}">${wsText('move')} ${wsLabel(brush)}</button>`
+        : '';
     $t('Info').scrollTop = 0;
     $t('Info').innerHTML =
-      `<div class="ptNodeHead"><strong>${esc(title)}</strong>${!isStart ? `<span>${selected ? '✓' : path.length ? '+' + path.length : '—'}</span>` : ''}</div>
+      `<div class="ptNodeHead"><strong>${esc(title)}</strong>${!isStart ? `<span>${selected ? '✓ ' + wsLabel(groupOf(n.id)) : path.length ? '+' + path.length : '—'}</span>` : ''}</div>
    ${n.recipe?.length ? '<small class="ptOil">' + tt('oils') + ' · ' + esc(n.recipe.join(' · ')) + '</small>' : ''}
    ${label.desc.map((s) => '<div class="ptLine">' + esc(s) + '</div>').join('')}
-   ${isStart ? '<p>' + tt('hint') + '</p>' : `<button class="ptSelect" data-set-node="${n.id}" ${!selected && !path.length ? 'disabled' : ''}>${selected ? tt('remove') : path.length ? tt('pick') + ' · ' + path.length : tt('locked')}</button>`}${effects}`;
+   ${isStart ? '<p>' + tt('hint') + '</p>' : `<button class="ptSelect" data-set-node="${n.id}" ${!selected && !path.length ? 'disabled' : ''}>${selected ? tt('remove') : path.length ? tt('pick') + ' · ' + path.length : tt('locked')}</button>`}${move}${effects}`;
   }
   let job, timer;
   function stopSearch() {
@@ -405,7 +420,12 @@ function treeButton(plan, compact = false) {
               : kind !== 'all' && kind !== n.kind
         )
           return false;
-        return (!ids || ids.has(n.id)) && (!skill || !!passiveComparison(state, n).delta(skill));
+        return (
+          (!ids || ids.has(n.id)) &&
+          (!skill ||
+            ((!groupOf(n.id) || groupOf(n.id) === currentSet()) &&
+              !!passiveComparison(preview, n).delta(skill)))
+        );
       })
       .sort((a, b) => cmp(a.title, b.title) || a.id - b.id);
     filter = ids || skill || kind !== 'all' ? new Set(results.map((n) => n.id)) : null;
@@ -415,7 +435,7 @@ function treeButton(plan, compact = false) {
         .slice(0, limit)
         .map((n) => {
           const d = passiveText(n, state);
-          return `<button data-jump="${n.id}" class="${selection.has(n.id) ? 'ptOn' : ''}"><span>${selection.has(n.id) ? '✓' : n.kind === 'key' ? '◆' : n.kind === 'notable' ? '✦' : '◦'}</span><div><b>${esc(d.name)}</b><small>${esc(d.desc.join(' · ') || tt(n.kind))}</small></div></button>`;
+          return `<button data-jump="${n.id}" class="${selection.has(n.id) ? 'ptOn' : ''}"><span>${selection.has(n.id) ? (groupOf(n.id) ? wsLabel(groupOf(n.id)) : '✓') : n.kind === 'key' ? '◆' : n.kind === 'notable' ? '✦' : '◦'}</span><div><b>${esc(d.name)}</b><small>${esc(d.desc.join(' · ') || tt(n.kind))}</small></div></button>`;
         })
         .join('') + (results.length > limit ? `<button data-more-tree>${tt('more')}</button>` : '');
     if (reset) $t('List').scrollTop = 0;
@@ -423,7 +443,8 @@ function treeButton(plan, compact = false) {
   }
   function refresh() {
     selection = new Set(state.ids);
-    paths = passivePaths(state);
+    preview = setView(state, currentSet());
+    paths = passivePaths(setView(state, brush), false, brush);
     visible = [...passiveData.nodes.values()].filter((n) => nodeAvailable(n, state));
     edges = [];
     const shown = new Set(visible.map((n) => n.id));
@@ -436,9 +457,35 @@ function treeButton(plan, compact = false) {
         .join('\n');
       for (const id of n.links) if (n.id < id && shown.has(id)) edges.push([n, pick(id)]);
     }
-    const count = state.ids.filter((id) => pick(id)?.ascendancyName).length;
+    const [shared, one, two, asc] = setPoints(state);
     $t('Points').textContent =
-      tt('normal') + ' · ' + (state.ids.length - count) + '    /    ' + tt('asc') + ' · ' + count;
+      wsText('common') +
+      ' ' +
+      shared +
+      '   ·   I ' +
+      one +
+      '   ·   II ' +
+      two +
+      '   ·   ' +
+      tt('asc') +
+      ' ' +
+      asc +
+      (Math.max(one, two) > 24 ? ' ⚠ ' + wsText('limit') : '');
+    $t('Groups').innerHTML =
+      '<span>' +
+      wsText('edit') +
+      '</span>' +
+      [0, 1, 2]
+        .map(
+          (n) =>
+            `<button style="--set-ink:${ink[n]}" aria-pressed="${brush === n}" data-brush="${n}">${wsLabel(n)}</button>`,
+        )
+        .join('') +
+      '<small>' +
+      wsText('active') +
+      ' · ' +
+      wsLabel(currentSet()) +
+      '</small>';
     $t('Undo').disabled = !history.length;
     $t('Clear').disabled = !state.ids.length;
     $t('Class').value = state.cls;
@@ -487,10 +534,29 @@ function treeButton(plan, compact = false) {
         describe(n);
         return;
       }
-      change({ ...state, ids: [...state.ids, ...path.reverse()] });
+      const sets = { ...state.sets };
+      if (brush && n.ascendancyName) {
+        $t('Notice').textContent = wsText('restricted');
+        return;
+      }
+      if (brush) for (const id of path) sets[id] = brush;
+      const next = { ...state, sets, ids: [...state.ids, ...path.reverse()] };
+      if (checkedPassives(next).ids.length !== next.ids.length) {
+        $t('Notice').textContent = tt('blocked');
+        return;
+      }
+      change(next);
     }
   }
   function wire() {
+    $t('Groups').onclick = (e) => {
+      const b = e.target.closest('[data-brush]');
+      if (!b) return;
+      brush = +b.dataset.brush;
+      $t('Notice').textContent = '';
+      hover = null;
+      refresh();
+    };
     $t('Class').onchange = (e) => {
       const warn = state.ids.length;
       change({ cls: e.target.value, asc: '', ids: [] });
@@ -551,7 +617,19 @@ function treeButton(plan, compact = false) {
     };
     $t('Info').onclick = (e) => {
       const btn = e.target.closest('[data-set-node]');
-      if (btn) allocate(pick(+btn.dataset.setNode));
+      if (btn) return allocate(pick(+btn.dataset.setNode));
+      const id = +e.target.closest('[data-move-node]')?.dataset.moveNode;
+      if (!id) return;
+      const sets = { ...state.sets };
+      if (brush) sets[id] = brush;
+      else delete sets[id];
+      const next = { ...state, sets };
+      if (checkedPassives(next).ids.length !== state.ids.length) {
+        $t('Notice').textContent = tt('blocked');
+        return;
+      }
+      focus = pick(id);
+      change(next);
     };
     const pointers = new Map();
     let moved = false,
@@ -635,6 +713,7 @@ function treeButton(plan, compact = false) {
     active = true;
     focus = hover = null;
     history = [];
+    brush = 0;
     limit = 75;
     state = checkedPassives(build.passives) || checkedPassives({ cls: 'Duelist', ids: [] });
     dialog.innerHTML = `<div class="ptTop">
@@ -647,7 +726,7 @@ function treeButton(plan, compact = false) {
     )}</select>
     <select id="ptAsc" aria-label="${tt('asc')}"></select><b id="ptPoints"></b>
     <button class="secondary" id="ptExit">${tt('cancel')}</button><button class="primary" id="ptSave">${tt('save')}</button></div>
-   <div class="ptBody"><div class="ptViewport"><canvas id="ptMap" tabindex="0" aria-label="${tt('hint')}"></canvas>
+   <div id="ptGroups" role="group" aria-label="${wsText('edit')}"></div><div class="ptBody"><div class="ptViewport"><canvas id="ptMap" tabindex="0" aria-label="${tt('hint')}"></canvas>
    <div class="ptTools"><button id="ptIn" aria-label="Zoom +">+</button><button id="ptOut" aria-label="Zoom −">−</button>
     <button id="ptHome" title="${tt('root')}">◎</button><button id="ptFit" title="${tt('map')}">⛶</button></div>
     <div class="ptEdit">${combatButton()}<button id="ptUndo">${icon('arrow-back')}${tt('undo')}</button><button id="ptClear">${tt('reset')}</button></div>
@@ -661,7 +740,9 @@ function treeButton(plan, compact = false) {
     )}${
       skillListBuild().length
         ? `<optgroup label="${attr(ptxt('changed'))}">${options(
-            skillListBuild().map((g) => [g.id, g.n]),
+            skillListBuild()
+              .filter((g) => inSet(g.id))
+              .map((g) => [g.id, g.n]),
             '',
           )}</optgroup>`
         : ''
@@ -675,7 +756,7 @@ function treeButton(plan, compact = false) {
     art.src = passiveData.root + 'skills.webp';
     refresh();
     wire();
-    if (state.ids.length) look(pick(state.ids.at(-1)), 0.32);
+    if (state.ids.length) look(pick(preview.ids.at(-1) || state.ids.at(-1)), 0.32);
     else home();
     if (build.passives && state.ids.length !== build.passives.ids.length)
       $t('Notice').textContent = tt('review');

@@ -1,6 +1,9 @@
 'use strict';
+function slotKey(slot) {
+  return build.weaponSets?.active === 2 && (slot === 'main' || slot === 'off') ? slot + '2' : slot;
+}
 const bound = (n, a, b) => Math.min(b, Math.max(a, +n || 0)),
-  gearKey = (s, i, j) => s + '.' + build.gear[s] + '.' + i + '.' + j;
+  gearKey = (s, i, j) => slotKey(s) + '.' + build.gear[s] + '.' + i + '.' + j;
 const baseName = (x) => data.raw[x.v[0]]?.[3] || x.b;
 function itemRolls(x, s) {
   const parts = [];
@@ -192,7 +195,7 @@ function gearTotals(passiveDraft) {
   const inc = { Armour: 0, Evasion: 0, EnergyShield: 0 };
   if (typeof passiveData !== 'undefined' && passiveData && (passiveDraft || build.passives)) {
     const plan = passiveDraft ?? checkedPassives(build.passives);
-    if (plan) applyPassives(t, inc, plan);
+    if (plan) applyPassives(t, inc, setView(plan, build.weaponSets?.active || 1));
   }
   for (const [slot, id] of Object.entries(build.gear)) {
     const x = byId.get(id);
@@ -220,7 +223,7 @@ function gearTotals(passiveDraft) {
       row.off = values.map((v, i) => i);
       continue;
     }
-    const quality = bound(build.quality?.[slot + '.' + id], 0, 30);
+    const quality = bound(build.quality?.[slotKey(slot) + '.' + id], 0, 30);
     function parse(str) {
       const a = flat(str),
         n = +(a.match(/[+-]?\d+(?:\.\d+)?/)?.[0] || 0);
@@ -439,7 +442,9 @@ function gearTotals(passiveDraft) {
   applyCombatGear(t, inc);
   t.spiritBase = t.spirit;
   t.spirit = t.noSpirit ? 0 : Math.max(0, Math.round(t.spirit * (1 + t.spiritInc / 100)));
-  const lifeBeforeCI = Math.round((t.life + 2 * t.str) * (1 + t.hpMult / 100));
+  const lifeBeforeCI = Math.round(
+    (t.life + 2 * t.str) * (1 + t.hpMult / 100) * (1 + (t.moreMaxLife || 0) / 100),
+  );
   t.life = t.oneLife ? 1 : lifeBeforeCI;
   t.mana = t.noMana ? 0 : Math.round((t.mana + 2 * t.int) * (1 + t.mpMult / 100));
   t.allyLife += (t.life * t.allyLifePct) / 100;

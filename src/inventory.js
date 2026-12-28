@@ -223,6 +223,7 @@ function rackSkill(g, granted) {
     name +
     '">' +
     esc(g.n) +
+    (build.weaponSets?.skills[g.id] ? ' · ' + wsLabel(build.weaponSets.skills[g.id]) : '') +
     '</button>' +
     actions +
     '</h3>' +
@@ -399,6 +400,7 @@ function renderRack() {
     .join('');
   const granted = nativeSkills();
   const list = skillListBuild()
+    .sort((a, b) => Number(inSet(b.id)) - Number(inSet(a.id)))
     .map((g) => rackSkill(g, granted.has(g.id)))
     .join('');
   el.innerHTML =
@@ -414,6 +416,7 @@ function renderRack() {
     localeText('Abrir') +
     icon('arrow-right') +
     '</button></div>' +
+    setBar() +
     inventoryHTML(true, compactSpirit(t, b)) +
     '<div class="miniskills" data-gem-zone><div class="flex"><h3>' +
     localeText('Habilidades') +
@@ -456,12 +459,12 @@ function gearSnapshot() {
 let undoGear = null;
 function gearNotice(message, snapshot) {
   say(message);
-  undoGear = { owner: build, snapshot };
+  undoGear = { owner: build, set: currentSet(), snapshot };
   const btn = document.createElement('button');
   btn.className = 'undoGear';
   btn.textContent = localeText('Desfazer');
   btn.onclick = () => {
-    if (undoGear?.owner !== build) return;
+    if (undoGear?.owner !== build || undoGear.set !== currentSet()) return;
     Object.assign(build, undoGear.snapshot);
     undoGear = null;
     savePlan();

@@ -31,6 +31,7 @@ function harness() {
     'pob-reader',
     'changes',
     'catalog',
+    'weapon-sets',
     'build',
     'synergies',
     'interactions',
@@ -255,4 +256,25 @@ test('Build exports identify the app and preserve independent data and format ve
   assert.match(check("originLabel({buildVersion:'0.0.1'})"), /Versão anterior/);
   assert.match(check("originLabel({buildVersion:'9999.0.0'})"), /Versão mais nova/);
   assert.match(check("originLabel({buildVersion:'<b>v1</b>',exportedAt:'invalid'})"), /Sem versão$/);
+});
+
+test('One Atlas character keeps inactive hands, item links and gem bindings across swaps', () => {
+  const check = harness();
+  check(`build.gear={main:'I:446',body:'I:303'};
+    build.gems=['G:Hammer_of_the_Gods','G:Armour_Breaker'];
+    readSets(build,{active:1,other:{main:'I:471',off:'I:262'},skills:{'G:Hammer_of_the_Gods':1,'G:Armour_Breaker':2}});
+    `);
+  assert.equal(check('buildFile().format'), 'atlas-poe2-build-2');
+  assert.ok(check("liveSkills(build).has('H:Raise_Shield') && !nativeSkills().has('H:Raise_Shield')"));
+  assert.ok(check("inSet('G:Hammer_of_the_Gods') && !inSet('G:Armour_Breaker')"));
+  check('swapHands(build,2)');
+  assert.ok(
+    check(
+      "build.gear.body==='I:303' && nativeSkills().has('H:Raise_Shield') && !inSet('G:Hammer_of_the_Gods')",
+    ),
+  );
+  check('swapHands(build,1)');
+  assert.ok(check("!build.gear.off && build.gear.main==='I:446' && currentSet()===1"));
+  assert.throws(() => check("readSets(emptyPlan(),{active:1,other:{main:'I:446',off:'I:262'},skills:{}})"));
+  assert.throws(() => check("readSets(emptyPlan(),{active:1,other:{body:'I:303'},skills:{}})"));
 });

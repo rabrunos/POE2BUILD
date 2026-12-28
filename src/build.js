@@ -1,6 +1,6 @@
 'use strict';
 // The app release and the Path of Building data release have independent versions.
-const atlasVersion = '1.6.0';
+const atlasVersion = '1.7.0';
 const buildLabels = {
   pt: [
     'Criado por',
@@ -155,12 +155,7 @@ function nativeSkills() {
   return h;
 }
 function allBuildIDs() {
-  return new Set([
-    ...Object.values(build.gear),
-    ...nativeSkills().keys(),
-    ...build.gems,
-    ...Object.values(build.supports).flat(),
-  ]);
+  return new Set([...allGearIDs(build), ...liveSkills(build), ...Object.values(build.supports).flat()]);
 }
 // Keep socket positions separate from the dense support list used by the calculator.
 function socketLayout(links, previous) {
@@ -177,7 +172,10 @@ function socketsFor(id) {
 }
 function savePlan() {
   hideGearHint();
-  const live = new Set([...nativeSkills().keys(), ...build.gems]);
+  const live = liveSkills(build);
+  if (build.weaponSets)
+    for (const id of Object.keys(build.weaponSets.skills))
+      if (!build.gems.includes(id)) delete build.weaponSets.skills[id];
   for (let k of Object.keys(build.supports)) if (!live.has(k)) delete build.supports[k];
   build.socketPositions = Object.fromEntries(Object.keys(build.supports).map((id) => [id, socketsFor(id)]));
   if (!saveLocal(storageKey, saved)) say('Armazenamento indisponível. Exporte sua build para preservá-la.');
@@ -337,12 +335,19 @@ function skillPlan(x, granted) {
       esc(granted.names.join(', ')) +
       '</small>'
     : '';
-  return '<div class="buildskill">' + rackSkill(x, granted) + source + planStats(x) + '</div>';
+  return (
+    '<div class="buildskill">' +
+    rackSkill(x, granted) +
+    source +
+    (granted ? '' : skillSetPicker(x)) +
+    (inSet(x.id) ? planStats(x) : '') +
+    '</div>'
+  );
 }
 function drawBuild() {
   const h = nativeSkills(),
     g = build.gear;
-  const skills = skillListBuild(),
+  const skills = skillListBuild().sort((a, b) => Number(inSet(b.id)) - Number(inSet(a.id))),
     supports = Object.values(build.supports).flat().length;
   const slotHTML = inventoryHTML(false);
   $('plan').innerHTML =
@@ -400,7 +405,9 @@ function drawBuild() {
     '<label class="sub" for="notes">Anotações</label><textarea id="notes" placeholder="Classe, ascensão, estratégia, passivas…">' +
     esc(build.notes) +
     '</textarea><p class="note">Planejamento de equipamento e vínculos. Valores parciais. Confira requisitos e efeitos condicionais no jogo. Exporte a build para usá-la em outro navegador.</p></section></div>';
-  $('plan').querySelector('.planbody').insertAdjacentHTML('beforebegin', gearHTML());
+  $('plan')
+    .querySelector('.planbody')
+    .insertAdjacentHTML('beforebegin', setBar() + gearHTML());
   hydrate($('plan'));
   $('whichBuild').onchange = (e) => {
     saved.index = +e.target.value;
@@ -452,7 +459,12 @@ function downloadBlob(file, content, type = 'application/json') {
 function buildFile() {
   const { importedFrom, ...plan } = build;
   const names = Object.fromEntries([...allBuildIDs()].map((k) => [k, byId.get(k)?.e]));
-  return { format: 'atlas-poe2-build-1', ...exportMetadata(), plan, names };
+  return {
+    format: plan.weaponSets || plan.passives?.sets ? 'atlas-poe2-build-2' : 'atlas-poe2-build-1',
+    ...exportMetadata(),
+    plan,
+    names,
+  };
 }
 function exportBuild() {
   downloadBlob(
@@ -466,7 +478,7 @@ async function importPlan(f) {
     const imp = JSON.parse(await f.text()),
       v = imp.plan;
     if (
-      imp.format !== 'atlas-poe2-build-1' ||
+      !['atlas-poe2-build-1', 'atlas-poe2-build-2'].includes(imp.format) ||
       !v.name ||
       typeof v.name !== 'string' ||
       typeof v.notes !== 'string' ||
@@ -485,10 +497,10 @@ async function importPlan(f) {
       if (byId.get(k)?.kind !== 'G') throw Error();
       if (!tmp.gems.includes(k)) tmp.gems.push(k);
     }
-    const live = new Set([
-      ...tmp.gems,
-      ...Object.values(tmp.gear).flatMap((id) => byId.get(id).keys.map(idOf)),
-    ]);
+    if (v.weaponSets) readSets(tmp, v.weaponSets);
+    if (imp.format === 'atlas-poe2-build-2' && !v.weaponSets && !v.passives?.sets)
+      throw Error('Missing set data');
+    const live = liveSkills(tmp);
     for (const [k, ar] of Object.entries(v.supports)) {
       if (!live.has(k) || !Array.isArray(ar) || ar.length > 5 || ar.some((id) => byId.get(id)?.kind !== 'S'))
         throw Error();
@@ -500,6 +512,8 @@ async function importPlan(f) {
       await loadPassives();
       tmp.passives = checkedPassives(v.passives);
       if (!tmp.passives || tmp.passives.ids.length !== v.passives.ids?.length) throw Error();
+      for (const [id, n] of Object.entries(v.passives.sets || {}))
+        if (tmp.passives.sets?.[id] !== n) throw Error('Invalid passive binding');
     }
     build = tmp;
     saved.index = saved.list.push(build) - 1;
