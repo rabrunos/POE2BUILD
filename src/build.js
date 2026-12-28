@@ -1,6 +1,6 @@
 'use strict';
 // The app release and the Path of Building data release have independent versions.
-const atlasVersion = '1.7.0';
+const atlasVersion = '1.7.1';
 const buildLabels = {
   pt: [
     'Criado por',
@@ -139,9 +139,19 @@ function conflict(x, slot, gear = build.gear) {
     ((two(a) && !(a.t === 'Arcos' && b.t === 'Aljavas')) || (b.t === 'Aljavas' && a.t !== 'Arcos'))
   );
 }
-function nativeSkills() {
+function nativeSkills(all = false) {
   let h = new Map();
-  for (let id of Object.values(build.gear)) {
+  const ids = all
+    ? [
+        ...new Set([
+          ...Object.entries(build.gear)
+            .filter(([s]) => s !== 'main' && s !== 'off')
+            .map(([, id]) => id),
+          ...[1, 2].flatMap((n) => Object.values(handsFor(build, n))).filter(Boolean),
+        ]),
+      ]
+    : Object.values(build.gear);
+  for (let id of ids) {
     const x = byId.get(id);
     if (!x) continue;
     for (let k of x.keys) {
@@ -173,6 +183,7 @@ function socketsFor(id) {
 function savePlan() {
   hideGearHint();
   const live = liveSkills(build);
+  build.skillOrder = orderedSkills(build, live);
   if (build.weaponSets)
     for (const id of Object.keys(build.weaponSets.skills))
       if (!build.gems.includes(id)) delete build.weaponSets.skills[id];
@@ -245,11 +256,13 @@ function equip(x, s) {
   gearNotice(x.n + ' · ' + slotName(s), snapshot);
   if ($('sheetModal').open) sheet(x, 0, 0, false);
 }
+function orderedSkills(p, live = liveSkills(p)) {
+  return [...new Set([...(p.skillOrder || []).filter((id) => live.has(id)), ...live])];
+}
 const skillListBuild = () =>
-  [...nativeSkills().keys(), ...build.gems]
+  orderedSkills(build)
     .map((id) => byId.get(id))
-    .filter(Boolean)
-    .sort(byName);
+    .filter(Boolean);
 function connect(s) {
   const targets = skillListBuild();
   if (!targets.length)
@@ -339,15 +352,14 @@ function skillPlan(x, granted) {
     '<div class="buildskill">' +
     rackSkill(x, granted) +
     source +
-    (granted ? '' : skillSetPicker(x)) +
-    (inSet(x.id) ? planStats(x) : '') +
+    withSkillView(x, () => planStats(x)) +
     '</div>'
   );
 }
 function drawBuild() {
-  const h = nativeSkills(),
+  const h = nativeSkills(true),
     g = build.gear;
-  const skills = skillListBuild().sort((a, b) => Number(inSet(b.id)) - Number(inSet(a.id))),
+  const skills = skillListBuild(),
     supports = Object.values(build.supports).flat().length;
   const slotHTML = inventoryHTML(false);
   $('plan').innerHTML =
@@ -405,9 +417,7 @@ function drawBuild() {
     '<label class="sub" for="notes">Anotações</label><textarea id="notes" placeholder="Classe, ascensão, estratégia, passivas…">' +
     esc(build.notes) +
     '</textarea><p class="note">Planejamento de equipamento e vínculos. Valores parciais. Confira requisitos e efeitos condicionais no jogo. Exporte a build para usá-la em outro navegador.</p></section></div>';
-  $('plan')
-    .querySelector('.planbody')
-    .insertAdjacentHTML('beforebegin', setBar() + gearHTML());
+  $('plan').querySelector('.planbody').insertAdjacentHTML('beforebegin', gearHTML());
   hydrate($('plan'));
   $('whichBuild').onchange = (e) => {
     saved.index = +e.target.value;
@@ -501,6 +511,7 @@ async function importPlan(f) {
     if (imp.format === 'atlas-poe2-build-2' && !v.weaponSets && !v.passives?.sets)
       throw Error('Missing set data');
     const live = liveSkills(tmp);
+    if (Array.isArray(v.skillOrder)) tmp.skillOrder = orderedSkills(v, live);
     for (const [k, ar] of Object.entries(v.supports)) {
       if (!live.has(k) || !Array.isArray(ar) || ar.length > 5 || ar.some((id) => byId.get(id)?.kind !== 'S'))
         throw Error();

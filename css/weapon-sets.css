@@ -1,28 +1,133 @@
-.wsBar,
-#ptGroups,
-.wsBinding {
+/* Coordinates in the 360 × 354 inventory board. Both groups operate on the same pair. */
+.board {
+  container-type: inline-size;
+}
+.handTabs {
+  position: absolute;
+  bottom: 89.83%;
+  width: 20.28%;
+  height: 8%;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 3px;
+  z-index: 2;
+}
+.handTabs[data-hand='main'] {
+  left: 2.5%;
+}
+.handTabs[data-hand='off'] {
+  right: 2.5%;
+}
+.handTabs button {
+  flex: 0 1 39%;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid #68543d;
+  border-bottom: 0;
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(#262321, #111012);
+  color: #b8aa96;
+  font:
+    600 clamp(12px, 4.2cqw, 18px)/1 Georgia,
+    serif;
+  box-shadow: inset 0 0 0 2px #100f11;
+}
+.handTabs button[aria-pressed='true'] {
+  color: #ffdf9c;
+  border-color: #bd9253;
+  background: linear-gradient(#51402b, #2b2116);
+  box-shadow: inset 0 2px #ebc58560;
+}
+.handTabs button:hover,
+.handTabs button:focus-visible {
+  border-color: #ffda91;
+  color: #fff1ce;
+}
+.mini .board {
+  margin-top: 33px;
+}
+.mini .budgetButton {
+  top: -33px;
+  right: 0;
+  width: 38%;
+  height: 29px;
+}
+.rackLinks h3 {
+  justify-content: flex-start;
+}
+.rackLinks .gemActions {
+  margin-left: auto;
+}
+.wsMark {
+  color: var(--gold);
+  font:
+    700 13px/1.2 Georgia,
+    serif;
+  border: 1px solid #735c3e;
+  border-radius: 4px;
+  min-width: 23px;
+  text-align: center;
+  padding: 2px 4px;
+  background: #251f18;
+  flex: none;
+}
+.wsMark[data-mark='X'] {
+  color: #ffae9e;
+  background: #2c1918;
+  border-color: #834538;
+  font:
+    600 12px/1.3 Inter,
+    sans-serif;
+}
+.wsBinding,
+#ptGroups {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 12px;
   color: #bcc6ce;
-}
-.wsBar,
-#ptGroups {
-  padding: 10px 14px;
+  flex-wrap: wrap;
   background: #151c20;
   border: 1px solid #36434a;
-  border-radius: 10px;
-  margin: 0 0 12px;
 }
-.wsBar b,
+.wsBinding {
+  margin: 12px 0;
+  padding: 7px 11px;
+  border-radius: 7px;
+}
+.wsBinding span,
 #ptGroups span {
   font-weight: 600;
   margin-right: 6px;
 }
-.wsBar button,
-#ptGroups button,
-.wsBinding button {
+.wsBinding label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  cursor: pointer;
+  font:
+    600 15px/1 Georgia,
+    serif;
+  color: var(--gold);
+}
+.wsBinding input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.wsBinding small {
+  color: #ffae9e;
+  font-size: 12px;
+}
+#ptGroups {
+  padding: 6px 14px;
+}
+#ptGroups button {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -31,72 +136,14 @@
   background: #20292e;
   border: 1px solid #45545c;
   border-radius: 6px;
-  color: #bec8cf;
+  color: var(--set-ink);
   padding: 6px 10px;
   font-size: 12px;
 }
-.wsBar button {
-  flex: 1;
-  justify-content: flex-start;
-  max-width: 430px;
-  min-height: 36px;
-}
-.wsBar span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.wsBar [data-weapon-set='1'] {
-  --set-ink: #77c8ff;
-}
-.wsBar [data-weapon-set='2'] {
-  --set-ink: #ff9382;
-}
-.wsBar strong,
-#ptGroups button {
-  color: var(--set-ink);
-}
-.wsBar button[aria-pressed='true'],
 #ptGroups button[aria-pressed='true'],
-.wsBar button:hover,
 #ptGroups button:hover {
   border-color: var(--set-ink);
   background: color-mix(in srgb, var(--set-ink) 12%, #11171b);
-  color: var(--set-ink);
-}
-#rack .wsBar {
-  flex-wrap: wrap;
-  padding: 6px;
-  margin: 5px 0;
-}
-#rack .wsBar b {
-  width: 100%;
-  font-size: 11px;
-}
-#rack .wsBar button {
-  max-width: calc(50% - 4px);
-  padding: 4px 6px;
-  font-size: 11px;
-}
-.wsBinding {
-  padding: 6px 0;
-  flex-wrap: wrap;
-}
-.wsBinding select {
-  font-size: 12px;
-  width: auto;
-  min-height: 30px;
-  height: 30px;
-  padding: 3px 8px;
-}
-.wsBinding button {
-  color: #a7d7f3;
-}
-#ptGroups {
-  border-radius: 0;
-  margin: 0;
-  flex-wrap: wrap;
-  padding: 6px 14px;
 }
 #ptGroups small {
   margin-left: auto;
@@ -108,16 +155,6 @@
   flex-wrap: wrap;
 }
 @media (max-width: 700px) {
-  .wsBar {
-    flex-wrap: wrap;
-    padding: 8px;
-  }
-  .wsBar b {
-    width: 100%;
-  }
-  .wsBar button {
-    max-width: calc(50% - 4px);
-  }
   #ptGroups {
     gap: 4px;
     padding: 4px 8px;

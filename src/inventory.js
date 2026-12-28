@@ -129,6 +129,8 @@ function inventoryHTML(compact, meter = '') {
     (compact ? 'mini' : 'large') +
     '"><div class="board"><div class="sigil"></div>' +
     meter +
+    handTabs('main') +
+    handTabs('off') +
     board +
     '</div></div>' +
     '<div class="gearLegend"><span>' +
@@ -223,8 +225,8 @@ function rackSkill(g, granted) {
     name +
     '">' +
     esc(g.n) +
-    (build.weaponSets?.skills[g.id] ? ' · ' + wsLabel(build.weaponSets.skills[g.id]) : '') +
     '</button>' +
+    skillMark(g) +
     actions +
     '</h3>' +
     '<div class="sockets">' +
@@ -398,9 +400,8 @@ function renderRack() {
         '</option>',
     )
     .join('');
-  const granted = nativeSkills();
+  const granted = nativeSkills(true);
   const list = skillListBuild()
-    .sort((a, b) => Number(inSet(b.id)) - Number(inSet(a.id)))
     .map((g) => rackSkill(g, granted.has(g.id)))
     .join('');
   el.innerHTML =
@@ -416,7 +417,6 @@ function renderRack() {
     localeText('Abrir') +
     icon('arrow-right') +
     '</button></div>' +
-    setBar() +
     inventoryHTML(true, compactSpirit(t, b)) +
     '<div class="miniskills" data-gem-zone><div class="flex"><h3>' +
     localeText('Habilidades') +
@@ -449,6 +449,7 @@ function gearSnapshot() {
   return JSON.parse(
     JSON.stringify({
       gear: build.gear,
+      skillOrder: orderedSkills(build),
       supports: build.supports,
       socketPositions: build.socketPositions || {},
       rolls: build.rolls,

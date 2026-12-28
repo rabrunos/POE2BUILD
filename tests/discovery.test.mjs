@@ -278,3 +278,23 @@ test('One Atlas character keeps inactive hands, item links and gem bindings acro
   assert.throws(() => check("readSets(emptyPlan(),{active:1,other:{main:'I:446',off:'I:262'},skills:{}})"));
   assert.throws(() => check("readSets(emptyPlan(),{active:1,other:{body:'I:303'},skills:{}})"));
 });
+
+test('Skill order, item grants and compatibility indicators survive a weapon swap', () => {
+  const check = harness();
+  check(`build.gear={main:'I:446',body:'I:303'};
+build.gems=['G:Supercharged_Slam','G:Armour_Breaker','G:Shield_Wall','G:Overwhelming_Presence','G:Sunder'];
+readSets(build,{active:1,other:{main:'I:471',off:'I:262'},skills:{'G:Supercharged_Slam':1,'G:Shield_Wall':2}});
+const order=()=>skillListBuild().map(g=>g.id).join(',');
+const initial=order();
+const mark=id=>skillMark(byId.get(id));`);
+  assert.ok(check("initial.startsWith(build.gems.join(',')) && initial.includes('H:Raise_Shield')"));
+  assert.match(check("mark('G:Supercharged_Slam')"), /data-mark="I"/);
+  assert.match(check("mark('G:Shield_Wall')"), /data-mark="II"/);
+  assert.equal(check("mark('G:Sunder')"), '');
+  assert.ok(check("withSkillView(byId.get('G:Shield_Wall'),()=>currentSet())===2 && currentSet()===1"));
+  check('swapHands(build,2)');
+  assert.ok(check("order()===initial && build.gear.main==='I:471' && build.gear.off==='I:262'"));
+  assert.match(check("mark('H:Raise_Shield')"), /data-mark="II"/);
+  check("build.weaponSets.skills['G:Supercharged_Slam']=2");
+  assert.match(check("mark('G:Supercharged_Slam')"), /data-mark="X"/);
+});

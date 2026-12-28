@@ -347,6 +347,9 @@ function openSim(id) {
   if (!$('simulation').open) $('simulation').showModal();
 }
 function refreshSim() {
+  return withSkillView(byId.get(activeSim), renderSim);
+}
+function renderSim() {
   const g = byId.get(activeSim),
     cfg = cfgOf(g),
     t = gearTotals(),
@@ -398,7 +401,9 @@ function refreshSim() {
     a.length +
     ' de 5</h3><div class="sockets">' +
     sockets +
-    '</div></div></div><div class="simfields">' +
+    '</div></div></div>' +
+    skillSetPicker(g) +
+    '<div class="simfields">' +
     (cfg.tiers.length
       ? '<label class="statinput">Nível base<select data-tune="lv" ' +
         (cfg.grant ? 'disabled' : '') +
@@ -566,14 +571,7 @@ document.addEventListener('click', (e) => {
   if (!el) return;
   const a = el.dataset;
   if ('gear' in a) openStats();
-  if ('sim' in a) {
-    if (!inSet(a.sim)) {
-      swapHands(build, build.weaponSets.skills[a.sim]);
-      clearPassiveMemo();
-      savePlan();
-    }
-    openSim(a.sim);
-  }
+  if ('sim' in a) openSim(a.sim);
   if ('focusgem' in a) $('findSup').focus();
   if ('opensup' in a) {
     const s = byId.get(a.opensup);
