@@ -1202,9 +1202,11 @@ document.addEventListener('click', async (e) => {
     const panel = b.closest('article').parentElement;
     const next = byId.get(a.grade);
     if (panel === $('detail')) current = next;
+    const scroll = panel.scrollTop;
     panel.innerHTML = card(next);
     hydrate(panel);
     if (panel === $('detail')) showFit();
+    panel.scrollTop = scroll;
     panel.querySelector('[data-grade][aria-pressed="true"]').focus({ preventScroll: true });
     return;
   }

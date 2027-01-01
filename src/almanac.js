@@ -1,26 +1,72 @@
 'use strict';
 // Almanac pages are complete without this file. It adds sharing, tabs and search.
-for (const button of document.querySelectorAll('[data-share]'))
-  button.addEventListener('click', async () => {
-    const url = document.querySelector('link[rel=canonical]').href;
-    const text = button.dataset.share;
-    if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-      try {
-        await navigator.share({ title: text, text, url });
-        return;
-      } catch (error) {
-        if (error.name === 'AbortError') return;
-      }
-    }
+async function share(button) {
+  const url = document.querySelector('link[rel=canonical]').href;
+  const text = button.dataset.share;
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
     try {
-      await navigator.clipboard.writeText(url);
-      const label = button.textContent;
-      button.textContent = button.dataset.done;
-      setTimeout(() => (button.textContent = label), 2200);
-    } catch {
-      window.prompt(text, url);
+      await navigator.share({ title: text, text, url });
+      return;
+    } catch (error) {
+      if (error.name === 'AbortError') return;
     }
-  });
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    const label = button.textContent;
+    button.textContent = button.dataset.done;
+    setTimeout(() => (button.textContent = label), 2200);
+  } catch {
+    window.prompt(text, url);
+  }
+}
+document.addEventListener('click', (e) => {
+  const button = e.target.closest('[data-share]');
+  if (button) share(button);
+});
+
+// Versions of a gem are separate pages. Swap them in place, so the reader keeps the scroll position.
+const versions = new Map();
+function loadVersion(url) {
+  if (!versions.has(url)) {
+    const page = fetch(url).then(async (response) => {
+      if (!response.ok) throw Error(response.status);
+      return new DOMParser().parseFromString(await response.text(), 'text/html');
+    });
+    page.catch(() => versions.delete(url));
+    versions.set(url, page);
+  }
+  return versions.get(url);
+}
+function prepareVersions() {
+  for (const a of document.querySelectorAll('.grades a:not([aria-current])'))
+    loadVersion(a.href).then(
+      (page) => (new Image().src = page.querySelector('.hero img').getAttribute('src')),
+      () => {},
+    );
+}
+document.addEventListener('click', async (e) => {
+  const a = e.target.closest('.grades a');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  if (a.hasAttribute('aria-current')) return;
+  const url = a.href;
+  try {
+    const page = await loadVersion(url);
+    const scroll = window.scrollY;
+    document.querySelector('main').replaceWith(document.importNode(page.querySelector('main'), true));
+    document.title = page.title;
+    document.querySelector('link[rel=canonical]').href = page.querySelector('link[rel=canonical]').href;
+    document.body.className = page.body.className;
+    history.replaceState(null, '', url);
+    window.scrollTo({ top: scroll, behavior: 'instant' });
+    document.querySelector('.grades [aria-current]').focus({ preventScroll: true });
+    prepareVersions();
+  } catch {
+    location.assign(url);
+  }
+});
+prepareVersions();
 
 const find = document.getElementById('find');
 if (find) {
