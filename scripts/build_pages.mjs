@@ -42,7 +42,8 @@ function atlas(language) {
   });
   const env = {
     data,
-    translations: json('locales/ui.json'),
+    interfaceText: json('locales/ui.json'),
+    newerText: optional(`locales/${language}/ui.json`),
     englishPack: pack('en'),
     localPack: pack(language),
     document: {
@@ -64,16 +65,15 @@ function atlas(language) {
       english = englishPack;
       if (uiLanguage !== 'pt') {
         pack = localPack;
-        for (const [key, values] of Object.entries(translations))
-          dictionary.set(key, values[supportedLanguages.indexOf(uiLanguage) - 1] || values[0]);
+        fillDictionary(interfaceText, newerText);
       }
       reindex();
       `,
     env,
   );
   return runInNewContext(
-    `({ catalog, byId, languages, esc, bold, ul, norm, cmp, sub, unique, idOf, localeText, displayMods,
-        levelStats, synergyGroups, relationLabel, flowLabels, flowArrows, entryRoute, familyOf, familyName,
+    `({ catalog, byId, languages, esc, bold, ul, norm, cmp, sub, unique, idOf, localeText, historyLine, displayMods,
+        levelStats, synergyGroups, relationLabel, flowLabel, flowArrows, entryRoute, familyOf, familyName,
         gradeOf, poe2db })`,
     env,
   );
@@ -252,7 +252,7 @@ ${page.body}
         .join('');
       const more =
         entries.length > 6 ? `<a class="more" href="${slug}/build/#${entryRoute(x)}">+ ${entries.length - 6}</a>` : '';
-      return `<h3 class="flow ${role}"><span aria-hidden="true">${app.flowArrows[role]}</span> ${esc(app.flowLabels[role][language])}</h3><div class="list">${cards}</div>${more}`;
+      return `<h3 class="flow ${role}"><span aria-hidden="true">${app.flowArrows[role]}</span> ${esc(app.flowLabel(role))}</h3><div class="list">${cards}</div>${more}`;
     });
     return section(t.links, groups.join('') + `<p class="note">${esc(t.hint)}</p>`);
   }
@@ -265,8 +265,8 @@ ${page.body}
         changes
           .map(
             ([before, after]) =>
-              (before ? `<p class="before">− ${bold(before)}</p>` : '') +
-              (after ? `<p class="after">+ ${bold(after)}</p>` : ''),
+              (before ? `<p class="before">− ${bold(app.historyLine(before))}</p>` : '') +
+              (after ? `<p class="after">+ ${bold(app.historyLine(after))}</p>` : ''),
           )
           .join(''),
     );

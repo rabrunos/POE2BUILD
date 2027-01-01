@@ -38,7 +38,7 @@ const wsWords = {
     'XML und Code nutzen nur das aktive Set. JSON speichert beide.',
   ],
 };
-const wsText = (key) => wsWords[key][supportedLanguages.indexOf(uiLanguage)] || wsWords[key][1];
+const wsText = (key) => wording(wsWords[key]);
 const wsLabel = (n) => (n === 1 ? 'I' : n === 2 ? 'II' : wsText('common'));
 const currentSet = (p = build) => (p.weaponSets?.active === 2 ? 2 : 1);
 function handsFor(p, n) {

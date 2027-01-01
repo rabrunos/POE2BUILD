@@ -142,7 +142,7 @@ article {
   display: grid;
   place-items: center;
   border-radius: 9px;
-  font: 620 15px/1.2 Inter;
+  font: 620 15px/1.2 Inter, system-ui, sans-serif;
   border: 1px solid #454b53;
   color: var(--fg);
   background: #1c2025;
@@ -393,7 +393,7 @@ summary {
 .tabs button,
 .jump a {
   flex: none;
-  font: 570 13.5px/1.2 Inter;
+  font: 570 13.5px/1.2 Inter, system-ui, sans-serif;
   border-radius: 8px;
   padding: 9px 12px;
   white-space: nowrap;

@@ -2674,5 +2674,1067 @@
   "Elegir archivo",
   "Choisir un fichier",
   "Datei wählen"
+ ],
+ "Mudança registrada nas notas. Consulte a seção da habilidade na fonte.": [
+  "Change listed in the notes. See the skill section in the source.",
+  "Cambio registrado en las notas. Consulta la sección de la habilidad en la fuente.",
+  "Changement indiqué dans les notes. Voir la section de l’aptitude dans la source.",
+  "Änderung in den Patchnotes. Siehe den Abschnitt der Fertigkeit in der Quelle."
+ ],
+ "Dano de fogo": [
+  "Fire damage",
+  "Daño de fuego",
+  "Dégâts de feu",
+  "Feuerschaden"
+ ],
+ "Dano de frio": [
+  "Cold damage",
+  "Daño de hielo",
+  "Dégâts de froid",
+  "Kälteschaden"
+ ],
+ "Dano elétrico": [
+  "Lightning damage",
+  "Daño de rayo",
+  "Dégâts de foudre",
+  "Blitzschaden"
+ ],
+ "Dano de caos": [
+  "Chaos damage",
+  "Daño de caos",
+  "Dégâts de chaos",
+  "Chaosschaden"
+ ],
+ "Duração": [
+  "Duration",
+  "Duración",
+  "Durée",
+  "Dauer"
+ ],
+ "Raio": [
+  "Radius",
+  "Radio",
+  "Rayon",
+  "Radius"
+ ],
+ "Projéteis": [
+  "Projectiles",
+  "Proyectiles",
+  "Projectiles",
+  "Projektile"
+ ],
+ "Multiplicador de custo": [
+  "Cost multiplier",
+  "Multiplicador de costo",
+  "Multiplicateur de coût",
+  "Kostenmultiplikator"
+ ],
+ "Nível mínimo da gema": [
+  "Minimum gem level",
+  "Nivel mínimo de la gema",
+  "Niveau minimum de la gemme",
+  "Mindeststufe der Gemme"
+ ],
+ "Glória necessária": [
+  "Glory required",
+  "Gloria necesaria",
+  "Gloire requise",
+  "Benötigter Ruhm"
+ ],
+ "Limite de um estandarte por tipo": [
+  "Limit of one banner per type",
+  "Límite de un estandarte por tipo",
+  "Limite d’une bannière par type",
+  "Nur ein Banner pro Art"
+ ],
+ "Metade da geração anterior de Glória por acerto. Atacar monstros únicos aplica uma redução adicional de 50%.": [
+  "Half the previous Glory generation per hit. Attacking unique monsters applies a further reduction.",
+  "Mitad de la generación anterior de Gloria por golpe. Atacar a monstruos únicos aplica otra reducción.",
+  "Moitié de la génération de Gloire précédente par touche. Attaquer des monstres uniques applique une réduction supplémentaire.",
+  "Halb so viel Ruhm pro Treffer wie zuvor. Angriffe auf einzigartige Monster verringern ihn weiter."
+ ],
+ "Velocidade de ataque base": [
+  "Base attack speed",
+  "Velocidad de ataque base",
+  "Vitesse d’attaque de base",
+  "Grundangriffsgeschwindigkeit"
+ ],
+ "Velocidade de ataque extra com duas armas": [
+  "Extra attack speed with two weapons",
+  "Velocidad de ataque extra con dos armas",
+  "Vitesse d’attaque supplémentaire avec deux armes",
+  "Zusätzliche Angriffsgeschwindigkeit mit zwei Waffen"
+ ],
+ "Velocidade de movimento (redução)": [
+  "Movement speed (reduction)",
+  "Velocidad de movimiento (reducción)",
+  "Vitesse de déplacement (réduction)",
+  "Bewegungsgeschwindigkeit (Verringerung)"
+ ],
+ "Intervalo entre acertos simultâneos no mesmo alvo": [
+  "Interval between simultaneous hits on the same target",
+  "Intervalo entre golpes simultáneos al mismo objetivo",
+  "Intervalle entre les touches simultanées sur une même cible",
+  "Abstand zwischen gleichzeitigen Treffern auf dasselbe Ziel"
+ ],
+ "Vida por segundo": [
+  "Life per second",
+  "Vida por segundo",
+  "Vie par seconde",
+  "Leben pro Sekunde"
+ ],
+ "Bônus de dano crítico": [
+  "Critical damage bonus",
+  "Bonificación de daño crítico",
+  "Bonus de dégâts critiques",
+  "Kritischer Schadensbonus"
+ ],
+ "Estrelas pequenas": [
+  "Small stars",
+  "Estrellas pequeñas",
+  "Petites étoiles",
+  "Kleine Sterne"
+ ],
+ "Estrelas grandes": [
+  "Large stars",
+  "Estrellas grandes",
+  "Grandes étoiles",
+  "Große Sterne"
+ ],
+ "Tempo adicional de ataque": [
+  "Added attack time",
+  "Tiempo de ataque adicional",
+  "Temps d’attaque supplémentaire",
+  "Zusätzliche Angriffszeit"
+ ],
+ "Armadura e evasão": [
+  "Armour and evasion",
+  "Armadura y evasión",
+  "Armure et évasion",
+  "Rüstung und Ausweichen"
+ ],
+ "Nível do personagem": [
+  "Character level",
+  "Nivel del personaje",
+  "Niveau du personnage",
+  "Charakterstufe"
+ ],
+ "Buscar": [
+  "Search",
+  "Buscar",
+  "Rechercher",
+  "Suchen"
+ ],
+ "Voltar": [
+  "Back",
+  "Volver",
+  "Retour",
+  "Zurück"
+ ],
+ "Voltar à lista": [
+  "Back to list",
+  "Volver a la lista",
+  "Retour à la liste",
+  "Zurück zur Liste"
+ ],
+ "Selecione as habilidades que o item concede ou ativa. Busque também pelo efeito.": [
+  "Select the skills an item grants or triggers. You can also search by effect.",
+  "Elige las habilidades que el objeto otorga o activa. También puedes buscar por efecto.",
+  "Choisissez les aptitudes que l’objet octroie ou déclenche. Vous pouvez aussi chercher par effet.",
+  "Wähle Fertigkeiten, die ein Gegenstand gewährt oder auslöst. Die Suche nach Effekten geht auch."
+ ],
+ "API de comércio": [
+  "Trade API",
+  "API de comercio",
+  "API de commerce",
+  "Handels-API"
+ ],
+ "Path of Exile 2 e as ilustrações dos itens pertencem à Grinding Gear Games. Dados e imagens via PoE2DB e Grinding Gear Games. Este aplicativo não é oficial.": [
+  "Path of Exile 2 and the item artwork belong to Grinding Gear Games. Data and images via PoE2DB and Grinding Gear Games. This app is unofficial.",
+  "Path of Exile 2 y las ilustraciones pertenecen a Grinding Gear Games. Datos e imágenes vía PoE2DB y Grinding Gear Games. Esta aplicación no es oficial.",
+  "Path of Exile 2 et les illustrations appartiennent à Grinding Gear Games. Données et images via PoE2DB et Grinding Gear Games. Cette application n’est pas officielle.",
+  "Path of Exile 2 und die Illustrationen gehören Grinding Gear Games. Daten und Bilder über PoE2DB und Grinding Gear Games. Diese App ist inoffiziell."
+ ],
+ ". Os links externos exigem internet.": [
+  ". External links need an internet connection.",
+  ". Los enlaces externos requieren internet.",
+  ". Les liens externes nécessitent internet.",
+  ". Externe Links benötigen Internet."
+ ],
+ "Abra um registro para consultar a ficha da base principal, quando disponível.": [
+  "Open a record to see its main card, when available.",
+  "Abre un registro para ver su ficha principal, si existe.",
+  "Ouvrez une entrée pour voir sa fiche principale, si elle existe.",
+  "Öffne einen Eintrag, um die Hauptkarte zu sehen, falls vorhanden."
+ ],
+ "Principal": [
+  "Main",
+  "Principal",
+  "Principale",
+  "Haupthand"
+ ],
+ "Legado": [
+  "Legacy",
+  "Heredado",
+  "Ancien",
+  "Alt"
+ ],
+ "Incompleto": [
+  "Incomplete",
+  "Incompleto",
+  "Incomplet",
+  "Unvollständig"
+ ],
+ "Sem ficha": [
+  "No card",
+  "Sin ficha",
+  "Sans fiche",
+  "Keine Karte"
+ ],
+ "Sem registros": [
+  "No records",
+  "Sin registros",
+  "Aucune entrée",
+  "Keine Einträge"
+ ],
+ "Altere a busca ou a categoria.": [
+  "Change the search or the category.",
+  "Cambia la búsqueda o la categoría.",
+  "Modifiez la recherche ou la catégorie.",
+  "Ändere die Suche oder die Kategorie."
+ ],
+ "Lista de resultados": [
+  "Result list",
+  "Lista de resultados",
+  "Liste des résultats",
+  "Ergebnisliste"
+ ],
+ "Pesquisar na API": [
+  "Search the API",
+  "Buscar en la API",
+  "Rechercher dans l’API",
+  "API durchsuchen"
+ ],
+ "Nome ou base em PT e EN": [
+  "Name or base in PT and EN",
+  "Nombre o base en PT y EN",
+  "Nom ou base en PT et EN",
+  "Name oder Basis in PT und EN"
+ ],
+ "Tipo de registro": [
+  "Record type",
+  "Tipo de registro",
+  "Type d’entrée",
+  "Art des Eintrags"
+ ],
+ "Data da amostra do PoB": [
+  "PoB snapshot date",
+  "Fecha de la muestra de PoB",
+  "Date de l’instantané PoB",
+  "Datum des PoB-Stands"
+ ],
+ "Data da amostra do Path of Building": [
+  "Path of Building snapshot date",
+  "Fecha de la muestra de Path of Building",
+  "Date de l’instantané Path of Building",
+  "Datum des Path-of-Building-Stands"
+ ],
+ "Os atributos são da base principal.": [
+  "The stats come from the main version.",
+  "Los atributos son de la versión principal.",
+  "Les attributs viennent de la version principale.",
+  "Die Werte stammen von der Hauptversion."
+ ],
+ "outra versão na API": [
+  "other version in the API",
+  "otra versión en la API",
+  "autre version dans l’API",
+  "weitere Version in der API"
+ ],
+ "outras versões na API": [
+  "other versions in the API",
+  "otras versiones en la API",
+  "autres versions dans l’API",
+  "weitere Versionen in der API"
+ ],
+ "Versões": [
+  "Versions",
+  "Versiones",
+  "Versions",
+  "Versionen"
+ ],
+ "Versão": [
+  "Version",
+  "Versión",
+  "Version",
+  "Version"
+ ],
+ "Versão da habilidade": [
+  "Skill version",
+  "Versión de la habilidad",
+  "Version de l’aptitude",
+  "Version der Fertigkeit"
+ ],
+ "Conjuração": [
+  "Cast",
+  "Lanzamiento",
+  "Incantation",
+  "Zauber"
+ ],
+ "Ativação": [
+  "Trigger",
+  "Activación",
+  "Déclenchement",
+  "Auslöser"
+ ],
+ "Ativação por movimento": [
+  "Triggered by movement",
+  "Activación por movimiento",
+  "Déclenchée par le mouvement",
+  "Ausgelöst durch Bewegung"
+ ],
+ "Broquel ou tarja": [
+  "Buckler or targe",
+  "Broquel o tarja",
+  "Targe ou bocle",
+  "Faustschild oder Tartsche"
+ ],
+ "Espada": [
+  "Sword",
+  "Espada",
+  "Épée",
+  "Schwert"
+ ],
+ "Ver no PoE2DB": [
+  "View on PoE2DB",
+  "Ver en PoE2DB",
+  "Voir sur PoE2DB",
+  "Auf PoE2DB ansehen"
+ ],
+ "Itens com habilidade": [
+  "Items with a skill",
+  "Objetos con habilidad",
+  "Objets avec aptitude",
+  "Gegenstände mit Fertigkeit"
+ ],
+ "Tabela da base inicial. Confira os valores alterados no histórico.": [
+  "Table from the initial snapshot. Check changed values in the history.",
+  "Tabla de la muestra inicial. Consulta los valores modificados en el historial.",
+  "Tableau de l’instantané initial. Vérifiez les valeurs modifiées dans l’historique.",
+  "Tabelle aus dem ersten Stand. Geänderte Werte stehen im Verlauf."
+ ],
+ "Mudanças em inglês sem correspondência segura. Confira antes de usar os atributos da base original.": [
+  "English changes without a safe match. Check them before relying on the original stats.",
+  "Cambios en inglés sin correspondencia segura. Compruébalos antes de usar los atributos originales.",
+  "Changements en anglais sans correspondance sûre. Vérifiez avant d’utiliser les attributs d’origine.",
+  "Englische Änderungen ohne sichere Zuordnung. Prüfe sie, bevor du die ursprünglichen Werte nutzt."
+ ],
+ "Dados em inglês": [
+  "English data",
+  "Datos en inglés",
+  "Données en anglais",
+  "Englische Daten"
+ ],
+ "Tente buscar pelo efeito ou pelo nome em inglês.": [
+  "Try searching by effect or English name.",
+  "Prueba a buscar por efecto o por el nombre en inglés.",
+  "Essayez par effet ou par nom anglais.",
+  "Suche nach dem Effekt oder dem englischen Namen."
+ ],
+ "Favoritos salvos só nesta sessão": [
+  "Favorites saved for this session only",
+  "Favoritos guardados solo en esta sesión",
+  "Favoris enregistrés pour cette session uniquement",
+  "Favoriten nur für diese Sitzung gespeichert"
+ ],
+ "Copie o nome em inglês": [
+  "Copy the English name",
+  "Copia el nombre en inglés",
+  "Copiez le nom anglais",
+  "Englischen Namen kopieren"
+ ],
+ "Armazenamento indisponível. Exporte sua build para preservá-la.": [
+  "Storage is unavailable. Export your build to keep it.",
+  "Almacenamiento no disponible. Exporta tu build para conservarla.",
+  "Stockage indisponible. Exportez votre build pour le garder.",
+  "Speicher nicht verfügbar. Exportiere deinen Build, um ihn zu behalten."
+ ],
+ "Ver compatíveis": [
+  "View compatible",
+  "Ver compatibles",
+  "Voir les compatibles",
+  "Kompatible anzeigen"
+ ],
+ "Compatibilidade não verificada": [
+  "Compatibility not verified",
+  "Compatibilidad no verificada",
+  "Compatibilité non vérifiée",
+  "Kompatibilität nicht geprüft"
+ ],
+ "Criar build": [
+  "Create build",
+  "Crear build",
+  "Créer le build",
+  "Build erstellen"
+ ],
+ "Renomear build": [
+  "Rename build",
+  "Renombrar build",
+  "Renommer le build",
+  "Build umbenennen"
+ ],
+ "Build importada como nova cópia": [
+  "Build imported as a new copy",
+  "Build importada como copia nueva",
+  "Build importé comme nouvelle copie",
+  "Build als neue Kopie importiert"
+ ],
+ "Cálculo parcial · Intervalos começam no mínimo. Ajuste cada peça em Atributos e ajustes.": [
+  "Partial estimate · Ranges start at minimum. Adjust each piece in Stats and settings.",
+  "Cálculo parcial · Los intervalos empiezan en el mínimo. Ajusta cada pieza en Atributos y ajustes.",
+  "Calcul partiel · Les intervalles commencent au minimum. Réglez chaque pièce dans Attributs et réglages.",
+  "Teilberechnung · Bereiche beginnen beim Minimum. Passe jedes Teil unter Werte und Einstellungen an."
+ ],
+ "Item de uso temporário ou especial, sem bônus permanente aplicado.": [
+  "Temporary or special item. No permanent bonus is applied.",
+  "Objeto temporal o especial, sin bonificación permanente aplicada.",
+  "Objet temporaire ou spécial, sans bonus permanent appliqué.",
+  "Temporärer oder besonderer Gegenstand ohne dauerhaften Bonus."
+ ],
+ "Qualidade padrão (%)": [
+  "Default quality (%)",
+  "Calidad predeterminada (%)",
+  "Qualité par défaut (%)",
+  "Standardqualität (%)"
+ ],
+ "Bônus global": [
+  "Global bonus",
+  "Bonificación global",
+  "Bonus global",
+  "Globaler Bonus"
+ ],
+ "Sem espírito": [
+  "No spirit",
+  "Sin espíritu",
+  "Sans esprit",
+  "Kein Wille"
+ ],
+ "Níveis": [
+  "Levels",
+  "Niveles",
+  "Niveaux",
+  "Stufen"
+ ],
+ "Ataques/s da arma": [
+  "Weapon attacks/s",
+  "Ataques/s del arma",
+  "Attaques/s de l’arme",
+  "Waffenangriffe/s"
+ ],
+ "Crítico da arma": [
+  "Weapon critical chance",
+  "Crítico del arma",
+  "Critique de l’arme",
+  "Kritische Chance der Waffe"
+ ],
+ "Sem cálculo completo de árvore, condições de combate, qualidade das gemas ou defesas do alvo. Confira também os efeitos das peças em Atributos e ajustes.": [
+  "The full tree, combat conditions, gem quality and target defences are not fully modelled. Check item effects in Stats and settings too.",
+  "No calcula por completo el árbol, el combate, la calidad de las gemas ni las defensas del objetivo. Revisa también los efectos en Atributos y ajustes.",
+  "L’arbre, le combat, la qualité des gemmes et les défenses de la cible ne sont pas entièrement calculés. Vérifiez aussi les effets dans Attributs et réglages.",
+  "Baum, Kampfbedingungen, Gemmenqualität und Zielabwehr werden nicht vollständig berechnet. Prüfe auch die Effekte unter Werte und Einstellungen."
+ ],
+ "Nenhum suporte para essa busca.": [
+  "No support matches this search.",
+  "Ninguna asistencia coincide con la búsqueda.",
+  "Aucun soutien ne correspond.",
+  "Keine Unterstützung gefunden."
+ ],
+ "Sem lista publicada para esta habilidade. Marque Todas para consultar as fichas.": [
+  "No published list for this skill. Choose All to browse every card.",
+  "No hay lista publicada para esta habilidad. Elige Todas para ver las fichas.",
+  "Aucune liste publiée pour cette aptitude. Choisissez Toutes pour voir les fiches.",
+  "Keine veröffentlichte Liste für diese Fertigkeit. Wähle Alle, um alle Karten zu sehen."
+ ],
+ "Sem correspondência para exportar": [
+  "No match to export",
+  "Sin correspondencia para exportar",
+  "Aucune correspondance à exporter",
+  "Keine Entsprechung für den Export"
+ ],
+ "Exporte as peças ajustadas, as gemas, os vínculos reconhecidos e as anotações. No Path of Building Community para PoE 2, use a tela de importação de builds para colar o código.": [
+  "Exports adjusted items, gems, recognized links and notes. In Path of Building Community for PoE 2, paste the code on the build import screen.",
+  "Exporta las piezas ajustadas, las gemas, los vínculos reconocidos y las notas. En Path of Building Community para PoE 2, pega el código en la pantalla de importación.",
+  "Exporte les pièces réglées, les gemmes, les liens reconnus et les notes. Dans Path of Building Community pour PoE 2, collez le code dans l’écran d’import.",
+  "Exportiert angepasste Teile, Gemmen, erkannte Verbindungen und Notizen. Füge den Code in Path of Building Community für PoE 2 beim Import ein."
+ ],
+ "Código para importar": [
+  "Import code",
+  "Código para importar",
+  "Code à importer",
+  "Importcode"
+ ],
+ "Use Ctrl+C para copiar o código": [
+  "Use Ctrl+C to copy the code",
+  "Usa Ctrl+C para copiar el código",
+  "Utilisez Ctrl+C pour copier le code",
+  "Mit Strg+C den Code kopieren"
+ ],
+ "Compactação indisponível neste navegador. Use o XML.": [
+  "This browser cannot compress the code. Use the XML.",
+  "Este navegador no puede comprimir el código. Usa el XML.",
+  "Ce navigateur ne peut pas compresser le code. Utilisez le XML.",
+  "Dieser Browser kann den Code nicht komprimieren. Nutze das XML."
+ ],
+ "Compatibilidade sem dados. Efeitos não aplicados.": [
+  "No compatibility data. Effects not applied.",
+  "Sin datos de compatibilidad. Efectos no aplicados.",
+  "Compatibilité inconnue. Effets non appliqués.",
+  "Keine Kompatibilitätsdaten. Effekte nicht angewendet."
+ ],
+ "Fora da lista da variante escolhida. Efeitos não aplicados.": [
+  "Not listed for the chosen variant. Effects not applied.",
+  "Fuera de la lista de la variante elegida. Efectos no aplicados.",
+  "Hors de la liste de la variante choisie. Effets non appliqués.",
+  "Nicht in der Liste der gewählten Variante. Effekte nicht angewendet."
+ ],
+ "O nível efetivo está fora da tabela. Valores limitados ao último nível disponível.": [
+  "The effective level is outside the table. Values stop at the last available level.",
+  "El nivel efectivo está fuera de la tabla. Se usa el último nivel disponible.",
+  "Le niveau effectif dépasse le tableau. Les valeurs s’arrêtent au dernier niveau disponible.",
+  "Die effektive Stufe liegt außerhalb der Tabelle. Es gilt die letzte verfügbare Stufe."
+ ],
+ "Índice relativo à base, sem outros bônus.": [
+  "Relative to the base, without other bonuses.",
+  "Relativo a la base, sin otras bonificaciones.",
+  "Relatif à la base, sans autres bonus.",
+  "Relativ zum Grundwert, ohne andere Boni."
+ ],
+ "Custo estimado a partir da tabela, com multiplicadores e reduções dos suportes.": [
+  "Cost estimated from the table, with support multipliers and reductions.",
+  "Coste estimado a partir de la tabla, con multiplicadores y reducciones de las asistencias.",
+  "Coût estimé d’après le tableau, avec les multiplicateurs et réductions des soutiens.",
+  "Kosten aus der Tabelle geschätzt, mit Multiplikatoren und Verringerungen der Unterstützungen."
+ ],
+ "Os dois primeiros Guerreiros Descarnados concedidos pelo cetro não reservam espírito.": [
+  "The first two Skeletal Warriors granted by the sceptre do not reserve Spirit.",
+  "Los dos primeros guerreros esqueleto del cetro no reservan espíritu.",
+  "Les deux premiers guerriers squelettes du sceptre ne réservent pas d’esprit.",
+  "Die ersten zwei Skelettkrieger des Zepters reservieren keinen Willen."
+ ],
+ "Reserva extra de espírito": [
+  "Extra spirit reservation",
+  "Reserva extra de espíritu",
+  "Réservation d’esprit supplémentaire",
+  "Zusätzliche Willensreservierung"
+ ],
+ "Multiplicador de reserva": [
+  "Reservation multiplier",
+  "Multiplicador de reserva",
+  "Multiplicateur de réservation",
+  "Reservierungsmultiplikator"
+ ],
+ "Chance adicional de sangrar": [
+  "Extra bleed chance",
+  "Probabilidad adicional de sangrado",
+  "Chances de saignement supplémentaires",
+  "Zusätzliche Blutungschance"
+ ],
+ "Propagações adicionais": [
+  "Extra chains",
+  "Propagaciones adicionales",
+  "Propagations supplémentaires",
+  "Zusätzliche Verkettungen"
+ ],
+ "Fúria por ataque corpo a corpo": [
+  "Rage per melee attack",
+  "Furia por ataque cuerpo a cuerpo",
+  "Rage par attaque de mêlée",
+  "Wut pro Nahkampfangriff"
+ ],
+ "Percentual da sua vida máxima por 6 segundos. Requer aliados em sua presença.": [
+  "Percentage of your maximum life over 6 seconds. Needs allies in your presence.",
+  "Porcentaje de tu vida máxima durante 6 segundos. Requiere aliados en tu presencia.",
+  "Pourcentage de votre vie maximale sur 6 secondes. Nécessite des alliés à proximité.",
+  "Prozent deines maximalen Lebens über 6 Sekunden. Benötigt Verbündete in deiner Präsenz."
+ ],
+ "Aumento da regen. de mana": [
+  "Mana regeneration increase",
+  "Aumento de la regeneración de maná",
+  "Augmentation de la régénération de mana",
+  "Erhöhung der Manaregeneration"
+ ],
+ "Recuperação do frasco de vida": [
+  "Life flask recovery",
+  "Recuperación del frasco de vida",
+  "Récupération du flacon de vie",
+  "Lebensfläschchen-Wiederherstellung"
+ ],
+ "Aumento de precisão": [
+  "Accuracy increase",
+  "Aumento de precisión",
+  "Augmentation de la précision",
+  "Erhöhung der Treffgenauigkeit"
+ ],
+ "Chance superior de tremor": [
+  "Surpassing aftershock chance",
+  "Probabilidad superior de réplica",
+  "Chances supérieures de réplique",
+  "Übersteigende Nachbebenchance"
+ ],
+ "Glória extra por abate": [
+  "Extra glory per kill",
+  "Gloria extra por muerte",
+  "Gloire supplémentaire par élimination",
+  "Zusätzlicher Ruhm pro Tötung"
+ ],
+ "Tempo base dividido pelo multiplicador de velocidade.": [
+  "Base time divided by the speed multiplier.",
+  "Tiempo base dividido por el multiplicador de velocidad.",
+  "Temps de base divisé par le multiplicateur de vitesse.",
+  "Grundzeit geteilt durch den Tempomultiplikator."
+ ],
+ "Conjurações por segundo": [
+  "Casts per second",
+  "Lanzamientos por segundo",
+  "Incantations par seconde",
+  "Zauber pro Sekunde"
+ ],
+ "Sem recarga, animações extras ou interrupções.": [
+  "Without cooldown, extra animations or interruptions.",
+  "Sin recarga, animaciones extra ni interrupciones.",
+  "Sans recharge, animations supplémentaires ni interruptions.",
+  "Ohne Abklingzeit, zusätzliche Animationen oder Unterbrechungen."
+ ],
+ "Velocidade de recarga": [
+  "Cooldown recovery rate",
+  "Velocidad de recuperación",
+  "Vitesse de récupération",
+  "Abklingzeit-Erholungsrate"
+ ],
+ "Velocidade do projétil": [
+  "Projectile speed",
+  "Velocidad del proyectil",
+  "Vitesse du projectile",
+  "Projektilgeschwindigkeit"
+ ],
+ "Projéteis disparados": [
+  "Projectiles fired",
+  "Proyectiles disparados",
+  "Projectiles tirés",
+  "Abgefeuerte Projektile"
+ ],
+ "Projéteis adicionais": [
+  "Extra projectiles",
+  "Proyectiles adicionales",
+  "Projectiles supplémentaires",
+  "Zusätzliche Projektile"
+ ],
+ "Coeficiente publicado para o nível da gema.": [
+  "Published coefficient for this gem level.",
+  "Coeficiente publicado para el nivel de la gema.",
+  "Coefficient publié pour ce niveau de gemme.",
+  "Veröffentlichter Koeffizient für diese Gemmenstufe."
+ ],
+ "Secundária": [
+  "Off hand",
+  "Secundaria",
+  "Secondaire",
+  "Nebenhand"
+ ],
+ "Vida de companheiros": [
+  "Companion life",
+  "Vida de compañeros",
+  "Vie des compagnons",
+  "Leben der Begleiter"
+ ],
+ "Velocidade de ataque dos lacaios": [
+  "Minion attack speed",
+  "Velocidad de ataque de esbirros",
+  "Vitesse d’attaque des créatures",
+  "Angriffsgeschwindigkeit der Kreaturen"
+ ],
+ "Velocidade de conjuração dos lacaios": [
+  "Minion cast speed",
+  "Velocidad de lanzamiento de esbirros",
+  "Vitesse d’incantation des créatures",
+  "Zaubergeschwindigkeit der Kreaturen"
+ ],
+ "Área de efeito dos lacaios": [
+  "Minion area of effect",
+  "Área de efecto de esbirros",
+  "Zone d’effet des créatures",
+  "Wirkungsbereich der Kreaturen"
+ ],
+ "Bônus de dano crítico dos lacaios": [
+  "Minion critical damage bonus",
+  "Bonificación de daño crítico de esbirros",
+  "Bonus de dégâts critiques des créatures",
+  "Kritischer Schadensbonus der Kreaturen"
+ ],
+ "Recarga de comandos": [
+  "Command cooldown",
+  "Recarga de órdenes",
+  "Recharge des ordres",
+  "Abklingzeit von Befehlen"
+ ],
+ "Dano de totens": [
+  "Totem damage",
+  "Daño de tótems",
+  "Dégâts des totems",
+  "Totemschaden"
+ ],
+ "Velocidade de ataque de totens": [
+  "Totem attack speed",
+  "Velocidad de ataque de tótems",
+  "Vitesse d’attaque des totems",
+  "Angriffsgeschwindigkeit der Totems"
+ ],
+ "Velocidade de conjuração de totens": [
+  "Totem cast speed",
+  "Velocidad de lanzamiento de tótems",
+  "Vitesse d’incantation des totems",
+  "Zaubergeschwindigkeit der Totems"
+ ],
+ "Limite de totens": [
+  "Totem limit",
+  "Límite de tótems",
+  "Limite de totems",
+  "Totemlimit"
+ ],
+ "Raio de referência": [
+  "Reference radius",
+  "Radio de referencia",
+  "Rayon de référence",
+  "Referenzradius"
+ ],
+ "Primeiro raio publicado. A área modifica o raio pela raiz quadrada do multiplicador, com arredondamento para baixo.": [
+  "First published radius. Area changes the radius by the square root of the multiplier, rounded down.",
+  "Primer radio publicado. El área modifica el radio por la raíz cuadrada del multiplicador, redondeado hacia abajo.",
+  "Premier rayon publié. La zone modifie le rayon par la racine carrée du multiplicateur, arrondi à l’inférieur.",
+  "Erster veröffentlichter Radius. Der Bereich ändert ihn um die Quadratwurzel des Multiplikators, abgerundet."
+ ],
+ "Primeira duração publicada da habilidade.": [
+  "First published duration of the skill.",
+  "Primera duración publicada de la habilidad.",
+  "Première durée publiée de l’aptitude.",
+  "Erste veröffentlichte Dauer der Fertigkeit."
+ ],
+ "Duração de efeitos": [
+  "Effect duration",
+  "Duración de efectos",
+  "Durée des effets",
+  "Effektdauer"
+ ],
+ "Tabela por nível da base inicial. Há alterações mais recentes no histórico.": [
+  "Level table from the initial snapshot. The history has newer changes.",
+  "Tabla por nivel de la muestra inicial. Hay cambios más recientes en el historial.",
+  "Tableau par niveau de l’instantané initial. L’historique contient des changements plus récents.",
+  "Stufentabelle aus dem ersten Stand. Im Verlauf gibt es neuere Änderungen."
+ ],
+ "Sem lista de compatibilidade publicada para esta habilidade.": [
+  "No published compatibility list for this skill.",
+  "No hay lista de compatibilidad publicada para esta habilidad.",
+  "Aucune liste de compatibilité publiée pour cette aptitude.",
+  "Keine veröffentlichte Kompatibilitätsliste für diese Fertigkeit."
+ ],
+ "Tempo de Ataque Adicionado": [
+  "Added attack time",
+  "Tiempo de ataque adicional",
+  "Temps d’attaque supplémentaire",
+  "Zusätzliche Angriffszeit"
+ ],
+ "Mesma categoria de": [
+  "Same category as",
+  "Misma categoría que",
+  "Même catégorie que",
+  "Gleiche Kategorie wie"
+ ],
+ "Retirar de": [
+  "Unlink from",
+  "Quitar de",
+  "Retirer de",
+  "Entfernen von"
+ ],
+ "Vincular a": [
+  "Link to",
+  "Vincular a",
+  "Lier à",
+  "Verbinden mit"
+ ],
+ "novos registros": [
+  "new records",
+  "registros nuevos",
+  "nouvelles entrées",
+  "neue Einträge"
+ ],
+ "alterações": [
+  "changes",
+  "cambios",
+  "changements",
+  "Änderungen"
+ ],
+ "arquivos": [
+  "files",
+  "archivos",
+  "fichiers",
+  "Dateien"
+ ],
+ "Consultando a última versão pública…": [
+  "Checking the latest public version…",
+  "Consultando la última versión pública…",
+  "Recherche de la dernière version publique…",
+  "Neueste öffentliche Version wird gesucht…"
+ ],
+ "Conferindo PoB": [
+  "Checking PoB",
+  "Comprobando PoB",
+  "Vérification de PoB",
+  "PoB wird geprüft"
+ ],
+ "O navegador só permitiu guardar esta atualização na sessão.": [
+  "The browser only kept this update for the session.",
+  "El navegador solo guardó esta actualización en la sesión.",
+  "Le navigateur n’a gardé cette mise à jour que pour la session.",
+  "Der Browser hat dieses Update nur für die Sitzung gespeichert."
+ ],
+ "Não foi possível atualizar. A base local foi mantida.": [
+  "Could not update. The local data was kept.",
+  "No se pudo actualizar. Se conservan los datos locales.",
+  "Mise à jour impossible. Les données locales sont conservées.",
+  "Aktualisierung fehlgeschlagen. Die lokalen Daten bleiben erhalten."
+ ],
+ "Sem conexão.": [
+  "No connection.",
+  "Sin conexión.",
+  "Pas de connexion.",
+  "Keine Verbindung."
+ ],
+ "Confira a internet e o acesso ao GitHub.": [
+  "Check your internet and access to GitHub.",
+  "Comprueba internet y el acceso a GitHub.",
+  "Vérifiez internet et l’accès à GitHub.",
+  "Prüfe Internet und Zugriff auf GitHub."
+ ],
+ "Bloqueio local": [
+  "Local block",
+  "Bloqueo local",
+  "Blocage local",
+  "Lokaler Block"
+ ],
+ "Movimento": [
+  "Movement",
+  "Movimiento",
+  "Déplacement",
+  "Bewegung"
+ ],
+ "ataque físico": [
+  "physical attack",
+  "ataque físico",
+  "attaque physique",
+  "physischer Angriff"
+ ],
+ "magia": [
+  "spell",
+  "hechizo",
+  "sort",
+  "Zauber"
+ ],
+ "Limite de atordoamento": [
+  "Stun threshold",
+  "Umbral de aturdimiento",
+  "Seuil d’étourdissement",
+  "Betäubungsschwelle"
+ ],
+ "Raridade": [
+  "Rarity",
+  "Rareza",
+  "Rareté",
+  "Seltenheit"
+ ],
+ "Chance de crítico aumentada": [
+  "Increased critical chance",
+  "Probabilidad de crítico aumentada",
+  "Chances de critique augmentées",
+  "Erhöhte kritische Chance"
+ ],
+ "Bônus de crítico aumentado": [
+  "Increased critical bonus",
+  "Bonificación de crítico aumentada",
+  "Bonus critique augmenté",
+  "Erhöhter kritischer Bonus"
+ ],
+ "Dano corpo a corpo": [
+  "Melee damage",
+  "Daño cuerpo a cuerpo",
+  "Dégâts de mêlée",
+  "Nahkampfschaden"
+ ],
+ "Dano de ataques": [
+  "Attack damage",
+  "Daño de ataques",
+  "Dégâts d’attaque",
+  "Angriffsschaden"
+ ],
+ "Dano elemental": [
+  "Elemental damage",
+  "Daño elemental",
+  "Dégâts élémentaires",
+  "Elementarschaden"
+ ],
+ "Dano de lacaio": [
+  "Minion damage",
+  "Daño de esbirro",
+  "Dégâts des créatures",
+  "Kreaturenschaden"
+ ],
+ "Vida de aliados": [
+  "Ally life",
+  "Vida de aliados",
+  "Vie des alliés",
+  "Leben der Verbündeten"
+ ],
+ "Mana de aliados": [
+  "Ally mana",
+  "Maná de aliados",
+  "Mana des alliés",
+  "Mana der Verbündeten"
+ ],
+ "presença": [
+  "presence",
+  "presencia",
+  "présence",
+  "Präsenz"
+ ],
+ "Vida ao matar": [
+  "Life on kill",
+  "Vida al matar",
+  "Vie par élimination",
+  "Leben bei Tötung"
+ ],
+ "Mana ao matar": [
+  "Mana on kill",
+  "Maná al matar",
+  "Mana par élimination",
+  "Mana bei Tötung"
+ ],
+ "Raio de luz": [
+  "Light radius",
+  "Radio de luz",
+  "Rayon de lumière",
+  "Lichtradius"
+ ],
+ "Cargas de frasco": [
+  "Flask charges",
+  "Cargas de frasco",
+  "Charges de flacon",
+  "Fläschchenfüllungen"
+ ],
+ "Recarga do escudo": [
+  "Energy shield recharge",
+  "Recarga del escudo",
+  "Recharge du bouclier",
+  "Schildaufladung"
+ ],
+ "Vida aumentada": [
+  "Increased life",
+  "Vida aumentada",
+  "Vie augmentée",
+  "Erhöhtes Leben"
+ ],
+ "Mana aumentado": [
+  "Increased mana",
+  "Maná aumentado",
+  "Mana augmenté",
+  "Erhöhtes Mana"
+ ],
+ "Eficiência de bônus": [
+  "Buff efficiency",
+  "Eficiencia de beneficios",
+  "Efficacité des bonus",
+  "Buff-Effizienz"
+ ],
+ "Setas adicionais carregadas": [
+  "Extra bolts loaded",
+  "Virotes adicionales cargados",
+  "Carreaux supplémentaires chargés",
+  "Zusätzlich geladene Bolzen"
+ ],
+ "Guarda dos aliados a cada 6 s": [
+  "Ally guard every 6 s",
+  "Guardia de aliados cada 6 s",
+  "Garde des alliés toutes les 6 s",
+  "Schutz der Verbündeten alle 6 s"
+ ],
+ "Guarda por aliado": [
+  "Guard per ally",
+  "Guardia por aliado",
+  "Garde par allié",
+  "Schutz pro Verbündetem"
+ ],
+ "ativa": [
+  "active",
+  "activa",
+  "active",
+  "aktiv"
+ ],
+ "Vida recuperada ao matar": [
+  "Life recovered on kill",
+  "Vida recuperada al matar",
+  "Vie récupérée par élimination",
+  "Bei Tötung wiederhergestelltes Leben"
+ ],
+ "Limite adicional": [
+  "Extra limit",
+  "Límite adicional",
+  "Limite supplémentaire",
+  "Zusätzliches Limit"
+ ],
+ "base": [
+  "base",
+  "base",
+  "base",
+  "Basis"
+ ],
+ "Ecos adicionais": [
+  "Extra echoes",
+  "Ecos adicionales",
+  "Échos supplémentaires",
+  "Zusätzliche Echos"
+ ],
+ "suportes ativos": [
+  "active supports",
+  "asistencias activas",
+  "soutiens actifs",
+  "aktive Unterstützungen"
+ ],
+ "Reserva": [
+  "Reservation",
+  "Reserva",
+  "Réservation",
+  "Reservierung"
+ ],
+ "fator": [
+  "factor",
+  "factor",
+  "facteur",
+  "Faktor"
+ ],
+ "físico total": [
+  "total physical",
+  "físico total",
+  "physique total",
+  "physisch gesamt"
+ ],
+ "roubo de vida físico": [
+  "physical life leech",
+  "absorción de vida física",
+  "drain de vie physique",
+  "physischer Lebensentzug"
+ ],
+ "roubo de mana físico": [
+  "physical mana leech",
+  "absorción de maná física",
+  "drain de mana physique",
+  "physischer Manaentzug"
  ]
 }

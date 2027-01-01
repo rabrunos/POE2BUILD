@@ -27,12 +27,27 @@ const languages = {
   es: { slug: 'es', tag: 'es', label: 'ES', name: 'Español', db: 'es' },
   fr: { slug: 'fr', tag: 'fr', label: 'FR', name: 'Français', db: 'fr' },
   de: { slug: 'de', tag: 'de', label: 'DE', name: 'Deutsch', db: 'de' },
+  ru: { slug: 'ru', tag: 'ru', label: 'RU', name: 'Русский', db: 'ru' },
+  ja: { slug: 'ja', tag: 'ja', label: 'JA', name: '日本語', db: 'jp' },
+  ko: { slug: 'ko', tag: 'ko', label: 'KO', name: '한국어', db: 'kr' },
+  th: { slug: 'th', tag: 'th', label: 'TH', name: 'ไทย', db: 'th' },
+  tw: { slug: 'zh-tw', tag: 'zh-Hant', label: '繁中', name: '繁體中文', db: 'tw' },
+  cn: { slug: 'zh-cn', tag: 'zh-Hans', label: '简中', name: '简体中文', db: 'cn' },
 };
 const supportedLanguages = Object.keys(languages);
+// Text inside the code is written in these languages, in this order.
+// The others keep theirs in locales/<language>/ui.json, listed by the English text.
+const wordOrder = ['pt', 'en', 'es', 'fr', 'de'];
 function browserLanguage(tags) {
-  return (
-    tags.map((t) => t.toLowerCase().split(/[-_]/)[0]).find((t) => supportedLanguages.includes(t)) || 'en'
-  );
+  const known = (tag) => {
+    const [main, ...rest] = tag.toLowerCase().split(/[-_]/);
+    if (main === 'zh')
+      return !rest.includes('hans') && rest.some((part) => ['hant', 'tw', 'hk', 'mo'].includes(part))
+        ? 'tw'
+        : 'cn';
+    return supportedLanguages.find((key) => languages[key].tag.split('-')[0] === main);
+  };
+  return tags.map(known).find(Boolean) || 'en';
 }
 // The address decides the language. Without one, use the last manual choice, then the browser.
 function preferredLanguage() {
@@ -64,6 +79,6 @@ location.replace(uiSlug + (location.hash.length > 1 ? '/build/' : '/') + locatio
 <style>body{background:#0e1013;color:#f1ede6;font:16px/1.7 system-ui,sans-serif;text-align:center;padding:18vh 20px}a{color:#e8bf83;margin:0 8px;white-space:nowrap}h1{font-size:20px}</style>
 </head>
 <body>
-<p><a href="/POE2BUILD/pt-br/" lang="pt-BR">Almanaque do Exilado</a> <a href="/POE2BUILD/en/" lang="en">Exile's Almanac</a> <a href="/POE2BUILD/es/" lang="es">Almanaque del Exiliado</a> <a href="/POE2BUILD/fr/" lang="fr">Almanach de l'Exilé</a> <a href="/POE2BUILD/de/" lang="de">Almanach des Verbannten</a></p>
+<p><a href="/POE2BUILD/pt-br/" lang="pt-BR">Almanaque do Exilado</a> <a href="/POE2BUILD/en/" lang="en">Exile's Almanac</a> <a href="/POE2BUILD/es/" lang="es">Almanaque del Exiliado</a> <a href="/POE2BUILD/fr/" lang="fr">Almanach de l'Exilé</a> <a href="/POE2BUILD/de/" lang="de">Almanach des Verbannten</a> <a href="/POE2BUILD/ru/" lang="ru">Альманах изгнанника</a> <a href="/POE2BUILD/ja/" lang="ja">エグザイル図鑑</a> <a href="/POE2BUILD/ko/" lang="ko">추방자 도감</a> <a href="/POE2BUILD/th/" lang="th">ปูมผู้ถูกเนรเทศ</a> <a href="/POE2BUILD/zh-tw/" lang="zh-Hant">流亡者圖鑑</a> <a href="/POE2BUILD/zh-cn/" lang="zh-Hans">流亡者图鉴</a></p>
 </body>
 </html>

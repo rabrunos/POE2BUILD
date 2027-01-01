@@ -80,6 +80,7 @@ test('Numbered gems share one row in the index and link to each other', () => {
 test('PoE2DB links use the address of each language', () => {
   const link = (slug) => read(slug + '/item/headhunter/index.html').match(/https:\/\/poe2db\.tw\/(\w+)\//)[1];
   assert.deepEqual(['pt-br', 'en', 'es', 'fr', 'de'].map(link), ['br', 'us', 'es', 'fr', 'de']);
+  assert.deepEqual(['ru', 'ja', 'ko', 'th', 'zh-tw', 'zh-cn'].map(link), ['ru', 'jp', 'kr', 'th', 'tw', 'cn']);
 });
 
 // Run the real 404 and home scripts with a fake address and browser.

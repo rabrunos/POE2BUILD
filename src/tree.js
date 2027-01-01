@@ -110,7 +110,14 @@ const treePhrases = {
   openTree: ['Abrir árvore', 'Open tree', 'Abrir árbol', 'Ouvrir l’arbre', 'Baum öffnen'],
   edit: ['Alocar em', 'Allocate to', 'Asignar a', 'Attribuer à', 'Zuweisen zu'],
 };
-const tt = (k) => treePhrases[k]?.[supportedLanguages.indexOf(uiLanguage)] || k;
+// Search examples. Each word appears in the passives of its language.
+const exampleWords = [
+  'fogo|fire|fuego|feu|feuer',
+  'frio|cold|hielo|froid|kälte',
+  'dano|damage|daño|dégâts|schaden',
+  'magia|spell|hechizo|sort|zauber',
+];
+const tt = (k) => (treePhrases[k] ? wording(treePhrases[k]) : k);
 function treeButton(plan, compact = false) {
   return `<button data-tree class="${compact ? 'link treeQuick' : 'secondary'}" title="${tt('title')}"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M10 17V8m0 7L4 9m6 3 6-5"/><circle cx="4" cy="7" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="10" cy="5" r="2"/></svg>${tt(compact ? 'normal' : 'title')}${plan?.ids.length ? ' · ' + setView(plan, currentSet()).ids.length : ''}</button>`;
 }
@@ -411,13 +418,7 @@ let openTree, closeTree, treeCard, drawTreeCard;
     job = null;
   }
   function examples() {
-    const [fire, cold, dmg, spell] = [
-      ['fogo', 'frio', 'dano', 'magia'],
-      ['fire', 'cold', 'damage', 'spell'],
-      ['fuego', 'hielo', 'daño', 'hechizo'],
-      ['feu', 'froid', 'dégâts', 'sort'],
-      ['feuer', 'kälte', 'schaden', 'zauber'],
-    ][supportedLanguages.indexOf(uiLanguage)];
+    const [fire, cold, dmg, spell] = exampleWords.map(wording);
     return [
       ['phrase', '"increased attack speed"'],
       ['any', fire + ' | ' + cold],

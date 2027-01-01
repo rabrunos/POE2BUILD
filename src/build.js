@@ -1,36 +1,16 @@
 'use strict';
 // The app release and the Path of Building data release have independent versions.
-const atlasVersion = '2.1.0';
-const buildLabels = {
-  pt: [
-    'Criado por',
-    'Arquivo de origem',
-    'Sem versão',
-    'Versão anterior',
-    'Versão mais nova',
-    'Versão atual',
-  ],
-  en: ['Created by', 'Source file', 'Unversioned', 'Older version', 'Newer version', 'Current version'],
-  es: [
-    'Creado por',
-    'Archivo de origen',
-    'Sin versión',
-    'Versión anterior',
-    'Versión posterior',
-    'Versión actual',
-  ],
-  fr: [
-    'Créé par',
-    'Fichier source',
-    'Sans version',
-    'Version antérieure',
-    'Version plus récente',
-    'Version actuelle',
-  ],
-  de: ['Erstellt von', 'Quelldatei', 'Ohne Version', 'Ältere Version', 'Neuere Version', 'Aktuelle Version'],
-};
+const atlasVersion = '2.2.0';
+const buildLabels = [
+  'Criado por|Created by|Creado por|Créé par|Erstellt von',
+  'Arquivo de origem|Source file|Archivo de origen|Fichier source|Quelldatei',
+  'Sem versão|Unversioned|Sin versión|Sans version|Ohne Version',
+  'Versão anterior|Older version|Versión anterior|Version antérieure|Ältere Version',
+  'Versão mais nova|Newer version|Versión posterior|Version plus récente|Neuere Version',
+  'Versão atual|Current version|Versión actual|Version actuelle|Aktuelle Version',
+];
 function setupCredits() {
-  $('creditLabel').textContent = buildLabels[uiLanguage][0];
+  $('creditLabel').textContent = wording(buildLabels[0]);
   $('aboutVersion').textContent = 'v' + atlasVersion;
 }
 function exportMetadata() {
@@ -47,7 +27,7 @@ function importOrigin({ buildVersion, exportedAt }) {
 function originLabel(origin) {
   if (!origin) return '';
   const { buildVersion: v, exportedAt: date } = importOrigin(origin);
-  const [, source, unknown, older, newer, currentVersion] = buildLabels[uiLanguage];
+  const [, source, unknown, older, newer, currentVersion] = buildLabels.map(wording);
   const status = !v
     ? unknown
     : later(atlasVersion, v)

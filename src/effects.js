@@ -95,7 +95,7 @@ function prepareEffects() {
     const line = (str, group = 2) => {
       let label = effectTemplate(str);
       if (
-        !/[a-zÀ-ž]{3}/i.test(label) ||
+        !/\p{L}{3}/u.test(label) ||
         /^(tier|nivel|level|category|categoria|grau|requires level|requer nivel):? #/i.test(norm(label))
       )
         return;

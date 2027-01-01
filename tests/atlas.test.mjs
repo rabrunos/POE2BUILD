@@ -94,8 +94,9 @@ function evaluate(expr) {
     build: settings,
     uiLanguage: 'pt',
     uiTag: 'pt-BR',
-    supportedLanguages: ['pt', 'en', 'es', 'fr', 'de'],
+    wording: (row) => (typeof row === 'string' ? row.split('|') : row)[0],
     localeText: (k) => k,
+    translateLabel: (k) => k,
     treeSnapshot: () =>
       JSON.parse(gunzipSync(readFileSync(new URL('../data/passives/1.0/tree.bin', import.meta.url)))),
     byId,

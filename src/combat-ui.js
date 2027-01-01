@@ -55,7 +55,7 @@ const combatCopy = {
 };
 function ct(key) {
   if (key === 'enemyLow') key = 'selfLow';
-  return combatCopy[key]?.split('|')[supportedLanguages.indexOf(uiLanguage)] || dtxt(key);
+  return combatCopy[key] ? wording(combatCopy[key]) : dtxt(key);
 }
 function combatButton() {
   const n = Object.keys(build.combat || {}).length;

@@ -197,7 +197,7 @@ kbd {
   border: 1px solid #42464d;
   border-radius: 5px;
   padding: 1px 7px;
-  font: 14px/20px Inter;
+  font: 14px/20px Inter, system-ui, sans-serif;
   background: #22252a;
   color: #acb2bb;
 }
@@ -929,7 +929,7 @@ dialog::backdrop {
 }
 .skillrow em,
 .rawrow em {
-  font: 500 11px Inter;
+  font: 500 11px Inter, system-ui, sans-serif;
   color: #b1b7c1;
   background: #282c32;
   padding: 4px 8px;
@@ -1728,7 +1728,7 @@ main {
   border-radius: 9px;
   background: #111418;
   color: #c5c9d1;
-  font: 13px/1.5 Inter;
+  font: 13px/1.5 Inter, system-ui, sans-serif;
   overflow-wrap: anywhere;
   resize: vertical;
 }

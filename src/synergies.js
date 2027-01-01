@@ -3,11 +3,10 @@
 // Match English source data, then describe the OTHER skill in the interface language.
 // Each rule needs two different roles. A shared tag alone never creates an edge.
 function inferSynergies(pool, pair) {
-  // Text tuples follow the app's language order: pt, en, es, fr, de.
+  // Text tuples follow wordOrder: pt, en, es, fr, de.
   // Priority: 4 = precise sequential role, 3 = specific resource, 2 = regular
   // interaction, 1 = conditional, 0 = broad enabler, -1 = positioning or tactics.
-  const lang = ['pt', 'en', 'es', 'fr', 'de'].indexOf(uiLanguage);
-  const text = (s) => s.split('|')[lang] || s.split('|')[1];
+  const text = wording;
   const tag =
     (...types) =>
     (g) =>

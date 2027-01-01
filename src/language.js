@@ -6,12 +6,27 @@ const languages = {
   es: { slug: 'es', tag: 'es', label: 'ES', name: 'Español', db: 'es' },
   fr: { slug: 'fr', tag: 'fr', label: 'FR', name: 'Français', db: 'fr' },
   de: { slug: 'de', tag: 'de', label: 'DE', name: 'Deutsch', db: 'de' },
+  ru: { slug: 'ru', tag: 'ru', label: 'RU', name: 'Русский', db: 'ru' },
+  ja: { slug: 'ja', tag: 'ja', label: 'JA', name: '日本語', db: 'jp' },
+  ko: { slug: 'ko', tag: 'ko', label: 'KO', name: '한국어', db: 'kr' },
+  th: { slug: 'th', tag: 'th', label: 'TH', name: 'ไทย', db: 'th' },
+  tw: { slug: 'zh-tw', tag: 'zh-Hant', label: '繁中', name: '繁體中文', db: 'tw' },
+  cn: { slug: 'zh-cn', tag: 'zh-Hans', label: '简中', name: '简体中文', db: 'cn' },
 };
 const supportedLanguages = Object.keys(languages);
+// Text inside the code is written in these languages, in this order.
+// The others keep theirs in locales/<language>/ui.json, listed by the English text.
+const wordOrder = ['pt', 'en', 'es', 'fr', 'de'];
 function browserLanguage(tags) {
-  return (
-    tags.map((t) => t.toLowerCase().split(/[-_]/)[0]).find((t) => supportedLanguages.includes(t)) || 'en'
-  );
+  const known = (tag) => {
+    const [main, ...rest] = tag.toLowerCase().split(/[-_]/);
+    if (main === 'zh')
+      return !rest.includes('hans') && rest.some((part) => ['hant', 'tw', 'hk', 'mo'].includes(part))
+        ? 'tw'
+        : 'cn';
+    return supportedLanguages.find((key) => languages[key].tag.split('-')[0] === main);
+  };
+  return tags.map(known).find(Boolean) || 'en';
 }
 // The address decides the language. Without one, use the last manual choice, then the browser.
 function preferredLanguage() {

@@ -23,7 +23,7 @@ function canLink(g, s, ar = build.supports[g.id] || []) {
   let old = ar
     .map((id) => byId.get(id))
     .find((other) => other && families(other).some((k) => fam.includes(k)));
-  if (old) return 'Mesma categoria de ' + old.n;
+  if (old) return localeText('Mesma categoria de') + ' ' + old.n;
   return '';
 }
 function accepted(g, v = 0) {

@@ -35,12 +35,12 @@ Press the share button on any item, gem or skill. Phones open the system share s
 | Address | Opens |
 | --- | --- |
 | `/` | The almanac in the language picked by hand, or in the browser language |
-| `/pt-br/`, `/en/`, `/es/`, `/fr/`, `/de/` | The almanac, always in that language |
+| `/pt-br/`, `/en/`, `/es/`, `/fr/`, `/de/`, `/ru/`, `/ja/`, `/ko/`, `/th/`, `/zh-tw/`, `/zh-cn/` | The almanac, always in that language |
 | `/en/item/headhunter/` | One entry. The groups are `item`, `skill`, `support` and `item-skill` |
 | `/en/build/` | The planner. `#favorites`, `#my-build`, `#item/headhunter` and build codes open directly |
 | `/item/headhunter/` | The same entry in the visitor's language, through `404.html` |
 
-Only a choice in the language menu is stored. Opening a link never changes it. `src/language.js` holds the language table, including the matching PoE2DB address.
+Only a choice in the language menu is stored. Opening a link never changes it. `src/language.js` holds the language table, including the matching PoE2DB address. Browsers set to Taiwan, Hong Kong or Macau open Traditional Chinese, and other Chinese browsers open Simplified.
 
 ### How the pages are built
 
@@ -105,7 +105,7 @@ python3 scripts/refresh_passives.py                    # newest tree
 python3 scripts/refresh_passives.py --archive 0_4 0_5  # older trees still shipped by Path of Building
 ```
 
-Older trees reuse the icons and translations of the newest one when the icon or the line matches. Text that left the game stays in English.
+Older trees reuse the icons and translations of the newest one when the icon or the line matches. Run `node scripts/refresh_locales.mjs` afterwards to add the other languages and fill the gaps. Text that left the game stays in English.
 
 Choose a node to compare each equipped skill without and with that single node. The comparison holds the rest of the build constant. Choose a skill in the filter to show nodes with a calculated change to its selected component or stats. The comparison accounts for recognized gear, weapon type, linked supports, conversion and the damage types actually dealt. A missing delta can also mean a mechanic is outside the simulation. Review unmodelled lines on the node or in the character stats panel.
 
@@ -146,7 +146,28 @@ JSON exports record the app release in `buildVersion` and a UTC timestamp in `ex
 
 ## Language and data
 
-The catalog is available in Brazilian Portuguese, English, Spanish, French and German. The catalog also accepts English and Portuguese searches. Localized item and gem text is separate from calculation inputs. Detailed rows may fall back to English. Some advanced help, simulator text and variant data are still in Portuguese.
+The site covers the languages of PoE2DB: Brazilian Portuguese, English, Spanish, French, German, Russian, Japanese, Korean, Thai, Traditional Chinese and Simplified Chinese. Every language also accepts English and Portuguese searches. Localized item and gem text is separate from calculation inputs. Lines without an official translation stay in English. Some of the trade API records are only in Portuguese and English.
+
+| Text | Source |
+| --- | --- |
+| Interface in Portuguese, English, Spanish, French and German | `locales/ui.json` and the rows in `src/`, in the order of `wordOrder` |
+| Interface in the other languages | `locales/<language>/ui.json`, listed by the English text |
+| Almanac pages and header | `locales/site.json` |
+| Items, gems and effect lines | `locales/<language>/items.json`, `gems.json` and `details.json` |
+| Passive trees | `data/passives/<version>/<language>.bin` |
+
+Game text comes from the files of the game, exported by [repoe-fork/poe2](https://github.com/repoe-fork/poe2). `scripts/refresh_locales.mjs` finds the official template behind each English line and fills the local one with the same values. It respects word order, signs and plurals, and never publishes a line that would lose a value. `scripts/terms.json` has the few labels that the export does not include.
+
+```sh
+node scripts/refresh_locales.mjs                # every language, needs internet
+node scripts/refresh_locales.mjs --cache DIR ru # one language, keeping the downloads
+node scripts/ui_words.mjs ru                    # interface text that Russian still misses
+node scripts/build_pages.mjs
+```
+
+No public export covers the mainland China client. Simplified Chinese uses the official Traditional text with Simplified characters (`scripts/simplified.json`), so some names differ from that client. Thai keeps the names of unique items in English, as the game does.
+
+To add a language, add a row to `src/language.js`, a block to `locales/site.json`, a `locales/<language>/ui.json` file, the game folder in `scripts/refresh_locales.mjs` and its labels in `scripts/terms.json`. `tests/languages.test.mjs` lists anything missing.
 
 The bundled snapshot contains 524 unique item cards, 291 active and Spirit gems, 642 support gems and 135 item skills. **Data sources** includes the 846 original trade entries, including variants. History dates are the first observation or most recent difference across available Path of Building releases. Game patch notes are shown separately.
 
@@ -190,6 +211,6 @@ node --test tests/*.test.mjs
 
 ## Credits
 
-Unofficial fan project. Path of Exile 2, its artwork and game content belong to Grinding Gear Games. Data sources include [Path of Exile trade](https://www.pathofexile.com/api/trade2/data/items), [PoE2DB](https://poe2db.tw/us/) and [Path of Building Community for PoE 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2).
+Unofficial fan project. Path of Exile 2, its artwork and game content belong to Grinding Gear Games. Data sources include [Path of Exile trade](https://www.pathofexile.com/api/trade2/data/items), [PoE2DB](https://poe2db.tw/us/), [Path of Building Community for PoE 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) and [RePoE for PoE 2](https://github.com/repoe-fork/poe2). The Simplified Chinese character table comes from [OpenCC](https://github.com/BYVoid/OpenCC), under the Apache 2.0 license.
 
 Original code is provided under the [MIT license](LICENSE). Third-party content, artwork and fonts retain their respective rights and licenses. See the notices for [Path of Building](licenses/path-of-building.md), [Tabler Icons](licenses/tabler.txt), [Inter](licenses/inter.txt) and [Cinzel](licenses/cinzel.txt).

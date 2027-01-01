@@ -338,7 +338,7 @@ const dpsText = {
   cost: ['Custo', 'Cost', 'Coste', 'Coût', 'Kosten'],
   estimated: ['DPS estimado', 'Estimated DPS', 'DPS estimado', 'DPS estimés', 'Geschätzte DPS'],
 };
-const dtxt = (k) => dpsText[k]?.[supportedLanguages.indexOf(uiLanguage)] || dpsText[k]?.[0] || k;
+const dtxt = (k) => (dpsText[k] ? wording(dpsText[k]) : k);
 const damageNumber = (n) =>
   Number(n.toFixed(2)).toLocaleString(uiTag, {
     maximumFractionDigits: 2,

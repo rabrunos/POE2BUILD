@@ -584,7 +584,7 @@ document.addEventListener('click', (e) => {
         reason = canLink(g, s);
       btn.disabled = !!reason;
       btn.textContent =
-        reason || ((build.supports[activeSim] || []).includes(s.id) ? 'Retirar de ' : 'Vincular a ') + g.n;
+        reason || ((build.supports[activeSim] || []).includes(s.id) ? localeText('Retirar de') + ' ' : localeText('Vincular a') + ' ') + g.n;
     }
   }
   if ('chosen' in a) {

@@ -166,7 +166,7 @@ async function exportPrompt(withNotes = true) {
       '<p class="' +
       (long ? 'warn' : 'note') +
       '"><span translate="no">' +
-      share.url.length.toLocaleString(uiLanguage) +
+      share.url.length.toLocaleString(uiTag) +
       '</span> <span>' +
       (long
         ? 'caracteres. Alguns aplicativos cortam mensagens acima de 2.000. Se isso acontecer, envie o arquivo.'

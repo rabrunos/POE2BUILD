@@ -616,8 +616,8 @@ function history(x) {
             .map(
               ([a, b]) =>
                 '<div class="delta">' +
-                (a ? '<div class="neg">− ' + bold(a) + '</div>' : '') +
-                (b ? '<div class="pos">+ ' + bold(b) + '</div>' : '') +
+                (a ? '<div class="neg">− ' + bold(historyLine(a)) + '</div>' : '') +
+                (b ? '<div class="pos">+ ' + bold(historyLine(b)) + '</div>' : '') +
                 '</div>',
             )
             .join('') +
@@ -805,10 +805,8 @@ function itemBody(x) {
           .map(
             (i) =>
               '<p>' +
-              esc(raw[i][2]) +
-              ' · ' +
-              esc(raw[i][3]) +
-              (raw[i][4] === 'Legado' ? ' (legado)' : '') +
+              esc(uiLanguage === 'pt' ? raw[i][2] + ' · ' + raw[i][3] : raw[i][3]) +
+              (raw[i][4] === 'Legado' ? ' (' + esc(localeText('Legado').toLowerCase()) + ')' : '') +
               '</p>',
           )
           .join('') +
@@ -820,7 +818,7 @@ function gradeTabs(x) {
   const list = familyOf(x);
   if (list.length < 2) return '';
   return (
-    '<div class="gradeTabs" role="group" aria-label="Versões" translate="no">' +
+    '<div class="gradeTabs" role="group" aria-label="' + attr(localeText('Versões')) + '" translate="no">' +
     list
       .map(
         (g) =>

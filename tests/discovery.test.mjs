@@ -102,10 +102,16 @@ test('Supported browser languages, English fallback and catalog packs', () => {
   const check = harness();
   assert.equal(check("browserLanguage(['de-AT','fr-FR'])"), 'de');
   assert.equal(check("browserLanguage(['pt-PT'])"), 'pt');
-  assert.equal(check("browserLanguage(['ja-JP'])"), 'en');
-  for (const code of ['es', 'fr', 'de']) {
+  assert.equal(check("browserLanguage(['ja-JP'])"), 'ja');
+  assert.equal(check("browserLanguage(['nl-NL'])"), 'en');
+  const chinese = { 'zh-TW': 'tw', 'zh-Hant-HK': 'tw', 'zh-HK': 'tw', 'zh-CN': 'cn', 'zh-Hans-HK': 'cn', zh: 'cn' };
+  for (const [tag, language] of Object.entries(chinese))
+    assert.equal(check(`browserLanguage(['${tag}'])`), language, tag);
+  // Twi uses the code tw. It must not open Chinese.
+  assert.equal(check("browserLanguage(['tw-GH'])"), 'en');
+  for (const code of ['es', 'fr', 'de', 'ru', 'ja', 'ko', 'th', 'tw', 'cn']) {
     assert.ok(Object.keys(json('locales/' + code + '/items.json')).length >= 520);
-    assert.ok(json('locales/' + code + '/gems.json')['G:Tempest_Bell'].d.length > 30);
+    assert.ok(json('locales/' + code + '/gems.json')['G:Tempest_Bell'].d.length > 20);
   }
   assert.ok(json('locales/en/details.json')['G:Tempest_Bell'].lines.length > 2);
   for (const cells of Object.values(json('locales/ui.json'))) assert.equal(cells.length, 4);
@@ -298,4 +304,18 @@ const mark=id=>skillMark(byId.get(id));`);
   assert.match(check("mark('H:Raise_Shield')"), /data-mark="II"/);
   check("build.weaponSets.skills['G:Supercharged_Slam']=2");
   assert.match(check("mark('G:Supercharged_Slam')"), /data-mark="X"/);
+});
+
+test('Labels with units and values use the language of the page', () => {
+  const check = harness();
+  check("dictionary.set('Dano de fogo','Fire damage');dictionary.set('Patuá','Charm')");
+  for (const [from, to] of [
+    ['Dano de fogo %', 'Fire damage %'],
+    ['Dano de fogo % 13', 'Fire damage % 13'],
+    ['Dano de fogo (%)', 'Fire damage (%)'],
+    ['Patuá 2', 'Charm 2'],
+    ['Patuá 2 · Dano de fogo 5', 'Charm 2 · Fire damage 5'],
+    ['Outro texto 7', 'Outro texto 7'],
+  ])
+    assert.equal(check(`translateLabel('${from}')`), to);
 });

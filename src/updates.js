@@ -98,7 +98,9 @@ async function fetchRelease(ver) {
         throw Error('Formato inesperado');
       content[f] = s;
       done++;
-      setSyncStatus('Conferindo PoB ' + ver + ' · ' + done + ' de ' + files.length + ' arquivos');
+      setSyncStatus(
+        `${localeText('Conferindo PoB')} ${ver} · ${done} / ${files.length} ${localeText('arquivos')}`,
+      );
     }
   };
   await Promise.all(Array.from({ length: 4 }, worker));
@@ -131,11 +133,11 @@ async function synchronize() {
       );
       const res = evolve(patch, ver, date);
       cached.push({ ver, date, patch });
-      note = 'PoB ' + ver + ' · ' + res.added + ' novos registros e ' + res.edited + ' alterações.';
+      note = ['PoB ' + ver, res.added + ' ' + localeText('novos registros'), res.edited + ' ' + localeText('alterações')].join(' · ');
       try {
         await cacheWrite(cached);
       } catch {
-        note += ' O navegador só permitiu guardar esta atualização na sessão.';
+        note += '. ' + localeText('O navegador só permitiu guardar esta atualização na sessão.');
       }
       adjustAfterSync();
       if ($('syncVer')) $('syncVer').textContent = ver;
@@ -144,15 +146,16 @@ async function synchronize() {
     lastCheck = new Date().toISOString();
     saveLocal('atlas.last', lastCheck);
     setSyncStatus(note);
-    if ($('lastCheck')) $('lastCheck').textContent = new Date(lastCheck).toLocaleString(uiLanguage);
+    if ($('lastCheck')) $('lastCheck').textContent = new Date(lastCheck).toLocaleString(uiTag);
   } catch (e) {
     setSyncStatus(
-      'Não foi possível atualizar. A base local foi mantida. ' +
+      localeText('Não foi possível atualizar. A base local foi mantida.') +
+        ' ' +
         (e.message === 'offline'
-          ? 'Sem conexão.'
+          ? localeText('Sem conexão.')
           : e.message.includes('HTTP')
             ? e.message
-            : 'Confira a internet e o acesso ao GitHub.'),
+            : localeText('Confira a internet e o acesso ao GitHub.')),
     );
   } finally {
     syncing = false;
@@ -165,7 +168,7 @@ function updates() {
     '<div class="version"><b>Path of Building · <span id="syncVer">' +
       esc(data.version) +
       '</span></b><p>Última consulta concluída · <span id="lastCheck">' +
-      (lastCheck ? new Date(lastCheck).toLocaleString(uiLanguage) : 'Ainda não verificada') +
+      (lastCheck ? new Date(lastCheck).toLocaleString(uiTag) : 'Ainda não verificada') +
       '</span></p><button class="primary" id="recheck">' +
       icon('refresh') +
       'Verificar agora</button><p id="syncMsg" role="status">' +

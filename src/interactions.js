@@ -394,14 +394,13 @@ function interactionHTML(x) {
       .join('') +
     '</div>';
   if (x.arms.length + x.tracks.length > 2) {
-    const classes = { pt: 'Classes', en: 'Classes', es: 'Clases', fr: 'Classes', de: 'Klassen' };
     const plural = (count, label) =>
-      count + ' ' + (uiLanguage === 'de' ? label : label.toLocaleLowerCase(uiLanguage));
+      count + ' ' + (uiLanguage === 'de' ? label : label.toLocaleLowerCase(uiTag));
     const summary = [
       x.arms.length &&
         (x.arms.length === 1 ? weaponLabel(x.arms[0]) : plural(x.arms.length, localeText('Armas'))),
       x.tracks.length &&
-        (x.tracks.length === 1 ? classLabel(x.tracks[0]) : plural(x.tracks.length, classes[uiLanguage])),
+        (x.tracks.length === 1 ? classLabel(x.tracks[0]) : plural(x.tracks.length, wording('Classes|Classes|Clases|Classes|Klassen'))),
     ]
       .filter(Boolean)
       .join(' · ');
@@ -439,13 +438,9 @@ function interactionHTML(x) {
   return (
     out +
     '<section class="relations"><div class="flex"><h3>' +
-    {
-      pt: 'Sinergias possíveis',
-      en: 'Possible synergies',
-      es: 'Posibles sinergias',
-      fr: 'Synergies possibles',
-      de: 'Mögliche Synergien',
-    }[uiLanguage] +
+    wording(
+      'Sinergias possíveis|Possible synergies|Posibles sinergias|Synergies possibles|Mögliche Synergien',
+    ) +
     ' · ' +
     x.related.size +
     '</h3><button data-related="' +
@@ -460,16 +455,11 @@ function interactionHTML(x) {
 }
 // Label groups from the selected skill's perspective, sources first.
 const flowLabels = {
-  provides: {
-    pt: 'Recebe de',
-    en: 'Benefits from',
-    es: 'Recibe de',
-    fr: 'Bénéficie de',
-    de: 'Profitiert von',
-  },
-  uses: { pt: 'Contribui para', en: 'Helps', es: 'Contribuye a', fr: 'Aide', de: 'Unterstützt' },
-  mention: { pt: 'Menções', en: 'Mentions', es: 'Menciones', fr: 'Mentions', de: 'Erwähnungen' },
+  provides: 'Recebe de|Benefits from|Recibe de|Bénéficie de|Profitiert von',
+  uses: 'Contribui para|Helps|Contribuye a|Aide|Unterstützt',
+  mention: 'Menções|Mentions|Menciones|Mentions|Erwähnungen',
 };
+const flowLabel = (role) => wording(flowLabels[role]);
 const flowArrows = { provides: '←', uses: '→', mention: '·' };
 function synergyGroups(origin, skills = Array.from(origin.related.keys(), (id) => byId.get(id))) {
   const groups = Object.keys(flowLabels).map((role) => ({ role, entries: [] }));
@@ -487,17 +477,17 @@ function synergyGroups(origin, skills = Array.from(origin.related.keys(), (id) =
   return groups.filter((group) => group.entries.length);
 }
 function flowHeading(role, count) {
-  return `<h4 class="flowMark" translate="no" data-flow="${role}"><span aria-hidden="true">${flowArrows[role]}</span>${flowLabels[role][uiLanguage]} · ${count}</h4>`;
+  return `<h4 class="flowMark" translate="no" data-flow="${role}"><span aria-hidden="true">${flowArrows[role]}</span>${flowLabel(role)} · ${count}</h4>`;
 }
 function relationTitle(current, other, rel) {
   const path = current.n + ' ' + flowArrows[rel.role] + ' ' + other.n;
-  return [path, flowLabels[rel.role][uiLanguage] + ' · ' + other.n, relationLabel(rel)].join('\n');
+  return [path, flowLabel(rel.role) + ' · ' + other.n, relationLabel(rel)].join('\n');
 }
 function relationLabel(rel, compact = false) {
   if (!rel) return '';
   const prefix =
     rel.priority < 0
-      ? { pt: 'Tática', en: 'Tactic', es: 'Táctica', fr: 'Tactique', de: 'Taktik' }[uiLanguage]
+      ? wording('Tática|Tactic|Táctica|Tactique|Taktik')
       : rel.direct || compact
         ? ''
         : localeText('Possível');

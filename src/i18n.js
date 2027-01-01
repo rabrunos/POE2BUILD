@@ -3,6 +3,19 @@
 const poe2db = (slug) => 'https://poe2db.tw/' + languages[uiLanguage].db + '/' + slug;
 const dictionary = new Map();
 const localeText = (text) => dictionary.get(text) || text;
+// Takes one text written in every language of wordOrder, as a list or separated by |.
+function wording(row) {
+  if (typeof row === 'string') row = row.split('|');
+  const at = wordOrder.indexOf(uiLanguage);
+  return (at < 0 ? dictionary.get(row[1]) : row[at]) || row[1] || row[0];
+}
+// ui.json lists each label by its Portuguese text. Newer languages list everything by the English text.
+function fillDictionary(labels, words = {}) {
+  const at = wordOrder.indexOf(uiLanguage) - 1;
+  for (const [key, values] of Object.entries(labels))
+    dictionary.set(key, (at < 0 ? words[values[0]] : values[at]) || values[0]);
+  for (const [key, value] of Object.entries(words)) if (!dictionary.has(key)) dictionary.set(key, value);
+}
 let pack = {},
   english = {};
 function displayMods(x) {
@@ -36,6 +49,22 @@ function localizeData() {
     g.readHead = stats?.head || english.details?.[g.id]?.head;
   }
 }
+// Patch history uses short Portuguese labels: "Dano de fogo · Nv. 20 · 5 a 8".
+function historyLine(text) {
+  if (uiLanguage === 'pt' || !text) return text;
+  const [label, ...values] = text.split(' · ');
+  if (!dictionary.has(label)) return text;
+  const rest = values.map((value) =>
+    value
+      .replace(/(\d) a (\d)/g, '$1–$2')
+      .replace(/Nv\. ?/g, localeText('Nv.') + ' ')
+      .replace(' nos níveis ', ' · ' + localeText('Nv.') + ' ')
+      .replace(' por segundo', ' /s')
+      .replace(' (redução)', '')
+      .replace(' de crítico', ''),
+  );
+  return [localeText(label), ...rest].join(' · ');
+}
 function translateLabel(text) {
   const plain = text.trim().replace(/\s+/g, ' ');
   if (!plain) return text;
@@ -52,7 +81,7 @@ function translateLabel(text) {
         if (direct) return direct;
         const slots = part.match(/^(\d+) de 5$/);
         if (slots) return slots[1] + ' / 5';
-        const label = part.match(/^(.+?)( \(?%\)?| %\/s| \/s| [-+]?\d.*)$/);
+        const label = part.match(/^(.+?)((?: \(?%\)?| %\/s| \/s)?(?: [-+]?\d.*)?)$/);
         if (label && dictionary.has(label[1])) return localeText(label[1]) + label[2];
         const prefix = part.match(
           /^(Equipar|Vincular|Trocar|Remover|Encaixar|Retira|Nv\.|Nível|Versão|Na base desde|Alteração em|Até o nível|Para|Ver|faltam|Jogo|Anel|Patuá|Joia|Origem|Habilidade|Compatíveis|Histórico|Nome copiado|Primeira aparição na amostra do PoB|Adicionado|Equipado|Custo|Reserva|Total|Dano de ataque|Dano físico|Espírito) (.+)$/,
@@ -144,13 +173,13 @@ async function setupLanguage() {
     ]);
     return { items, gems, details };
   }
-  const [translations, en, local] = await Promise.all([
+  const [labels, words, en, local] = await Promise.all([
     readResource('locales/ui.json').catch(() => ({})),
+    wordOrder.includes(uiLanguage) ? {} : resource(uiLanguage, 'ui'),
     loadPack('en'),
     uiLanguage === 'en' ? null : loadPack(uiLanguage),
   ]);
-  for (const [key, values] of Object.entries(translations))
-    dictionary.set(key, values[supportedLanguages.indexOf(uiLanguage) - 1] || values[0]);
+  fillDictionary(labels, words);
   english = en;
   pack = local || en;
   if (!localRead(storageKey, null)) build.name = localeText('Minha build');

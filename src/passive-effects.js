@@ -234,7 +234,7 @@ const passivePhrases = {
     'Manuelle Werte',
   ],
 };
-const ptxt = (k) => passivePhrases[k][supportedLanguages.indexOf(uiLanguage)] || passivePhrases[k][1];
+const ptxt = (k) => wording(passivePhrases[k]);
 
 function passiveDelta(a, b) {
   const first = a.damage,
@@ -345,7 +345,7 @@ function passiveComparison(plan, node) {
         ? Object.entries(metricLabels)
             .filter(([k]) => from[k] !== to[k] && Number.isFinite(from[k]) && Number.isFinite(to[k]))
             .map(
-              ([k, label]) => localeText(label) + ' ' + damageNumber(from[k]) + ' → ' + damageNumber(to[k]),
+              ([k, label]) => translateLabel(label) + ' ' + damageNumber(from[k]) + ' → ' + damageNumber(to[k]),
             )
         : [];
     memo.pairs.set(key, {
