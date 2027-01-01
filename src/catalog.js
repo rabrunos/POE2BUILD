@@ -1240,8 +1240,11 @@ document.addEventListener('click', async (e) => {
     savePlan();
   }
   if ('name' in a || 'new' in a) renamePlan('new' in a);
-  if ('export' in a) exportBuild();
-  if ('import' in a) $('restore').click();
+  if ('sharebuild' in a) shareBuild();
+  if ('export' in a) exportPrompt();
+  if ('savejson' in a) exportBuild();
+  if ('import' in a) importPrompt();
+  if ('pickfile' in a) $('restore').click();
   if ('delete' in a)
     showGeneral(
       'Excluir build',

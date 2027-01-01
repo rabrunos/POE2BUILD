@@ -2572,5 +2572,107 @@
   "Este enlace apunta a un objeto que no está en el catálogo.",
   "Ce lien pointe vers un objet absent du catalogue.",
   "Dieser Link verweist auf einen Eintrag, der nicht im Katalog ist."
+ ],
+ "Build inválida ou com registros ausentes nesta base. Suas builds foram preservadas.": [
+  "Invalid build, or it uses entries missing from this catalog. Your builds were kept.",
+  "Build no válida o con registros ausentes en esta base. Tus builds se conservaron.",
+  "Build invalide ou avec des entrées absentes de cette base. Vos builds ont été conservés.",
+  "Ungültiger Build oder fehlende Einträge in dieser Datenbasis. Deine Builds bleiben erhalten."
+ ],
+ "Esta build já estava na sua lista": [
+  "This build was already in your list",
+  "Esta build ya estaba en tu lista",
+  "Ce build était déjà dans votre liste",
+  "Dieser Build war schon in deiner Liste"
+ ],
+ "Quem abrir o link recebe uma cópia pronta desta build.": [
+  "Anyone who opens the link gets a ready copy of this build.",
+  "Quien abra el enlace recibe una copia lista de esta build.",
+  "Toute personne qui ouvre le lien reçoit une copie prête de ce build.",
+  "Wer den Link öffnet, erhält eine fertige Kopie dieses Builds."
+ ],
+ "caracteres": [
+  "characters",
+  "caracteres",
+  "caractères",
+  "Zeichen"
+ ],
+ "caracteres. Alguns aplicativos cortam mensagens acima de 2.000. Se isso acontecer, envie o arquivo.": [
+  "characters. Some apps cut messages above 2,000. If that happens, send the file.",
+  "caracteres. Algunas aplicaciones cortan los mensajes de más de 2.000. Si ocurre, envía el archivo.",
+  "caractères. Certaines applications coupent les messages de plus de 2 000. Dans ce cas, envoyez le fichier.",
+  "Zeichen. Manche Apps kürzen Nachrichten über 2.000. Sende dann die Datei."
+ ],
+ "Incluir anotações": [
+  "Include notes",
+  "Incluir notas",
+  "Inclure les notes",
+  "Notizen einschließen"
+ ],
+ "Código": [
+  "Code",
+  "Código",
+  "Code",
+  "Code"
+ ],
+ "Para colar em Importar, sem abrir link.": [
+  "Paste it under Import, no link needed.",
+  "Para pegarlo en Importar, sin abrir un enlace.",
+  "À coller dans Importer, sans ouvrir de lien.",
+  "Unter Importieren einfügen, ganz ohne Link."
+ ],
+ "Copiar código": [
+  "Copy code",
+  "Copiar código",
+  "Copier le code",
+  "Code kopieren"
+ ],
+ "Código copiado": [
+  "Code copied",
+  "Código copiado",
+  "Code copié",
+  "Code kopiert"
+ ],
+ "Arquivo": [
+  "File",
+  "Archivo",
+  "Fichier",
+  "Datei"
+ ],
+ "Cópia de segurança completa em JSON.": [
+  "Complete backup as JSON.",
+  "Copia de seguridad completa en JSON.",
+  "Sauvegarde complète en JSON.",
+  "Vollständige Sicherung als JSON."
+ ],
+ "Baixar arquivo": [
+  "Download file",
+  "Descargar archivo",
+  "Télécharger le fichier",
+  "Datei herunterladen"
+ ],
+ "Importar build": [
+  "Import build",
+  "Importar build",
+  "Importer un build",
+  "Build importieren"
+ ],
+ "Cole o link ou o código que você recebeu. A build entra como uma nova cópia.": [
+  "Paste the link or code you received. The build is added as a new copy.",
+  "Pega el enlace o el código que recibiste. La build se añade como una copia nueva.",
+  "Collez le lien ou le code reçu. Le build est ajouté comme nouvelle copie.",
+  "Füge den erhaltenen Link oder Code ein. Der Build wird als neue Kopie hinzugefügt."
+ ],
+ "Link ou código": [
+  "Link or code",
+  "Enlace o código",
+  "Lien ou code",
+  "Link oder Code"
+ ],
+ "Escolher arquivo": [
+  "Choose file",
+  "Elegir archivo",
+  "Choisir un fichier",
+  "Datei wählen"
  ]
 }

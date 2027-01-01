@@ -1828,7 +1828,34 @@ a.nav {
   border: 1px solid var(--line);
   border-radius: 10px;
 }
-.shareBox input {
+#general .shareBox h3 {
+  margin: 14px 0 -8px;
+}
+#general .shareBox h3:first-child {
+  margin-top: 0;
+}
+#general .shareBox > p {
+  margin: 0;
+  color: #c5c9d1;
+  font-size: 13px;
+}
+#general .shareBox > .note {
+  color: var(--muted);
+  font-size: 12px;
+}
+.shareBox textarea {
+  width: 100%;
+  min-height: 0;
+  padding: 10px 12px;
+  border: 1px solid #343941;
+  border-radius: 9px;
+  background: #111418;
+  color: #c5c9d1;
+  font: 13px/1.5 Inter;
+  overflow-wrap: anywhere;
+  resize: vertical;
+}
+.shareBox input:not([type='checkbox']) {
   width: 100%;
   min-width: 0;
   height: 42px;
@@ -1845,7 +1872,13 @@ a.nav {
 }
 .shareActions > * {
   flex: 1;
+  padding: 0 10px;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+.shareBox .toggle {
+  display: flex;
+  align-items: center;
 }

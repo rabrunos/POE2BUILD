@@ -30,9 +30,28 @@ async function copyText(text, done) {
   }
 }
 // Phones open the system share sheet. Elsewhere a dialog offers the link.
-async function shareLink({ title, text, url, picture = '' }) {
-  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+const canShare = () => !!navigator.share && matchMedia('(pointer: coarse)').matches;
+let pendingShare;
+function shareControls(share) {
+  pendingShare = share;
+  return (
+    '<input readonly translate="no" aria-label="Link" value="' +
+    attr(share.url) +
+    '"><div class="shareActions"><button type="button" class="primary" data-copylink>' +
+    icon('copy') +
+    'Copiar link</button>' +
+    (canShare()
+      ? '<button type="button" class="secondary" data-sendlink>' + icon('share') + 'Compartilhar</button>'
+      : '<a class="secondary" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' +
+        attr(encodeURIComponent(share.text + '\n' + share.url)) +
+        '">WhatsApp</a>') +
+    '</div>'
+  );
+}
+async function shareLink(share, picture = '') {
+  if (canShare()) {
     try {
+      const { title, text, url } = share;
       await navigator.share({ title, text, url });
       return;
     } catch (error) {
@@ -40,36 +59,24 @@ async function shareLink({ title, text, url, picture = '' }) {
     }
   }
   showGeneral(
-    localeText('Compartilhar') + ' · ' + title,
-    '<div class="shareBox">' +
-      picture +
-      '<input readonly translate="no" aria-label="Link" value="' +
-      attr(url) +
-      '"><div class="shareActions"><button class="primary" data-copylink="' +
-      attr(url) +
-      '">' +
-      icon('copy') +
-      'Copiar link</button><a class="secondary" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' +
-      attr(encodeURIComponent(text + '\n' + url)) +
-      '">WhatsApp</a></div></div>',
+    localeText('Compartilhar') + ' · ' + share.title,
+    '<div class="shareBox">' + picture + shareControls(share) + '</div>',
   );
 }
 function shareEntry(x) {
-  return shareLink({
-    title: x.n,
-    text: x.n + ' · Path of Exile 2',
-    url: entryLink(x),
-    picture: x.extra
-      ? ''
-      : '<img alt="" width="800" height="420" src="./wiki/img/' + attr(wikiRoute(x)) + '.jpg">',
-  });
+  return shareLink(
+    { title: x.n, text: x.n + ' · Path of Exile 2', url: entryLink(x) },
+    x.extra ? '' : '<img alt="" width="800" height="420" src="./wiki/img/' + attr(wikiRoute(x)) + '.jpg">',
+  );
 }
 
-// Open the entry named in the address, such as #item/headhunter.
+// Open what the address names: an entry, as in #item/headhunter, or a build, as in #build=code.
 function openLinked() {
-  const route = decodeURIComponent(location.hash.slice(1));
-  if (!Object.values(wikiRoutes).includes(route.split('/')[0])) return;
+  const route = location.hash.slice(1);
+  const code = route.match(/^build=([\w-]+)/)?.[1];
+  if (!code && !Object.values(wikiRoutes).includes(route.split('/')[0])) return;
   browserHistory.replaceState(null, '', location.pathname + location.search);
+  if (code) return openBuildLink(code);
   const x = fromRoute(route);
   if (!x) return say(localeText('Este link aponta para um item que não está no catálogo.'));
   browse(x.kind);
@@ -79,9 +86,10 @@ function openLinked() {
   $('row' + index).scrollIntoView({ block: 'center' });
 }
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-share],[data-copylink]');
+  const b = e.target.closest('[data-share],[data-copylink],[data-sendlink]');
   if (!b) return;
-  if (b.dataset.copylink) copyText(b.dataset.copylink, 'Link copiado');
+  if ('copylink' in b.dataset) copyText(pendingShare.url, 'Link copiado');
+  else if ('sendlink' in b.dataset) shareLink(pendingShare);
   else shareEntry(byId.get(b.dataset.share));
 });
 window.addEventListener('hashchange', openLinked);

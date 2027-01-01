@@ -12,6 +12,8 @@ const appScripts = [
   'catalog',
   'weapon-sets',
   'build',
+  'codec',
+  'build-code',
   'damage',
   'combat',
   'actors',
@@ -124,7 +126,7 @@ async function startAtlas() {
     document.getElementById('loading').remove();
     await init;
     restoreView();
-    openLinked();
+    await openLinked();
   } catch (error) {
     console.error(error);
     const feedback = document.getElementById('loadState');

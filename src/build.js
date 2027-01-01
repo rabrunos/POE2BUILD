@@ -1,6 +1,6 @@
 'use strict';
 // The app release and the Path of Building data release have independent versions.
-const atlasVersion = '1.8.0';
+const atlasVersion = '1.9.0';
 const buildLabels = {
   pt: [
     'Criado por',
@@ -386,7 +386,9 @@ function drawBuild() {
     icon('plus') +
     'Nova build</button>' +
     treeButton(build.passives) +
-    '<button class="secondary" data-export>' +
+    '<button class="secondary" data-sharebuild>' +
+    icon('share') +
+    'Compartilhar</button><button class="secondary" data-export>' +
     icon('download') +
     'Exportar</button><button class="secondary" data-pob title="Levar ao Path of Building">PoB · XML</button><button class="secondary" data-import>' +
     icon('upload') +
@@ -482,59 +484,70 @@ function exportBuild() {
     JSON.stringify(buildFile(), null, 2),
   );
 }
-async function importPlan(f) {
-  try {
-    if (!f || f.size > 1200000) throw Error();
-    const imp = JSON.parse(await f.text()),
-      v = imp.plan;
-    if (
-      !['atlas-poe2-build-1', 'atlas-poe2-build-2'].includes(imp.format) ||
-      !v.name ||
-      typeof v.name !== 'string' ||
-      typeof v.notes !== 'string' ||
-      !Array.isArray(v.gems)
-    )
+// Files, codes and links all pass through these checks.
+async function readPlan(imp) {
+  const v = imp.plan;
+  if (
+    !['atlas-poe2-build-1', 'atlas-poe2-build-2'].includes(imp.format) ||
+    !v.name ||
+    typeof v.name !== 'string' ||
+    typeof v.notes !== 'string' ||
+    !Array.isArray(v.gems)
+  )
+    throw Error();
+  const tmp = emptyPlan(v.name.slice(0, 80));
+  tmp.importedFrom = importOrigin(imp);
+  tmp.notes = v.notes.slice(0, 50000);
+  for (const [slot, id] of Object.entries(v.gear)) {
+    let x = byId.get(id);
+    if (!Object.hasOwn(slots, slot) || x?.kind !== 'I' || !slotsFor(x).includes(slot)) throw Error();
+    tmp.gear[slot] = id;
+  }
+  for (const k of v.gems) {
+    if (byId.get(k)?.kind !== 'G') throw Error();
+    if (!tmp.gems.includes(k)) tmp.gems.push(k);
+  }
+  if (v.weaponSets) readSets(tmp, v.weaponSets);
+  if (imp.format === 'atlas-poe2-build-2' && !v.weaponSets && !v.passives?.sets)
+    throw Error('Missing set data');
+  const live = liveSkills(tmp);
+  if (Array.isArray(v.skillOrder)) tmp.skillOrder = orderedSkills(v, live);
+  for (const [k, ar] of Object.entries(v.supports)) {
+    if (!live.has(k) || !Array.isArray(ar) || ar.length > 5 || ar.some((id) => byId.get(id)?.kind !== 'S'))
       throw Error();
-    const tmp = emptyPlan(v.name.slice(0, 80));
-    tmp.importedFrom = importOrigin(imp);
-    tmp.notes = v.notes.slice(0, 50000);
-    for (const [slot, id] of Object.entries(v.gear)) {
-      let x = byId.get(id);
-      if (!Object.hasOwn(slots, slot) || x?.kind !== 'I' || !slotsFor(x).includes(slot)) throw Error();
-      tmp.gear[slot] = id;
-    }
-    for (const k of v.gems) {
-      if (byId.get(k)?.kind !== 'G') throw Error();
-      if (!tmp.gems.includes(k)) tmp.gems.push(k);
-    }
-    if (v.weaponSets) readSets(tmp, v.weaponSets);
-    if (imp.format === 'atlas-poe2-build-2' && !v.weaponSets && !v.passives?.sets)
-      throw Error('Missing set data');
-    const live = liveSkills(tmp);
-    if (Array.isArray(v.skillOrder)) tmp.skillOrder = orderedSkills(v, live);
-    for (const [k, ar] of Object.entries(v.supports)) {
-      if (!live.has(k) || !Array.isArray(ar) || ar.length > 5 || ar.some((id) => byId.get(id)?.kind !== 'S'))
-        throw Error();
-      tmp.supports[k] = [...new Set(ar)];
-      (tmp.socketPositions ??= {})[k] = socketLayout(tmp.supports[k], v.socketPositions?.[k]);
-    }
-    importSettings(tmp, v, live);
-    if (v.passives) {
-      await loadPassives();
-      tmp.passives = checkedPassives(v.passives);
-      if (!tmp.passives || tmp.passives.ids.length !== v.passives.ids?.length) throw Error();
-      for (const [id, n] of Object.entries(v.passives.sets || {}))
-        if (tmp.passives.sets?.[id] !== n) throw Error('Invalid passive binding');
-    }
-    build = tmp;
-    saved.index = saved.list.push(build) - 1;
+    tmp.supports[k] = [...new Set(ar)];
+    (tmp.socketPositions ??= {})[k] = socketLayout(tmp.supports[k], v.socketPositions?.[k]);
+  }
+  importSettings(tmp, v, live);
+  if (v.passives) {
+    await loadPassives();
+    tmp.passives = checkedPassives(v.passives);
+    if (!tmp.passives || tmp.passives.ids.length !== v.passives.ids?.length) throw Error();
+    for (const [id, n] of Object.entries(v.passives.sets || {}))
+      if (tmp.passives.sets?.[id] !== n) throw Error('Invalid passive binding');
+  }
+  return tmp;
+}
+async function importPlan(readFile) {
+  try {
+    const tmp = await readPlan(await readFile());
+    // Opening the same link twice selects the copy that is already here.
+    const known = saved.list.findIndex((plan) => planKey(plan) === planKey(tmp));
+    saved.index = known < 0 ? saved.list.push(tmp) - 1 : known;
+    build = saved.list[saved.index];
     savePlan();
-    say('Build importada como nova cópia');
+    say(known < 0 ? 'Build importada como nova cópia' : 'Esta build já estava na sua lista');
+    return true;
   } catch {
-    say('Arquivo inválido ou com registros ausentes nesta base. Sua build foi preservada.');
+    say('Build inválida ou com registros ausentes nesta base. Suas builds foram preservadas.');
   }
 }
+async function importFile(f) {
+  if (f.size > 1200000) throw Error();
+  return JSON.parse(await f.text());
+}
 $('restore').onchange = async (e) => {
-  if (e.target.files[0]) await importPlan(e.target.files[0]);
+  const file = e.target.files[0];
+  if (file && (await importPlan(() => importFile(file))) && $('general').open) $('general').close();
   e.target.value = '';
 };

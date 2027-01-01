@@ -35,6 +35,14 @@ node scripts/build_wiki.mjs
 
 Run both after changing the catalog, translations or interaction rules. `tests/wiki.test.mjs` fails when a page or picture is stale. Entries found by an online update share a direct app link until the next release includes them.
 
+## Share a build
+
+Open **My build** and press **Share**. Phones open the system share sheet with a link. Anyone who opens it gets a copy of the build, and builds already in that browser are kept. Opening the same link again selects the existing copy. **Export** offers the link, the bare code and the JSON file. **Import** accepts a link, a code or a file.
+
+Nothing is uploaded or stored on a server. The build is compressed into the part of the address after `#`, which browsers do not send. A short build takes about 200 characters. A complete one with 18 items, 45 supports and 131 passives takes about 1,200 to 1,700. The dialog shows the length, warns above 1,900 characters and can leave notes out.
+
+`src/codec.js` turns any JSON value into URL-safe text with `packCode` and back with `unpackCode`. Reuse it for other things that should travel in a link. `src/build-code.js` holds the short form of a build. Entries are identified by a hash of their source name, so old links survive a reordered catalog. Decoded builds pass the same checks as JSON files. `b/index.html` and `b/en/index.html` only give these links a preview and pass the code to the app. Chat apps never see the code, so every build shares the same preview.
+
 ## Watch skill demonstrations
 
 Select **Filters → With video** to find skill gems, item skills and equipment with a video. The player uses PoE2DB tutorial clips. A granted skill may behave differently from its base demonstration. Native controls provide sound, seeking and fullscreen where supported.
@@ -56,7 +64,7 @@ One Atlas JSON preserves everything. The v2 format keeps shared equipment and ac
 1. On desktop, drag an item from the list or its picture onto a highlighted equipment slot in the right panel. In both **My build** and the sidebar, click an empty or occupied slot to open a searchable picker for that slot, including flasks, charms and jewels. Select an item or press Enter to equip the first match and return to the same view. Use Escape to cancel or Undo to reverse a swap. Item-granted skills follow their equipment.
 2. Drop active gems into the skill area and drag supports onto a compatible skill. Use **Supports and stats** to inspect levels, variants and up to five links. On touch devices use the buttons.
 3. Enter your baseline stats, campaign Spirit, actual item rolls and quality in **Stats and settings**. Ranges start at their minimum. Check reserved Spirit and the list of effects excluded from the estimate.
-4. Builds, notes and favorites are stored in this browser. Export a JSON backup to move a build to another device or import from the original standalone HTML. Importing adds a copy. Path of Building XML export is experimental.
+4. Builds, notes and favorites are stored in this browser. Share a link, copy a code or export a JSON backup to move a build to another device. You can also import from the original standalone HTML. Importing adds a copy. Path of Building XML export is experimental.
 
 ### Passive tree
 
@@ -140,7 +148,8 @@ node --test tests/*.test.mjs
 | `src/damage.js`, `src/damage-ui.js` | Hit modelling, DPS and per-support impact |
 | `src/equipment.js`, `src/skill-stats.js` | Equipment stats, reservations, costs and recognized modifiers |
 | `src/pob-reader.js`, `src/changes.js`, `src/updates.js` | Release discovery, parsing, comparisons and local updates |
-| `src/share.js` | Share dialog, entry links and opening a shared entry |
+| `src/share.js` | Share dialog, entry links and opening a shared address |
+| `src/codec.js`, `src/build-code.js`, `b/` | Compact codes, build links and their preview page |
 | `wiki/`, `src/wiki.js`, `css/wiki.css` | Generated pages with link previews, and their search and styles |
 | `data/`, `assets/` | Catalog, source snapshots, gem affinities, fonts and artwork |
 
