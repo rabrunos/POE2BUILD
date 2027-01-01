@@ -11,7 +11,7 @@ try {
 } catch {}
 {
   // Mark the right tab at once when the app opens on favorites or on a build.
-  const tab = { '#favorites': 'favorites', '#my-build': 'builder' }[location.hash];
+  const tab = { '#favorites': 'favorites', '#my-build': 'builder', '#tree': 'treeTab' }[location.hash];
   const opensBuild = /^#(build=|[zj][\w-]{20})/.test(location.hash);
   const target = document.getElementById(tab || (opensBuild ? 'builder' : ''));
   if (target && document.getElementById('catalog').classList.contains('on')) {

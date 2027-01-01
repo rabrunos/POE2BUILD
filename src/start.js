@@ -121,7 +121,7 @@ async function startAtlas() {
     await Promise.all(appScripts.map(loadScript));
     removedArt.observe(document.body, { subtree: true, childList: true });
     await Promise.all([setupLanguage(), setupTutorials()]);
-    if (saved.list.some((p) => p.passives?.ids?.length)) await loadPassives().catch(() => {});
+    if (build.passives?.ids?.length) await loadPassives(treeOf(build.passives)).catch(() => {});
     setupCredits();
     const init = boot();
     document.body.removeAttribute('aria-busy');

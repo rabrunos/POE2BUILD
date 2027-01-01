@@ -1,6 +1,6 @@
 'use strict';
 // The app release and the Path of Building data release have independent versions.
-const atlasVersion = '2.0.1';
+const atlasVersion = '2.1.0';
 const buildLabels = {
   pt: [
     'Criado por',
@@ -176,6 +176,7 @@ function socketsFor(id) {
 }
 function savePlan() {
   hideGearHint();
+  syncTree();
   const live = liveSkills(build);
   build.skillOrder = orderedSkills(build, live);
   if (build.weaponSets)
@@ -413,8 +414,11 @@ function drawBuild() {
     '<label class="sub" for="notes">Anotações</label><textarea id="notes" placeholder="Classe, ascensão, estratégia, passivas…">' +
     esc(build.notes) +
     '</textarea><p class="note">Planejamento de equipamento e vínculos. Valores parciais. Confira requisitos e efeitos condicionais no jogo. Exporte a build para usá-la em outro navegador.</p></section></div>';
-  $('plan').querySelector('.planbody').insertAdjacentHTML('beforebegin', gearHTML());
+  const body = $('plan').querySelector('.planbody');
+  body.insertAdjacentHTML('beforebegin', gearHTML());
+  body.insertAdjacentHTML('beforeend', treeCard());
   hydrate($('plan'));
+  drawTreeCard();
   $('whichBuild').onchange = (e) => {
     saved.index = +e.target.value;
     build = saved.list[saved.index];
@@ -429,10 +433,9 @@ function drawBuild() {
 function goBuild() {
   hideGearHint();
   closeAll();
-  buildMode = true;
   onlyFav = false;
-  $('app').hidden = true;
-  $('plan').hidden = false;
+  showView('plan');
+  syncTree();
   drawBuild();
 }
 function renamePlan(isNew) {
@@ -514,7 +517,7 @@ async function readPlan(imp) {
   }
   importSettings(tmp, v, live);
   if (v.passives) {
-    await loadPassives();
+    await loadPassives(treeOf(v.passives));
     tmp.passives = checkedPassives(v.passives);
     if (!tmp.passives || tmp.passives.ids.length !== v.passives.ids?.length) throw Error();
     for (const [id, n] of Object.entries(v.passives.sets || {}))
@@ -533,6 +536,7 @@ async function importPlan(readFile) {
     say(known < 0 ? 'Build importada como nova cópia' : 'Esta build já estava na sua lista');
     return true;
   } catch {
+    syncTree();
     say('Build inválida ou com registros ausentes nesta base. Suas builds foram preservadas.');
   }
 }

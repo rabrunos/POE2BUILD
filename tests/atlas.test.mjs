@@ -97,7 +97,7 @@ function evaluate(expr) {
     supportedLanguages: ['pt', 'en', 'es', 'fr', 'de'],
     localeText: (k) => k,
     treeSnapshot: () =>
-      JSON.parse(gunzipSync(readFileSync(new URL('../data/passives/tree.bin', import.meta.url)))),
+      JSON.parse(gunzipSync(readFileSync(new URL('../data/passives/1.0/tree.bin', import.meta.url)))),
     byId,
     nativeSkills: () => new Map([['H:Enduring_Legacy', { lev: 13 }]]),
   });

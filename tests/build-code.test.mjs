@@ -37,7 +37,7 @@ function harness(language = 'pt-BR') {
 }
 // A finished character: every slot, both weapon sets, 9 skills with 5 supports and 131 passives.
 const fullBuild = `(async () => {
-  await loadPassives();
+  await loadPassives('1.0');
   const pick = (type, n = 0) => items.filter((x) => x.t === type)[n].id;
   const plan = emptyPlan('Build de teste — raio ⚡');
   plan.notes = 'Mapas T15.\\nTrocar o anel depois do nível 80.';
@@ -104,6 +104,21 @@ test('A code made in one language opens in another', async () => {
   const code = await harness('pt-BR')(`(async () => buildCode(await ${fullBuild}))()`);
   const run = harness('de-DE');
   assert.equal(await run(`readBuildCode('${code}').then(readPlan).then((p) => p.gems.length)`), 9);
+});
+
+test('A code remembers an older tree and opens with it', async () => {
+  const run = harness();
+  const tree = await run(`(async () => {
+    const old = await loadPassives('0.5');
+    const cls = 'Ranger';
+    const near = [...passivePaths({ cls, ids: [], tree: '0.5' }).keys()].filter((id) => old.nodes.get(id).kind !== 'start');
+    const passives = checkedPassives({ cls, ids: near.slice(0, 12), tree: '0.5' });
+    const code = await buildCode({ ...emptyPlan('Antiga'), passives });
+    await loadPassives('1.0');
+    const copy = await readPlan(await readBuildCode(code));
+    return copy.passives.tree + ' ' + (copy.passives.ids.length === passives.ids.length && passives.ids.length > 5);
+  })()`);
+  assert.equal(tree, '0.5 true');
 });
 
 test('Links, messages, bare codes and JSON text are accepted. Damaged codes change nothing', async () => {

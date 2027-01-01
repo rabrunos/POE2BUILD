@@ -71,7 +71,7 @@ function shareEntry(x) {
 
 // Keep the open tab in the address, so reload and back return to it.
 function rememberTab(active) {
-  const hash = { favorites: '#favorites', builder: '#my-build' }[active] || '';
+  const hash = { favorites: '#favorites', builder: '#my-build', treeTab: '#tree' }[active] || '';
   if (location.hash !== hash) browserHistory.replaceState(null, '', location.pathname + location.search + hash);
 }
 // Open what the address names. Examples: #item/headhunter, #use/item/headhunter, #favorites or a build code.
@@ -79,6 +79,7 @@ function openLinked(hash = location.hash) {
   const text = hash.slice(1);
   if (text === 'favorites') return tabs.favorites();
   if (text === 'my-build') return tabs.builder();
+  if (text === 'tree') return tabs.treeTab();
   if (text === 'about' || text === 'updates') return $(text === 'about' ? 'about' : 'refresh').click();
   const code = text.match(/^(?:build=)?([zj][\w-]{8,})$/)?.[1];
   if (code) return openBuildLink(code);

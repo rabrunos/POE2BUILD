@@ -96,6 +96,17 @@
 .site .ti {
   font: normal normal 19px/1 Tabler;
 }
+/* The passive tree has no glyph in the icon font. */
+.site .ti.ico-tree:before {
+  content: '';
+  display: block;
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  --tree: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M10 18V8m0 7L4 9m6 3 6-5'/%3E%3Ccircle cx='4' cy='7' r='2'/%3E%3Ccircle cx='16' cy='5' r='2'/%3E%3Ccircle cx='10' cy='5' r='2'/%3E%3C/svg%3E");
+  -webkit-mask: var(--tree) center / contain no-repeat;
+  mask: var(--tree) center / contain no-repeat;
+}
 #language {
   width: auto;
   max-width: 214px;
@@ -153,8 +164,16 @@
     font-size: 13px;
   }
   .siteTab small {
-    min-width: 19px;
-    padding: 2px 5px;
+    min-width: 17px;
+    padding: 2px 4px;
+  }
+  /* A star is enough on a phone. */
+  #favorites span {
+    display: none;
+  }
+  #favorites .ti {
+    display: inline-block;
+    font-size: 18px;
   }
   .siteTools {
     gap: 9px;

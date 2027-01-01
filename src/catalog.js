@@ -125,6 +125,7 @@ let catalog = [],
   filterSlot = '',
   supportFor = '',
   buildMode = false,
+  view = 'app',
   fromBuild = false;
 const texts = raw.map((r) => norm(r.slice(0, 5).join(' ')));
 const idOf = (k) => 'H:' + k;
@@ -298,8 +299,8 @@ function nav() {
   [$('favcount').textContent, $('bcount').textContent] = counts;
   // The almanac pages show the same numbers.
   saveLocal('atlas.counts', counts);
-  const active = buildMode ? 'builder' : onlyFav ? 'favorites' : 'catalog';
-  for (const id of ['favorites', 'catalog', 'builder']) {
+  const active = view === 'tree' ? 'treeTab' : buildMode ? 'builder' : onlyFav ? 'favorites' : 'catalog';
+  for (const id of ['favorites', 'catalog', 'builder', 'treeTab']) {
     $(id).classList.toggle('on', id === active);
     if (id === active) $(id).setAttribute('aria-current', 'page');
     else $(id).removeAttribute('aria-current');
@@ -984,12 +985,19 @@ function setKind(k) {
   fillTypes(true);
   render();
 }
+// One of three screens is visible: the catalog, the build or the passive tree.
+function showView(name) {
+  view = name;
+  buildMode = name === 'plan';
+  $('app').hidden = name !== 'app';
+  $('plan').hidden = name !== 'plan';
+  $('passives').hidden = name !== 'tree';
+  if (name !== 'tree') closeTree();
+}
 function browse(k = 'A', options = {}) {
   closeAll();
-  buildMode = false;
+  showView('app');
   onlyFav = false;
-  $('plan').hidden = true;
-  $('app').hidden = false;
   reset();
   scope = k;
   filterSlot = options.slot || '';
@@ -1130,16 +1138,20 @@ $('category').onchange = () => {
 const tabs = {
   catalog() {
     if (buildMode) return browse();
+    // Coming back from the tree keeps the search that was open.
+    const back = view === 'tree';
+    showView('app');
     onlyFav = false;
-    render();
+    render(back);
   },
   favorites() {
-    if (buildMode) browse();
+    if (view !== 'app') browse();
     onlyFav = true;
     reset();
     render();
   },
   builder: () => goBuild(),
+  treeTab: () => openTree(),
 };
 for (const [id, open] of Object.entries(tabs))
   $(id).onclick = (e) => {
@@ -1359,7 +1371,7 @@ for (const dlg of document.querySelectorAll('dialog'))
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
   });
 window.addEventListener('keydown', (e) => {
-  if (document.querySelector('dialog[open]') || buildMode) return;
+  if (document.querySelector('dialog[open]') || view !== 'app') return;
   if (e.key === 'Escape') {
     popFilters(false);
     return;

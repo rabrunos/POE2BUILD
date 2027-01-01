@@ -57,7 +57,8 @@ function expander() {
 
 // Node numbers are sorted and stored as gaps. One digit per node holds its attribute and weapon set.
 const nodeAttributes = ['', 'str', 'dex', 'int'];
-function shortPassives({ cls, asc, ids, attributes = {}, sets = {}, release, ...rest }) {
+function shortPassives({ cls, asc, ids, attributes = {}, sets = {}, release, tree = firstTree, ...rest }) {
+  if (tree !== firstTree) rest.tree = tree;
   const nodes = [...ids].sort((a, b) => a - b);
   const bytes = [];
   nodes.forEach((id, i) => {

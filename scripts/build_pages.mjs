@@ -88,12 +88,13 @@ function header(language, active) {
   const t = text[language];
   const { slug } = languages[language];
   const tab = (id, icon, href, label, count) =>
-    `<a class="siteTab${id === active ? ' on" aria-current="page' : ''}" id="${id}" href="${slug}/${href}"><i class="ti ico-${icon}"></i>${escape(label)}${count ? ` <small id="${count}">0</small>` : ''}</a>`;
+    `<a class="siteTab${id === active ? ' on" aria-current="page' : ''}" id="${id}" href="${slug}/${href}"${count ? ` aria-label="${escape(label)}"` : ''}><i class="ti ico-${icon}"></i><span>${escape(label)}</span>${count ? ` <small id="${count}">0</small>` : ''}</a>`;
   return `<header class="site"><div class="siteBar"><a class="siteBrand" href="${slug}/"><img src="assets/atlas.svg" alt="" width="42" height="42"><span><small>Path of Exile 2</small>${escape(t.brand)}</span></a><nav class="siteTabs" aria-label="${escape(t.sections)}" translate="no">${[
     tab('almanac', 'book-2', '', t.tab),
     tab('catalog', 'layout-list', 'build/', t.planner),
-    tab('favorites', 'star', 'build/#favorites', t.favorites, 'favcount'),
     tab('builder', 'sword', 'build/#my-build', t.myBuild, 'bcount'),
+    tab('treeTab', 'tree', 'build/#tree', t.tree),
+    tab('favorites', 'star', 'build/#favorites', t.favorites, 'favcount'),
   ].join('')}</nav><div class="siteTools"><select id="language" aria-label="${escape(t.language)}" translate="no">${Object.entries(
     languages,
   )

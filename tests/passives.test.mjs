@@ -7,18 +7,17 @@ const read = (path) => readFileSync(new URL('../' + path, import.meta.url));
 const atlas = runInNewContext(
   read('src/passives.js') +
     `
-  ({loadPassives, passiveText, passiveRoot, passivePaths, checkedPassives})`,
+  ({loadPassives, fetchTree, movePassives, passiveText, passiveRoot, passivePaths, checkedPassives})`,
   {
-    automatic: false,
     uiLanguage: 'pt',
-    dbLanguage: 'pt',
     AbortSignal,
     Response,
     DecompressionStream,
     fetch: async (path) => new Response(read(path)),
   },
 );
-const data = await atlas.loadPassives();
+const versions = JSON.parse(read('data/passives/index.json')).map((t) => t.version);
+const data = await atlas.loadPassives('1.0');
 
 test('Each class has a connected start and every ordinary path can be followed back', () => {
   for (const cls of Object.keys(data.classes)) {
@@ -58,4 +57,71 @@ test('Exclusive paths cannot support common points or points in the other set', 
     assert.deepEqual(Array.from(atlas.checkedPassives({ cls, ids, sets }).ids), [mid]);
   for (const sets of [{ [mid]: 2, [end]: 2 }, { [end]: 1 }])
     assert.deepEqual(Array.from(atlas.checkedPassives({ cls, ids, sets }).ids), ids);
+});
+
+// Walk to a few notables, as a player would.
+function sampleBuild(tree, cls) {
+  let plan = atlas.checkedPassives({ cls, asc: Object.keys(tree.classes[cls])[0], ids: [], tree: tree.version });
+  const reach = [...atlas.passivePaths(plan).keys()].map((id) => tree.nodes.get(id));
+  for (const goal of reach.filter((n) => n.kind === 'notable' && !n.ascendancyName).slice(0, 60)) {
+    if (goal.id % 4) continue;
+    const paths = atlas.passivePaths(plan);
+    const route = [];
+    for (let id = goal.id; paths.get(id) != null && !plan.ids.includes(id); id = paths.get(id)) route.push(id);
+    plan = atlas.checkedPassives({ ...plan, ids: [...plan.ids, ...route.reverse()] });
+  }
+  return plan;
+}
+test('Every tree version loads, has a start for each class and lists the newest first', async () => {
+  assert.ok(versions.length >= 6);
+  const rank = (v) => v.split('.').reduce((sum, n) => sum * 1000 + Number(n), 0);
+  assert.deepEqual(versions, versions.slice().sort((a, b) => rank(b) - rank(a)));
+  for (const version of versions) {
+    const tree = await atlas.loadPassives(version);
+    assert.equal(tree.version, version);
+    for (const cls of Object.keys(tree.classes)) assert.ok(atlas.passiveRoot({ cls }), version + ' ' + cls);
+  }
+  await atlas.loadPassives('1.0');
+  await assert.rejects(atlas.fetchTree('9.9'));
+});
+test('A build is only read with the tree it was made for', async () => {
+  const old = await atlas.loadPassives('0.5');
+  const plan = sampleBuild(old, 'Ranger');
+  assert.equal(plan.tree, '0.5');
+  await atlas.loadPassives('1.0');
+  assert.equal(atlas.checkedPassives(plan), null);
+  // Builds from before versions existed belong to 1.0.
+  assert.equal(atlas.checkedPassives({ cls: 'Ranger', ids: [] }).tree, '1.0');
+});
+test('Moving to another version keeps what it can, never adds points and reports the rest', async () => {
+  for (const [a, b] of [
+    ['0.1', '1.0'],
+    ['0.4', '0.5'],
+    ['0.5', '1.0'],
+    ['1.0', '0.5'],
+  ]) {
+    const from = await atlas.fetchTree(a),
+      to = await atlas.fetchTree(b);
+    for (const cls of ['Ranger', 'Witch', 'Monk']) {
+      await atlas.loadPassives(a);
+      const plan = sampleBuild(from, cls);
+      const { plan: next, report } = atlas.movePassives(plan, from, to);
+      await atlas.loadPassives(b);
+      const label = [a, b, cls].join(' ');
+      assert.equal(next.tree, b);
+      assert.ok(next.ids.length <= plan.ids.length, label);
+      assert.ok(report.kept > plan.ids.length * 0.8, label + ' kept ' + report.kept);
+      assert.equal(report.kept + report.lost.length, plan.ids.length, label);
+      assert.equal(report.kept + report.joined.length, next.ids.length, label);
+      // The result is a valid, connected path.
+      assert.equal(atlas.checkedPassives(next).ids.length, next.ids.length, label);
+    }
+  }
+});
+test('Moving to the same version changes nothing', async () => {
+  const tree = await atlas.loadPassives('1.0');
+  const plan = sampleBuild(tree, 'Duelist');
+  const { plan: next, report } = atlas.movePassives(plan, tree, tree);
+  assert.deepEqual([...next.ids].sort(), [...plan.ids].sort());
+  assert.equal(report.lost.length + report.joined.length + report.changed.length, 0);
 });

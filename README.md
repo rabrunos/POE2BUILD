@@ -86,13 +86,28 @@ One Atlas JSON preserves everything. The v2 format keeps shared equipment and ac
 
 ### Passive tree
 
-Open **Passives** in either build view. Pick a class and optionally an ascendancy. A new plan starts at the Duelist. Drag the map, use the wheel or pinch to zoom, and search by node ID, English text or localized text. Clicking a node allocates a shortest connected path. Review attribute choices before applying. Undo is available while editing. Applying saves the class, ascendancy, IDs, attribute choices and tree release with the Atlas JSON build. The PoB export does not include this tree.
+Open **Tree** in the header, or the tree section in **My build**, which shows the allocated path and its notables. Pick a class and optionally an ascendancy. A new plan starts at the Duelist.
+
+Click or tap a node to read it. The node stays chosen while you drag, pinch or move the mouse, and only its route is highlighted. On desktop, a second click or Enter allocates the shortest connected path, and resting the mouse on other nodes shows a small tooltip. On touch screens only the **Allocate** button spends points. Attribute nodes offer their three choices in the same card. The counters choose whether new points are shared or belong to weapon set I or II. Every change is stored at once and **Undo** goes back step by step.
 
 The **?** button beside search inserts examples. Search checks each name and description line in English and the selected language, ignoring case and accents. Combine words with spaces or `+`, alternatives with `|`, group with parentheses, enclose a phrase in double quotes and exclude a term with `!` or `-`. Try `("fire damage" | "cold damage") + attack !minion`. Use `oil: greed envy` to filter anointments by English recipe names. The search supports common [PoB patterns](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Classes/PassiveTreeView.lua#L957) such as `%d+%%.increased.fire.damage` and explicit JavaScript expressions such as `/1[5-9]%/`. Lua compatibility is partial. Patterns run in a separate worker with a time limit.
 
-The graph and canonical stat lines come from the [latest stable Path of Building Community release](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/latest). [PoE2DB](https://poe2db.tw/us/passive-skill-tree/) provides artwork and translations when reference lines and values agree. **Refresh passive tree** runs daily or manually via GitHub Actions. Run `python3 scripts/refresh_passives.py` to rebuild the snapshot locally. The browser checks for newer snapshots when automatic updates are enabled. A game patch can precede community updates. Partial downloads never replace the published tree.
+#### Tree versions
 
-Hover a node or select a search result to compare each equipped skill without and with that single node. The comparison holds the rest of the draft constant. Choose a skill in the filter to show nodes with a calculated change to its selected component or stats. The comparison accounts for recognized gear, weapon type, linked supports, conversion and the damage types actually dealt. A missing delta can also mean a mechanic is outside the simulation. Review unmodelled lines on the node or in the character stats panel.
+Each build keeps the version of the tree it was made with, and JSON files, codes and links carry it. The version menu lists the trees from 0.1 to the newest one. When a newer tree exists, the build keeps working with its own and offers **See changes and update**. The report lists points that stay, points that leave, nodes whose effect changed and any points spent to join a broken route. An update never uses more points than the build had. Apply it to the build or to a copy.
+
+Nodes keep their number between versions. A renumbered node is matched by its text and position. Builds saved before this feature use 1.0.
+
+The graph and canonical stat lines come from the [latest stable Path of Building Community release](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/latest). [PoE2DB](https://poe2db.tw/us/passive-skill-tree/) provides artwork and translations when reference lines and values agree. `data/passives/` has one folder per game version and `index.json` lists them. **Refresh passive tree** runs daily or manually via GitHub Actions and only writes the newest version, so a new game version adds a folder and older ones stay. A game patch can precede community updates. Partial downloads never replace a published tree.
+
+```sh
+python3 scripts/refresh_passives.py                    # newest tree
+python3 scripts/refresh_passives.py --archive 0_4 0_5  # older trees still shipped by Path of Building
+```
+
+Older trees reuse the icons and translations of the newest one when the icon or the line matches. Text that left the game stays in English.
+
+Choose a node to compare each equipped skill without and with that single node. The comparison holds the rest of the build constant. Choose a skill in the filter to show nodes with a calculated change to its selected component or stats. The comparison accounts for recognized gear, weapon type, linked supports, conversion and the damage types actually dealt. A missing delta can also mean a mechanic is outside the simulation. Review unmodelled lines on the node or in the character stats panel.
 
 Applying a path includes all recognized intermediate nodes. Supported examples include attributes, armour, energy shield, attack and cast speed, critical stats, damage types, and several skill and weapon modifiers. Enter only outstanding bonuses in the manual profile. Review old manual profiles before allocating to avoid counting a bonus twice.
 
@@ -100,7 +115,7 @@ Point counts are for planning. The planner does not enforce every level, quest, 
 
 ### Combat scenarios
 
-Open **Combat** on the tree, in the skill editor or in character stats. The scenario is shared across the build and stored in Atlas JSON. Changes are saved separately from uncommitted tree paths. All inputs start at zero. Enter remaining armour, final resistances after exposure and curses, and the combined effect of Shock and Wither as percentages in their own fields. Enable only simultaneous states. Recent charge spending uses the listed time window. This is a scenario, without automatic uptime or charge generation.
+Open **Combat** on the tree, in the skill editor or in character stats. The scenario is shared across the build and stored in Atlas JSON. All inputs start at zero. Enter remaining armour, final resistances after exposure and curses, and the combined effect of Shock and Wither as percentages in their own fields. Enable only simultaneous states. Recent charge spending uses the listed time window. This is a scenario, without automatic uptime or charge generation.
 
 The implementation references PoB [offence](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Modules/CalcOffence.lua), [defence](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Modules/CalcDefence.lua), [Rage](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Modules/CalcPerform.lua) and [constants](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Data/Misc.lua). Enemy armour reduces normal and critical physical hits separately by A / (A + 10 × hit), capped at 75%. Ordinary elemental penetration stops at zero and only changes hits. Resistances here assume the standard enemy maximum of 75%. This projection does not reconstruct all enemy stats.
 
@@ -163,7 +178,7 @@ node --test tests/*.test.mjs
 | `src/inventory.js`, `src/build.js`, `src/planner.js` | Equipment slots, drag and drop, build storage, gem links and export |
 | `src/interactions.js`, `src/synergies.js`, `src/effects.js` | Weapon and class filters, interaction graph, generated stat index |
 | `src/i18n.js`, `locales/` | Language selection, interface dictionary and catalog translations |
-| `src/passives.js`, `src/passive-effects.js`, `src/tree.js` | Passive data, calculations and map |
+| `src/passives.js`, `src/passive-effects.js`, `src/tree.js` | Tree versions, moving points between them, calculations and the map |
 | `src/damage.js`, `src/damage-ui.js` | Hit modelling, DPS and per-support impact |
 | `src/equipment.js`, `src/skill-stats.js` | Equipment stats, reservations, costs and recognized modifiers |
 | `src/pob-reader.js`, `src/changes.js`, `src/updates.js` | Release discovery, parsing, comparisons and local updates |

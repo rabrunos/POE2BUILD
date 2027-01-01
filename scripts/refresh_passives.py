@@ -1,4 +1,9 @@
-"""Build Atlas tree snapshots from the latest stable PoB release and PoE2DB locales."""
+"""Build Atlas tree snapshots from the latest stable PoB release and PoE2DB locales.
+
+Each game version has its own folder, so builds keep the tree they were made with.
+A refresh only writes the newest version. Older folders are never replaced.
+Use --archive 0_4 0_5 to add an older tree that Path of Building still ships.
+"""
 import argparse
 import gzip
 import json
@@ -62,7 +67,15 @@ def pack(src, locales, release, version):
             if numbers(stats)==numbers(row.get('stats',[])) and ' '.join(eng).lower()==' '.join(row.get('stats',[])).replace('\n',' ').lower():
                 words[idx]=[clean(loc.get('name','')),stats]
         return idx
-    nodes=[]
+    nodes=layout(src,describe)
+    if len(nodes)<4700 or not all(len(words)>1600 for words in names.values()):
+        raise ValueError('Missing passive data or locales')
+    out=dict(release=release,version=version,classes=classes,nodes=nodes,art=art,labels=[json.loads(v) for v in texts])
+    return {'tree':out,**names}
+
+
+def layout(src, describe):
+    groups, const, nodes = src['groups'], src['constants'], []
     for k,row in src['nodes'].items():
         if row.get('isOnlyImage') or row.get('isQuestReward'):
             continue
@@ -81,17 +94,110 @@ def pack(src, locales, release, version):
             if row.get(key):
                 flags[key]=row[key]
         nodes.append([int(k),x,y,describe(row),typ,[v['id'] for v in row['connections']],variants,flags])
-    if len(nodes)<4700 or not all(len(words)>1600 for words in names.values()):
-        raise ValueError('Missing passive data or locales')
-    out=dict(release=release,version=version,classes=classes,nodes=nodes,art=art,labels=[json.loads(v) for v in texts])
-    return {'tree':out,**names}
+    return nodes
+
+
+def read_bin(path):
+    return json.loads(gzip.decompress(path.read_bytes()))
+
+
+def write_bins(version, files):
+    folder=DEST/version
+    folder.mkdir(parents=True,exist_ok=True)
+    for name,values in files.items():
+        raw=json.dumps(values,ensure_ascii=False,separators=(',',':')).encode()
+        blob=gzip.compress(raw,compresslevel=9,mtime=0)
+        print(version,name,len(values),len(blob))
+        (folder/(name+'.bin')).write_bytes(blob)
+
+
+def write_index():
+    trees=[read_bin(path) for path in DEST.glob('*/tree.bin')]
+    trees.sort(key=lambda t:tuple(map(int,t['version'].split('.'))),reverse=True)
+    rows=[{'version':t['version'],'release':t['release']} for t in trees]
+    (DEST/'index.json').write_text(json.dumps(rows,indent=1)+'\n')
+
+
+NUMBER=re.compile(r'\d+(?:[.,]\d+)?')
+
+
+def phrases(labels, table):
+    """Names and single lines, with every number replaced by a slot."""
+    names, lines = {}, {}
+    for i,(name,stats,_) in enumerate(labels):
+        text=table.get(str(i))
+        if not text:
+            continue
+        names.setdefault(name,text[0])
+        if len(stats)!=len(text[1]):
+            continue
+        for english,local in zip(stats,text[1]):
+            english=english.replace('\n',' ')
+            lines[english]=local
+            # Only reuse a line for other values when its numbers keep their order.
+            if NUMBER.findall(english)==[n.replace(',','.') for n in NUMBER.findall(local)]:
+                lines.setdefault(NUMBER.sub('#',english),NUMBER.sub('#',local))
+    return names, lines
+
+
+def translate(line, lines):
+    line=line.replace('\n',' ')
+    if line in lines:
+        return lines[line]
+    pattern=lines.get(NUMBER.sub('#',line))
+    if not pattern:
+        return None
+    values=iter(NUMBER.findall(line))
+    return re.sub('#',lambda _:next(values),pattern)
+
+
+def archive(version, src, base_src, release):
+    """Older trees have no artwork or translations of their own. Reuse those with the same icon or text."""
+    newest=json.loads((DEST/'index.json').read_text())[0]['version']
+    base=read_bin(DEST/newest/'tree.bin')
+    label={row[0]:base['labels'][row[3]] for row in base['nodes']}
+    icons={row['icon']:label[int(k)][2] for k,row in base_src['nodes'].items() if int(k) in label}
+    words={}
+    for path in (DEST/newest).glob('*.bin'):
+        if path.stem!='tree':
+            words[path.stem]=read_bin(path)
+    memory={lang:phrases(base['labels'],table) for lang,table in words.items()}
+    texts={}
+    def describe(row):
+        item=json.dumps([row.get('name',''),row.get('stats',[]),icons.get(row.get('icon'))],ensure_ascii=False)
+        return texts.setdefault(item,len(texts))
+    nodes=layout(src,describe)
+    labels=[json.loads(v) for v in texts]
+    files={'tree':dict(
+        release=release,version=version,sprite=newest,art=base['art'],nodes=nodes,labels=labels,
+        classes={c['name']:{a['name']:a['internalId'] for a in c['ascendancies']} for c in src['classes']},
+    )}
+    for lang,table in words.items():
+        found={'asc':table['asc']}
+        names,lines=memory[lang]
+        for i,(name,stats,_) in enumerate(labels):
+            text=[translate(line,lines) for line in stats]
+            if name in names and all(text):
+                found[i]=[names[name],text]
+        files[lang]=found
+    write_bins(version,files)
 
 
 def main():
     cli=argparse.ArgumentParser()
     cli.add_argument('--cache',type=Path,help='Use downloaded release and locale files for offline checks')
+    cli.add_argument('--archive',nargs='+',default=[],metavar='0_5',help='Add older trees from the newest release')
     args=cli.parse_args()
     cache=args.cache
+    if args.archive:
+        newest=json.loads((DEST/'index.json').read_text())[0]
+        raw=f"https://raw.githubusercontent.com/{REPO}/{newest['release']}/src/TreeData/"
+        load=lambda v:json.loads((cache/(v+'.json')).read_text()) if cache else fetch(raw+v+'/tree.json')
+        base=load(newest['version'].replace('.','_'))
+        for folder in args.archive:
+            archive(folder.replace('_','.'),load(folder),base,newest['release'])
+        write_index()
+        return
     def load(file,url):
         return json.loads((cache/file).read_text()) if cache else fetch(url)
     api='https://api.github.com/repos/'+REPO
@@ -118,21 +224,17 @@ def main():
             if image[8:12]!=b'WEBP' or len(image)<100000:
                 raise ValueError('Invalid image')
         except (OSError, ValueError):
-            previous=json.loads(gzip.decompress((DEST/'tree.bin').read_bytes()))
+            folder=DEST/patch
+            previous=read_bin(folder/'tree.bin')
             if previous['art']!=files['tree']['art']:
                 raise ValueError('Cannot reuse icons with new coordinates')
             print('Keeping existing icons for unchanged atlas coordinates')
-            image=(DEST/'skills.webp').read_bytes()
+            image=(folder/'skills.webp').read_bytes()
     if len(image)<100000 or image[8:12]!=b'WEBP':
         raise ValueError('Invalid icon atlas')
-    DEST.mkdir(parents=True,exist_ok=True)
-    (DEST/'skills.webp').write_bytes(image)
-    for lang,values in files.items():
-        raw=json.dumps(values,ensure_ascii=False,separators=(',',':')).encode()
-        blob=gzip.compress(raw,compresslevel=9,mtime=0)
-        print(lang,len(values),len(blob))
-        (DEST/(lang+'.bin')).write_bytes(blob)
-    (DEST/'version.json').write_text(json.dumps({'release':release,'version':patch})+'\n')
+    write_bins(patch,files)
+    (DEST/patch/'skills.webp').write_bytes(image)
+    write_index()
 
 
 if __name__=='__main__':

@@ -1,65 +1,70 @@
 'use strict';
 // Only identifiers are stored in a build. Descriptions, links and effects always come from the snapshot.
-let passiveData, passiveLoad;
+// Each game version keeps its own snapshot. passiveData is the one the open build uses.
+let passiveData, passiveIndex;
 const passivePack = 'data/passives/';
+const passiveTrees = new Map(),
+  passiveLoads = new Map();
+// Builds saved before trees had versions all used this one.
+const firstTree = '1.0';
+const treeOf = (plan) => plan?.tree || firstTree;
 // Spanish text is stored under an older PoE2DB code.
 const passiveLanguage = () => (uiLanguage === 'es' ? 'sp' : uiLanguage);
-async function passiveFile(root, name) {
-  const response = await fetch(root + name + '.bin', {
-    cache: 'no-cache',
+async function passiveFile(version, name) {
+  const response = await fetch(passivePack + version + '/' + name + '.bin', {
     signal: AbortSignal.timeout(20000),
   });
   if (!response.ok) throw Error(name);
   const gzip = response.body.pipeThrough(new DecompressionStream('gzip'));
   return new Response(gzip).json();
 }
-async function loadPassives() {
-  if (passiveData) return passiveData;
-  if (passiveLoad) return passiveLoad;
-  passiveLoad = (async () => {
-    const read = async (root) => {
-      const [data, local] = await Promise.all([
-        passiveFile(root, 'tree'),
-        uiLanguage === 'en' ? {} : passiveFile(root, passiveLanguage()).catch(() => ({})),
-      ]);
-      if (!data.classes || data.nodes?.length < 4700 || !data.labels) throw Error('Missing passive data');
-      return { ...data, local, root };
-    };
-    let snap = await read(passivePack);
-    if (automatic && navigator.onLine) {
-      try {
-        const remote = 'https://raw.githubusercontent.com/rabrunos/POE2BUILD/main/' + passivePack;
-        const res = await fetch(remote + 'version.json', {
-          cache: 'no-cache',
-          signal: AbortSignal.timeout(4000),
-        });
-        if (res.ok) {
-          const info = await res.json();
-          if (/^v\d+\.\d+\.\d+$/.test(info.release) && later(info.release.slice(1), snap.release.slice(1))) {
-            const newer = await read(remote);
-            if (newer.release === info.release) snap = newer;
-          }
-        }
-      } catch {} // Keep the bundled snapshot available offline.
-    }
-    const nodes = new Map();
-    for (const [id, x, y, label, kind, out, variants, flags] of snap.nodes)
-      nodes.set(id, { id, x, y, label, kind, out, variants, ...flags, links: new Set() });
-    for (const node of nodes.values()) {
-      for (const id of node.out) {
-        const other = nodes.get(id);
-        if (other && node.ascendancyName === other.ascendancyName) {
-          node.links.add(id);
-          other.links.add(node.id);
-        }
+async function loadPassiveIndex() {
+  if (passiveIndex) return passiveIndex;
+  const response = await fetch(passivePack + 'index.json', {
+    cache: 'no-cache',
+    signal: AbortSignal.timeout(20000),
+  });
+  if (!response.ok) throw Error('Missing tree list');
+  return (passiveIndex = await response.json());
+}
+const newestTree = () => passiveIndex?.[0]?.version || passiveData?.version;
+async function readTree(version) {
+  const [data, local] = await Promise.all([
+    passiveFile(version, 'tree'),
+    uiLanguage === 'en' ? {} : passiveFile(version, passiveLanguage()).catch(() => ({})),
+  ]);
+  if (!data.classes || data.nodes?.length < 2500 || !data.labels) throw Error('Missing passive data');
+  const nodes = new Map();
+  for (const [id, x, y, label, kind, out, variants, flags] of data.nodes)
+    nodes.set(id, { id, x, y, label, kind, out, variants, ...flags, links: new Set() });
+  for (const node of nodes.values()) {
+    for (const id of node.out) {
+      const other = nodes.get(id);
+      if (other && node.ascendancyName === other.ascendancyName) {
+        node.links.add(id);
+        other.links.add(node.id);
       }
     }
-    passiveData = { ...snap, nodes };
-    return passiveData;
-  })().finally(() => {
-    passiveLoad = null;
-  });
-  return passiveLoad;
+  }
+  return { ...data, local, nodes, sprites: passivePack + (data.sprite || version) + '/skills.webp' };
+}
+// Read one tree without changing the one in use. Omit the version for the newest.
+async function fetchTree(version) {
+  const index = await loadPassiveIndex();
+  version ||= index[0].version;
+  if (!index.some((t) => t.version === version)) throw Error('Unknown tree ' + version);
+  if (!passiveTrees.has(version)) {
+    if (!passiveLoads.has(version))
+      passiveLoads.set(
+        version,
+        readTree(version).finally(() => passiveLoads.delete(version)),
+      );
+    passiveTrees.set(version, await passiveLoads.get(version));
+  }
+  return passiveTrees.get(version);
+}
+async function loadPassives(version) {
+  return (passiveData = await fetchTree(version));
 }
 function passiveText(node, plan) {
   const label = node.variants[plan.asc] ?? node.variants[plan.cls] ?? node.label;
@@ -130,9 +135,9 @@ function passivePaths(plan, onlyAllocated = false, group = 0) {
   return starts;
 }
 function checkedPassives(value) {
-  if (!value || !passiveData || !Object.hasOwn(passiveData.classes, value.cls)) return null;
+  if (!value || !passiveData || treeOf(value) !== passiveData.version || !Object.hasOwn(passiveData.classes, value.cls)) return null;
   const asc = Object.hasOwn(passiveData.classes[value.cls], value.asc) ? value.asc : '';
-  const plan = { cls: value.cls, asc, ids: [], attributes: {}, release: passiveData.release };
+  const plan = { cls: value.cls, asc, ids: [], attributes: {}, tree: passiveData.version };
   plan.ids = [...new Set(Array.isArray(value.ids) ? value.ids : [])].filter((id) => {
     const n = passiveData.nodes.get(id);
     return n && !['start', 'asc'].includes(n.kind);
@@ -161,4 +166,94 @@ function checkedPassives(value) {
         ? value.attributes[id]
         : 'str';
   return plan;
+}
+
+// Move points to another version of the tree. Nodes keep their number between versions. A renumbered
+// node is found by its text. Broken routes are joined again only with points that were lost.
+function movePassives(plan, from, to) {
+  const inUse = passiveData;
+  const same = (a, b) =>
+    JSON.stringify([from.labels[a.label].slice(0, 2), a.kind]) ===
+    JSON.stringify([to.labels[b.label].slice(0, 2), b.kind]);
+  try {
+    passiveData = to;
+    const cls = Object.hasOwn(to.classes, plan.cls) ? plan.cls : Object.keys(to.classes)[0];
+    const base = { cls, asc: plan.asc, tree: to.version, ids: [], attributes: {}, sets: {} };
+    const report = { lost: [], changed: [], joined: [], classChanged: cls !== plan.cls };
+    const origin = new Map(),
+      free = new Set(plan.ids);
+    for (const id of plan.ids) {
+      const old = from.nodes.get(id);
+      let node = to.nodes.get(id);
+      if (!node && old) {
+        let best = 1500;
+        for (const other of to.nodes.values()) {
+          const gap = Math.hypot(other.x - old.x, other.y - old.y);
+          if (gap >= best || free.has(other.id) || origin.has(other.id)) continue;
+          if (other.ascendancyName !== old.ascendancyName || !same(old, other)) continue;
+          best = gap;
+          node = other;
+        }
+      }
+      if (!node) continue;
+      origin.set(node.id, id);
+      base.ids.push(node.id);
+      if (plan.attributes?.[id]) base.attributes[node.id] = plan.attributes[id];
+      if (plan.sets?.[id]) base.sets[node.id] = plan.sets[id];
+    }
+    const wanted = new Set(base.ids);
+    let result = checkedPassives(base);
+    for (;;) {
+      const spare = plan.ids.length - result.ids.length;
+      const has = new Set(result.ids);
+      const routes = passivePaths(setView(result, 0), false, 0);
+      let best = null;
+      for (const id of wanted) {
+        if (has.has(id) || base.sets[id] || to.nodes.get(id)?.ascendancyName) continue;
+        const route = [];
+        for (let at = id; at != null && !has.has(at); at = routes.get(at)) {
+          if (!routes.has(at)) break;
+          if (routes.get(at) != null) route.push(at);
+        }
+        const extra = route.filter((at) => !wanted.has(at)).length;
+        if (route.length && (!best || extra < best.extra)) best = { route, extra };
+      }
+      // Joining a branch may never cost more points than the build had.
+      if (!best || best.route.length > spare) break;
+      const ids = [...result.ids, ...best.route.reverse()];
+      const next = checkedPassives({ ...base, ids: [...ids, ...[...wanted].filter((id) => !ids.includes(id))] });
+      if (next.ids.length <= result.ids.length || next.ids.length > plan.ids.length) {
+        const only = checkedPassives({ ...base, ids });
+        if (only.ids.length <= result.ids.length) break;
+        result = only;
+      } else result = next;
+    }
+    const kept = new Set(result.ids.map((id) => origin.get(id)).filter((id) => id != null));
+    report.lost = plan.ids.filter((id) => !kept.has(id));
+    report.joined = result.ids.filter((id) => !origin.has(id));
+    report.changed = result.ids.filter((id) => {
+      const old = from.nodes.get(origin.get(id));
+      return old && !same(old, to.nodes.get(id));
+    });
+    report.kept = kept.size;
+    return { plan: result, report };
+  } finally {
+    passiveData = inUse;
+  }
+}
+// Each build keeps its own version of the tree. Load it before its points are read.
+function syncTree() {
+  const plan = build.passives;
+  if (!plan?.ids?.length || passiveData?.version === treeOf(plan)) return;
+  clearPassiveMemo();
+  passiveData = passiveTrees.get(treeOf(plan));
+  if (passiveData) return;
+  loadPassives(treeOf(plan)).then(
+    () => {
+      if (build.passives !== plan) return syncTree();
+      if (view === 'plan') drawBuild();
+      else if (view === 'app') renderRack();
+    },
+    () => {},
+  );
 }

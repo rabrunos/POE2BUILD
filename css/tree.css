@@ -1,82 +1,122 @@
 #passives {
-  width: min(96vw, 1700px);
-  height: 94dvh;
-  max-height: 94dvh;
-  max-width: 98vw;
-  padding: 0;
-  overflow: hidden;
-  background: #121719;
-  border: 1px solid #414b4c;
-  border-radius: 13px;
-}
-#passives[open] {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
+  background: #121719;
 }
 .ptLoading {
   padding: 32px;
   margin: auto;
   color: var(--gold);
 }
-.ptTop,
+.treeBar,
+.treePick,
+#ptPoints,
+.treeActions,
 .ptTools,
-.ptEdit,
-.ptFilter,
-.ptNodeHead {
+.ptFilter {
   display: flex;
-  gap: 9px;
   align-items: center;
+  gap: 9px;
 }
-.ptTop {
-  border-bottom: 1px solid #354449;
-  padding: 14px 19px;
-  background: #191e20;
+.treeBar {
+  flex: none;
+  gap: 18px;
+  padding: 11px clamp(14px, 2vw, 40px);
+  border-bottom: 1px solid #2e383b;
+  background: #161b1e;
 }
-.ptTop h2 {
-  color: var(--gold);
-  font: 600 20px var(--serif);
-  margin-bottom: 3px;
-}
-.ptTop > div {
-  margin-right: 14px;
-}
-.ptTop small,
-#ptCount {
-  font-size: 11px;
-  color: #a0abb1;
-}
-.ptTop select,
-.ptFilter select,
-#ptAttribute select {
-  font-size: 13px;
+.treePick select {
   width: auto;
-  max-width: 230px;
+  min-width: 0;
+  max-width: 210px;
+  height: 38px;
+  font-size: 13px;
 }
 #ptPoints {
-  color: var(--mint);
-  font-size: 12px;
-  font-weight: 550;
-  margin-left: 6px;
-  margin-right: auto;
+  gap: 6px;
+  font-size: 13px;
+  color: #b8c0c4;
 }
-.ptBody {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  min-height: 0;
+#ptPoints button,
+#ptPoints span {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #353f43;
+  border-radius: 8px;
+  gap: 5px;
+  color: #c3cacd;
+  font-weight: 520;
+  white-space: nowrap;
+}
+#ptPoints span {
+  display: inline-flex;
+  align-items: center;
+  border-color: transparent;
+}
+#ptPoints b {
+  color: var(--set-ink, #e9e4da);
+}
+#ptPoints i {
+  font-style: normal;
+}
+#ptPoints button[aria-pressed='true'] {
+  border-color: var(--set-ink);
+  background: color-mix(in srgb, var(--set-ink) 15%, transparent);
+  color: #f3efe7;
+}
+.treeActions {
+  margin-left: auto;
+  gap: 6px;
+}
+.treeActions button {
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid #353f43;
+  border-radius: 8px;
+  font-size: 13px;
+  gap: 7px;
+  color: #cfd5d8;
+}
+.treeActions button:disabled {
+  opacity: 0.4;
+}
+#ptOld {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 9px 14px;
+  background: #33281a;
+  border-bottom: 1px solid #5b4528;
+  color: #f0d9b4;
+  font-size: 13px;
+}
+#ptOld .link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.treeBody {
+  position: relative;
   flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 25vw, 400px);
 }
-.ptViewport {
+.treeMap {
   position: relative;
   min-width: 0;
   min-height: 0;
-  background: #101518;
   overflow: hidden;
+  background: #101518;
 }
 #ptMap {
-  width: 100%;
-  height: 100%;
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   cursor: grab;
   touch-action: none;
   outline-offset: -3px;
@@ -84,8 +124,26 @@
 #ptMap:active {
   cursor: grabbing !important;
 }
-.ptTools,
-.ptEdit {
+#ptTip {
+  position: absolute;
+  z-index: 2;
+  width: max-content;
+  max-width: min(330px, 80%);
+  padding: 10px 13px;
+  border: 1px solid #4a4a40;
+  border-radius: 9px;
+  background: #171c1ff7;
+  box-shadow: 0 8px 24px #000a;
+  pointer-events: none;
+  line-height: 1.45;
+}
+#ptTip b {
+  color: var(--gold);
+}
+#ptTip > small {
+  color: var(--mint);
+}
+.ptTools {
   position: absolute;
   bottom: 15px;
   padding: 4px;
@@ -98,12 +156,8 @@
 .ptTools {
   left: 15px;
 }
-.ptEdit {
-  right: 15px;
-}
-.ptTools button,
-.ptEdit button {
-  height: 32px;
+.ptTools button {
+  height: 36px;
   padding: 0 9px;
   border-radius: 4px;
   color: var(--gold);
@@ -111,11 +165,10 @@
   gap: 5px;
 }
 .ptTools button {
-  width: 34px;
+  width: 38px;
   font-size: 20px;
 }
 .ptTools button:hover,
-.ptEdit button:hover,
 #ptList button:hover {
   background: #293133;
 }
@@ -132,95 +185,127 @@
   font-size: 12px;
   pointer-events: none;
 }
-.ptSide {
-  min-height: 0;
+.treeSide {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  border-left: 1px solid #364144;
-  padding: 13px;
-  gap: 11px;
+  min-height: 0;
+  padding: 14px;
+  gap: 13px;
+  border-left: 1px solid #2e383b;
   background: #151a1d;
 }
 #ptInfo {
-  border: 1px solid #424139;
-  border-radius: 8px;
-  padding: 13px;
-  background: linear-gradient(145deg, #28241f, #181e20);
+  flex: 0 1 auto;
+  max-height: 58%;
   overflow: auto;
-  max-height: 46%;
-  flex-shrink: 0;
-  line-height: 1.48;
+  overscroll-behavior: contain;
+  padding: 14px;
+  border: 1px solid #47433a;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #28241f, #181e20 70%);
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
+.ptHint {
+  color: #b9bfc1;
+  font-size: 13px;
+}
 .ptNodeHead {
+  display: flex;
   justify-content: space-between;
-  font-size: 15px;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 7px;
+}
+.ptNodeHead small {
+  display: block;
+  font-size: 11.5px;
+  color: #b5a98f;
+}
+.ptNodeHead strong {
+  font: 600 18px/1.25 var(--serif);
   color: var(--gold);
 }
-.ptNodeHead span {
-  font-size: 12px;
-  color: var(--mint);
+.ptNodeHead .quiet {
+  margin: -5px -6px 0 0;
 }
-.ptLine,
-#ptInfo p {
-  font-size: 13px;
+.ptLine {
+  font-size: 14px;
   margin: 5px 0 0;
-  color: #d5dfeb;
+  color: #dfe5ea;
 }
-#ptInfo p {
-  color: #b4babc;
+.ptChoice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.ptChoice small {
+  width: 100%;
+  color: #b5a98f;
   font-size: 12px;
 }
-.ptSelect {
-  width: 100%;
-  border-radius: 6px;
-  background: #223d36;
-  border: 1px solid #3c655b;
-  color: var(--mint);
-  margin-top: 11px;
-  font-size: 12px;
-  min-height: 31px;
-  padding: 5px;
-}
-.ptSelect:hover {
-  background: #28564a;
-}
-.ptSide .search {
-  height: 40px;
-  min-height: 40px;
-  flex: none;
-  width: 100%;
-  padding: 0 10px;
+.ptChoice button {
+  flex: 1;
+  min-height: 38px;
+  border: 1px solid #454b4d;
+  border-radius: 8px;
   font-size: 13px;
+  padding: 0 8px;
 }
-.ptSide .search input {
-  width: 100%;
-  min-width: 0;
+.ptChoice button[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: #3d3222;
+  color: #ffe0ae;
+}
+.ptThrough {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: #a9b7b6;
+}
+.ptActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+.ptActions button {
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 0 13px;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+.ptActions .primary {
+  flex-grow: 3;
+}
+#ptPanel {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#ptPanel .search {
+  height: 42px;
+  padding: 0 11px;
+}
+#ptFind,
+#ptHide {
+  display: none;
 }
 .ptFilter {
   justify-content: space-between;
-  flex-wrap: wrap;
 }
 .ptFilter select {
-  height: 32px;
+  width: auto;
+  max-width: 62%;
+  height: 34px;
+  font-size: 12.5px;
+}
+#ptCount {
   font-size: 12px;
-  max-width: 60%;
-}
-#ptAttribute {
-  overflow: auto;
-  max-height: 64px;
-  flex-shrink: 0;
-}
-#ptAttribute label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
-  color: #c0cbce;
-}
-#ptAttribute select {
-  height: 30px;
+  color: #a0abb1;
 }
 #ptList {
   flex: 1;
@@ -269,124 +354,6 @@
 }
 #rack .rackhead button {
   white-space: nowrap;
-}
-@media (max-width: 1150px) {
-  .ptTop {
-    flex-wrap: wrap;
-    gap: 7px;
-    padding: 10px;
-  }
-  .ptTop h2 {
-    font-size: 16px;
-  }
-  .ptTop > div {
-    margin: 0 auto 0 0;
-  }
-  .ptTop select {
-    max-width: 180px;
-    padding: 4px;
-  }
-  #ptPoints {
-    order: 5;
-    width: 100%;
-  }
-  .ptBody {
-    grid-template-columns: minmax(0, 1fr) 300px;
-  }
-}
-@media (max-width: 800px) {
-  #passives {
-    width: 100vw;
-    height: 100dvh;
-    max-width: 100vw;
-    max-height: 100dvh;
-    border-radius: 0;
-  }
-  .ptTop {
-    padding: 8px;
-    gap: 6px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-  }
-  .ptTop h2 {
-    font-size: 14px;
-    margin: 0;
-  }
-  .ptTop small {
-    font-size: 10px;
-  }
-  .ptTop button {
-    font-size: 11px;
-    min-height: 30px;
-    padding: 6px 9px;
-    height: 32px;
-  }
-  .ptTop select {
-    order: 4;
-    max-width: 100%;
-    width: 100%;
-    font-size: 12px;
-    height: 30px;
-  }
-  #ptAsc {
-    grid-column: 2/-1;
-  }
-  #ptPoints {
-    font-size: 11px;
-    grid-column: 1/-1;
-  }
-  .ptBody {
-    grid-template-columns: 100%;
-    grid-template-rows: 46% minmax(0, 1fr);
-  }
-  .ptTools,
-  .ptEdit {
-    bottom: 5px;
-    padding: 2px;
-  }
-  .ptTools {
-    left: 5px;
-  }
-  .ptEdit {
-    right: 5px;
-  }
-  .ptTools button,
-  .ptEdit button {
-    height: 28px;
-    padding: 2px 5px;
-  }
-  .ptTools button {
-    width: 26px;
-  }
-  .ptSide {
-    padding: 7px;
-    gap: 6px;
-    border-top: 1px solid #394549;
-  }
-  #ptInfo {
-    max-height: 45%;
-    padding: 7px 10px;
-  }
-  #ptInfo .ptLine {
-    font-size: 12px;
-    margin-top: 2px;
-  }
-  .ptSide .search {
-    min-height: 31px;
-    height: 31px;
-  }
-  .ptSelect {
-    margin-top: 5px;
-  }
-  .ptNodeHead {
-    font-size: 13px;
-  }
-  .ptFilter select {
-    height: 26px;
-  }
-  #ptNotice:not(:empty) {
-    width: 94%;
-  }
 }
 .ptCompare {
   font-size: 12px;
@@ -457,7 +424,6 @@
 }
 #passives select {
   padding-block: 0;
-  line-height: normal;
 }
 #ptInfo .ptCompare details {
   margin: 4px 0 0;
@@ -524,20 +490,206 @@
   color: #c9af87;
   font-size: 11px;
 }
-@media (max-width: 760px) {
-  #ptExamples {
-    max-height: 17vh;
+@media (max-width: 1250px) {
+  .treeActions button span {
+    display: none;
+  }
+  .treeBar {
+    gap: 12px;
+  }
+  .treePick select {
+    max-width: 150px;
   }
 }
-@media (max-width: 640px) {
-  .ptEdit {
-    bottom: auto;
-    top: 7px;
+@media (max-width: 1000px) {
+  .treeBar {
+    flex-wrap: wrap;
+    gap: 9px 12px;
   }
-  .ptEdit .combatOpen {
-    min-height: 26px;
+}
+@media (max-width: 754px) {
+  .treeBar {
+    gap: 7px;
+    padding: 8px 10px;
+  }
+  .treePick {
+    width: 100%;
+    gap: 6px;
+  }
+  .treePick select {
+    flex: 1 1 0;
+    max-width: none;
+    height: 36px;
+    padding: 0 6px;
+    font-size: 12.5px;
+  }
+  #ptPoints {
+    gap: 4px;
+  }
+  #ptPoints button,
+  #ptPoints span {
+    height: 34px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+  #ptPoints span {
+    padding: 0 2px;
+  }
+  .treeActions {
+    gap: 4px;
+  }
+  .treeActions button {
+    height: 34px;
+    min-width: 34px;
+    padding: 0 7px;
+    font-size: 12px;
+  }
+  .treeActions .ti {
+    font-size: 17px;
+  }
+  .treeActions .combatOpen {
+    font-size: 0;
+  }
+  .treeActions .combatOpen:before {
+    content: '\ea38';
+    font: 17px/1 Tabler;
+  }
+  #ptPoints i {
+    font-size: 0;
+  }
+  #ptPoints i:before {
+    content: attr(data-short);
+    font-size: 12px;
+  }
+  /* The map fills the screen. The chosen node opens as a card over its lower part. */
+  .treeBody {
+    display: block;
+  }
+  .treeMap {
+    position: absolute;
+    inset: 0;
+  }
+  .treeSide {
+    display: contents;
+  }
+  #ptInfo {
+    position: absolute;
+    inset: auto 8px 8px;
+    max-height: 56%;
+    box-shadow: 0 -6px 30px #000b;
+  }
+  .ptTools {
+    top: 8px;
+    bottom: auto;
+    left: 8px;
+    flex-direction: column;
+  }
+  #ptFind {
+    display: inline-flex;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    min-height: 40px;
+    padding: 0 13px;
+    gap: 7px;
+    font-size: 13px;
+    background: #0f1519ee;
+  }
+  #ptPanel {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 10px;
+    background: #151a1d;
+    display: none;
+  }
+  #ptPanel.open {
+    display: flex;
+  }
+  #ptHide {
+    display: inline-flex;
   }
   #ptNotice:not(:empty) {
-    top: 48px;
+    top: 58px;
+    width: max-content;
+    max-width: 92%;
   }
+}
+/* Tree summary in My build. */
+.treeCard {
+  grid-column: 1 / -1;
+}
+.planbody .treeCard.empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin: 0;
+  text-align: left;
+  color: inherit;
+}
+.treeCard.empty .flex,
+.treeCard.empty p {
+  margin: 0;
+}
+.treeMini {
+  display: block;
+  width: 100%;
+  height: clamp(210px, 32vw, 330px);
+  margin: 12px 0;
+  border: 1px solid #2f393c;
+  border-radius: 10px;
+  background: radial-gradient(#1a2628, #0e1316);
+  overflow: hidden;
+}
+.treeMini:hover {
+  border-color: #80653e;
+}
+.treeMini canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.treeNames {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 11px 0 15px;
+}
+.treeNames span {
+  padding: 4px 10px;
+  border: 1px solid #3a4145;
+  border-radius: 7px;
+  background: #1b2023;
+  font-size: 12.5px;
+}
+.treeNames .key {
+  border-color: #80653e;
+  color: #f0c98f;
+}
+.moveReport > p {
+  margin: 8px 0;
+}
+.moveCount b {
+  font-size: 22px;
+  color: var(--mint);
+}
+.moveReport details {
+  margin: 10px 0 0;
+}
+.moveRow {
+  padding: 8px 0;
+  border-top: 1px solid #2b3135;
+}
+.moveRow small {
+  display: block;
+  font-size: 12.5px;
+  color: #aab2b8;
+}
+.moveReport .shareActions {
+  position: sticky;
+  bottom: -1px;
+  padding: 14px 0 4px;
+  background: var(--panel);
 }

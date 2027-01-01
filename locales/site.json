@@ -20,9 +20,24 @@
     "retry": "Tentar novamente",
     "noscript": "Ative o JavaScript para montar builds.",
     "search": "Buscar por nome, base ou tipo…",
-    "kinds": { "I": "Itens únicos", "G": "Habilidades", "S": "Suportes", "H": "De itens" },
-    "one": { "I": "Item único", "G": "Gema de habilidade", "S": "Gema de suporte", "H": "Habilidade de item" },
-    "use": { "I": "Equipar na build", "G": "Usar na build", "S": "Vincular na build", "H": "Ver no montador" },
+    "kinds": {
+      "I": "Itens únicos",
+      "G": "Habilidades",
+      "S": "Suportes",
+      "H": "De itens"
+    },
+    "one": {
+      "I": "Item único",
+      "G": "Gema de habilidade",
+      "S": "Gema de suporte",
+      "H": "Habilidade de item"
+    },
+    "use": {
+      "I": "Equipar na build",
+      "G": "Usar na build",
+      "S": "Vincular na build",
+      "H": "Ver no montador"
+    },
     "share": "Compartilhar",
     "copied": "Link copiado",
     "level": "Nv.",
@@ -43,7 +58,8 @@
     "reference": "Ver no PoE2DB",
     "none": "Nada encontrado. Tente menos palavras ou busque por efeito no montador.",
     "missing": "Não achamos esta página",
-    "foot": "Projeto de fã, não oficial. Path of Exile 2 e as ilustrações pertencem à Grinding Gear Games. Dados via PoE2DB e Path of Building Community."
+    "foot": "Projeto de fã, não oficial. Path of Exile 2 e as ilustrações pertencem à Grinding Gear Games. Dados via PoE2DB e Path of Building Community.",
+    "tree": "Árvore"
   },
   "en": {
     "locale": "en_US",
@@ -66,9 +82,24 @@
     "retry": "Try again",
     "noscript": "Turn on JavaScript to plan builds.",
     "search": "Search by name, base or type…",
-    "kinds": { "I": "Unique items", "G": "Skills", "S": "Supports", "H": "From items" },
-    "one": { "I": "Unique item", "G": "Skill gem", "S": "Support gem", "H": "Item skill" },
-    "use": { "I": "Equip in build", "G": "Use in build", "S": "Link in build", "H": "See in planner" },
+    "kinds": {
+      "I": "Unique items",
+      "G": "Skills",
+      "S": "Supports",
+      "H": "From items"
+    },
+    "one": {
+      "I": "Unique item",
+      "G": "Skill gem",
+      "S": "Support gem",
+      "H": "Item skill"
+    },
+    "use": {
+      "I": "Equip in build",
+      "G": "Use in build",
+      "S": "Link in build",
+      "H": "See in planner"
+    },
     "share": "Share",
     "copied": "Link copied",
     "level": "Lv.",
@@ -89,7 +120,8 @@
     "reference": "View on PoE2DB",
     "none": "Nothing found. Try fewer words, or search by effect in the planner.",
     "missing": "We could not find this page",
-    "foot": "Unofficial fan project. Path of Exile 2 and its artwork belong to Grinding Gear Games. Data via PoE2DB and Path of Building Community."
+    "foot": "Unofficial fan project. Path of Exile 2 and its artwork belong to Grinding Gear Games. Data via PoE2DB and Path of Building Community.",
+    "tree": "Tree"
   },
   "es": {
     "locale": "es_ES",
@@ -112,9 +144,24 @@
     "retry": "Reintentar",
     "noscript": "Activa JavaScript para crear builds.",
     "search": "Buscar por nombre, base o tipo…",
-    "kinds": { "I": "Objetos únicos", "G": "Habilidades", "S": "Asistencias", "H": "De objetos" },
-    "one": { "I": "Objeto único", "G": "Gema de habilidad", "S": "Gema de asistencia", "H": "Habilidad de objeto" },
-    "use": { "I": "Equipar en la build", "G": "Usar en la build", "S": "Vincular en la build", "H": "Ver en el creador" },
+    "kinds": {
+      "I": "Objetos únicos",
+      "G": "Habilidades",
+      "S": "Asistencias",
+      "H": "De objetos"
+    },
+    "one": {
+      "I": "Objeto único",
+      "G": "Gema de habilidad",
+      "S": "Gema de asistencia",
+      "H": "Habilidad de objeto"
+    },
+    "use": {
+      "I": "Equipar en la build",
+      "G": "Usar en la build",
+      "S": "Vincular en la build",
+      "H": "Ver en el creador"
+    },
     "share": "Compartir",
     "copied": "Enlace copiado",
     "level": "Nv.",
@@ -135,7 +182,8 @@
     "reference": "Ver en PoE2DB",
     "none": "Sin resultados. Prueba con menos palabras o busca por efecto en el creador.",
     "missing": "No encontramos esta página",
-    "foot": "Proyecto de fans, no oficial. Path of Exile 2 y sus ilustraciones pertenecen a Grinding Gear Games. Datos de PoE2DB y Path of Building Community."
+    "foot": "Proyecto de fans, no oficial. Path of Exile 2 y sus ilustraciones pertenecen a Grinding Gear Games. Datos de PoE2DB y Path of Building Community.",
+    "tree": "Árbol"
   },
   "fr": {
     "locale": "fr_FR",
@@ -158,9 +206,24 @@
     "retry": "Réessayer",
     "noscript": "Activez JavaScript pour créer des builds.",
     "search": "Rechercher par nom, base ou type…",
-    "kinds": { "I": "Objets uniques", "G": "Aptitudes", "S": "Soutiens", "H": "D'objets" },
-    "one": { "I": "Objet unique", "G": "Gemme d'aptitude", "S": "Gemme de soutien", "H": "Aptitude d'objet" },
-    "use": { "I": "Équiper dans le build", "G": "Utiliser dans le build", "S": "Lier dans le build", "H": "Voir dans le créateur" },
+    "kinds": {
+      "I": "Objets uniques",
+      "G": "Aptitudes",
+      "S": "Soutiens",
+      "H": "D'objets"
+    },
+    "one": {
+      "I": "Objet unique",
+      "G": "Gemme d'aptitude",
+      "S": "Gemme de soutien",
+      "H": "Aptitude d'objet"
+    },
+    "use": {
+      "I": "Équiper dans le build",
+      "G": "Utiliser dans le build",
+      "S": "Lier dans le build",
+      "H": "Voir dans le créateur"
+    },
     "share": "Partager",
     "copied": "Lien copié",
     "level": "Niv.",
@@ -181,7 +244,8 @@
     "reference": "Voir sur PoE2DB",
     "none": "Aucun résultat. Essayez moins de mots ou cherchez par effet dans le créateur.",
     "missing": "Page introuvable",
-    "foot": "Projet de fan non officiel. Path of Exile 2 et ses illustrations appartiennent à Grinding Gear Games. Données de PoE2DB et Path of Building Community."
+    "foot": "Projet de fan non officiel. Path of Exile 2 et ses illustrations appartiennent à Grinding Gear Games. Données de PoE2DB et Path of Building Community.",
+    "tree": "Arbre"
   },
   "de": {
     "locale": "de_DE",
@@ -204,9 +268,24 @@
     "retry": "Erneut versuchen",
     "noscript": "Aktiviere JavaScript, um Builds zu planen.",
     "search": "Nach Name, Basis oder Typ suchen…",
-    "kinds": { "I": "Einzigartige", "G": "Fertigkeiten", "S": "Unterstützungen", "H": "Von Gegenständen" },
-    "one": { "I": "Einzigartiger Gegenstand", "G": "Fertigkeitengemme", "S": "Unterstützungsgemme", "H": "Gegenstandsfertigkeit" },
-    "use": { "I": "Im Build ausrüsten", "G": "Im Build nutzen", "S": "Im Build verbinden", "H": "Im Planer ansehen" },
+    "kinds": {
+      "I": "Einzigartige",
+      "G": "Fertigkeiten",
+      "S": "Unterstützungen",
+      "H": "Von Gegenständen"
+    },
+    "one": {
+      "I": "Einzigartiger Gegenstand",
+      "G": "Fertigkeitengemme",
+      "S": "Unterstützungsgemme",
+      "H": "Gegenstandsfertigkeit"
+    },
+    "use": {
+      "I": "Im Build ausrüsten",
+      "G": "Im Build nutzen",
+      "S": "Im Build verbinden",
+      "H": "Im Planer ansehen"
+    },
     "share": "Teilen",
     "copied": "Link kopiert",
     "level": "St.",
@@ -227,6 +306,7 @@
     "reference": "Auf PoE2DB ansehen",
     "none": "Nichts gefunden. Versuche weniger Wörter oder suche im Planer nach Effekten.",
     "missing": "Seite nicht gefunden",
-    "foot": "Inoffizielles Fanprojekt. Path of Exile 2 und die Illustrationen gehören Grinding Gear Games. Daten von PoE2DB und Path of Building Community."
+    "foot": "Inoffizielles Fanprojekt. Path of Exile 2 und die Illustrationen gehören Grinding Gear Games. Daten von PoE2DB und Path of Building Community.",
+    "tree": "Baum"
   }
 }

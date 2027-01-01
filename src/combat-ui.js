@@ -104,7 +104,7 @@ function openCombat() {
     );
     dlg.close();
     savePlan();
-    if ($('passives').open) $('passives').dispatchEvent(new Event('scenario'));
+    $('passives').dispatchEvent(new Event('scenario'));
     if ($('simulation').open) {
       if ($('workbench')) refreshSim();
       else updateTotals();
