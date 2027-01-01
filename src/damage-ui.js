@@ -340,7 +340,7 @@ const dpsText = {
 };
 const dtxt = (k) => dpsText[k]?.[supportedLanguages.indexOf(uiLanguage)] || dpsText[k]?.[0] || k;
 const damageNumber = (n) =>
-  Number(n.toFixed(2)).toLocaleString(uiLanguage === 'pt' ? 'pt-BR' : uiLanguage, {
+  Number(n.toFixed(2)).toLocaleString(uiTag, {
     maximumFractionDigits: 2,
   });
 const damageRange = (v) => v.map(damageNumber).join('–');

@@ -1,22 +1,21 @@
-body[aria-busy='true'] > :not(#loading) {
+/* The header stays in place while the catalog loads below it. */
+body[aria-busy='true'] > :not(#loading, .site) {
   visibility: hidden;
 }
 #loading {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
   gap: 16px;
-  min-height: 100dvh;
-  padding: 18px;
+  padding: 130px 18px 18px;
   text-align: center;
-}
-#loading .seal {
-  margin-bottom: 15px;
 }
 #loading p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 #loading progress {
   width: min(240px, 70vw);

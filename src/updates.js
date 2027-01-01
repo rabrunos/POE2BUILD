@@ -190,7 +190,10 @@ function updates() {
     render();
   };
 }
-$('refresh').onclick = updates;
+$('refresh').onclick = (e) => {
+  e.preventDefault();
+  updates();
+};
 async function boot() {
   reindex();
   fillTypes();

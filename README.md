@@ -1,12 +1,12 @@
 # Build Atlas for Path of Exile 2
 
-[Open Build Atlas](https://rabrunos.github.io/POE2BUILD/)
+[Open Build Atlas](https://rabrunos.github.io/POE2BUILD/en/build/) · [Exile's Almanac](https://rabrunos.github.io/POE2BUILD/en/)
 
 Search unique equipment, skill gems, item skills and supports. Plan builds in your browser and compare the effects of different items and gem links. No account or build step is needed.
 
 ## Find an interaction
 
-- Start in **Explore**. Choose **Quarterstaff** to see skills that list it as an accepted weapon. Use **Weapon-exclusive** for skills with just one weapon type. Select the item or support tab to search those records instead. Skills without a documented weapon requirement are omitted from weapon-specific results.
+- Start in **Planner**. Choose **Quarterstaff** to see skills that list it as an accepted weapon. Use **Weapon-exclusive** for skills with just one weapon type. Select the item or support tab to search those records instead. Skills without a documented weapon requirement are omitted from weapon-specific results.
 - **Class** follows recommended gemcutting groups. Class associations derived from weapon types are suggestions. Other classes may use the same gems.
 - Open **Stats** and pick **Power charges**, **Life regeneration** or a specific modifier. Combine multiple selections with **All terms** or **Any term**. Counts on individual filters refer to the entire catalog. The apply button counts matches with the current filters. A number sign represents a variable roll.
 - Open **Twister** and follow **Whirling Slash** or **Whirlwind Lance** under **Possible synergies**. The former consumes a whirlwind, the latter two create one. Other examples include **Ice Nova** and **Frostbolt**, or **Tempest Bell** and **Gathering Storm**.
@@ -20,20 +20,38 @@ The grid starts with **← Benefits from** in mint, followed by **→ Helps** in
 
 To add a mechanic, define complementary predicates in `src/synergies.js` and supply labels for both directions in Portuguese, English, Spanish, French and German. Restrict ambiguous matches with a pair predicate. Add a positive case and a counterexample in `tests/discovery.test.mjs`. Run `node --test tests/*.mjs`. Existing rules apply to future data automatically. Unknown named resources can match when descriptions use creation and consumption verbs. New mechanics or ambiguous wording may still require manual rules.
 
-## Share an item
+## Exile's Almanac
 
-Open any item, gem or skill and press the share button next to its picture. Phones open the system share sheet. On desktop a dialog copies the link or opens WhatsApp. The link leads to that entry's own page in the [wiki](https://rabrunos.github.io/POE2BUILD/wiki/en/), and chat apps show its picture, name and modifiers in the preview. **Open in Atlas** on that page loads the planner with the entry selected, using an address such as `#item/headhunter`.
+The [almanac](https://rabrunos.github.io/POE2BUILD/en/) lists every unique item, skill and support with its own page. It shares one header with the planner, so moving between them keeps the page in place. **Equip in build** on an item page opens the planner and adds the item.
 
-### How the wiki is built
+Numbered versions of a gem, such as Rapid Attacks I and II, share one row in the almanac and in the planner. Open it and pick a version. Each version keeps its own address, so a shared link opens the right one. Favorites list the versions you starred.
 
-Chat apps read previews from HTML and never run JavaScript, so `wiki/` holds one static page per entry in Portuguese and English, plus a searchable index for each language. `scripts/build_wiki.mjs` runs the Atlas modules to reuse the same names, translations and synergies. `scripts/build_wiki_art.py` renders previews and thumbnails from the artwork packs and skips entries that did not change. Every file under `wiki/` is generated.
+### Share an item
+
+Press the share button on any item, gem or skill. Phones open the system share sheet. On desktop a dialog copies the link or opens WhatsApp. Chat apps show the picture, name and modifiers in the preview.
+
+### Addresses and languages
+
+| Address | Opens |
+| --- | --- |
+| `/` | The almanac in the language picked by hand, or in the browser language |
+| `/pt-br/`, `/en/`, `/es/`, `/fr/`, `/de/` | The almanac, always in that language |
+| `/en/item/headhunter/` | One entry. The groups are `item`, `skill`, `support` and `item-skill` |
+| `/en/build/` | The planner. `#favorites`, `#my-build`, `#item/headhunter` and build codes open directly |
+| `/item/headhunter/` | The same entry in the visitor's language, through `404.html` |
+
+Only a choice in the language menu is stored. Opening a link never changes it. `src/language.js` holds the language table, including the matching PoE2DB address.
+
+### How the pages are built
+
+Chat apps read previews from HTML and never run JavaScript, so each entry needs a static page per language. `scripts/build_pages.mjs` writes the language folders, `index.html` and `404.html`. It runs the Atlas modules to reuse the same names, translations and synergies. Interface text for these pages is in `locales/site.json`, and the planner shell is `templates/app.html`. `scripts/build_previews.py` renders `assets/preview/` and `assets/thumb/` from the artwork packs and skips entries that did not change. Edit the sources, never the generated files.
 
 ```sh
-python3 scripts/build_wiki_art.py  # only after artwork or entries change, needs Pillow
-node scripts/build_wiki.mjs
+python3 scripts/build_previews.py  # only after artwork or entries change, needs Pillow
+node scripts/build_pages.mjs
 ```
 
-Run both after changing the catalog, translations or interaction rules. `tests/wiki.test.mjs` fails when a page or picture is stale. Entries found by an online update share a direct app link until the next release includes them.
+Run them after changing the catalog, translations, interaction rules or the app release. `tests/pages.test.mjs` fails when a page or picture is stale. Entries found by an online update share a planner link until the next release includes them.
 
 ## Share a build
 
@@ -41,7 +59,7 @@ Open **My build** and press **Share**. Phones open the system share sheet with a
 
 Nothing is uploaded or stored on a server. The build is compressed into the part of the address after `#`, which browsers do not send. A short build takes about 200 characters. A complete one with 18 items, 45 supports and 131 passives takes about 1,200 to 1,700. The dialog shows the length, warns above 1,900 characters and can leave notes out.
 
-`src/codec.js` turns any JSON value into URL-safe text with `packCode` and back with `unpackCode`. Reuse it for other things that should travel in a link. `src/build-code.js` holds the short form of a build. Entries are identified by a hash of their source name, so old links survive a reordered catalog. Decoded builds pass the same checks as JSON files. `b/index.html` and `b/en/index.html` only give these links a preview and pass the code to the app. Chat apps never see the code, so every build shares the same preview.
+`src/codec.js` turns any JSON value into URL-safe text with `packCode` and back with `unpackCode`. Reuse it for other things that should travel in a link. `src/build-code.js` holds the short form of a build. Entries are identified by a hash of their source name, so old links survive a reordered catalog. Decoded builds pass the same checks as JSON files. Links point to `/en/build/#code`, in the language of the sender. Chat apps never see the code, so every build shares the same preview. `b/` keeps the links from release 1.9 working.
 
 ## Watch skill demonstrations
 
@@ -107,13 +125,13 @@ The calculator follows the community [Path of Building 2 offence implementation]
 
 ### Build versions
 
-The version badge opens the app credits and [project repository](https://github.com/rabrunos/POE2BUILD). The app was created by [rabrunos](https://github.com/rabrunos).
+**Data sources** shows the app release, the credits and the [project repository](https://github.com/rabrunos/POE2BUILD). The app was created by [rabrunos](https://github.com/rabrunos).
 
 JSON exports record the app release in `buildVersion` and a UTC timestamp in `exportedAt`. The existing `version` field identifies the Path of Building data release. Imported copies display the original file’s version and date when available. Legacy files without a build version are still accepted. Re-exporting stamps the current app release. Both XML and the compressed PoB code include the version and export time in Notes, leaving your saved notes unchanged.
 
 ## Language and data
 
-The first supported browser language is selected automatically. Use the language menu to choose English, Brazilian Portuguese, Spanish, French or German, or return to Auto. The catalog also accepts English and Portuguese searches. Localized item and gem text is separate from calculation inputs. Detailed rows may fall back to English. Some advanced help, simulator text and variant data are still in Portuguese.
+The catalog is available in Brazilian Portuguese, English, Spanish, French and German. The catalog also accepts English and Portuguese searches. Localized item and gem text is separate from calculation inputs. Detailed rows may fall back to English. Some advanced help, simulator text and variant data are still in Portuguese.
 
 The bundled snapshot contains 524 unique item cards, 291 active and Spirit gems, 642 support gems and 135 item skills. **Data sources** includes the 846 original trade entries, including variants. History dates are the first observation or most recent difference across available Path of Building releases. Game patch notes are shown separately.
 
@@ -123,9 +141,9 @@ The trade endpoint alone does not describe every mechanic. Updates depend on wha
 
 ## Development
 
-For each app release, update `atlasVersion` in `src/build.js` and refresh the script and stylesheet query strings in `index.html`.
+For each app release, update `atlasVersion` in `src/build.js` and run `node scripts/build_pages.mjs`. The release goes into the script and stylesheet addresses.
 
-Serve the repository root over HTTP, then open [localhost:8000](http://localhost:8000).
+Serve the repository root over HTTP, then open [localhost:8000/en/](http://localhost:8000/en/).
 
 ```sh
 python -m http.server 8000
@@ -139,7 +157,8 @@ node --test tests/*.test.mjs
 
 | Path | Purpose |
 | --- | --- |
-| `index.html`, `css/` | Responsive layout, inventory and dialogs |
+| `templates/app.html`, `css/` | Planner shell, responsive layout, inventory and dialogs |
+| `src/language.js`, `src/header.js`, `css/header.css` | Language by address and the header shared by every page |
 | `src/start.js`, `src/catalog.js` | Startup, lazy artwork, search, details and history |
 | `src/inventory.js`, `src/build.js`, `src/planner.js` | Equipment slots, drag and drop, build storage, gem links and export |
 | `src/interactions.js`, `src/synergies.js`, `src/effects.js` | Weapon and class filters, interaction graph, generated stat index |
@@ -150,7 +169,8 @@ node --test tests/*.test.mjs
 | `src/pob-reader.js`, `src/changes.js`, `src/updates.js` | Release discovery, parsing, comparisons and local updates |
 | `src/share.js` | Share dialog, entry links and opening a shared address |
 | `src/codec.js`, `src/build-code.js`, `b/` | Compact codes, build links and their preview page |
-| `wiki/`, `src/wiki.js`, `css/wiki.css` | Generated pages with link previews, and their search and styles |
+| `pt-br/`, `en/`, `es/`, `fr/`, `de/`, `index.html`, `404.html` | Generated pages |
+| `src/almanac.js`, `css/almanac.css`, `locales/site.json` | Search, styles and text of the almanac |
 | `data/`, `assets/` | Catalog, source snapshots, gem affinities, fonts and artwork |
 
 ## Credits

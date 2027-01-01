@@ -1,6 +1,6 @@
 'use strict';
 // The app release and the Path of Building data release have independent versions.
-const atlasVersion = '1.9.0';
+const atlasVersion = '2.0.0';
 const buildLabels = {
   pt: [
     'Criado por',
@@ -31,13 +31,7 @@ const buildLabels = {
 };
 function setupCredits() {
   $('creditLabel').textContent = buildLabels[uiLanguage][0];
-  $('brandVersion').textContent = $('aboutVersion').textContent = 'v' + atlasVersion;
-  $('brandVersion').onclick = () => $('about').click();
-  $('brandVersion').title = [
-    localeText('Atlas de Builds') + ' v' + atlasVersion,
-    $('creditLabel').textContent + ' rabrunos',
-    'GitHub',
-  ].join(' · ');
+  $('aboutVersion').textContent = 'v' + atlasVersion;
 }
 function exportMetadata() {
   return { buildVersion: atlasVersion, exportedAt: new Date().toISOString(), version: data.version };
@@ -61,7 +55,7 @@ function originLabel(origin) {
       : later(v, atlasVersion)
         ? newer
         : currentVersion;
-  const dateLabel = date && new Date(date).toLocaleDateString(uiLanguage === 'pt' ? 'pt-BR' : uiLanguage);
+  const dateLabel = date && new Date(date).toLocaleDateString(uiTag);
   return [source, v && 'Atlas v' + v, status, dateLabel].filter(Boolean).join(' · ');
 }
 const storageKey = 'poe2-montador-2';

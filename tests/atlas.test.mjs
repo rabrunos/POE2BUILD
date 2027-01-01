@@ -50,9 +50,18 @@ test('Os scripts estão presentes e são sintaticamente válidos', () => {
     'share',
     'codec',
     'build-code',
-    'wiki',
+    'almanac',
+    'header',
+    'tree-search',
   ])
     new Script(read('src/' + name + '.js'));
+});
+
+test('App scripts share one scope without repeating a name', () => {
+  const start = read('src/start.js');
+  const names = [...start.match(/const appScripts = \[([\s\S]*?)\]/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  // A repeated const or let is a syntax error once the files are joined.
+  new Script([start, ...['language', ...names].map((name) => read('src/' + name + '.js'))].join('\n'));
 });
 
 function evaluate(expr) {
@@ -84,6 +93,7 @@ function evaluate(expr) {
     data,
     build: settings,
     uiLanguage: 'pt',
+    uiTag: 'pt-BR',
     supportedLanguages: ['pt', 'en', 'es', 'fr', 'de'],
     localeText: (k) => k,
     treeSnapshot: () =>

@@ -2,6 +2,8 @@
 // Only identifiers are stored in a build. Descriptions, links and effects always come from the snapshot.
 let passiveData, passiveLoad;
 const passivePack = 'data/passives/';
+// Spanish text is stored under an older PoE2DB code.
+const passiveLanguage = () => (uiLanguage === 'es' ? 'sp' : uiLanguage);
 async function passiveFile(root, name) {
   const response = await fetch(root + name + '.bin', {
     cache: 'no-cache',
@@ -18,7 +20,7 @@ async function loadPassives() {
     const read = async (root) => {
       const [data, local] = await Promise.all([
         passiveFile(root, 'tree'),
-        uiLanguage === 'en' ? {} : passiveFile(root, dbLanguage).catch(() => ({})),
+        uiLanguage === 'en' ? {} : passiveFile(root, passiveLanguage()).catch(() => ({})),
       ]);
       if (!data.classes || data.nodes?.length < 4700 || !data.labels) throw Error('Missing passive data');
       return { ...data, local, root };

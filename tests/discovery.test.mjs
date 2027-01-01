@@ -27,6 +27,7 @@ function harness() {
     localStorage: { getItem: () => null },
   };
   const modules = [
+    'language',
     'i18n',
     'pob-reader',
     'changes',

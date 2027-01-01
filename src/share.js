@@ -1,8 +1,7 @@
-// Links to one catalog entry. Each bundled entry has a static wiki page,
+// Links to one catalog entry. Each bundled entry has a static almanac page,
 // because chat apps read the preview from HTML and never run the app.
-const wikiRoutes = { I: 'item', G: 'skill', S: 'support', H: 'item-skill' };
-const wikiLanguage = uiLanguage === 'pt' ? 'pt' : 'en';
-function wikiRoute(x) {
+const entryRoutes = { I: 'item', G: 'skill', S: 'support', H: 'item-skill' };
+function entryRoute(x) {
   const slug = x.source
     .split('|')
     .slice(1)
@@ -12,12 +11,12 @@ function wikiRoute(x) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
-  return wikiRoutes[x.kind] + '/' + slug;
+  return entryRoutes[x.kind] + '/' + slug;
 }
-const fromRoute = (route) => catalog.find((x) => wikiRoute(x) === route);
+const fromRoute = (route) => catalog.find((x) => entryRoute(x) === route);
 function entryLink(x) {
   // Entries found by an online update have no page until the next release.
-  const path = x.extra ? './#' + wikiRoute(x) : './wiki/' + wikiLanguage + '/' + wikiRoute(x) + '/';
+  const path = './' + uiSlug + (x.extra ? '/build/#' + entryRoute(x) : '/' + entryRoute(x) + '/');
   return new URL(path, document.baseURI).href;
 }
 
@@ -66,24 +65,34 @@ async function shareLink(share, picture = '') {
 function shareEntry(x) {
   return shareLink(
     { title: x.n, text: x.n + ' · Path of Exile 2', url: entryLink(x) },
-    x.extra ? '' : '<img alt="" width="800" height="420" src="./wiki/img/' + attr(wikiRoute(x)) + '.jpg">',
+    x.extra ? '' : '<img alt="" width="800" height="420" src="./assets/preview/' + attr(entryRoute(x)) + '.jpg">',
   );
 }
 
-// Open what the address names: an entry, as in #item/headhunter, or a build, as in #build=code.
-function openLinked() {
-  const route = location.hash.slice(1);
-  const code = route.match(/^build=([\w-]+)/)?.[1];
-  if (!code && !Object.values(wikiRoutes).includes(route.split('/')[0])) return;
-  browserHistory.replaceState(null, '', location.pathname + location.search);
+// Keep the open tab in the address, so reload and back return to it.
+function rememberTab(active) {
+  const hash = { favorites: '#favorites', builder: '#my-build' }[active] || '';
+  if (location.hash !== hash) browserHistory.replaceState(null, '', location.pathname + location.search + hash);
+}
+// Open what the address names. Examples: #item/headhunter, #use/item/headhunter, #favorites or a build code.
+function openLinked(hash = location.hash) {
+  const text = hash.slice(1);
+  if (text === 'favorites') return tabs.favorites();
+  if (text === 'my-build') return tabs.builder();
+  if (text === 'about' || text === 'updates') return $(text === 'about' ? 'about' : 'refresh').click();
+  const code = text.match(/^(?:build=)?([zj][\w-]{8,})$/)?.[1];
   if (code) return openBuildLink(code);
+  const route = text.replace(/^use\//, '');
+  if (!Object.values(entryRoutes).includes(route.split('/')[0])) return;
   const x = fromRoute(route);
   if (!x) return say(localeText('Este link aponta para um item que não está no catálogo.'));
   browse(x.kind);
-  const index = visibleRows.findIndex((entry) => entry.skill === x);
+  const index = rowOf(x);
   while (rendered <= index) addRows();
   choose(x, index);
   $('row' + index).scrollIntoView({ block: 'center' });
+  rememberTab('catalog');
+  if (route !== text && x.kind !== 'H') addToPlan(x);
 }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-share],[data-copylink],[data-sendlink]');
@@ -92,5 +101,4 @@ document.addEventListener('click', (e) => {
   else if ('sendlink' in b.dataset) shareLink(pendingShare);
   else shareEntry(byId.get(b.dataset.share));
 });
-window.addEventListener('hashchange', openLinked);
-if ($('wiki')) $('wiki').href = './wiki/' + wikiLanguage + '/';
+window.addEventListener('hashchange', () => openLinked());

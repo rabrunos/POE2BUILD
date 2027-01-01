@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>404 • Path of Exile 2</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/POE2BUILD/assets/atlas.svg">
+<script>
+'use strict';
+// One table for every language. slug is the address, db is the PoE2DB address.
+const languages = {
+  pt: { slug: 'pt-br', tag: 'pt-BR', label: 'PT-BR', name: 'Português (Brasil)', db: 'br' },
+  en: { slug: 'en', tag: 'en', label: 'EN', name: 'English', db: 'us' },
+  es: { slug: 'es', tag: 'es', label: 'ES', name: 'Español', db: 'es' },
+  fr: { slug: 'fr', tag: 'fr', label: 'FR', name: 'Français', db: 'fr' },
+  de: { slug: 'de', tag: 'de', label: 'DE', name: 'Deutsch', db: 'de' },
+};
+const supportedLanguages = Object.keys(languages);
+function browserLanguage(tags) {
+  return (
+    tags.map((t) => t.toLowerCase().split(/[-_]/)[0]).find((t) => supportedLanguages.includes(t)) || 'en'
+  );
+}
+// The address decides the language. Without one, use the last manual choice, then the browser.
+function preferredLanguage() {
+  let chosen;
+  try {
+    chosen = localStorage.getItem('atlas.language');
+  } catch {}
+  return supportedLanguages.includes(chosen)
+    ? chosen
+    : browserLanguage(navigator.languages?.length ? navigator.languages : [navigator.language]);
+}
+const uiLanguage = document.documentElement?.dataset?.language || preferredLanguage();
+const uiTag = languages[uiLanguage].tag;
+const uiSlug = languages[uiLanguage].slug;
+// Only a manual choice is stored. "auto" goes back to the browser language.
+function switchLanguage(value) {
+  try {
+    if (value === 'auto') localStorage.removeItem('atlas.language');
+    else localStorage.setItem('atlas.language', value);
+  } catch {}
+  const next = value === 'auto' ? preferredLanguage() : value;
+  const path = location.pathname.replace('/' + uiSlug + '/', '/' + languages[next].slug + '/');
+  location.assign(path + location.search + location.hash);
+}
+
+const missing = {"pt":"Não achamos esta página","en":"We could not find this page","es":"No encontramos esta página","fr":"Page introuvable","de":"Seite nicht gefunden"};
+const base = location.pathname.match(/^.*?\/POE2BUILD\//i)?.[0] || '/';
+const path = location.pathname.slice(base.length);
+const old = path.replace(/^wiki\//, '').replace(/^pt\//, 'pt-br/');
+// Addresses such as item/headhunter/ have no language. Use the visitor's.
+const target = /^(item|skill|support|item-skill|build)\//.test(old) ? uiSlug + '/' + old : old;
+const once = 'moved=1';
+if (target !== path && !location.search.includes(once))
+  location.replace(base + target.replace(/\/?$/, '/') + '?' + once + location.hash);
+</script>
+<style>body{background:#0e1013;color:#f1ede6;font:16px/1.7 system-ui,sans-serif;text-align:center;padding:18vh 20px}a{color:#e8bf83;margin:0 8px;white-space:nowrap}h1{font-size:20px}</style>
+</head>
+<body>
+<h1 id="text">404</h1>
+<p><a href="/POE2BUILD/pt-br/" lang="pt-BR">Almanaque do Exilado</a> <a href="/POE2BUILD/en/" lang="en">Exile's Almanac</a> <a href="/POE2BUILD/es/" lang="es">Almanaque del Exiliado</a> <a href="/POE2BUILD/fr/" lang="fr">Almanach de l'Exilé</a> <a href="/POE2BUILD/de/" lang="de">Almanach des Verbannten</a></p>
+<script>document.getElementById('text').textContent = missing[uiLanguage];</script>
+</body>
+</html>

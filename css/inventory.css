@@ -1,5 +1,4 @@
 /* A single board scales between the build page and the right-hand dock. */
-.languageBox,
 .gearLegend,
 .rackhead,
 .rackhead > div,
@@ -12,24 +11,6 @@
 .relations button {
   display: flex;
   align-items: center;
-}
-.languageBox {
-  position: relative;
-  gap: 6px;
-  color: var(--gold);
-}
-.languageBox > span {
-  font-size: 19px;
-  position: absolute;
-  left: 9px;
-  pointer-events: none;
-}
-#language {
-  font-size: 12px;
-  padding: 6px 4px 6px 27px;
-  max-width: 119px;
-  border-color: #403931;
-  height: 36px;
 }
 #rack {
   overflow-y: auto;
@@ -834,14 +815,10 @@ aside .classHint,
 .relInfo {
   line-height: 1.5;
 }
-#app,
-.bar {
+#app {
   max-width: 1920px;
   width: 100%;
   padding-inline: clamp(14px, 2vw, 40px);
-}
-.bar {
-  gap: clamp(16px, 2.6vw, 50px);
 }
 #app {
   gap: 10px;
@@ -974,21 +951,6 @@ aside .classHint,
     padding: 0 10px;
   }
 }
-@media (max-width: 1150px) {
-  .righttools #refresh span {
-    display: none;
-  }
-  .bar {
-    gap: 16px;
-  }
-  .righttools,
-  nav {
-    gap: 12px;
-  }
-  .brand h1 {
-    font-size: 21px;
-  }
-}
 @media (min-width: 755px) and (max-width: 999px) {
   main {
     grid-template-areas: 'results detail';
@@ -1007,28 +969,6 @@ aside .classHint,
   #filters {
     top: 112px;
   }
-  .bar {
-    gap: 12px;
-  }
-  .brand {
-    gap: 9px;
-  }
-  .brand h1 {
-    font-size: 17px;
-  }
-  nav .nav {
-    font-size: 12px;
-    gap: 4px;
-  }
-  .nav i {
-    display: none;
-  }
-  .righttools {
-    gap: 9px;
-  }
-  #language {
-    width: 74px;
-  }
 }
 @media (max-width: 754px) {
   #app {
@@ -1041,21 +981,6 @@ aside .classHint,
   }
   main {
     grid-template-areas: 'results';
-  }
-  #language {
-    max-width: 68px;
-    font-size: 11px;
-    padding-left: 5px;
-    height: 30px;
-  }
-  .languageBox > span {
-    display: none;
-  }
-  .righttools {
-    gap: 8px;
-  }
-  .bar .brand h1 {
-    font-size: 18px;
   }
   .large {
     padding: 8px;
@@ -1082,37 +1007,6 @@ aside .classHint,
   }
   .rowEnd .quickAdd {
     display: none;
-  }
-}
-@media (max-width: 400px) {
-  .bar .brand h1 {
-    font-size: 15px;
-  }
-  .bar .brand {
-    gap: 9px;
-  }
-  .bar .seal {
-    width: 27px;
-    height: 27px;
-  }
-  .righttools {
-    gap: 6px;
-  }
-  #language {
-    max-width: 57px;
-  }
-  nav {
-    gap: 10px;
-  }
-  .nav {
-    gap: 3px;
-    font-size: 12px;
-  }
-  .nav .ti {
-    display: none;
-  }
-  .bar .brand .eyebrow {
-    font-size: 8px;
   }
 }
 #openEffects {
@@ -1294,15 +1188,6 @@ aside .classHint,
   overflow: auto;
 }
 @media (max-width: 368px) {
-  .bar .brand .seal {
-    display: none;
-  }
-  .bar .brand h1 {
-    font-size: 14px;
-  }
-  .bar .brand .eyebrow {
-    letter-spacing: 0.16em;
-  }
   .toolbar #openSkills .ti {
     display: none;
   }
@@ -1347,14 +1232,6 @@ aside .classHint,
   border-radius: 5px;
   padding: 2px 6px;
   background: #2b241d;
-}
-#brandVersion:hover {
-  border-color: var(--gold);
-}
-@media (max-width: 1149px) {
-  #brandVersion {
-    display: none;
-  }
 }
 .planhead .importOrigin {
   display: block;

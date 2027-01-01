@@ -1,18 +1,6 @@
 'use strict';
-const supportedLanguages = ['pt', 'en', 'es', 'fr', 'de'];
-function browserLanguage(tags) {
-  return (
-    tags.map((t) => t.toLowerCase().split(/[-_]/)[0]).find((t) => supportedLanguages.includes(t)) || 'en'
-  );
-}
-let languagePreference = 'auto';
-try {
-  languagePreference = localStorage.getItem('atlas.language') || 'auto';
-} catch {}
-const uiLanguage = supportedLanguages.includes(languagePreference)
-  ? languagePreference
-  : browserLanguage(navigator.languages?.length ? navigator.languages : [navigator.language]);
-const dbLanguage = { en: 'us', es: 'sp' }[uiLanguage] || uiLanguage;
+// src/language.js picks the language before this file runs.
+const poe2db = (slug) => 'https://poe2db.tw/' + languages[uiLanguage].db + '/' + slug;
 const dictionary = new Map();
 const localeText = (text) => dictionary.get(text) || text;
 let pack = {},
@@ -110,10 +98,10 @@ function translateTree(root) {
 }
 async function setupLanguage() {
   document.body.append($('gearHint'));
-  $('language').value = languagePreference;
+  for (const a of document.querySelectorAll('[data-db]')) a.href = poe2db(a.dataset.db);
   $('language').onchange = (e) => {
     try {
-      localStorage.setItem('atlas.language', e.target.value);
+      // The page reloads in the new language with the same search open.
       sessionStorage.setItem(
         'atlas.return',
         JSON.stringify({
@@ -133,12 +121,9 @@ async function setupLanguage() {
           sort: $('sort').value,
         }),
       );
-      location.reload();
-    } catch {
-      say('Storage unavailable');
-    }
+    } catch {}
+    switchLanguage(e.target.value);
   };
-  document.documentElement.lang = uiLanguage === 'pt' ? 'pt-BR' : uiLanguage;
   if (uiLanguage === 'pt') {
     // Secondary skill mechanics use the same source lines in every language.
     english.details = await readResource('locales/en/details.json').catch(() => ({}));
@@ -168,7 +153,6 @@ async function setupLanguage() {
     dictionary.set(key, values[supportedLanguages.indexOf(uiLanguage) - 1] || values[0]);
   english = en;
   pack = local || en;
-  document.title = localeText('Atlas de Builds') + ' • Path of Exile 2';
   if (!localRead(storageKey, null)) build.name = localeText('Minha build');
   translateTree(document.body);
   new MutationObserver((records) => {

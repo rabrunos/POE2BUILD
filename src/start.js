@@ -2,6 +2,8 @@
 
 // catalog.js declares its own history(), so keep the browser API under another name.
 const browserHistory = window.history;
+// The app rewrites the address while it starts. Remember what the link asked for.
+const linkedHash = location.hash;
 // Preserve the shared, ordered script scope of the standalone Atlas.
 let data;
 const assetVersion = new URL(document.currentScript.src).search;
@@ -126,7 +128,7 @@ async function startAtlas() {
     document.getElementById('loading').remove();
     await init;
     restoreView();
-    await openLinked();
+    await openLinked(linkedHash);
   } catch (error) {
     console.error(error);
     const feedback = document.getElementById('loadState');

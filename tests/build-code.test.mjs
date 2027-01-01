@@ -30,8 +30,8 @@ function harness(language = 'pt-BR') {
     ...{ AbortSignal, Response, Blob, CompressionStream, DecompressionStream },
     ...{ TextEncoder, TextDecoder, Uint8Array, atob, btoa },
   };
-  const modules = ['i18n', 'pob-reader', 'changes', 'catalog', 'weapon-sets', 'build', 'codec', 'build-code'];
-  modules.push('damage', 'combat', 'actors', 'equipment', 'planner', 'synergies', 'interactions', 'effects', 'passives');
+  const modules = ['language', 'i18n', 'pob-reader', 'changes', 'catalog', 'weapon-sets', 'build', 'codec'];
+  modules.push('build-code', 'damage', 'combat', 'actors', 'equipment', 'planner', 'synergies', 'interactions', 'effects', 'passives');
   runInNewContext(modules.map((name) => file('src/' + name + '.js')).join('\n') + '\nreindex();', env);
   return (code) => runInNewContext(code, env);
 }

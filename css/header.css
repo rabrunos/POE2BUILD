@@ -1,0 +1,179 @@
+/* Shared by the almanac and the planner, so moving between them keeps the page in place. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+.site {
+  flex: none;
+  position: relative;
+  z-index: 5;
+  background: #131518;
+  border-bottom: 1px solid #39342d;
+  view-transition-name: site;
+}
+.siteBar {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.6vw, 50px);
+  height: 72px;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0 clamp(14px, 2vw, 40px);
+}
+.siteBrand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #f1ede6;
+  font: 600 21px/1.1 Cinzel, Georgia, serif;
+  letter-spacing: -0.6px;
+  white-space: nowrap;
+}
+.siteBrand small {
+  display: block;
+  margin-bottom: 3px;
+  font: 670 9.5px/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #e8bf83;
+}
+.siteBrand img {
+  width: 42px;
+  height: 42px;
+}
+.siteTabs {
+  display: flex;
+  align-self: stretch;
+  gap: 26px;
+}
+.siteTab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #a3a9b3;
+  font: 550 14px/1.2 Inter, system-ui, sans-serif;
+  white-space: nowrap;
+}
+.siteTab small {
+  min-width: 21px;
+  border-radius: 5px;
+  padding: 2px 6px;
+  background: #282c32;
+  font-size: 11px;
+  font-weight: 650;
+  text-align: center;
+}
+.siteTab:hover,
+.siteTab.on,
+.siteTools a:hover {
+  color: #e8bf83;
+}
+.siteTab.on:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: #e8bf83;
+}
+.siteTools {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+}
+.siteTools a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: #a3a9b3;
+  font: 550 13px/1.2 Inter, system-ui, sans-serif;
+  white-space: nowrap;
+}
+.site .ti {
+  font: normal normal 19px/1 Tabler;
+}
+#language {
+  width: auto;
+  max-width: 214px;
+  text-overflow: clip;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid #403931;
+  border-radius: 9px;
+  background: #111418;
+  color: #f1ede6;
+  font: 550 12.5px/1.2 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+@media (max-width: 1180px) {
+  .siteTools a span,
+  .siteTab .ti {
+    display: none;
+  }
+  .siteTabs {
+    gap: 20px;
+  }
+  #language {
+    width: 84px;
+  }
+}
+@media (max-width: 800px) {
+  .siteBar {
+    flex-wrap: wrap;
+    gap: 0;
+    height: auto;
+    padding-top: 8px;
+  }
+  .siteBrand {
+    font-size: 18px;
+    gap: 9px;
+  }
+  .siteBrand img {
+    width: 36px;
+    height: 36px;
+  }
+  .siteBrand small {
+    font-size: 8.5px;
+    letter-spacing: 1.7px;
+  }
+  .siteTabs {
+    order: 3;
+    width: 100%;
+    height: 44px;
+    gap: 4px;
+    justify-content: space-between;
+  }
+  .siteTab {
+    gap: 5px;
+    padding: 0 3px;
+    font-size: 13px;
+  }
+  .siteTab small {
+    min-width: 19px;
+    padding: 2px 5px;
+  }
+  .siteTools {
+    gap: 9px;
+  }
+  #language {
+    width: 78px;
+    height: 32px;
+    padding: 0 0 0 7px;
+  }
+}
+@media (max-width: 370px) {
+  .siteBrand {
+    font-size: 16px;
+  }
+  .siteBrand small {
+    letter-spacing: 1.2px;
+  }
+  .siteTab {
+    font-size: 12px;
+    gap: 4px;
+  }
+}

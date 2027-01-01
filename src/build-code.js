@@ -140,8 +140,8 @@ function planKey(plan) {
   return JSON.stringify(sorted(shortPlan(plan)));
 }
 
-// The code sits after #, so it never leaves the browser. The page at b/ only holds the preview.
-const buildLink = (code) => new URL('./b/' + (uiLanguage === 'pt' ? '' : 'en/') + '#' + code, document.baseURI).href;
+// The code sits after #, so it never leaves the browser.
+const buildLink = (code) => new URL('./' + uiSlug + '/build/#' + code, document.baseURI).href;
 const buildShare = (code) => ({
   title: build.name,
   text: build.name + ' · Path of Exile 2',

@@ -15,7 +15,7 @@ const norm = (s) =>
     .replace(/[-_]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
-const cmp = new Intl.Collator(uiLanguage === 'pt' ? 'pt-BR' : uiLanguage, {
+const cmp = new Intl.Collator(uiTag, {
   sensitivity: 'base',
   numeric: true,
 }).compare;
@@ -26,10 +26,8 @@ const contains = (v, terms) => terms.every((q) => v.includes(q));
 const unique = (a) => [...new Set(a)].sort(cmp);
 const qty = (n, a, b) => n + ' ' + localeText(n === 1 ? a : b);
 const dlink = (slug, content, title = 'Ver no PoE2DB') =>
-  '<a target="_blank" rel="noopener noreferrer" href="https://poe2db.tw/' +
-  dbLanguage +
-  '/' +
-  esc(slug) +
+  '<a target="_blank" rel="noopener noreferrer" href="' +
+  esc(poe2db(slug)) +
   '" aria-label="' +
   esc(title) +
   '" title="' +
@@ -130,6 +128,36 @@ let catalog = [],
   fromBuild = false;
 const texts = raw.map((r) => norm(r.slice(0, 5).join(' ')));
 const idOf = (k) => 'H:' + k;
+// Numbered versions of a gem, such as Rapid Attacks I and II, share one row and one page.
+const gradeWord = / (I{1,3}|IV|V)$/;
+const gradeOf = (x) => x.e.match(gradeWord)?.[1] || 'I';
+const familyName = (x) => x.n.replace(gradeWord, '');
+const familyKey = (x) => x.kind + '|' + x.e.replace(gradeWord, '');
+let gemFamilies = new Map();
+const familyOf = (x) => gemFamilies.get(familyKey(x)) || [x];
+function groupFamilies() {
+  const order = ['I', 'II', 'III', 'IV', 'V'];
+  gemFamilies = new Map();
+  for (const x of gems) {
+    const key = familyKey(x);
+    if (!gemFamilies.has(key)) gemFamilies.set(key, []);
+    gemFamilies.get(key).push(x);
+  }
+  for (const list of gemFamilies.values()) list.sort((a, b) => order.indexOf(gradeOf(a)) - order.indexOf(gradeOf(b)));
+}
+function groupRows(list) {
+  const rows = new Map();
+  for (const x of list) {
+    const key = x.kind === 'I' ? x.id : familyKey(x);
+    if (rows.has(key)) rows.get(key).push(x);
+    else rows.set(key, [x]);
+  }
+  return [...rows.values()].map((found) => {
+    const members = familyOf(found[0]).filter((x) => found.includes(x));
+    return { skill: members[0] || found[0], members };
+  });
+}
+const rowOf = (x) => visibleRows.findIndex((entry) => entry.skill === x || entry.members?.includes(x));
 const attr = (s) => esc(s);
 function reindex() {
   localizeData();
@@ -212,6 +240,7 @@ function reindex() {
       ].join(' '),
     );
   }
+  groupFamilies();
   prepareInteractions();
   prepareEffects();
   for (const x of catalog) {
@@ -265,13 +294,17 @@ function saveLocal(k, v) {
   }
 }
 function nav() {
-  $('favcount').textContent = favs.size;
-  $('bcount').textContent = allBuildIDs().size;
-  for (let id of ['favorites', 'catalog', 'builder']) {
-    let on = id === 'builder' ? buildMode : !buildMode && (id === 'favorites' ? onlyFav : !onlyFav);
-    $(id).classList.toggle('on', on);
-    $(id).setAttribute('aria-pressed', on);
+  const counts = [favs.size, allBuildIDs().size];
+  [$('favcount').textContent, $('bcount').textContent] = counts;
+  // The almanac pages show the same numbers.
+  saveLocal('atlas.counts', counts);
+  const active = buildMode ? 'builder' : onlyFav ? 'favorites' : 'catalog';
+  for (const id of ['favorites', 'catalog', 'builder']) {
+    $(id).classList.toggle('on', id === active);
+    if (id === active) $(id).setAttribute('aria-current', 'page');
+    else $(id).removeAttribute('aria-current');
   }
+  rememberTab(active);
 }
 function fillTypes(keep = false) {
   const a = catalog.filter((x) => scope === 'A' || x.kind === scope),
@@ -351,7 +384,7 @@ function filters(totals) {
   $('chips').hidden = !a.length;
   $('chips').innerHTML = a.join('') + '<button class="link" data-reset>Limpar filtros</button>';
   $('nsk').textContent = chosen.size || lookup.length;
-  $('doneFilters').textContent = 'Ver ' + qty(results.length, 'resultado', 'resultados');
+  $('doneFilters').textContent = 'Ver ' + qty(shownCount(), 'resultado', 'resultados');
 }
 function star(x) {
   const on = favs.has(uniqueId(x)),
@@ -376,7 +409,8 @@ function sub(x) {
   if (x.kind === 'I') return x.b + (x.l ? ' · Nv. ' + x.l : '');
   return localeText(x.b) || x.types.slice(0, 2).join(' · ') || labels[x.kind];
 }
-function row({ skill: x, rel, heading }, index) {
+function row({ skill: x, rel, heading, members = [] }, index) {
+  const several = members.length > 1;
   const origin = byId.get(relatedOnly);
   const selected = index === selectedRow;
   const ver = $('sort').value === 'last' ? x.last : x.first;
@@ -404,8 +438,10 @@ function row({ skill: x, rel, heading }, index) {
     '<b class="tone' +
     x.kind +
     '">' +
-    esc(x.n) +
-    '</b><small><span class="kindlabel k' +
+    esc(several ? familyName(x) : x.n) +
+    '</b><small>' +
+    (several ? '<span class="grades" translate="no">' + members.map(gradeOf).join(' · ') + '</span>' : '') +
+    '<span class="kindlabel k' +
     x.kind +
     '">' +
     singular[x.kind] +
@@ -420,15 +456,15 @@ function row({ skill: x, rel, heading }, index) {
         '</span>'
       : '') +
     '</span><span class="lv" title="Data da amostra do PoB">' +
-    (allBuildSet.has(x.id)
+    ((several ? members : [x]).some((m) => allBuildSet.has(m.id))
       ? '<span class="equip">' + icon('check') + ' Na build</span>'
       : ver && ['date', 'last', 'old'].includes($('sort').value)
         ? when(ver)
         : '') +
     '</span></button>' +
     '<span class="rowEnd">' +
-    star(x) +
-    (x.kind === 'H'
+    (several ? icon('chevron-right') : star(x)) +
+    (several || x.kind === 'H'
       ? ''
       : '<button class="quickAdd" data-quick-add="' +
         attr(x.id) +
@@ -443,6 +479,8 @@ function row({ skill: x, rel, heading }, index) {
     '</div>'
   );
 }
+// A skill can appear twice in a synergy list. It still counts once.
+const shownCount = () => (relatedOnly ? results.length : visibleRows.length);
 let allBuildSet = new Set();
 function addRows() {
   const start = rendered;
@@ -457,8 +495,13 @@ function render(keep = false) {
   allBuildSet = allBuildIDs();
   // Count every tab before narrowing the list to the current tab.
   const matches = matching(chosen, all, 'A');
-  const totals = { A: matches.length, I: 0, G: 0, S: 0, H: 0 };
-  for (const x of matches) totals[x.kind]++;
+  // Favorites were picked one by one, so each keeps its own row.
+  const gather = (list) => (onlyFav ? list.map((skill) => ({ skill })) : groupRows(list));
+  const totals = { A: 0, I: 0, G: 0, S: 0, H: 0 };
+  for (const { skill } of gather(matches)) {
+    totals.A++;
+    totals[skill.kind]++;
+  }
   results = scope === 'A' ? matches : matches.filter((x) => x.kind === scope);
   results.sort((a, b) => {
     const dates = (v) => data.dates[v] || '';
@@ -483,15 +526,15 @@ function render(keep = false) {
         entries[0].heading = flowHeading(role, entries.length);
         return entries;
       })
-    : results.map((skill) => ({ skill }));
+    : gather(results);
   nav();
   filters(totals);
   renderRack();
-  $('count').textContent = qty(results.length, 'resultado', 'resultados');
+  $('count').textContent = qty(shownCount(), 'resultado', 'resultados');
   const list = $('list');
-  selectedRow = keep ? visibleRows.findIndex((entry) => entry.skill === current) : -1;
-  if (selectedRow < 0 && visibleRows.length) selectedRow = 0;
-  current = visibleRows[selectedRow]?.skill || null;
+  selectedRow = keep ? rowOf(current) : -1;
+  // Keep the chosen version of a grouped gem.
+  if (selectedRow < 0) current = visibleRows[(selectedRow = visibleRows.length ? 0 : -1)]?.skill || null;
   historyNav = [];
   rendered = 0;
   list.innerHTML = '';
@@ -516,7 +559,7 @@ $('list').addEventListener('scroll', () => {
   let e = $('list');
   if (e.scrollHeight - e.clientHeight - e.scrollTop < 520) addRows();
 });
-function choose(x, index = visibleRows.findIndex((entry) => entry.skill === x)) {
+function choose(x, index = rowOf(x)) {
   if (!x) return;
   const prev = document.querySelector('.row.selected');
   if (prev) {
@@ -772,6 +815,30 @@ function itemBody(x) {
       : '')
   );
 }
+function gradeTabs(x) {
+  const list = familyOf(x);
+  if (list.length < 2) return '';
+  return (
+    '<div class="gradeTabs" role="group" aria-label="Versões" translate="no">' +
+    list
+      .map(
+        (g) =>
+          '<button data-grade="' +
+          attr(g.id) +
+          '" aria-pressed="' +
+          (g === x) +
+          '" title="' +
+          attr(g.n) +
+          '"><b>' +
+          gradeOf(g) +
+          '</b><small>' +
+          esc((g.uiTier || g.tier || '').replace(/ \(.*/, '')) +
+          '</small></button>',
+      )
+      .join('') +
+    '</div>'
+  );
+}
 function card(x, level = 0, variant = 0) {
   let it = x.kind === 'I',
     saved = allBuildIDs().has(x.id),
@@ -806,6 +873,7 @@ function card(x, level = 0, variant = 0) {
     '</h2><p>' +
     esc(subt) +
     '</p>' +
+    gradeTabs(x) +
     (it && (x.uiReq || x.r)
       ? '<div class="req">' +
         (x.uiReq || x.r)
@@ -1046,7 +1114,8 @@ $('apiBtn').onclick = () => {
 };
 $('rawQuery').oninput = records;
 $('rawType').onchange = records;
-$('about').onclick = () => {
+$('about').onclick = (e) => {
+  e?.preventDefault();
   $('dataModal').showModal();
   $('dataModal').querySelector('.info').scrollTop = 0;
 };
@@ -1058,18 +1127,28 @@ $('category').onchange = () => {
   fillTypes(true);
   render();
 };
-$('catalog').onclick = () => {
-  if (buildMode) return browse();
-  onlyFav = false;
-  render();
+const tabs = {
+  catalog() {
+    if (buildMode) return browse();
+    onlyFav = false;
+    render();
+  },
+  favorites() {
+    if (buildMode) browse();
+    onlyFav = true;
+    reset();
+    render();
+  },
+  builder: () => goBuild(),
 };
-$('favorites').onclick = () => {
-  if (buildMode) browse();
-  onlyFav = true;
-  reset();
-  render();
-};
-$('builder').onclick = () => goBuild();
+for (const [id, open] of Object.entries(tabs))
+  $(id).onclick = (e) => {
+    // Ctrl or middle click still opens the link in a new browser tab.
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    closeAll();
+    open();
+  };
 $('filterToggle').onclick = () => popFilters(!$('filters').classList.contains('open'));
 $('doneFilters').onclick = () => popFilters(false);
 $('sheetModal').onclose = () => (historyNav = []);
@@ -1117,6 +1196,16 @@ document.addEventListener('click', async (e) => {
   }
   if ('kind' in a) {
     setKind(a.kind);
+    return;
+  }
+  if ('grade' in a) {
+    const panel = b.closest('article').parentElement;
+    const next = byId.get(a.grade);
+    if (panel === $('detail')) current = next;
+    panel.innerHTML = card(next);
+    hydrate(panel);
+    if (panel === $('detail')) showFit();
+    panel.querySelector('[data-grade][aria-pressed="true"]').focus({ preventScroll: true });
     return;
   }
   if ('item' in a) {

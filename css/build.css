@@ -162,15 +162,6 @@
     grid-template-columns: 232px minmax(337px, 1fr) minmax(340px, 1fr);
     gap: 12px;
   }
-  .bar {
-    gap: 27px;
-  }
-  .righttools {
-    gap: 14px;
-  }
-  .righttools span {
-    display: none;
-  }
   .row .item {
     gap: 10px;
     padding: 11px;
@@ -193,18 +184,6 @@
   #app {
     padding-top: 13px;
   }
-  .righttools span {
-    display: none;
-  }
-  .righttools {
-    gap: 15px;
-  }
-  .bar {
-    gap: 21px;
-  }
-  nav {
-    gap: 16px;
-  }
   #filters {
     top: 69px;
   }
@@ -224,23 +203,6 @@
     width: 204px;
   }
 }
-@media (max-width: 850px) {
-  nav {
-    gap: 14px;
-  }
-  .nav {
-    font-size: 13px;
-  }
-  .nav .ti {
-    display: none;
-  }
-  .bar {
-    gap: 19px;
-  }
-  .righttools {
-    gap: 11px;
-  }
-}
 @media (max-width: 754px) {
   main {
     display: flex;
@@ -248,24 +210,6 @@
   #app {
     gap: 10px;
     padding: 10px 12px;
-  }
-  .righttools {
-    order: 2;
-    gap: 13px;
-  }
-  .bar {
-    gap: 0;
-  }
-  #about {
-    padding: 6px;
-  }
-  nav {
-    gap: 4px;
-  }
-  nav .nav {
-    font-size: 13px;
-    white-space: nowrap;
-    gap: 4px;
   }
   #filters {
     top: 109px;
@@ -360,12 +304,6 @@
   }
 }
 @media (max-width: 395px) {
-  .nav {
-    font-size: 12px !important;
-  }
-  .nav small {
-    padding: 1px 4px;
-  }
   .toolbar button {
     font-size: 12px;
     padding: 0 9px;
