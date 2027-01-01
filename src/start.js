@@ -1,5 +1,7 @@
 'use strict';
 
+// catalog.js declares its own history(), so keep the browser API under another name.
+const browserHistory = window.history;
 // Preserve the shared, ordered script scope of the standalone Atlas.
 let data;
 const assetVersion = new URL(document.currentScript.src).search;
@@ -27,6 +29,7 @@ const appScripts = [
   'tree',
   'inventory',
   'updates',
+  'share',
 ];
 const artRequests = new Map();
 
@@ -121,6 +124,7 @@ async function startAtlas() {
     document.getElementById('loading').remove();
     await init;
     restoreView();
+    openLinked();
   } catch (error) {
     console.error(error);
     const feedback = document.getElementById('loadState');

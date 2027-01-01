@@ -787,7 +787,11 @@ function card(x, level = 0, variant = 0) {
     x.kind +
     '"><span class="sub">' +
     esc(badge) +
-    '</span><div class="buttons"><button class="copy" title="Copiar nome em inglês" data-copy>' +
+    '</span><div class="buttons"><button class="copy" title="Compartilhar" aria-label="Compartilhar" data-share="' +
+    attr(x.id) +
+    '">' +
+    icon('share') +
+    '</button><button class="copy" title="Copiar nome em inglês" data-copy>' +
     icon('copy') +
     '</button>' +
     star(x) +

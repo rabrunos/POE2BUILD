@@ -20,6 +20,21 @@ The grid starts with **← Benefits from** in mint, followed by **→ Helps** in
 
 To add a mechanic, define complementary predicates in `src/synergies.js` and supply labels for both directions in Portuguese, English, Spanish, French and German. Restrict ambiguous matches with a pair predicate. Add a positive case and a counterexample in `tests/discovery.test.mjs`. Run `node --test tests/*.mjs`. Existing rules apply to future data automatically. Unknown named resources can match when descriptions use creation and consumption verbs. New mechanics or ambiguous wording may still require manual rules.
 
+## Share an item
+
+Open any item, gem or skill and press the share button next to its picture. Phones open the system share sheet. On desktop a dialog copies the link or opens WhatsApp. The link leads to that entry's own page in the [wiki](https://rabrunos.github.io/POE2BUILD/wiki/en/), and chat apps show its picture, name and modifiers in the preview. **Open in Atlas** on that page loads the planner with the entry selected, using an address such as `#item/headhunter`.
+
+### How the wiki is built
+
+Chat apps read previews from HTML and never run JavaScript, so `wiki/` holds one static page per entry in Portuguese and English, plus a searchable index for each language. `scripts/build_wiki.mjs` runs the Atlas modules to reuse the same names, translations and synergies. `scripts/build_wiki_art.py` renders previews and thumbnails from the artwork packs and skips entries that did not change. Every file under `wiki/` is generated.
+
+```sh
+python3 scripts/build_wiki_art.py  # only after artwork or entries change, needs Pillow
+node scripts/build_wiki.mjs
+```
+
+Run both after changing the catalog, translations or interaction rules. `tests/wiki.test.mjs` fails when a page or picture is stale. Entries found by an online update share a direct app link until the next release includes them.
+
 ## Watch skill demonstrations
 
 Select **Filters → With video** to find skill gems, item skills and equipment with a video. The player uses PoE2DB tutorial clips. A granted skill may behave differently from its base demonstration. Native controls provide sound, seeking and fullscreen where supported.
@@ -125,6 +140,8 @@ node --test tests/*.test.mjs
 | `src/damage.js`, `src/damage-ui.js` | Hit modelling, DPS and per-support impact |
 | `src/equipment.js`, `src/skill-stats.js` | Equipment stats, reservations, costs and recognized modifiers |
 | `src/pob-reader.js`, `src/changes.js`, `src/updates.js` | Release discovery, parsing, comparisons and local updates |
+| `src/share.js` | Share dialog, entry links and opening a shared entry |
+| `wiki/`, `src/wiki.js`, `css/wiki.css` | Generated pages with link previews, and their search and styles |
 | `data/`, `assets/` | Catalog, source snapshots, gem affinities, fonts and artwork |
 
 ## Credits

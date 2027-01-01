@@ -10,19 +10,31 @@
       name="description"
       content="Explore itens únicos, habilidades e gemas de suporte de Path of Exile 2. Monte sua build e compare os efeitos de equipamentos e suportes."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Atlas de Builds · Path of Exile 2" />
+    <meta property="og:url" content="https://rabrunos.github.io/POE2BUILD/" />
+    <meta property="og:title" content="Atlas de Builds • Path of Exile 2" />
+    <meta
+      property="og:description"
+      content="Explore itens únicos, habilidades e suportes, compare efeitos e monte sua build no navegador."
+    />
+    <meta property="og:image" content="https://rabrunos.github.io/POE2BUILD/wiki/img/atlas.jpg" />
+    <meta property="og:image:width" content="800" />
+    <meta property="og:image:height" content="420" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="./assets/atlas.svg" />
     <link rel="preload" href="./assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./data/catalog.json" as="fetch" crossorigin />
     <link rel="stylesheet" href="./css/fonts.css" />
-    <link rel="stylesheet" href="./css/catalog.css" />
-    <link rel="stylesheet" href="./css/build.css" />
-    <link rel="stylesheet" href="./css/planner.css?v=atlas171" />
+    <link rel="stylesheet" href="./css/catalog.css?v=atlas180" />
+    <link rel="stylesheet" href="./css/build.css?v=atlas180" />
+    <link rel="stylesheet" href="./css/planner.css?v=atlas180" />
     <link rel="stylesheet" href="./css/start.css" />
-    <script defer src="./src/start.js?v=atlas171"></script>
-    <link rel="stylesheet" href="./css/inventory.css?v=atlas171" />
+    <script defer src="./src/start.js?v=atlas180"></script>
+    <link rel="stylesheet" href="./css/inventory.css?v=atlas180" />
     <link rel="stylesheet" href="./css/videos.css" />
-    <link rel="stylesheet" href="./css/tree.css?v=atlas171" />
-    <link rel="stylesheet" href="./css/weapon-sets.css?v=atlas171" />
+    <link rel="stylesheet" href="./css/tree.css?v=atlas180" />
+    <link rel="stylesheet" href="./css/weapon-sets.css?v=atlas180" />
   </head>
   <body aria-busy="true">
     <section id="loading" role="status">
@@ -52,6 +64,7 @@
         </div>
         <nav aria-label="Seções">
           <button class="nav on" id="catalog"><i class="ti ico-layout-list"></i>Explorar</button
+          ><a class="nav" id="wiki" href="./wiki/pt/"><i class="ti ico-book-2"></i>Wiki</a
           ><button class="nav" id="favorites">
             <i class="ti ico-star"></i>Favoritos <small id="favcount">0</small></button
           ><button class="nav" id="builder">

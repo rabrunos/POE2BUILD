@@ -47,6 +47,8 @@ test('Os scripts estão presentes e são sintaticamente válidos', () => {
     'planner',
     'skill-stats',
     'updates',
+    'share',
+    'wiki',
   ])
     new Script(read('src/' + name + '.js'));
 });

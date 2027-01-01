@@ -2548,5 +2548,29 @@
   "Vídeo no disponible.",
   "Vidéo indisponible.",
   "Video nicht verfügbar."
+ ],
+ "Compartilhar": [
+  "Share",
+  "Compartir",
+  "Partager",
+  "Teilen"
+ ],
+ "Copiar link": [
+  "Copy link",
+  "Copiar enlace",
+  "Copier le lien",
+  "Link kopieren"
+ ],
+ "Link copiado": [
+  "Link copied",
+  "Enlace copiado",
+  "Lien copié",
+  "Link kopiert"
+ ],
+ "Este link aponta para um item que não está no catálogo.": [
+  "This link points to an entry that is not in the catalog.",
+  "Este enlace apunta a un objeto que no está en el catálogo.",
+  "Ce lien pointe vers un objet absent du catalogue.",
+  "Dieser Link verweist auf einen Eintrag, der nicht im Katalog ist."
  ]
 }
