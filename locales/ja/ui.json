@@ -149,7 +149,6 @@
  "Shadow": "シャドウ",
  "Current build": "現在のビルド",
  "Open": "開く",
- "Stats and settings": "ステータスと設定",
  "Skills": "スキル",
  "Add": "追加",
  "Drop a gem here": "ここにジェムをドロップ",
@@ -194,7 +193,6 @@
  "Attack speed": "アタックスピード",
  "Cast speed": "キャストスピード",
  "Partial estimate": "部分的な推定",
- "Ranges start at minimum. Set actual values in Stats and settings.": "数値に幅があるモッドは最小値から始まります。実際の値は「ステータスと設定」で入力します。",
  "effect excluded": "件の効果を除外",
  "effects excluded": "件の効果を除外",
  "Spirit": "スピリット",
@@ -277,7 +275,6 @@
  "How it works": "しくみ",
  "Spirit reservation": "スピリットのリザーブ",
  "Calculated stats": "計算されたステータス",
- "Stats without equipment": "装備なしのステータス",
  "Item values": "アイテムの数値",
  "Minimum": "最小",
  "Maximum": "最大",
@@ -1052,5 +1049,11 @@
  "Items that do not fit that slot": "その部位に装備できないアイテム",
  "Supports that do not fit that skill": "そのスキルに合わないサポート",
  "Passives without a path": "経路のないパッシブ",
- "Passives beyond the point limit": "ポイント上限を超えたパッシブ"
+ "Passives beyond the point limit": "ポイント上限を超えたパッシブ",
+ "Campaign": "キャンペーン",
+ "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats.": "パッシブ、戦闘条件、ジェム品質、敵への効果、DPSは完全には計算していません。装備の効果はステータスで確認してください。",
+ "Each value starts at its maximum. Enter your actual rolls. Gold lines are excluded from the estimate.": "各値は最大から始まります。自分のアイテムの値を入力してください。金色の行は計算に含まれません。",
+ "Life, mana, accuracy and attributes come from the level, the class, the items and the tree. Spirit includes what the campaign gives up to that level.": "ライフ、マナ、命中力、能力値はレベル、クラス、アイテム、ツリーから計算します。スピリットはそのレベルまでのキャンペーン報酬を含みます。",
+ "Partial estimate. Item values start at their maximum.": "部分的な計算です。アイテムの値は最大から始まります。",
+ "The full tree, combat conditions, gem quality and target defences are not fully modelled. Check item effects in Stats too.": "ツリー全体、戦闘条件、ジェム品質、対象の防御は完全には計算していません。アイテムの効果もステータスで確認してください。"
 }

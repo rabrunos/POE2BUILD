@@ -11,7 +11,7 @@ const shortFields = {
   rolls: 'r',
   quality: 'q',
   tuning: 'u',
-  profile: 'c',
+  level: 'c',
   combat: 'f',
 };
 const longFields = Object.fromEntries(Object.entries(shortFields).map(([long, short]) => [short, long]));

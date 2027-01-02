@@ -96,7 +96,7 @@ One JSON file preserves everything. The v2 format keeps shared equipment and act
 
 1. On desktop, drag an item from the list or its picture onto a highlighted equipment slot in the right panel. In both **My build** and the sidebar, click an empty or occupied slot to open a searchable picker for that slot, including flasks, charms and jewels. Select an item or press Enter to equip the first match and return to the same view. Use Escape to cancel or Undo to reverse a swap. Item-granted skills follow their equipment.
 2. Drop active gems into the skill area and drag supports onto a compatible skill. Use **Supports and stats** to inspect levels, variants and up to five links. On touch devices use the buttons.
-3. Enter your baseline stats, campaign Spirit, actual item rolls and quality in **Stats and settings**. Ranges start at their minimum. Check reserved Spirit and the list of effects excluded from the estimate.
+3. Set the character **Level** in **My build**. Life, mana, accuracy, attributes and the Spirit of the campaign follow from it, from the class, the items and the tree. In **Stats**, each item value starts at its best roll with 20% quality. Lower it to match your item. Check reserved Spirit and the list of effects excluded from the estimate.
 4. Builds, notes and favorites are stored in this browser. Share a link, copy a code or export a JSON backup to move a build to another device. You can also import from the original standalone HTML. Importing adds a copy. Path of Building XML export is experimental.
 
 ### Passive tree
@@ -126,7 +126,7 @@ Older trees reuse the icons and translations of the newest one when the icon or 
 
 Choose a node to compare each equipped skill without and with that single node. The comparison holds the rest of the build constant. Choose a skill in the filter to show nodes with a calculated change to its selected component or stats. The comparison accounts for recognized gear, weapon type, linked supports, conversion and the damage types actually dealt. A missing delta can also mean a mechanic is outside the simulation. Review unmodelled lines on the node or in the character stats panel.
 
-Applying a path includes all recognized intermediate nodes. Supported examples include attributes, armour, energy shield, attack and cast speed, critical stats, damage types, and several skill and weapon modifiers. Enter only outstanding bonuses in the manual profile. Review old manual profiles before allocating to avoid counting a bonus twice.
+Applying a path includes all recognized intermediate nodes. Supported examples include attributes, armour, energy shield, attack and cast speed, critical stats, damage types, and several skill and weapon modifiers.
 
 Point counts are for planning. The planner does not enforce every level, quest, weapon-set, jewel or special ascendancy restriction. Unsupported routes may be unavailable. Recheck saved paths after content updates.
 

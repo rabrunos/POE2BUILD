@@ -893,3 +893,27 @@
 .ailFlags input {
   accent-color: #62caad;
 }
+.levelField {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: #b9bfc6;
+}
+.levelField input {
+  width: 66px;
+  height: 38px;
+  padding: 0 8px;
+  border: 1px solid #3b4046;
+  border-radius: 8px;
+  background: #111418;
+  color: #f1ede6;
+  font: 600 15px/1 Inter, system-ui, sans-serif;
+  text-align: center;
+}
+.levelRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}

@@ -80,7 +80,7 @@ function evaluate(expr) {
     gear: { body: 'I:303', off: 'I:486' },
     supports: {},
     tuning: {},
-    profile: {},
+    level: 90,
     notes: '',
   };
   const byId = new Map(
@@ -105,9 +105,29 @@ function evaluate(expr) {
 }
 
 test('Espírito do cetro é local, reserva inclui Vitalidade I', () => {
-  assert.equal(evaluate('gearTotals().spirit'), 210);
+  assert.equal(evaluate('gearTotals().spirit'), 335);
   assert.equal(evaluate("statEngine(byId.get('H:Enduring_Legacy'),['S:Vitality_I']).spirit"), 80);
   assert.equal(evaluate("build.gear.body='I:216';gearTotals().spirit"), 0);
+});
+
+test('Life, mana, accuracy and Spirit come from the level, the class and the campaign', () => {
+  const at = (level, cls) =>
+    evaluate(
+      `build.gear={};build.level=${level};build.passives=${cls ? `{cls:'${cls}'}` : 'null'};const t=gearTotals();({life:t.life,mana:t.mana,acc:t.acc,spirit:t.spirit,str:t.str})`,
+    );
+  // Path of Building: 16 + 12 per level plus 2 per Strength, 30 + 4 per level plus 2 per Intelligence.
+  assert.deepEqual({ ...at(1, '') }, { life: 28, mana: 34, acc: 0, spirit: 0, str: 0 });
+  assert.equal(evaluate("JSON.stringify(baseStats({level:90,passives:{cls:'Warrior'}}))").includes('"str":15'), true);
+  assert.equal(at(100, '').life, 1216);
+  assert.deepEqual([10, 11, 39, 40, 58].map((level) => evaluate(`campaignSpirit(${level})`)), [0, 30, 30, 60, 100]);
+  assert.deepEqual([1, 64, 100].map((level) => evaluate(`passivePoints(${level})`)), [0, 87, 123]);
+});
+
+test('Item values start at the best roll and can be lowered', () => {
+  const armour = (set) => evaluate(`build.gear={belt:'I:${data.items.find((x) => x.e === 'Goregirdle').id.slice(2)}'};${set};gearTotals().items[0].parts.map(p=>[p.lo,p.hi,p.val,p.best])`);
+  for (const [lo, hi, val, best] of armour('')) assert.ok(val === best && lo <= hi);
+  const key = evaluate(`build.gear={belt:'I:${data.items.find((x) => x.e === 'Goregirdle').id.slice(2)}'};gearTotals().items[0].parts[0].k`);
+  assert.equal(armour(`build.rolls={'${key}':-1e9}`)[0][2], armour('')[0][0]);
 });
 
 test('Velocidade de ataque usa aumentos aditivos e fatores multiplicativos', () => {
@@ -170,7 +190,7 @@ test('Skill conversion precedes global conversion and hit chance affects critica
   const m = evaluate(
     "build.gear={main:'I:406'};build.tuning['G:Sand_Scour']={accuracy:50};statEngine(byId.get('G:Sand_Scour'),[]).damage",
   );
-  assert.equal(m.chance, 0.075);
+  assert.equal(m.chance, 0.1);
   assert.equal(m.dps, m.hit * 0.5 * m.freq);
   assert.equal(evaluate("build.gear={};statEngine(byId.get('G:Fireball'),['S:Hourglass']).damage.freq"), 0.1);
 });
@@ -194,7 +214,7 @@ test('The isolated attack node changes Sand Scour, excludes Fireball and is stab
   assert.ok(before && before.from !== before.to);
   assert.deepEqual(before, after);
   assert.equal(other, null);
-  assert.ok(Math.abs(dps - 44.08266) < 0.0001);
+  assert.ok(Math.abs(dps - 59.23608) < 0.0001, String(dps));
 });
 test('Chaos passive needs a damage source and considers the weapon and supports', () => {
   const out = evaluate(

@@ -149,7 +149,6 @@
  "Shadow": "Тень",
  "Current build": "Текущий билд",
  "Open": "Открыть",
- "Stats and settings": "Параметры и настройки",
  "Skills": "Умения",
  "Add": "Добавить",
  "Drop a gem here": "Перетащите камень сюда",
@@ -194,7 +193,6 @@
  "Attack speed": "Скорость атаки",
  "Cast speed": "Скорость сотворения чар",
  "Partial estimate": "Неполная оценка",
- "Ranges start at minimum. Set actual values in Stats and settings.": "Диапазоны начинаются с минимума. Точные значения задайте в «Параметрах и настройках».",
  "effect excluded": "эффект не учтён",
  "effects excluded": "эффектов не учтено",
  "Spirit": "Дух",
@@ -277,7 +275,6 @@
  "How it works": "Как это работает",
  "Spirit reservation": "Удержание духа",
  "Calculated stats": "Расчётные параметры",
- "Stats without equipment": "Параметры без снаряжения",
  "Item values": "Значения предметов",
  "Minimum": "Минимум",
  "Maximum": "Максимум",
@@ -1052,5 +1049,11 @@
  "Items that do not fit that slot": "Предметы не для этой ячейки",
  "Supports that do not fit that skill": "Камни поддержки не для этого умения",
  "Passives without a path": "Пассивные умения без пути",
- "Passives beyond the point limit": "Пассивные умения сверх лимита очков"
+ "Passives beyond the point limit": "Пассивные умения сверх лимита очков",
+ "Campaign": "Кампания",
+ "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats.": "Не полностью учитывает пассивные умения, условия боя, качество камней, эффекты на враге и УВС. Проверьте предметы в характеристиках.",
+ "Each value starts at its maximum. Enter your actual rolls. Gold lines are excluded from the estimate.": "Каждое значение начинается с максимума. Введите значения своего предмета. Золотые строки не входят в расчёт.",
+ "Life, mana, accuracy and attributes come from the level, the class, the items and the tree. Spirit includes what the campaign gives up to that level.": "Здоровье, мана, меткость и характеристики зависят от уровня, класса, предметов и дерева. Дух включает то, что кампания даёт к этому уровню.",
+ "Partial estimate. Item values start at their maximum.": "Частичный расчёт. Значения предметов начинаются с максимума.",
+ "The full tree, combat conditions, gem quality and target defences are not fully modelled. Check item effects in Stats too.": "Дерево, условия боя, качество камней и защита цели учтены не полностью. Проверьте также эффекты предметов в характеристиках."
 }

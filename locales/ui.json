@@ -905,12 +905,6 @@
   "Ouvrir",
   "Öffnen"
  ],
- "Atributos e ajustes": [
-  "Stats and settings",
-  "Atributos y ajustes",
-  "Stats et réglages",
-  "Werte und Optionen"
- ],
  "Habilidades": [
   "Skills",
   "Habilidades",
@@ -1192,12 +1186,6 @@
   "Cálculo parcial",
   "Calcul partiel",
   "Teilberechnung"
- ],
- "Intervalos começam no mínimo. Ajuste cada peça em Atributos e ajustes.": [
-  "Ranges start at minimum. Set actual values in Stats and settings.",
-  "Los valores empiezan al mínimo. Ajústalos en Atributos y ajustes.",
-  "Valeurs au minimum. Ajustez-les dans Stats et réglages.",
-  "Startwerte sind Minimalwerte. Unter Werte und Optionen anpassen."
  ],
  "efeito fora da conta": [
   "effect excluded",
@@ -1708,12 +1696,6 @@
   "Atributos calculados",
   "Stats calculées",
   "Berechnete Werte"
- ],
- "Valores sem os equipamentos": [
-  "Stats without equipment",
-  "Valores sin equipo",
-  "Stats sans équipement",
-  "Werte ohne Ausrüstung"
  ],
  "Valores de cada peça": [
   "Item values",
@@ -2453,11 +2435,11 @@
   "Enter baseline values from level, campaign and passives. Leave them at zero to measure only the build contributions.",
   "Enter baseline values from level, campaign and passives. Leave them at zero to measure only the build contributions."
  ],
- "Cada intervalo começa no mínimo. Use o número do seu item. As linhas em dourado ficam fora do cálculo.": [
-  "Ranges start at minimum. Enter your actual rolls. Gold lines are excluded from the estimate.",
-  "Ranges start at minimum. Enter your actual rolls. Gold lines are excluded from the estimate.",
-  "Ranges start at minimum. Enter your actual rolls. Gold lines are excluded from the estimate.",
-  "Ranges start at minimum. Enter your actual rolls. Gold lines are excluded from the estimate."
+ "Cada valor começa no máximo. Use o número do seu item. As linhas em dourado ficam fora do cálculo.": [
+  "Each value starts at its maximum. Enter your actual rolls. Gold lines are excluded from the estimate.",
+  "Cada valor empieza en el máximo. Pon el número de tu objeto. Las líneas doradas quedan fuera del cálculo.",
+  "Chaque valeur commence au maximum. Saisissez celle de votre objet. Les lignes dorées sont hors calcul.",
+  "Jeder Wert beginnt beim Maximum. Trage deine Werte ein. Goldene Zeilen zählen nicht mit."
  ],
  "Valores parciais, sem limites de resistência nem penalidades da campanha. Os atributos das peças já incluem 2 de vida por Força e 2 de mana por Inteligência.": [
   "Estimates exclude resistance caps and campaign penalties. Equipment stats include 2 life per Strength and 2 mana per Intelligence.",
@@ -2489,11 +2471,11 @@
   "Applicable increases and reductions to each stat add together. More and less factors multiply separately. For example, 100 with 10% and 20% increased and 10% less gives 100 × 1.30 × 0.90 = 117.",
   "Applicable increases and reductions to each stat add together. More and less factors multiply separately. For example, 100 with 10% and 20% increased and 10% less gives 100 × 1.30 × 0.90 = 117."
  ],
- "Sem cálculo completo de árvore, condições de combate, qualidade das gemas, efeitos do alvo ou DPS. Confira também os efeitos das peças em Atributos e ajustes.": [
-  "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats and settings.",
-  "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats and settings.",
-  "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats and settings.",
-  "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats and settings."
+ "Sem cálculo completo de árvore, condições de combate, qualidade das gemas, efeitos do alvo ou DPS. Confira também os efeitos das peças em Atributos.": [
+  "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats.",
+  "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats.",
+  "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats.",
+  "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats."
  ],
  "Equipe um item para ajustar seus valores aqui.": [
   "Equip an item to adjust its rolls here.",
@@ -3083,11 +3065,11 @@
   "Build importé comme nouvelle copie",
   "Build als neue Kopie importiert"
  ],
- "Cálculo parcial · Intervalos começam no mínimo. Ajuste cada peça em Atributos e ajustes.": [
-  "Partial estimate · Ranges start at minimum. Adjust each piece in Stats and settings.",
-  "Cálculo parcial · Los intervalos empiezan en el mínimo. Ajusta cada pieza en Atributos y ajustes.",
-  "Calcul partiel · Les intervalles commencent au minimum. Réglez chaque pièce dans Attributs et réglages.",
-  "Teilberechnung · Bereiche beginnen beim Minimum. Passe jedes Teil unter Werte und Einstellungen an."
+ "Cálculo parcial. Os valores das peças começam no máximo.": [
+  "Partial estimate. Item values start at their maximum.",
+  "Cálculo parcial. Los valores de los objetos empiezan en el máximo.",
+  "Calcul partiel. Les valeurs des objets commencent au maximum.",
+  "Teilberechnung. Werte der Gegenstände beginnen beim Maximum."
  ],
  "Item de uso temporário ou especial, sem bônus permanente aplicado.": [
   "Temporary or special item. No permanent bonus is applied.",
@@ -3131,10 +3113,10 @@
   "Critique de l’arme",
   "Kritische Chance der Waffe"
  ],
- "Sem cálculo completo de árvore, condições de combate, qualidade das gemas ou defesas do alvo. Confira também os efeitos das peças em Atributos e ajustes.": [
-  "The full tree, combat conditions, gem quality and target defences are not fully modelled. Check item effects in Stats and settings too.",
-  "No calcula por completo el árbol, el combate, la calidad de las gemas ni las defensas del objetivo. Revisa también los efectos en Atributos y ajustes.",
-  "L’arbre, le combat, la qualité des gemmes et les défenses de la cible ne sont pas entièrement calculés. Vérifiez aussi les effets dans Attributs et réglages.",
+ "Sem cálculo completo de árvore, condições de combate, qualidade das gemas ou defesas do alvo. Confira também os efeitos das peças em Atributos.": [
+  "The full tree, combat conditions, gem quality and target defences are not fully modelled. Check item effects in Stats too.",
+  "No calcula por completo el árbol, el combate, la calidad de las gemas ni las defensas del objetivo. Revisa también los efectos en Atributos.",
+  "L’arbre, le combat, la qualité des gemmes et les défenses de la cible ne sont pas entièrement calculés. Vérifiez aussi les effets dans Stats.",
   "Baum, Kampfbedingungen, Gemmenqualität und Zielabwehr werden nicht vollständig berechnet. Prüfe auch die Effekte unter Werte und Einstellungen."
  ],
  "Nenhum suporte para essa busca.": [

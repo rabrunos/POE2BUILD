@@ -149,7 +149,6 @@
  "Shadow": "Shadow",
  "Current build": "บิลด์ปัจจุบัน",
  "Open": "เปิด",
- "Stats and settings": "ค่าสถานะและการตั้งค่า",
  "Skills": "สกิล",
  "Add": "เพิ่ม",
  "Drop a gem here": "วางหินที่นี่",
@@ -194,7 +193,6 @@
  "Attack speed": "ความเร็วในการโจมตี",
  "Cast speed": "ความเร็วในการร่าย",
  "Partial estimate": "ค่าประมาณบางส่วน",
- "Ranges start at minimum. Set actual values in Stats and settings.": "ค่าที่เป็นช่วงจะเริ่มจากค่าต่ำสุด กำหนดค่าจริงได้ใน \"ค่าสถานะและการตั้งค่า\"",
  "effect excluded": "ผลที่ไม่นับรวม",
  "effects excluded": "ผลที่ไม่นับรวม",
  "Spirit": "พลังวิญญาณ",
@@ -277,7 +275,6 @@
  "How it works": "วิธีการทำงาน",
  "Spirit reservation": "การสำรองพลังวิญญาณ",
  "Calculated stats": "ค่าสถานะที่คำนวณแล้ว",
- "Stats without equipment": "ค่าสถานะโดยไม่รวมอุปกรณ์",
  "Item values": "ค่าของไอเทม",
  "Minimum": "ต่ำสุด",
  "Maximum": "สูงสุด",
@@ -1052,5 +1049,11 @@
  "Items that do not fit that slot": "ไอเทมที่ใส่ช่องนั้นไม่ได้",
  "Supports that do not fit that skill": "หินเสริมที่ใช้กับสกิลนั้นไม่ได้",
  "Passives without a path": "พาสซีฟที่ไม่มีเส้นทาง",
- "Passives beyond the point limit": "พาสซีฟที่เกินขีดจำกัดแต้ม"
+ "Passives beyond the point limit": "พาสซีฟที่เกินขีดจำกัดแต้ม",
+ "Campaign": "แคมเปญ",
+ "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats.": "ยังคำนวณพาสซีฟ เงื่อนไขการต่อสู้ คุณภาพหิน ผลต่อศัตรู และ DPS ไม่ครบ ดูผลของอุปกรณ์ในค่าสถานะ",
+ "Each value starts at its maximum. Enter your actual rolls. Gold lines are excluded from the estimate.": "ทุกค่าเริ่มที่สูงสุด ใส่ค่าจริงของไอเทมคุณ บรรทัดสีทองไม่รวมในการคำนวณ",
+ "Life, mana, accuracy and attributes come from the level, the class, the items and the tree. Spirit includes what the campaign gives up to that level.": "พลังชีวิต มานา ความแม่นยำ และค่าสถานะมาจากเลเวล คลาส ไอเทม และต้นไม้ สปิริตรวมสิ่งที่แคมเปญให้จนถึงเลเวลนั้น",
+ "Partial estimate. Item values start at their maximum.": "คำนวณบางส่วน ค่าของไอเทมเริ่มที่สูงสุด",
+ "The full tree, combat conditions, gem quality and target defences are not fully modelled. Check item effects in Stats too.": "ยังคำนวณต้นไม้ทั้งหมด เงื่อนไขการต่อสู้ คุณภาพหิน และการป้องกันของเป้าหมายไม่ครบ ดูผลของไอเทมในค่าสถานะด้วย"
 }

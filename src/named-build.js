@@ -8,8 +8,6 @@ const namedSlots = {
   ...{ charm1: 'charm1', charm2: 'charm2', charm3: 'charm3', jewel1: 'jewel1', jewel2: 'jewel2', jewel3: 'jewel3' },
 };
 const treeLimits = { points: 123, set: 24, asc: 8 };
-// What the campaign gives in 1.0: 30 in act 1, 30 in act 3 and 40 in act 5.
-const campaignSpirit = 100;
 const mainAttribute = {
   ...{ Warrior: 'str', Duelist: 'str', Mercenary: 'str', Druid: 'str', Ranger: 'dex', Huntress: 'dex' },
   ...{ Monk: 'dex', Shadow: 'dex', Witch: 'int', Sorceress: 'int' },
@@ -127,7 +125,8 @@ async function readNamedBuild(text) {
   const byName = (kind) => nameFinder(catalog.filter((x) => x.kind === kind), (x) => [x.e, x.n, x.u]);
   const plan = { name: first('name') || first('class') || localeText('Nova build'), notes: first('notes') };
   Object.assign(plan, { gear: {}, gems: [], supports: {}, skillOrder: [] });
-  plan.profile = { spirit: bound(first('spirit') || campaignSpirit, 0, 1000) };
+  const level = Math.round(+first('level'));
+  if (level) plan.level = bound(level, 1, 100);
   const sets = { active: 1, other: {}, skills: {} };
 
   const item = byName('I');
@@ -206,8 +205,10 @@ async function readNamedBuild(text) {
           targets.push({ name: found[0].name, ids: found.map((n) => n.id), asc: found[0].asc, group: shared ? 0 : group });
         }
       }
-      const limit = bound(first('points') || treeLimits.points, 1, treeLimits.points);
-      const result = fitPassives(base, targets, limit);
+      const fit = (points) => fitPassives(base, targets, points);
+      let result = fit(plan.level ? passivePoints(plan.level) : treeLimits.points);
+      // Without a level, the build gets the first one that pays for its points.
+      if (!plan.level) for (plan.level = startLevel; passivePoints(plan.level) < result.cost.total; ) plan.level++;
       cost = result.cost;
       issues.path.push(...result.missed.map((t) => t.name));
       issues.limit.push(...result.dropped.map((t) => t.name));
@@ -312,7 +313,7 @@ function namedBuild(plan) {
     parts.push(['class', word(passives.cls)]);
     if (passives.asc) parts.push(['ascendancy', word(passives.asc)]);
   }
-  if (plan.profile?.spirit) parts.push(['spirit', plan.profile.spirit]);
+  if (plan.level) parts.push(['level', plan.level]);
   const places = { main: 'weapon', off: 'offhand', helm: 'helmet', neck: 'amulet', life: 'lifeflask', mana: 'manaflask' };
   for (const n of [1, 2])
     for (const [slot, id] of Object.entries(handsFor(plan, n)))

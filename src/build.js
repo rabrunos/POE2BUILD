@@ -1,6 +1,6 @@
 'use strict';
 // The app release and the Path of Building data release have independent versions.
-const atlasVersion = '2.8.0';
+const atlasVersion = '2.9.0';
 const buildLabels = [
   'Criado por|Created by|Creado por|Créé par|Erstellt von',
   'Arquivo de origem|Source file|Archivo de origen|Fichier source|Quelldatei',

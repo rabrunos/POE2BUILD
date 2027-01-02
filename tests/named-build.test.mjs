@@ -55,10 +55,11 @@ test('Wrong names, places and supports are left out and reported', async () => {
 });
 
 test('The points run out from the end of the list, and sets share what is common', async () => {
-  const few = await open('#plan&class=Warrior&points=12&tree=Brutal,Smash,Resolute_Technique,Chaos_Inoculation');
+  const few = await open('#plan&class=Warrior&level=11&tree=Brutal,Smash,Resolute_Technique,Chaos_Inoculation');
   assert.ok(few.cost.total <= 12);
   assert.ok(named(few.plan).includes('Smash') && !named(few.plan).includes('Chaos Inoculation'));
-  assert.equal(few.issues.limit.length, 2);
+  assert.equal(few.issues.limit.length, 2)
+;
   const split = await open('#plan&class=Warrior&tree1=Smash&tree2=Sturdy_Metal&tree=Brutal');
   assert.ok(split.cost.one > 0 && split.cost.two > 0 && split.cost.shared > 0);
 });

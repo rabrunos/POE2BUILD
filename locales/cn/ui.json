@@ -149,7 +149,6 @@
  "Shadow": "暗影刺客",
  "Current build": "目前构筑",
  "Open": "打开",
- "Stats and settings": "数值与设置",
  "Skills": "技能",
  "Add": "添加",
  "Drop a gem here": "将宝石拖放到这里",
@@ -194,7 +193,6 @@
  "Attack speed": "攻击速度",
  "Cast speed": "施法速度",
  "Partial estimate": "部分估算",
- "Ranges start at minimum. Set actual values in Stats and settings.": "数值范围从最小值开始。请在「数值与设置」中输入实际数值。",
  "effect excluded": "个效果未计入",
  "effects excluded": "个效果未计入",
  "Spirit": "精魂",
@@ -277,7 +275,6 @@
  "How it works": "运作方式",
  "Spirit reservation": "精魂保留",
  "Calculated stats": "计算后数值",
- "Stats without equipment": "不含装备的数值",
  "Item values": "物品数值",
  "Minimum": "最小",
  "Maximum": "最大",
@@ -1052,5 +1049,11 @@
  "Items that do not fit that slot": "不适合该栏位的物品",
  "Supports that do not fit that skill": "不适用该技能的辅助",
  "Passives without a path": "没有路径的天赋",
- "Passives beyond the point limit": "超出点数上限的天赋"
+ "Passives beyond the point limit": "超出点数上限的天赋",
+ "Campaign": "战役",
+ "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats.": "未完整计算天赋、战斗条件、宝石品质、敌人效果与 DPS。请在数值中检查装备效果。",
+ "Each value starts at its maximum. Enter your actual rolls. Gold lines are excluded from the estimate.": "每个数值从最大值开始。请输入你的实际数值。金色行不列入计算。",
+ "Life, mana, accuracy and attributes come from the level, the class, the items and the tree. Spirit includes what the campaign gives up to that level.": "生命、魔力、命中与属性来自等级、职业、物品与天赋树。精魂包含战役到该等级为止的奖励。",
+ "Partial estimate. Item values start at their maximum.": "部分估算。物品数值从最大值开始。",
+ "The full tree, combat conditions, gem quality and target defences are not fully modelled. Check item effects in Stats too.": "天赋树、战斗条件、宝石品质与目标防御未完整计算。也请在数值中检查物品效果。"
 }

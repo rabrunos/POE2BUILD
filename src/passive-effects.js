@@ -164,7 +164,7 @@ function applyPassives(t, inc, plan) {
       applyStatLines(t, inc, name, line, rules);
     }
   }
-  t.passiveSpirit = t.spirit - (+build.profile?.spirit || 0);
+  t.passiveSpirit = t.spirit - baseStats().spirit;
 }
 function passiveGear(gear, g, tagged, cfg) {
   const out = { ...gear };
@@ -212,12 +212,12 @@ const passivePhrases = {
     'Modifie les valeurs de',
     'Werte geändert für',
   ],
-  manual: [
-    'Informe só valores que ainda não entram pela árvore ou pelos itens.',
-    'Only enter values not already counted from passives or gear.',
-    'Introduce solo valores que no estén incluidos en pasivas o equipo.',
-    'Saisissez seulement les valeurs hors arbre et équipement.',
-    'Nur Werte außerhalb des Baums und der Ausrüstung eingeben.',
+  fromLevel: [
+    'Vida, mana, precisão e atributos vêm do nível, da classe, dos itens e da árvore. O Espírito inclui o que a campanha dá até esse nível.',
+    'Life, mana, accuracy and attributes come from the level, the class, the items and the tree. Spirit includes what the campaign gives up to that level.',
+    'La vida, el maná, la precisión y los atributos salen del nivel, la clase, los objetos y el árbol. El Espíritu incluye lo que da la campaña hasta ese nivel.',
+    'La vie, le mana, la précision et les attributs viennent du niveau, de la classe, des objets et de l’arbre. L’Esprit inclut ce que donne la campagne jusqu’à ce niveau.',
+    'Leben, Mana, Genauigkeit und Attribute kommen von Stufe, Klasse, Gegenständen und Baum. Der Wille enthält, was die Kampagne bis zu dieser Stufe gibt.',
   ],
   missing: [
     'Árvore indisponível. Cálculo sem passivas.',
@@ -226,13 +226,7 @@ const passivePhrases = {
     'Arbre indisponible. Passifs exclus.',
     'Baum nicht verfügbar. Ohne Passive.',
   ],
-  manualLabel: [
-    'Valores manuais',
-    'Manual inputs',
-    'Valores manuales',
-    'Valeurs manuelles',
-    'Manuelle Werte',
-  ],
+  campaign: ['Campanha', 'Campaign', 'Campaña', 'Campagne', 'Kampagne'],
 };
 const ptxt = (k) => wording(passivePhrases[k]);
 

@@ -58,7 +58,7 @@ function compactSpirit(t, b) {
     label + ' · ' + fmtNum(b.free),
     fmtNum(b.used) + ' ' + localeText('reservado') + ' · ' + fmtNum(t.spirit) + ' ' + localeText('total'),
     b.unknown ? b.unknown + ' ' + localeText('sem valor') : '',
-    localeText('Atributos e ajustes'),
+    localeText('Atributos'),
   ]
     .filter(Boolean)
     .join('\n');

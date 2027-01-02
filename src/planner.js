@@ -1,9 +1,10 @@
 'use strict';
 function importSettings(tmp, v, live) {
-  for (const group of ['profile', 'rolls', 'quality']) {
+  if (Number.isFinite(v.level)) tmp.level = bound(Math.round(v.level), 1, 100);
+  for (const group of ['rolls', 'quality']) {
     tmp[group] = {};
     for (const [k, val] of Object.entries(v[group] || {})) {
-      if (group === 'profile' ? !Object.hasOwn(profileList, k) : !/^[a-z]+\d*\.I:[a-zA-Z0-9_.:-]+$/.test(k))
+      if (!/^[a-z]+\d*\.I:[a-zA-Z0-9_.:-]+$/.test(k))
         continue;
       if (typeof val === 'number' && Number.isFinite(val))
         tmp[group][k] = bound(val, group === 'rolls' ? -999999 : 0, 999999);
@@ -94,28 +95,33 @@ function spiritPanel(t, b) {
     ' total</small></div>'
   );
 }
+const levelField = () =>
+  '<label class="levelField"><span>Nível</span><input type="number" data-level min="1" max="100" step="1" value="' +
+  levelOf() +
+  '"></label>';
 function gearHTML() {
   const t = gearTotals(),
     b = budget(t);
   let count = t.items.reduce((n, r) => n + r.off.length, 0);
-  let metrics = [
+  const metrics = [
+    ['Vida', t.life],
+    ['Mana', t.mana],
     ['Armadura', t.Armour],
     ['Evasão', t.Evasion],
     ['Escudo de energia', t.EnergyShield],
-    ['Vida /s', t.lifeRegen + ((t.life * b.hp) / 100) * (1 + t.regenRate / 100)],
   ];
-  if (t.attack || t.cast)
-    metrics[3] = t.attack ? ['Veloc. de ataque', t.attack, '%'] : ['Veloc. de conjuração', t.cast, '%'];
   return (
     '<section class="box overview">' +
     spiritPanel(t, b) +
     '<div class="briefstats">' +
     metrics
-      .map(([k, v, s]) => '<span><small>' + k + '</small><b>' + fmtNum(v) + (s || '') + '</b></span>')
+      .map(([k, v]) => '<span><small>' + k + '</small><b>' + fmtNum(v) + '</b></span>')
       .join('') +
-    '</div><button class="secondary" data-gear>' +
+    '</div>' +
+    levelField() +
+    '<button class="secondary" data-gear>' +
     icon('activity') +
-    'Atributos e ajustes</button></section><div class="summarynote">Cálculo parcial · Intervalos começam no mínimo. Ajuste cada peça em Atributos e ajustes.' +
+    'Atributos</button></section><div class="summarynote">Cálculo parcial. Os valores das peças começam no máximo.' +
     (count
       ? ' <button class="link" data-gear>' +
         qty(count, 'efeito fora da conta', 'efeitos fora da conta') +
@@ -169,18 +175,14 @@ function planStats(x) {
 function openStats() {
   const t = gearTotals(),
     b = budget(t);
-  $('simName').textContent = 'Atributos e ajustes';
+  $('simName').textContent = 'Atributos';
   $('simBody').innerHTML =
-    '<div class="adjust"><div id="statTotals"></div><div class="rolls"><h2>Valores sem os equipamentos</h2><p class="helper">' +
-    ptxt('manual') +
+    '<div class="adjust"><div id="statTotals"></div><div class="rolls"><div class="levelRow">' +
+    levelField() +
     combatButton() +
-    '</p><div class="nums">' +
-    Object.entries(profileList)
-      .map(([k, label]) =>
-        field('data-profile="' + k + '"', label, build.profile?.[k] ?? '', 0, 999999, 'any'),
-      )
-      .join('') +
-    '</div><h2>Valores de cada peça</h2><p class="helper">Cada intervalo começa no mínimo. Use o número do seu item. As linhas em dourado ficam fora do cálculo.</p>' +
+    '</div><p class="helper">' +
+    ptxt('fromLevel') +
+    '</p><h2>Valores de cada peça</h2><p class="helper">Cada valor começa no máximo. Use o número do seu item. As linhas em dourado ficam fora do cálculo.</p>' +
     t.items
       .map(({ x, slot, parts, off, def, w, values, inactive }) => {
         const ky = slotKey(slot) + '.' + x.id;
@@ -200,15 +202,15 @@ function openStats() {
                 ? field(
                     'data-quality="' + attr(ky) + '"',
                     'Qualidade padrão (%)',
-                    build.quality?.[ky] || 0,
+                    build.quality?.[ky] ?? fullQuality,
                     0,
-                    30,
+                    40,
                   )
                 : '') +
               (parts.length
-                ? '<div class="polar"><button class="link" data-extreme="lo" data-where="' +
+                ? '<div class="polar"><button class="link" data-extreme="worst" data-where="' +
                   slot +
-                  '">Mínimos</button><button class="link" data-extreme="hi" data-where="' +
+                  '">Mínimos</button><button class="link" data-extreme="best" data-where="' +
                   slot +
                   '">Máximos</button></div>'
                 : '')) +
@@ -256,7 +258,7 @@ function updateTotals() {
   let s =
     spiritPanel(t, b) +
     '<div class="balance">' +
-    lines(ptxt('manualLabel'), fmtNum(build.profile?.spirit || 0));
+    lines(ptxt('campaign'), fmtNum(baseStats().spirit));
   if (t.passiveSpirit) s += lines(tt('normal'), fmtNum(t.passiveSpirit));
   for (const row of t.items) {
     if (row.spirit || row.local.spirit != null) s += lines(row.x.n, '+' + fmtNum(row.spirit));
@@ -492,7 +494,7 @@ function renderSim() {
       '</details>';
   if (m.notes.length) html += m.notes.map((n) => '<p class="helper">' + esc(n) + '</p>').join('');
   html +=
-    '<details class="unmapped"><summary>Como a conta funciona</summary><p>Os aumentos e reduções aplicáveis à mesma estatística são somados. Os fatores de mais e menos são multiplicados separadamente. Por exemplo, 100 com 10% e 20% de aumento e 10% menos resulta em 100 × 1,30 × 0,90 = 117.</p><p>Sem cálculo completo de árvore, condições de combate, qualidade das gemas ou defesas do alvo. Confira também os efeitos das peças em Atributos e ajustes.</p></details>';
+    '<details class="unmapped"><summary>Como a conta funciona</summary><p>Os aumentos e reduções aplicáveis à mesma estatística são somados. Os fatores de mais e menos são multiplicados separadamente. Por exemplo, 100 com 10% e 20% de aumento e 10% menos resulta em 100 × 1,30 × 0,90 = 117.</p><p>Sem cálculo completo de árvore, condições de combate, qualidade das gemas ou defesas do alvo. Confira também os efeitos das peças em Atributos.</p></details>';
   $('workbench').innerHTML = html;
   if (ailOpen && $('workbench').querySelector('.ailments'))
     $('workbench').querySelector('.ailments').open = true;
@@ -637,7 +639,12 @@ document.addEventListener('change', (e) => {
     }
     persistSim();
   }
-  for (const k of ['profile', 'roll', 'quality'])
+  if ('level' in a) {
+    build.level = el.value = bound(Math.round(+el.value) || startLevel, 1, 100);
+    savePlan();
+    if ($('simulation').open) updateTotals();
+  }
+  for (const k of ['roll', 'quality'])
     if (k in a) {
       const group = k === 'roll' ? 'rolls' : k;
       let n = bound(el.value, +el.min, +el.max);
@@ -757,11 +764,11 @@ function pobXML(lvl) {
   return { s, w };
 }
 function pobPrompt() {
-  const { w } = pobXML(90);
+  const { w } = pobXML(levelOf());
   showGeneral(
     'Path of Building · PoE 2',
     '<p>Exporte as peças ajustadas, as gemas, os vínculos reconhecidos e as anotações. No Path of Building Community para PoE 2, use a tela de importação de builds para colar o código.</p>' +
-      field('id="pobLevel"', 'Nível do personagem', 90, 1, 100) +
+      field('id="pobLevel"', 'Nível do personagem', levelOf(), 1, 100) +
       ('<p class="fine">' + wsText('xml') + '</p>') +
       '<p class="fine">Exportação experimental. Confira classe, árvore, joias, habilidades de itens, tipos de arma e condições dentro do PoB. Ajustes manuais de atributos e reserva ficam apenas no JSON.</p>' +
       (w.length

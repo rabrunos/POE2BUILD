@@ -14,35 +14,38 @@ function itemRolls(x, s) {
         const k = gearKey(s, i, j++),
           lo = Math.min(+a, +b),
           hi = Math.max(+a, +b);
-        const val = bound(build.rolls?.[k] ?? lo, lo, hi);
-        parts.push({ i, k, lo, hi, val });
+        // The game writes the best value last, also when less is better. Start there.
+        const val = bound(build.rolls?.[k] ?? +b, lo, hi);
+        parts.push({ i, k, lo, hi, val, best: +b, worst: +a });
         return String(val);
       })
       .replace('+-', '-');
   });
   return { values, parts };
 }
-const profileList = {
-  spirit: 'Espírito',
-  life: 'Vida',
-  mana: 'Mana',
-  attack: 'Veloc. de ataque (%)',
-  cast: 'Veloc. de conjuração (%)',
-  eff: 'Eficiência da reserva (%)',
-  damage: 'Dano aumentado (%)',
-  physical: 'Dano físico aumentado (%)',
-  elemental: 'Dano elemental aumentado (%)',
-  chaosDmg: 'Dano de caos aumentado (%)',
-  fireDmg: 'Dano de fogo aumentado (%)',
-  coldDmg: 'Dano de frio aumentado (%)',
-  lightningDmg: 'Dano elétrico aumentado (%)',
-  spell: 'Dano de magia aumentado (%)',
-  melee: 'Dano corpo a corpo aumentado (%)',
-  attackDmg: 'Dano de ataque aumentado (%)',
-  crit: 'Chance de crítico aumentada (%)',
-  critDmg: 'Bônus crítico aumentado (%)',
-  area: 'Área de efeito (%)',
+// What a character has before items and passives, from Path of Building: 12 life, 4 mana and 6 accuracy
+// per level, and the attributes of the class.
+const classAttributes = {
+  ...{ Warrior: [15, 7, 7], Duelist: [11, 11, 7], Mercenary: [11, 11, 7], Ranger: [7, 15, 7], Huntress: [7, 15, 7] },
+  ...{ Druid: [11, 7, 11], Witch: [7, 7, 15], Sorceress: [7, 7, 15], Monk: [7, 11, 11], Shadow: [7, 11, 11] },
 };
+const startLevel = 90;
+const fullQuality = 20;
+const levelOf = (plan = build) => bound(Math.round(plan.level ?? startLevel), 1, 100);
+// Rewards of the campaign by the level of their zones. Each of the twelve quests gives two points.
+const campaignSpirit = (level) => (level >= 58 ? 100 : level >= 40 ? 60 : level >= 11 ? 30 : 0);
+const questPoints = (level) =>
+  2 * [10, 12, 21, 28, 34, 44, 47, 51, 56, 59, 63, 64].filter((zone) => level >= zone).length;
+const passivePoints = (level) => level - 1 + questPoints(level);
+function baseStats(plan = build) {
+  const level = levelOf(plan),
+    [str, dex, int] = classAttributes[plan.passives?.cls] || [0, 0, 0];
+  const stats = { str, dex, int, life: 16 + 12 * level, mana: 30 + 4 * level, acc: 6 * (level - 1), Evasion: 7 };
+  return { ...stats, spirit: campaignSpirit(level) };
+}
+// Totals without a label of their own. Everything starts at zero.
+const gearStats = ['spirit', 'damage', 'physical', 'elemental', 'chaosDmg', 'fireDmg', 'coldDmg', 'lightningDmg'];
+gearStats.push('spell', 'melee', 'attackDmg', 'crit', 'critDmg', 'area');
 const secondaryStats = {
   blockFinal: ['Bloqueio %', 'Block %'],
   blockInc: ['Aumento de bloqueio %', 'Block increase %'],
@@ -191,7 +194,8 @@ function gearTotals(passiveDraft) {
     noSpirit: false,
     buffByLife: 0,
   });
-  for (let k in profileList) t[k] = +build.profile?.[k] || 0;
+  for (const k of gearStats) t[k] = 0;
+  for (const [k, n] of Object.entries(baseStats())) t[k] = (t[k] || 0) + n;
   const inc = { Armour: 0, Evasion: 0, EnergyShield: 0 };
   if (typeof passiveData !== 'undefined' && passiveData && (passiveDraft || build.passives)) {
     const plan = passiveDraft ?? checkedPassives(build.passives);
@@ -223,7 +227,7 @@ function gearTotals(passiveDraft) {
       row.off = values.map((v, i) => i);
       continue;
     }
-    const quality = bound(build.quality?.[slotKey(slot) + '.' + id], 0, 30);
+    const quality = bound(build.quality?.[slotKey(slot) + '.' + id] ?? fullQuality, 0, 40);
     function parse(str) {
       const a = flat(str),
         n = +(a.match(/[+-]?\d+(?:\.\d+)?/)?.[0] || 0);

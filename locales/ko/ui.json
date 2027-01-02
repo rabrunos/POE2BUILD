@@ -149,7 +149,6 @@
  "Shadow": "쉐도우",
  "Current build": "현재 빌드",
  "Open": "열기",
- "Stats and settings": "능력치와 설정",
  "Skills": "스킬",
  "Add": "추가",
  "Drop a gem here": "여기에 젬을 놓으세요",
@@ -194,7 +193,6 @@
  "Attack speed": "공격 속도",
  "Cast speed": "시전 속도",
  "Partial estimate": "부분 추정",
- "Ranges start at minimum. Set actual values in Stats and settings.": "범위 수치는 최솟값에서 시작합니다. 실제 수치는 '능력치와 설정'에서 입력하세요.",
  "effect excluded": "개 효과 제외",
  "effects excluded": "개 효과 제외",
  "Spirit": "정신력",
@@ -277,7 +275,6 @@
  "How it works": "작동 방식",
  "Spirit reservation": "정신력 점유",
  "Calculated stats": "계산된 능력치",
- "Stats without equipment": "장비 제외 능력치",
  "Item values": "아이템 수치",
  "Minimum": "최소",
  "Maximum": "최대",
@@ -1052,5 +1049,11 @@
  "Items that do not fit that slot": "해당 칸에 맞지 않는 아이템",
  "Supports that do not fit that skill": "해당 스킬에 맞지 않는 보조",
  "Passives without a path": "경로가 없는 패시브",
- "Passives beyond the point limit": "포인트 한도를 넘은 패시브"
+ "Passives beyond the point limit": "포인트 한도를 넘은 패시브",
+ "Campaign": "캠페인",
+ "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats.": "패시브, 전투 조건, 젬 퀄리티, 적에게 주는 효과, DPS를 완전히 계산하지 않습니다. 장비 효과는 능력치에서 확인하세요.",
+ "Each value starts at its maximum. Enter your actual rolls. Gold lines are excluded from the estimate.": "각 값은 최댓값에서 시작합니다. 내 아이템의 값을 입력하세요. 금색 줄은 계산에서 제외됩니다.",
+ "Life, mana, accuracy and attributes come from the level, the class, the items and the tree. Spirit includes what the campaign gives up to that level.": "생명력, 마나, 정확도, 능력치는 레벨, 직업, 아이템, 트리에서 나옵니다. 정신력에는 그 레벨까지의 캠페인 보상이 포함됩니다.",
+ "Partial estimate. Item values start at their maximum.": "부분 계산입니다. 아이템 값은 최댓값에서 시작합니다.",
+ "The full tree, combat conditions, gem quality and target defences are not fully modelled. Check item effects in Stats too.": "트리 전체, 전투 조건, 젬 퀄리티, 대상 방어는 완전히 계산되지 않습니다. 아이템 효과도 능력치에서 확인하세요."
 }

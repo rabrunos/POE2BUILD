@@ -31,7 +31,7 @@ const near = 18,
   far = 28;
 // Checked by tests/named-build.test.mjs, which opens it like the site does.
 export const example =
-  'plan&name=Titan_with_two_maces&class=Warrior&ascendancy=Titan&weapon1=Brynhands_Mark&offhand1=Sculpted_Suffering&weapon2=Sadists_Mercy&offhand2=Serles_Grit&body=The_Brass_Dome&gloves=Caged_Mammoth&belt=Goregirdle&amulet=Defiance_of_Destiny&skill1=Rolling_Slam:Stun,Enduring_Impact,Aftershock,Close_Combat,Armour_Demolisher&skill1=Armour_Breaker:Stun,Close_Combat,Armour_Demolisher&skill2=Boneshatter:Brutality,Close_Combat,Exploit_Weakness,Concentrated_Area,Heft&skill2=Sunder:Brutality,Fist_of_War,Magnified_Area,Heft&skill2=Hammer_of_the_Gods:Brutality,Concentrated_Area,Heft&skill=Seismic_Cry&skill=Leap_Slam&skill=Overwhelming_Presence&skill=Scavenged_Plating&tree=Crushing_Impacts,Ancestral_Empowerment,Brutal,Smash,Reverberating_Impact,Sturdy_Metal,Relentless,Titans_Determination,Resolute_Technique,Impact_Force,Impact_Area,Behemoth,Unbending,Beef,Hefty_Unit,Impair,Reaving,Relentless_Vindicator,Grounded_in_the_Earth,Devoted_Protector,Unwavering_Stance,Perfect_Opportunity,Prism_Guard,Battle_Fever,Chillproof&tree1=Breaking_Blows,Cranial_Impact&tree2=Pile_On,Nimble_Strength&attributes=str&notes=Rare_boots_with_movement_speed_and_life.%0ARare_rings_and_helmet_with_resistances.';
+  'plan&name=Titan_with_two_maces&class=Warrior&ascendancy=Titan&weapon1=Brynhands_Mark&offhand1=Sculpted_Suffering&weapon2=Sadists_Mercy&offhand2=Serles_Grit&body=The_Brass_Dome&gloves=Caged_Mammoth&belt=Goregirdle&amulet=Defiance_of_Destiny&skill1=Rolling_Slam:Stun,Enduring_Impact,Aftershock,Close_Combat,Armour_Demolisher&skill1=Armour_Breaker:Stun,Close_Combat,Armour_Demolisher&skill2=Boneshatter:Brutality,Close_Combat,Exploit_Weakness,Concentrated_Area,Heft&skill2=Sunder:Brutality,Fist_of_War,Magnified_Area,Heft&skill2=Hammer_of_the_Gods:Brutality,Concentrated_Area,Heft&skill=Seismic_Cry&skill=Leap_Slam&skill=Overwhelming_Presence&skill=Scavenged_Plating&tree=Crushing_Impacts,Ancestral_Empowerment,Brutal,Smash,Reverberating_Impact,Sturdy_Metal,Relentless,Titans_Determination,Resolute_Technique,Impact_Force,Impact_Area,Behemoth,Unbending,Beef,Hefty_Unit,Impair,Reaving,Relentless_Vindicator,Grounded_in_the_Earth,Devoted_Protector,Unwavering_Stance,Perfect_Opportunity,Prism_Guard,Battle_Fever,Chillproof&tree1=Breaking_Blows,Cranial_Impact&tree2=Pile_On,Nimble_Strength&attributes=str&level=90&notes=Rare_boots_with_movement_speed_and_life.%0ARare_rings_and_helmet_with_resistances.';
 
 export async function buildGuide() {
   const files = new Map();
@@ -42,7 +42,7 @@ export async function buildGuide() {
       fetch: async (path) => new Response(readFileSync(new URL(path, root))),
     },
     names: `data, compatible, accepted, families, baseName, loadPassives, loadPassiveIndex, passiveText, passivePaths,
-      nodeAvailable, treeLimits, campaignSpirit`,
+      nodeAvailable, treeLimits, campaignSpirit, passivePoints, startLevel`,
   });
   const { catalog, byId } = app;
   const of = (kind) => catalog.filter((x) => x.kind === kind).sort((a, b) => a.e.localeCompare(b.e, 'en'));
@@ -252,8 +252,7 @@ Write names as in the files: letters and numbers, with \`_\` for spaces and with
 | \`tree\` | Notables and keystones for both sets, including the ones of the ascendancy, most important first |
 | \`tree1\`, \`tree2\` | Notables that only count with set I or with set II |
 | \`attributes\` | \`str\`, \`dex\` or \`int\` for the attribute points on the way. Without it, the class decides |
-| \`points\` | Passive points to spend, up to ${app.treeLimits.points}. Use the level of the character minus 1, plus up to 24 from quests |
-| \`spirit\` | Spirit from the campaign. Without it the site uses ${app.campaignSpirit}, which is the total of the whole campaign |
+| \`level\` | Level of the character, 1 to 100. It decides life, mana, Spirit from the campaign and how many passive points there are. Without it the site uses ${app.startLevel}, or more when the tree needs it |
 | \`notes\` | Text for the person, such as the rare items to look for. \`%0A\` starts a new line |
 
 Only \`class\` is required for the tree. Leave out what you do not want to fill.
@@ -264,13 +263,13 @@ Only \`class\` is required for the tree. Leave out what you do not want to fill.
 - **Hands**: two one-handed weapons go in \`weapon1\` and \`offhand1\`, which is dual wielding. A two-handed weapon leaves the off hand empty. A quiver needs a bow. Shields, bucklers and foci only go in the off hand.
 - **Skills**: a skill needs one of its listed weapons in the set that uses it. Up to 9 skill gems, without counting the ones granted by items. To support a skill granted by an item, use its name in \`skill\`.
 - **Supports**: up to 5 per skill, chosen from the page of that skill, and only one from each \`{category}\`.
-- **Spirit**: persistent skills reserve Spirit. Add up their reservations. The campaign gives ${app.campaignSpirit} in total (30 in act 1, 30 in act 3 and 40 in act 5), and some items and passives add more. The skills used with one weapon set only count while that set is active.
-- **Passive points**: ${app.treeLimits.points} in total at level 100, plus ${app.treeLimits.asc} for the ascendancy. Up to ${app.treeLimits.set} points can differ between weapon sets. A point of set I and a point of set II count once together. Keystones and jewel sockets never belong to a single set.
+- **Spirit**: persistent skills reserve Spirit. Add up their reservations. The campaign gives ${app.campaignSpirit(100)} in total (30 in act 1, 30 in act 3 and 40 in act 5), and some items and passives add more. The skills used with one weapon set only count while that set is active.
+- **Passive points**: ${app.treeLimits.points} in total at level 100, ${app.passivePoints(app.startLevel)} at level ${app.startLevel}, plus ${app.treeLimits.asc} for the ascendancy. Up to ${app.treeLimits.set} points can differ between weapon sets. A point of set I and a point of set II count once together. Keystones and jewel sockets never belong to a single set.
 - **Cost of the tree**: list only the notables you want. The site allocates the cheapest way to all of them. Add the first number in brackets to the "+" distances between neighbours to estimate the total. As a guide, 25 to 35 notables that are close to each other use ${app.treeLimits.points} points. When the points run out, the site drops the last names of the list and tells the person.
 
 ## Example
 
-The person asked for a Warrior with a one-handed mace in each hand in both weapon sets and no shield. This link uses 84 points, a character around level 61:
+The person asked for a Warrior with a one-handed mace in each hand in both weapon sets and no shield. This link uses 84 points, so it leaves some to spend at level 90:
 
 \`\`\`
 ${site}en/build/#${example}

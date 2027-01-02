@@ -61,7 +61,7 @@ const fullBuild = `(async () => {
   plan.rolls = { ['helm.' + plan.gear.helm + '.0.0']: 27.5, ['main2.' + plan.weaponSets.other.main + '.1.0']: -4 };
   plan.quality = { ['body.' + plan.gear.body]: 20 };
   plan.tuning = { [plan.gems[2]]: { enabled: false, lv: 18, charge: true } };
-  plan.profile = { life: 1200, spirit: 100 };
+  plan.level = 95;
   const cls = Object.keys(passiveData.classes)[0];
   const tree = { cls, asc: Object.keys(passiveData.classes[cls])[0], ids: [], attributes: {}, sets: {} };
   const reach = [...passivePaths(tree).keys()].map((id) => passiveData.nodes.get(id));
