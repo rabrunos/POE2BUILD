@@ -73,6 +73,28 @@
   background: #251f18;
   flex: none;
 }
+button.wsMark {
+  position: relative;
+  cursor: pointer;
+}
+/* The badge is small, so the area that takes the click is larger. */
+button.wsMark:after,
+.swapSets.onBoard:after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+}
+button.wsMark:hover,
+button.wsMark:focus-visible {
+  border-color: #ffda91;
+  background: #3a2e1f;
+}
+.wsMark[data-mark='I·II'] {
+  color: #8f8878;
+  border-color: #45413a;
+  background: none;
+  font-size: 11.5px;
+}
 .wsMark[data-mark='X'] {
   color: #ffae9e;
   background: #2c1918;
@@ -124,4 +146,96 @@
 }
 #ptPoints {
   font-variant-numeric: tabular-nums;
+}
+
+.swapSets {
+  color: var(--gold);
+}
+.swapSets.onBoard {
+  position: absolute;
+  left: 23.6%;
+  bottom: 89.83%;
+  width: 8.6%;
+  height: 8%;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 5px;
+  z-index: 2;
+}
+.swapSets.onBoard .ti {
+  font-size: clamp(13px, 4.6cqw, 19px);
+}
+.swapSets:hover,
+.swapSets:focus-visible {
+  background: #2f2a22;
+}
+.swapList {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.swapRow {
+  display: grid;
+  grid-template-columns: auto 92px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 8px 14px;
+  border: 1px solid #353c43;
+  border-radius: 10px;
+  background: #171b20;
+  cursor: pointer;
+}
+.swapRow:has(:checked) {
+  border-color: #86693f;
+  background: #221d16;
+}
+.swapRow:has(:disabled) {
+  opacity: 0.6;
+  cursor: default;
+}
+.swapRow input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: var(--gold);
+}
+.swapRow small {
+  color: #a3a9b3;
+}
+.swapSides {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+.swapSides i {
+  font: 700 15px/1 Georgia, serif;
+  color: var(--gold);
+}
+.swapSides i.ti {
+  font: normal 18px/1 Tabler;
+  color: #8f979f;
+  margin: 0 4px;
+}
+.swapSides > span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.swapPic,
+.swapPic img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+@media (max-width: 560px) {
+  .swapRow {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .swapRow > :last-child {
+    grid-column: 2;
+  }
 }

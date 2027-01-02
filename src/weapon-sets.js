@@ -37,6 +37,36 @@ const wsWords = {
     'XML et code ne gardent que l’ensemble actif. JSON garde les deux.',
     'XML und Code nutzen nur das aktive Set. JSON speichert beide.',
   ],
+  exchange: [
+    'Trocar conjuntos',
+    'Swap weapon sets',
+    'Intercambiar conjuntos',
+    'Échanger les ensembles',
+    'Sets tauschen',
+  ],
+  exchanged: [
+    'Conjuntos trocados',
+    'Weapon sets swapped',
+    'Conjuntos intercambiados',
+    'Ensembles échangés',
+    'Sets getauscht',
+  ],
+  passives: ['Passivas', 'Passives', 'Pasivas', 'Passifs', 'Passive'],
+  emptyHands: ['Sem armas', 'No weapons', 'Sin armas', 'Aucune arme', 'Keine Waffen'],
+  freeSkills: [
+    'Nenhuma é exclusiva de um conjunto',
+    'None belongs to a single set',
+    'Ninguna es exclusiva de un conjunto',
+    'Aucune n’est propre à un ensemble',
+    'Keine gehört nur zu einem Set',
+  ],
+  change: [
+    'Clique para mudar',
+    'Click to change',
+    'Haz clic para cambiar',
+    'Cliquer pour changer',
+    'Zum Ändern klicken',
+  ],
 };
 const wsText = (key) => wording(wsWords[key]);
 const wsLabel = (n) => (n === 1 ? 'I' : n === 2 ? 'II' : wsText('common'));
@@ -103,12 +133,34 @@ function withSkillView(g, render) {
     build = original;
   }
 }
+// Plans with a single set do not need a mark on every gem.
+const usesSets = (p = build) =>
+  Object.keys(p.weaponSets?.other || {}).length > 0 ||
+  Object.keys(p.weaponSets?.skills || {}).length > 0 ||
+  Object.keys(p.passives?.sets || {}).length > 0;
 function skillMark(g) {
   const sets = boundSets(g);
-  const label = !selectedView(g) ? 'X' : sets.length === 1 ? wsLabel(sets[0]) : '';
+  const label = !selectedView(g)
+    ? 'X'
+    : sets.length === 1
+      ? wsLabel(sets[0])
+      : g.kind === 'G' && usesSets()
+        ? 'I·II'
+        : '';
   if (!label) return '';
   const title = label === 'X' ? wsText('wrong') : wsText('sets') + ' ' + label;
-  return `<span class="wsMark" data-mark="${label}" title="${attr(title)}" aria-label="${attr(title)}" translate="no">${label}</span>`;
+  // An item decides the set of the skills it grants.
+  if (g.kind !== 'G')
+    return `<span class="wsMark" data-mark="${label}" title="${attr(title)}" aria-label="${attr(title)}" translate="no">${label}</span>`;
+  const hint = g.n + ' · ' + title + '. ' + wsText('change');
+  return `<button type="button" class="wsMark" data-mark="${label}" data-next-set="${attr(g.id)}" title="${attr(hint)}" aria-label="${attr(hint)}" translate="no">${label}</button>`;
+}
+// 1 or 2 keeps the skill in one set, 0 uses both.
+function bindSkill(id, n) {
+  const sets = ensureSets(build);
+  if (n) sets.skills[id] = n;
+  else delete sets.skills[id];
+  savePlan();
 }
 const allGearIDs = (p) => [...Object.values(p.gear), ...Object.values(p.weaponSets?.other || {})];
 const liveSkills = (p) =>
@@ -128,6 +180,102 @@ function swapHands(p, target) {
   }
   sets.other = next;
   sets.active = target;
+}
+// Exchange what belongs to sets I and II. Doing it twice restores the plan.
+function exchangeSets(p, { weapons, skills, passives }) {
+  const other = { 1: 2, 2: 1 };
+  if (weapons) {
+    const n = currentSet(p);
+    p.skillOrder ??= orderedSkills(p);
+    // The equipped pair changes owner, then the same set comes back to view with the other pair.
+    ensureSets(p).active = other[n];
+    swapHands(p, n);
+    // Rolls and quality are stored by hand and set, such as main and main2.
+    for (const group of ['rolls', 'quality'])
+      if (p[group])
+        p[group] = Object.fromEntries(
+          Object.entries(p[group]).map(([key, value]) => [
+            key.replace(/^(main|off)(2?)\./, (_, slot, second) => slot + (second ? '' : '2') + '.'),
+            value,
+          ]),
+        );
+  }
+  if (skills && p.weaponSets)
+    for (const id of Object.keys(p.weaponSets.skills)) p.weaponSets.skills[id] = other[p.weaponSets.skills[id]];
+  if (passives && p.passives?.sets)
+    p.passives = {
+      ...p.passives,
+      sets: Object.fromEntries(Object.entries(p.passives.sets).map(([id, n]) => [id, other[n]])),
+    };
+}
+function applyExchange(parts, message) {
+  const plan = build;
+  exchangeSets(build, parts);
+  clearPassiveMemo();
+  savePlan();
+  if (parts.passives) redrawTree?.();
+  undoNotice(message, () => {
+    if (build === plan) applyExchange(parts, localeText('Alteração desfeita'));
+  });
+}
+// What each set would hand over. A part with nothing to exchange cannot be picked.
+function exchangeParts() {
+  const hands = [1, 2].map((n) =>
+    Object.values(handsFor(build, n))
+      .filter(Boolean)
+      .map((id) => byId.get(id)),
+  );
+  const bound = build.weaponSets?.skills || {};
+  const gems = [1, 2].map((n) => build.gems.filter((id) => bound[id] === n).map((id) => byId.get(id)));
+  const nodes = [1, 2].map((n) => Object.values(build.passives?.sets || {}).filter((m) => m === n).length);
+  const pictures = (list) =>
+    list.length
+      ? list
+          .slice(0, 5)
+          .map((x) => `<span class="swapPic" title="${attr(x.n)}">${pic(x)}</span>`)
+          .join('') + (list.length > 5 ? `<small>+${list.length - 5}</small>` : '')
+      : '–';
+  return [
+    { id: 'weapons', label: localeText('Armas'), sides: hands.map(pictures), none: wsText('emptyHands'), some: hands.flat().length },
+    { id: 'skills', label: localeText('Habilidades'), sides: gems.map(pictures), none: wsText('freeSkills'), some: gems.flat().length },
+    {
+      id: 'passives',
+      label: wsText('passives'),
+      sides: nodes.map((n) => `<b>${n}</b>`),
+      none: wsText('restricted'),
+      some: nodes[0] + nodes[1],
+    },
+  ];
+}
+// From the weapons everything is offered. From the tree only its points are picked at first.
+function offerExchange(from) {
+  const parts = exchangeParts();
+  const row = ({ id, label, sides, none, some }) =>
+    `<label class="swapRow"><input type="checkbox" value="${id}" ${some ? '' : 'disabled'} ${some && (from === 'weapons' || from === id) ? 'checked' : ''}><b>${esc(label)}</b>${
+      some
+        ? `<span class="swapSides"><i>I</i><span>${sides[0]}</span>${icon('arrows-exchange')}<i>II</i><span>${sides[1]}</span></span>`
+        : `<small>${esc(none)}</small>`
+    }</label>`;
+  showGeneral(
+    wsText('exchange') + ' · I ⇄ II',
+    `<div class="swapList" translate="no">${parts.map(row).join('')}</div><div class="shareActions"><button class="primary" data-exchange>${esc(localeText('Trocar'))}</button></div>`,
+  );
+  const body = $('contentG'),
+    go = body.querySelector('[data-exchange]'),
+    boxes = [...body.querySelectorAll('.swapRow input')];
+  const check = () => (go.disabled = !boxes.some((box) => box.checked));
+  for (const box of boxes) box.onchange = check;
+  check();
+  go.onclick = () => {
+    const chosen = Object.fromEntries(boxes.map((box) => [box.value, box.checked]));
+    $('general').close();
+    applyExchange(chosen, wsText('exchanged'));
+  };
+  go.focus();
+}
+function exchangeButton(from, className = '') {
+  const label = attr(wsText('exchange') + ' · I ⇄ II');
+  return `<button type="button" class="swapSets ${className}" data-swap-sets="${from}" title="${label}" aria-label="${label}" aria-haspopup="dialog">${icon('arrows-exchange')}</button>`;
 }
 function readSets(p, src) {
   if (!src || ![1, 2].includes(src.active) || !src.other || !src.skills) throw Error('Invalid weapon sets');
@@ -166,6 +314,17 @@ function skillSetPicker(g) {
   return `<div class="wsBinding" role="group" aria-label="${attr(wsText('sets'))}"><span>${wsText('sets')}</span>${[1, 2].map((n) => `<label><input type="checkbox" data-skill-set="${attr(g.id)}" value="${n}" ${selected.includes(n) ? 'checked' : ''}> ${wsLabel(n)}</label>`).join('')}${!selectedView(g) ? `<small>${wsText('wrong')}</small>` : ''}</div>`;
 }
 document.addEventListener('click', (e) => {
+  const swap = e.target.closest('[data-swap-sets]');
+  if (swap) return offerExchange(swap.dataset.swapSets);
+  const id = e.target.closest('[data-next-set]')?.dataset.nextSet;
+  if (id && build.gems.includes(id)) {
+    // I, then II, then both.
+    bindSkill(id, { 1: 2, 2: 0 }[build.weaponSets?.skills[id]] ?? 1);
+    [...document.querySelectorAll(`[data-next-set="${CSS.escape(id)}"]`)]
+      .find((mark) => mark.offsetParent)
+      ?.focus({ preventScroll: true });
+    return;
+  }
   const target = +e.target.closest('[data-weapon-set]')?.dataset.weaponSet;
   if (!target || target === currentSet()) return;
   swapHands(build, target);
@@ -175,11 +334,8 @@ document.addEventListener('click', (e) => {
 document.addEventListener('change', (e) => {
   const id = e.target.dataset.skillSet;
   if (!id || !build.gems.includes(id)) return;
-  const sets = ensureSets(build);
   const n = +e.target.value;
-  if (e.target.checked) delete sets.skills[id];
-  else sets.skills[id] = 3 - n;
-  savePlan();
+  bindSkill(id, e.target.checked ? 0 : 3 - n);
   if ($('simulation').open && activeSim === id) {
     refreshSim();
     $('workbench')

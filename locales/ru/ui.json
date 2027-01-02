@@ -1024,5 +1024,10 @@
  "factor": "множитель",
  "total physical": "всего физического",
  "physical life leech": "похищение здоровья от физического урона",
- "physical mana leech": "похищение маны от физического урона"
+ "physical mana leech": "похищение маны от физического урона",
+ "Swap weapon sets": "Поменять наборы",
+ "Weapon sets swapped": "Наборы поменялись местами",
+ "No weapons": "Нет оружия",
+ "None belongs to a single set": "Ни одно не привязано к одному набору",
+ "Click to change": "Нажмите, чтобы изменить"
 }

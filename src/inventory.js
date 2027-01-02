@@ -131,6 +131,7 @@ function inventoryHTML(compact, meter = '') {
     meter +
     handTabs('main') +
     handTabs('off') +
+    exchangeButton('weapons', 'onBoard') +
     board +
     '</div></div>' +
     '<div class="gearLegend"><span>' +
@@ -457,21 +458,23 @@ function gearSnapshot() {
     }),
   );
 }
-let undoGear = null;
-function gearNotice(message, snapshot) {
+function undoNotice(message, undo) {
   say(message);
-  undoGear = { owner: build, set: currentSet(), snapshot };
   const btn = document.createElement('button');
   btn.className = 'undoGear';
   btn.textContent = localeText('Desfazer');
-  btn.onclick = () => {
+  btn.onclick = undo;
+  $('toast').append(btn);
+}
+function gearNotice(message, snapshot) {
+  let undoGear = { owner: build, set: currentSet(), snapshot };
+  undoNotice(message, () => {
     if (undoGear?.owner !== build || undoGear.set !== currentSet()) return;
     Object.assign(build, undoGear.snapshot);
     undoGear = null;
     savePlan();
     say(localeText('Alteração desfeita'));
-  };
-  $('toast').append(btn);
+  });
 }
 function removeGear(slot) {
   const item = byId.get(build.gear[slot]);

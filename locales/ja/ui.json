@@ -1024,5 +1024,10 @@
  "factor": "倍率",
  "total physical": "物理の合計",
  "physical life leech": "物理ライフリーチ",
- "physical mana leech": "物理マナリーチ"
+ "physical mana leech": "物理マナリーチ",
+ "Swap weapon sets": "武器セットを入れ替え",
+ "Weapon sets swapped": "武器セットを入れ替えました",
+ "No weapons": "武器なし",
+ "None belongs to a single set": "片方のセット専用はありません",
+ "Click to change": "クリックで変更"
 }

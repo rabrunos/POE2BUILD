@@ -297,13 +297,41 @@ const mark=id=>skillMark(byId.get(id));`);
   assert.ok(check("initial.startsWith(build.gems.join(',')) && initial.includes('H:Raise_Shield')"));
   assert.match(check("mark('G:Supercharged_Slam')"), /data-mark="I"/);
   assert.match(check("mark('G:Shield_Wall')"), /data-mark="II"/);
-  assert.equal(check("mark('G:Sunder')"), '');
+  assert.match(check("mark('G:Sunder')"), /^<button[^>]+data-mark="I·II" data-next-set="G:Sunder"/);
   assert.ok(check("withSkillView(byId.get('G:Shield_Wall'),()=>currentSet())===2 && currentSet()===1"));
   check('swapHands(build,2)');
   assert.ok(check("order()===initial && build.gear.main==='I:471' && build.gear.off==='I:262'"));
   assert.match(check("mark('H:Raise_Shield')"), /data-mark="II"/);
   check("build.weaponSets.skills['G:Supercharged_Slam']=2");
   assert.match(check("mark('G:Supercharged_Slam')"), /data-mark="X"/);
+});
+
+test('Swapping sets I and II exchanges only the chosen parts and twice restores the plan', () => {
+  const check = harness();
+  check(`build.gear={main:'I:446',body:'I:303'};
+build.gems=['G:Supercharged_Slam','G:Shield_Wall','G:Sunder'];
+readSets(build,{active:1,other:{main:'I:471',off:'I:262'},skills:{'G:Supercharged_Slam':1,'G:Shield_Wall':2}});
+build.passives={ids:['1','2','3'],sets:{2:1,3:2}};
+build.rolls={'main.I:446.0.0':7,'off2.I:262.0.0':9,'body.I:303.0.0':3};
+build.quality={'main.I:446':20,'main2.I:471':5};
+build.skillOrder=orderedSkills(build);
+const text=(v)=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.entries(x).sort()):x);
+const before=text(build);`);
+  check('exchangeSets(build,{weapons:true})');
+  assert.ok(check("currentSet()===1 && build.gear.main==='I:471' && build.gear.off==='I:262' && build.gear.body==='I:303'"));
+  assert.ok(check("handsFor(build,2).main==='I:446' && !handsFor(build,2).off"));
+  // Rolls and quality follow the weapon they belong to.
+  assert.equal(check('text(build.rolls)'), '{"body.I:303.0.0":3,"main2.I:446.0.0":7,"off.I:262.0.0":9}');
+  assert.equal(check('text(build.quality)'), '{"main.I:471":5,"main2.I:446":20}');
+  assert.ok(check("build.weaponSets.skills['G:Shield_Wall']===2 && build.passives.sets[3]===2"));
+  check('exchangeSets(build,{weapons:true})');
+  assert.equal(check('text(build)===before'), true);
+  check('exchangeSets(build,{skills:true,passives:true})');
+  assert.ok(check("build.weaponSets.skills['G:Shield_Wall']===1 && build.weaponSets.skills['G:Supercharged_Slam']===2"));
+  assert.ok(check("!('G:Sunder' in build.weaponSets.skills) && build.gear.main==='I:446'"));
+  assert.equal(check('text(build.passives)'), '{"ids":["1","2","3"],"sets":{"2":2,"3":1}}');
+  check('exchangeSets(build,{skills:true,passives:true})');
+  assert.equal(check('text(build)===before'), true);
 });
 
 test('Labels with units and values use the language of the page', () => {

@@ -1024,5 +1024,10 @@
  "factor": "系数",
  "total physical": "物理总计",
  "physical life leech": "物理生命偷取",
- "physical mana leech": "物理魔力偷取"
+ "physical mana leech": "物理魔力偷取",
+ "Swap weapon sets": "交换武器套装",
+ "Weapon sets swapped": "已交换武器套装",
+ "No weapons": "没有武器",
+ "None belongs to a single set": "没有单一套装专用的技能",
+ "Click to change": "点击即可变更"
 }

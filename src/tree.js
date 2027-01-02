@@ -121,7 +121,7 @@ const tt = (k) => (treePhrases[k] ? wording(treePhrases[k]) : k);
 function treeButton(plan, compact = false) {
   return `<button data-tree class="${compact ? 'link treeQuick' : 'secondary'}" title="${tt('title')}"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M10 17V8m0 7L4 9m6 3 6-5"/><circle cx="4" cy="7" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="10" cy="5" r="2"/></svg>${tt(compact ? 'normal' : 'title')}${plan?.ids.length ? ' · ' + setView(plan, currentSet()).ids.length : ''}</button>`;
 }
-let openTree, closeTree, treeCard, drawTreeCard;
+let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
 (() => {
   let state, paths, visible, edges, selection, filter, picked, hover;
   let frame, scale, cx, cy, w, h, ctx, canvas, art, limit, preview;
@@ -522,7 +522,9 @@ let openTree, closeTree, treeCard, drawTreeCard;
           (count, n) =>
             `<button style="--set-ink:${ink[n]}" aria-pressed="${brush === n}" data-brush="${n}" title="${attr(tt('edit') + ' ' + wsLabel(n) + (n && count > 24 ? ' · ' + wsText('limit') : ''))}">${wsLabel(n)} <b>${count}</b>${n && count > 24 ? ' ⚠' : ''}</button>`,
         )
-        .join('') + `<span><i data-short="${tt('asc').slice(0, 3)}.">${tt('asc')}</i> <b>${asc}</b></span>`;
+        .join('') +
+      exchangeButton('passives') +
+      `<span><i data-short="${tt('asc').slice(0, 3)}.">${tt('asc')}</i> <b>${asc}</b></span>`;
     $t('Undo').disabled = !past().length;
     $t('Clear').disabled = !state.ids.length;
     $t('Class').innerHTML = options(
@@ -901,6 +903,12 @@ let openTree, closeTree, treeCard, drawTreeCard;
     wire();
     showBuild();
     if (renew) offerVersion(newestTree()).catch(failed);
+  };
+  // The plan changed outside the map, such as by swapping the sets.
+  redrawTree = () => {
+    if (!active) return;
+    past().push(state);
+    store(checkedPassives(build.passives));
   };
   closeTree = () => {
     if (!active) return;

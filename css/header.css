@@ -208,3 +208,19 @@
     gap: 4px;
   }
 }
+/* Russian has the longest tab names. */
+@media (max-width: 430px) {
+  :lang(ru) .siteTabs {
+    gap: 2px;
+  }
+  :lang(ru) .siteTab {
+    padding: 0 1px;
+    font-size: 11.5px;
+    gap: 3px;
+  }
+}
+@media (max-width: 370px) {
+  :lang(ru) .siteTab {
+    font-size: 10.5px;
+  }
+}

@@ -535,6 +535,9 @@
   #ptPoints span {
     padding: 0 2px;
   }
+  #ptPoints .swapSets {
+    padding: 0 5px;
+  }
   .treeActions {
     gap: 4px;
   }
@@ -554,10 +557,10 @@
     content: '\ea38';
     font: 17px/1 Tabler;
   }
-  #ptPoints i {
+  #ptPoints i[data-short] {
     font-size: 0;
   }
-  #ptPoints i:before {
+  #ptPoints i[data-short]:before {
     content: attr(data-short);
     font-size: 12px;
   }
@@ -692,4 +695,25 @@
   bottom: -1px;
   padding: 14px 0 4px;
   background: var(--panel);
+}
+@media (max-width: 420px) {
+  .treeBar {
+    gap: 7px 4px;
+    padding-inline: 7px;
+  }
+  #ptPoints {
+    gap: 3px;
+  }
+  #ptPoints button,
+  #ptPoints span,
+  #ptPoints .swapSets {
+    padding: 0 4px;
+  }
+  .treeActions {
+    gap: 3px;
+  }
+  .treeActions button {
+    min-width: 30px;
+    padding: 0 5px;
+  }
 }

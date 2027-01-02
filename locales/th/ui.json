@@ -1024,5 +1024,10 @@
  "factor": "ตัวคูณ",
  "total physical": "กายภาพรวม",
  "physical life leech": "ดูดพลังชีวิตกายภาพ",
- "physical mana leech": "ดูดมานากายภาพ"
+ "physical mana leech": "ดูดมานากายภาพ",
+ "Swap weapon sets": "สลับชุดอาวุธ",
+ "Weapon sets swapped": "สลับชุดอาวุธแล้ว",
+ "No weapons": "ไม่มีอาวุธ",
+ "None belongs to a single set": "ไม่มีสกิลที่ใช้เฉพาะชุดเดียว",
+ "Click to change": "คลิกเพื่อเปลี่ยน"
 }
