@@ -22,17 +22,28 @@ test('the table keeps one price for each unique item', () => {
 
 test('a price reads in divine or exalted, and stays hidden without one', async () => {
   const table = priceTable('Conquerors of Wraeclast', [flasks], at);
-  const row = (name) => ({ dataset: { price: name }, hidden: true, text: {}, querySelector() { return this.text; } });
+  const row = (name) => {
+    const coin = {};
+    const el = { dataset: { price: name }, hidden: true, coin, querySelector: () => coin };
+    coin.closest = () => el;
+    return el;
+  };
   const rows = ["Lavianga's Spirits", "Uhtred's Chalice", 'Blood of the Warrior', 'Mageblood'].map(row);
-  const document = { documentElement: { lang: 'pt-BR' }, querySelectorAll: () => rows };
+  const document = { documentElement: { lang: 'pt-BR', dataset: {} }, querySelectorAll: () => rows };
+  const sources = ['language', 'hints', 'prices'].map((name) => read('src/' + name + '.js')).join('\n');
   const run = async (answer) => {
-    const app = runInNewContext(read('src/prices.js') + '\n({ loadPrices })', { document, Intl, Date, fetch: async () => answer });
+    const app = runInNewContext(sources + '\n({ loadPrices, coinHint })', { document, navigator: { language: 'pt-BR' }, localStorage: { getItem: () => null }, Intl, Date, fetch: async () => answer });
     await app.loadPrices();
+    return app;
   };
   await run({ ok: false });
   assert.ok(rows.every((el) => el.hidden));
-  await run({ ok: true, json: async () => table });
-  assert.deepEqual(rows.map((el) => el.text.textContent), ['≈ 1,2 div', '≈ 130 ex', '≈ 1 ex', undefined]);
+  const { coinHint } = await run({ ok: true, json: async () => table });
+  const text = (html = '') => html.replace(/<img[^>]*alt="([^"]*)"[^>]*>/g, ' [$1]').replace(/<[^>]+>/g, '');
+  assert.deepEqual(rows.map((el) => text(el.coin.innerHTML)), ['≈ 1,2 [Orbe Divino]', '≈ 130 [Orbe Exaltado]', '≈ 1 [Orbe Exaltado]', '']);
   assert.deepEqual(rows.map((el) => el.hidden), [false, false, false, true]);
-  assert.match(rows[0].title, /^poe\.ninja · Conquerors of Wraeclast · 02\/01\/2027/);
+  // What one coin is worth, and what the price is in the other coin.
+  const divine = text(coinHint(rows[0].coin));
+  assert.match(divine, /^Orbe Divino1,16 \[Orbe Divino\] = 385,7 \[Orbe Exaltado\]1 \[Orbe Divino\] = 332,5 \[Orbe Exaltado\]poe\.ninja · Conquerors of Wraeclast · 02\/01\/2027/);
+  assert.match(text(coinHint(rows[1].coin)), /^Orbe Exaltado129 \[Orbe Exaltado\] = 0,388 \[Orbe Divino\]/);
 });

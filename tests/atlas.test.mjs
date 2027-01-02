@@ -44,6 +44,7 @@ test('Os scripts estão presentes e são sintaticamente válidos', () => {
     'actors',
     'equipment',
     'item-card',
+    'hints',
     'prices',
     'pob-reader',
     'planner',

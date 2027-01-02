@@ -23,6 +23,11 @@ const socketText = (key) => wording(socketWords[key]);
 const socketMost = (x) => (x.made ? x.base.s : data.bases[baseName(x)]?.sockets) || 0;
 const socketUsual = (most) => (most ? Math.max(1, most - 2) : 0);
 const runesOf = (x, slot) => (x.made ? x.plan.runes : build.extras?.[extraKey(x, slot)]?.runes) || [];
+// Runes glow inside a socket. Their art differs in where the lit disc is.
+function runeLook(name) {
+  const rune = crafting.byRune.get(name);
+  return rune?.[1] ? '' : ' lit' + (/PerfectRune/.test(crafting.icons[rune?.[5]]?.[0]) ? ' perfect' : '');
+}
 // Put a rune in one of the sockets, or take it out without a name. The others close the gap.
 function withRune(runes, at, name) {
   const next = [...runes];
@@ -44,7 +49,7 @@ function ringsHTML(runes, most, mark, extra = false) {
         '<' + tag + ' class="runeSocket' + (name ? ' filled' : at >= usual ? ' more' : '') + '" ' +
         (mark ? mark(at) + ' ' : '') +
         'title="' + attr(label) + '" aria-label="' + attr(label) + '">' +
-        (name ? runePicture(name) : at >= usual ? icon('plus') : '') +
+        (name ? '<span class="runeFace' + runeLook(name) + '">' + runePicture(name) + '</span>' : at >= usual ? icon('plus') : '') +
         '</' + tag.split(' ')[0] + '>'
       );
     }).join('') +

@@ -620,7 +620,7 @@
  "Freeze": "冰冻",
  "Shock": "感电",
  "Electrocution": "触电",
- "Pin": "钉身",
+ "Pin": "固定",
  "Daze": "目眩",
  "Freezes, electrocutes or pins": "冰冻、触电或钉身",
  "Generates Frenzy Charge": "产生狂怒球",
@@ -1191,5 +1191,8 @@
  "Press a socket to put a rune in it.": "点击插槽即可放入符文。",
  "Extra socket, from an exceptional base or corruption": "额外插槽，来自卓越基底或腐化",
  "Choose a rune": "选择符文",
- "Remove rune": "移除符文"
+ "Remove rune": "移除符文",
+ "keeps it open and shows the details": "按住可保持打开并显示详细信息",
+ "Prefix": "前缀",
+ "Suffix": "后缀"
 }

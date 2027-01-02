@@ -60,7 +60,7 @@ export function atlas(language, { modules: more = [], globals = {}, names = '' }
     ...globals,
   };
   const modules = ['language', 'i18n', 'pob-reader', 'changes', 'crafting', 'catalog', 'weapon-sets', 'loadouts', 'build', 'damage'];
-  modules.push('combat', 'actors', 'effect-grammar', 'skill-effects', 'equipment', 'item-card', 'prices', 'synergies', 'interactions', 'effects', 'share', ...more);
+  modules.push('combat', 'actors', 'effect-grammar', 'skill-effects', 'equipment', 'item-card', 'hints', 'prices', 'synergies', 'interactions', 'effects', 'share', ...more);
   runInNewContext(
     modules.map((name) => read('src/' + name + '.js')).join('\n') +
       `
@@ -181,6 +181,7 @@ ${head({ language, ...page })}
 <link rel="stylesheet" href="css/item-card.css">
 <link rel="stylesheet" href="css/almanac.css">
 <script src="src/language.js"></script>
+<script defer src="src/hints.js"></script>
 <script defer src="src/prices.js"></script>
 <script defer src="src/almanac.js"></script>
 </head>

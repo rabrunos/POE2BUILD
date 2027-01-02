@@ -620,7 +620,7 @@
  "Freeze": "Заморозка",
  "Shock": "Шок",
  "Electrocution": "Электризация",
- "Pin": "Пригвождение",
+ "Pin": "Закрепить",
  "Daze": "Оцепенение",
  "Freezes, electrocutes or pins": "Замораживает, электризует или пригвождает",
  "Generates Frenzy Charge": "Создаёт заряд ярости",
@@ -1191,5 +1191,8 @@
  "Press a socket to put a rune in it.": "Нажмите на гнездо, чтобы вставить руну.",
  "Extra socket, from an exceptional base or corruption": "Дополнительное гнездо: исключительная основа или осквернение",
  "Choose a rune": "Выбрать руну",
- "Remove rune": "Убрать руну"
+ "Remove rune": "Убрать руну",
+ "keeps it open and shows the details": "удерживает карточку и показывает подробности",
+ "Prefix": "Префикс",
+ "Suffix": "Суффикс"
 }

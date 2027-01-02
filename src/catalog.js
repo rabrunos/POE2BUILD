@@ -290,6 +290,8 @@ function hydrate(el) {
   observeArtwork(el);
   observePreviews(el);
   paintPrices(el);
+  // Not for a long list of closed cards.
+  if (el.querySelectorAll('.itemCard').length < 4) explainTerms(el);
 }
 function say(msg) {
   const t = $('toast');

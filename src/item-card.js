@@ -21,6 +21,8 @@ const cardWords = {
   genesis: ['Árvore do Gênese', 'Genesis Tree', 'Árbol del Génesis', 'Arbre de la Genèse', 'Genesisbaum'],
   blood: ['Marcado com sangue', 'Bloodmarked', 'Marcado con sangre', 'Marqué de sang', 'Blutgezeichnet'],
   price: ['Preço aproximado', 'Approximate price', 'Precio aproximado', 'Prix approximatif', 'Ungefährer Preis'],
+  prefix: ['Prefixo', 'Prefix', 'Prefijo', 'Préfixe', 'Präfix'],
+  suffix: ['Sufixo', 'Suffix', 'Sufijo', 'Suffixe', 'Suffix'],
   fractured: ['Fraturado', 'Fractured', 'Fracturado', 'Fracturé', 'Frakturiert'],
 };
 const cardText = (key) => wording(cardWords[key]);
@@ -51,8 +53,14 @@ function uniqueKinds(x) {
     return 'implicit';
   });
 }
+// Prefix or suffix and its tier, T1 being the best one this base can have.
+function tierTag(mod, b) {
+  const option = modOptions(b).find((o) => o.p === mod.family.p && o.tiers.some(({ row }) => row === mod.row));
+  const at = option?.tiers.findIndex(({ row }) => row === mod.row);
+  return cardText(mod.family.p ? 'suffix' : 'prefix') + (option?.tiers.length > 1 ? ' T' + (at + 1) : '');
+}
 // Every line with its origin: { text, kind, tag, mark, parts }.
-function cardLines(x, slot, row, texts) {
+function cardLines(x, slot, row, texts, tiers) {
   const added = (list) =>
     list.map(({ local, en, kind }) => ({ text: local, kind, tag: kind === 'rune' ? extraText('rune') : extraText(/^Allocates /.test(en) ? 'anoint' : 'corruption') }));
   if (!x.made) {
@@ -63,11 +71,17 @@ function cardLines(x, slot, row, texts) {
     }));
     return [...lines, ...(slot && typeof extraRows === 'function' ? added(extraRows(x, slot)) : [])];
   }
+  const places = new Map();
   return x.rows.map((line, i) => {
+    // Lines of one modifier follow each other.
+    const at = line.mod ? places.get(line.mod) || 0 : 0;
+    if (line.mod) places.set(line.mod, at + 1);
+    const parts = line.mod && craftLines(line.mod.family, line.mod.row, line.mod.values).ranges.filter((r) => r.line === at && r.lo !== r.hi).map((r) => ({ ...r, val: r.now, bare: true }));
     const from = line.mod?.fractured ? 'fractured' : line.mod?.family.s;
     const own = line.kind === 'explicit' && cardWords[from] && from;
     const tag = own ? cardText(own) : line.kind === 'implicit' ? cardText('implicit') : line.kind === 'rune' ? extraText('rune') : line.kind === 'enchant' ? extraText(line.anoint ? 'anoint' : 'corruption') : '';
-    return { text: x.uiMods[i], i, kind: line.kind === 'implicit' && /^Grants Skill:/.test(line.en) ? 'skill' : line.kind, tag, mark: own };
+    const full = [tag, tiers && line.kind === 'explicit' && line.mod && tierTag(line.mod, x.base)].filter(Boolean).join(' · ');
+    return { text: x.uiMods[i], i, kind: line.kind === 'implicit' && /^Grants Skill:/.test(line.en) ? 'skill' : line.kind, tag: full, mark: own, parts };
   });
 }
 // The numbers stand out. A range shows the value in use and then the range, as the game does with Alt.
@@ -81,7 +95,10 @@ function cardLine(text, parts = []) {
     html += esc(text.slice(from, found.index));
     from = found.index + all.length;
     if (a === undefined) {
-      html += '<b>' + esc(all) + '</b>';
+      // The text of an item made here already has the value. Add the range of its tier.
+      const at = left.findIndex((part) => part.bare && part.val === Math.abs(parseFloat(all.replace(',', '.'))));
+      const [part] = at < 0 ? [] : left.splice(at, 1);
+      html += '<b>' + esc(all) + '</b>' + (part ? '<small>' + esc('(' + part.lo + '–' + part.hi + ')') + '</small>' : '');
       continue;
     }
     const [lo, hi] = [a, z].map((n) => +n.replace(',', '.')).sort((p, q) => p - q);
@@ -96,9 +113,9 @@ function cardLine(text, parts = []) {
   return html + esc(text.slice(from));
 }
 // The editor also shows which lines the calculation leaves out.
-function cardRows(x, { slot, row, texts, hide, marked } = {}) {
+function cardRows(x, { slot, row, texts, hide, marked, tiers } = {}) {
   const off = new Set((marked && !row.inactive && row.off) || []);
-  const lines = cardLines(x, slot, row, texts).filter((line) => !hide?.(line));
+  const lines = cardLines(x, slot, row, texts, tiers).filter((line) => !hide?.(line));
   return ['enchant', 'rune', 'skill', 'implicit', 'explicit']
     .map((kind) => {
       const list = lines.filter((line) => line.kind === kind);
@@ -157,9 +174,20 @@ function itemRow(x, slot = slotsFor(x)[0]) {
   }
 }
 // src/prices.js fills it in.
-const priceRow = (x) => '<p class="cardPrice" data-price="' + attr(x.e) + '" hidden>' + esc(cardText('price')) + ' <b></b> <small>poe.ninja</small></p>';
+const priceRow = (x) => '<p class="cardPrice" data-price="' + attr(x.e) + '" hidden>' + esc(cardText('price')) + ' <span class="coin"></span></p>';
+// Beside the text: the item with nothing in front, and its runes below.
+function cardSide(x, slot) {
+  const runes = crafting ? runesOf(x, slot) : [];
+  return (
+    '<div class="cardSide"><div class="cardArt">' +
+    pic(x) +
+    '</div>' +
+    (runes.length ? '<div class="cardRunes">' + runes.map((name) => '<figure>' + runePicture(name) + '<figcaption translate="no">' + esc(craftName(name)) + '</figcaption></figure>').join('') + '</div>' : '') +
+    '</div>'
+  );
+}
 // The whole card. With a place, the values, quality and runes are the ones of the build.
-function itemCard(x, { slot, row = slot ? gearTotals().items.find((piece) => piece.slot === slot) : itemRow(x), art = '', note = '', marked } = {}) {
+function itemCard(x, { slot, row = slot ? gearTotals().items.find((piece) => piece.slot === slot) : itemRow(x), art = '', note = '', marked, side = '' } = {}) {
   const needs = x.uiReq || x.r;
   const corrupted = x.plan?.corrupted || (slot && build.extras?.[extraKey(x, slot)]?.enchant);
   return (
@@ -170,6 +198,7 @@ function itemCard(x, { slot, row = slot ? gearTotals().items.find((piece) => pie
     '</h3>' +
     (x.b && x.b !== x.n ? '<p>' + esc(x.b) + '</p>' : '') +
     '</header>' +
+    (side ? '<div class="cardBody"><div class="cardText">' : '') +
     art +
     '<p class="cardKind"><strong translate="no">' +
     esc(rarityName(x)) +
@@ -179,9 +208,10 @@ function itemCard(x, { slot, row = slot ? gearTotals().items.find((piece) => pie
     '</p>' +
     cardNumbers(x, row) +
     (needs ? '<p class="cardNeeds" translate="no">' + esc(cardText('needs')) + ' ' + cardLine(needs) + '</p>' : '') +
-    cardRows(x, { slot, row, marked }) +
+    cardRows(x, { slot, row, marked, tiers: true }) +
     (corrupted ? '<p class="cardCorrupted">' + esc(crText('corrupted')) + '</p>' : '') +
     (x.made ? '' : priceRow(x)) +
+    (side ? '</div>' + side + '</div>' : '') +
     '</div>'
   );
 }

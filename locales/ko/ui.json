@@ -1191,5 +1191,8 @@
  "Press a socket to put a rune in it.": "소켓을 누르면 룬을 넣을 수 있습니다.",
  "Extra socket, from an exceptional base or corruption": "추가 소켓: 특출난 기본 아이템 또는 타락",
  "Choose a rune": "룬 선택",
- "Remove rune": "룬 제거"
+ "Remove rune": "룬 제거",
+ "keeps it open and shows the details": "누르고 있으면 고정되고 세부 정보가 표시됩니다",
+ "Prefix": "접두어",
+ "Suffix": "접미어"
 }

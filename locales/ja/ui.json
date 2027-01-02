@@ -620,7 +620,7 @@
  "Freeze": "凍結",
  "Shock": "感電",
  "Electrocution": "麻痺",
- "Pin": "足止め",
+ "Pin": "固定する",
  "Daze": "眩暈",
  "Freezes, electrocutes or pins": "凍結、麻痺、足止め",
  "Generates Frenzy Charge": "フレンジーチャージを生成",
@@ -1191,5 +1191,8 @@
  "Press a socket to put a rune in it.": "ソケットを押すとルーンをはめられます。",
  "Extra socket, from an exceptional base or corruption": "追加ソケット(優良ベースまたはコラプト)",
  "Choose a rune": "ルーンを選ぶ",
- "Remove rune": "ルーンを外す"
+ "Remove rune": "ルーンを外す",
+ "keeps it open and shows the details": "で開いたまま詳細を表示",
+ "Prefix": "プレフィックス",
+ "Suffix": "サフィックス"
 }

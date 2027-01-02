@@ -674,6 +674,7 @@ function drawCraftSide() {
     craftButton('most', esc(crText('most')), '', 'link') +
     craftButton('least', esc(crText('least')), '', 'link') +
     '</div><div id="craftDelta" class="craftDelta"></div>';
+  explainTerms(side);
   clearTimeout(craft.timer);
   craft.timer = setTimeout(() => {
     if ($('craftDelta')) $('craftDelta').innerHTML = differenceHTML(x);

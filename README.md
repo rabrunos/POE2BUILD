@@ -115,6 +115,8 @@ The scheduled **Refresh skill videos** workflow checks one seventh of the skill 
 
 Every item has the same card: in the equipment, in its sheet, in the editor and on its page. The name and the frame have the colour of the rarity, white for normal, blue for magic, yellow for rare and orange for unique, and the rarity is also written. Below come the numbers with quality and local modifiers, the requirements and one effect in each row. Lines from corruption, anoints, runes, Verisium alloys, essences and desecration, and the fractured ones, have their own colour and a small label. In the equipment, a range shows the value in use and then the range.
 
+Over a piece of the equipment the card is short, with the item at its right and its runes below it. Holding **Alt** keeps it there and adds ranges, origins, prefix or suffix and tier, and underlines the words of the game. The pin leaves the card on the screen, where it can be dragged by its title. An underlined word explains itself under the mouse or with a tap. The texts come from the glossary of the game in [RePoE](https://github.com/repoe-fork/poe2), read by the browser the first time a card needs it.
+
 `src/item-card.js` and `css/item-card.css` draw it. `scripts/unique_bases.mjs` writes the implicit lines and the sockets of the bases of unique items to `data/bases.json`. Run it after `scripts/refresh_crafting.mjs`.
 
 ## Rune sockets
@@ -123,7 +125,7 @@ The sockets are drawn over the picture of the item, as in the game. In the equip
 
 ## Prices
 
-Unique items show their general price from [poe.ninja](https://poe.ninja/poe2/economy), whatever they rolled. A browser cannot read poe.ninja from another site, so the workflow in `.github/workflows/prices.yml` runs `scripts/refresh_prices.mjs` twice a day and saves the answer in `data/prices.json`. That is seven requests each time, however many people visit the site. `src/prices.js` fills in every element with `data-price`, in the planner and in the almanac. Without the file, or for an item without a price, nothing shows.
+Unique items show their general price from [poe.ninja](https://poe.ninja/poe2/economy), whatever they rolled. A browser cannot read poe.ninja from another site, so the workflow in `.github/workflows/prices.yml` runs `scripts/refresh_prices.mjs` twice a day and saves the answer in `data/prices.json`. That is seven requests each time, however many people visit the site. `src/prices.js` fills in every element with `data-price`, in the planner and in the almanac. Without the file, or for an item without a price, nothing shows. Prices are in divine from one divine on, and in exalted below that. The coin says its name, what one is worth and what the price is in the other coin.
 
 ## Planned and current equipment
 
@@ -270,6 +272,8 @@ node --test tests/*.test.mjs
 | `src/equipment.js`, `src/skill-stats.js` | Equipment stats, reservations, costs and recognized modifiers |
 | `src/item-card.js`, `css/item-card.css` | The card of an item |
 | `src/rune-sockets.js`, `css/rune-sockets.css` | Sockets over the items and the choice of runes |
+| `src/gear-hint.js` | The card over the equipment, Alt and pinned cards |
+| `src/hints.js` | Coins and the explained words |
 | `src/prices.js`, `scripts/refresh_prices.mjs` | Prices of unique items |
 | `src/loadouts.js`, `css/loadouts.css` | Planned and current equipment of a build |
 | `src/pob-import.js` | Reads the code or XML of Path of Building 2 into a build |

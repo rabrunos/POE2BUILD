@@ -279,7 +279,7 @@ function gearPickerRow(item, slot, terms) {
   const summary = Array.from(new Set([...matches, ...mods])).slice(0, 2);
   return `<div class="gearPickRow ${rarityClass(item)}"><button data-pick-one="${attr(item.id)}">
   <span class="tiny">${pic(item)}</span>
-  <span translate="no"><b>${esc(item.n)}</b><small class="gearBase">${esc(item.b)}${item.uiReq || item.r ? ' · ' + esc(item.uiReq || item.r) : ''}${item.made ? '' : `<span class="rowPrice" data-price="${attr(item.e)}" hidden> · <b></b></span>`}</small>
+  <span translate="no"><b>${esc(item.n)}</b><small class="gearBase">${esc(item.b)}${item.uiReq || item.r ? ' · ' + esc(item.uiReq || item.r) : ''}${item.made ? '' : `<span class="rowPrice" data-price="${attr(item.e)}" hidden> · <span class="coin"></span></span>`}</small>
   <small class="gearSummary">${esc(summary.join(' · '))}</small>
   ${conflictItem ? '<strong class="gearWarn">' + esc(localeText('Remover')) + ' · ' + esc(conflictItem.n) + '</strong>' : ''}</span>${icon('plus')}</button>
   ${mods.length > 2 ? `<details><summary>${localeText('Efeitos')} · ${mods.length}</summary><div class="itemCard bare">${cardRows(item)}</div></details>` : ''}</div>`;
@@ -499,40 +499,8 @@ function removeGear(slot) {
   savePlan();
   gearNotice(item.n + ' · ' + localeText('Removido'), snap);
 }
-function hideGearHint() {
-  $('gearHint').hidden = true;
-}
-function previewGear(el) {
-  if (drag || !el || !el.isConnected) return hideGearHint();
-  const slot = el.dataset.pocket,
-    tip = $('gearHint');
-  const worn = byId.get(build.gear[slot]);
-  const wanted = !worn && loadView() === 'now' && byId.get(build.loadouts.other.gear[slot]);
-  if (worn) tip.innerHTML = itemCard(worn, { slot });
-  else if (wanted) tip.innerHTML = withLoadout('plan', () => itemCard(wanted, { slot, note: loadText('missing') }));
-  else tip.innerHTML = '<p class="emptyHint"><b>' + esc(localeText(slotName(slot))) + '</b> ' + esc(localeText('Escolher equipamento')) + '</p>';
-  paintPrices(tip);
-  tip.hidden = false;
-  // Beside the piece, on the side with more room, and always whole on the screen.
-  const r = el.getBoundingClientRect(),
-    w = tip.offsetWidth;
-  const left = r.left > innerWidth - r.right ? r.left - w - 10 : r.right + 10;
-  tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, left)) + 'px';
-  tip.style.top = Math.max(8, Math.min(innerHeight - tip.offsetHeight - 8, r.top)) + 'px';
-}
-for (const name of ['pointerover', 'focusin'])
-  document.addEventListener(name, (e) => {
-    const p = e.target.closest('[data-pocket]');
-    if (e.pointerType !== 'touch' && p && !p.contains(e.relatedTarget)) previewGear(p);
-  });
-for (const name of ['pointerout', 'focusout'])
-  document.addEventListener(name, (e) => {
-    const p = e.target.closest('[data-pocket]');
-    if (p && !p.contains(e.relatedTarget)) hideGearHint();
-  });
-window.addEventListener('scroll', hideGearHint, true);
 document.addEventListener('click', (e) => {
-  hideGearHint();
+  if (!e.target.closest('#gearHint')) hideGearHint();
   if (e.target.closest('[data-fullbuild]')) goBuild();
   if (e.target.closest('[data-quick-add]')) {
     const x = byId.get(e.target.closest('[data-quick-add]').dataset.quickAdd);

@@ -39,6 +39,7 @@ function harness() {
     'combat',
     'equipment',
     'item-card',
+    'hints',
     'prices',
     'synergies',
     'interactions',

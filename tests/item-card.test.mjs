@@ -56,12 +56,18 @@ test('a rare item copied in the game keeps its values and marks', () => {
   assert.match(html, /<dt>Armadura<\/dt><dd class="changed">86<\/dd>/);
   const list = rows(html);
   assert.equal(list.length, 4);
-  assert.deepEqual(list.find(([line]) => line.includes('vida')), ['+21 de vida máxima', 'Fraturado', 'mark-fractured']);
+  // The range and the tier of the modifier come with it.
+  const [line, tag, mark] = list.find(([text]) => text.includes('vida'));
+  assert.match(line, /^\+21\(\d+–\d+\) de vida máxima$/);
+  assert.match(tag, /^Fraturado · Prefixo T\d+$/);
+  assert.equal(mark, 'mark-fractured');
 });
 
 test('a desecrated line of a copied item is looked up among the desecrated ones first', () => {
   const text = ['Rarity: Rare', 'Grip', 'Stocky Mitts', '--------', '+15% to Lightning and Chaos Resistances (desecrated)'].join('\n');
   const plan = en.readItemText(text);
   assert.match(plan.mods[0].id, /^Abyss/);
-  assert.deepEqual(rows(en.itemCard(en.byId.get(en.writeMade(plan))))[0].slice(1), ['Desecrated', 'mark-desecrated']);
+  const [, tag, mark] = rows(en.itemCard(en.byId.get(en.writeMade(plan))))[0];
+  assert.match(tag, /^Desecrated · Suffix/);
+  assert.equal(mark, 'mark-desecrated');
 });
