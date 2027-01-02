@@ -54,9 +54,49 @@ main {
   padding: 14px 16px 30px;
 }
 .crumbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
   font-size: 13px;
   color: var(--muted);
   margin: 0 2px 12px;
+}
+.crumbs a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ti {
+  font: normal normal 19px/1 Tabler;
+}
+/* src/almanac.js adds the buttons of this bar. */
+.reader .crumbs {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: -14px -16px 0;
+  padding: 7px 10px 7px 18px;
+  background: var(--bg);
+}
+.steps {
+  flex: none;
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+.step {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 38px;
+  border-radius: 8px;
+}
+a.step:hover {
+  background: #22262c;
+}
+span.step {
+  opacity: 0.28;
 }
 .toneG,
 .toneH,
@@ -133,12 +173,13 @@ article {
 }
 .actions {
   display: flex;
-  gap: 10px;
-  padding: 18px 18px 0;
+  gap: 8px;
+  padding: 18px 16px 0;
 }
 .actions > * {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 46px;
+  padding: 0 10px;
   display: grid;
   place-items: center;
   border-radius: 9px;
@@ -147,6 +188,24 @@ article {
   color: var(--fg);
   background: #1c2025;
   cursor: pointer;
+}
+.star {
+  display: grid;
+  place-items: center;
+  color: #7f868f;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.star:hover {
+  color: #ffe3b4;
+}
+.star[aria-pressed='true'] {
+  color: var(--gold);
+}
+.actions .star {
+  flex: 0 0 44px;
+  padding: 0;
 }
 .actions .main {
   background: linear-gradient(#edcc99, #ddaf71);
@@ -260,10 +319,20 @@ details b,
   display: grid;
   gap: 8px;
 }
-@media (min-width: 620px) {
-  .list {
-    grid-template-columns: 1fr 1fr;
-  }
+.list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 236px), 1fr));
+}
+.row {
+  position: relative;
+  display: grid;
+}
+.row .star {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 44px;
+}
+.row .entry[data-fav] {
+  padding-right: 46px;
 }
 .entry {
   display: flex;
@@ -278,6 +347,10 @@ details b,
 }
 .entry:hover {
   border-color: #766042;
+}
+.open .entry {
+  border-color: #b18d57;
+  background: #262119;
 }
 .entry img {
   flex: none;
@@ -346,12 +419,17 @@ summary {
 .near > :last-child {
   text-align: right;
 }
-.index main {
+.index main,
+.browse {
   width: 100%;
   max-width: 1920px;
   padding: 22px clamp(14px, 2vw, 40px) 30px;
 }
-.index h1 {
+h1:focus {
+  outline: 0;
+}
+.index h1,
+.browse h1 {
   font: 600 clamp(25px, 5vw, 34px)/1.2 var(--serif);
   text-wrap: balance;
 }
@@ -423,15 +501,18 @@ summary {
 .jump a:hover {
   color: var(--gold);
 }
-.index section {
+.index section,
+.browse section {
   padding-top: 24px;
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
-.index section h2 {
+.index section h2,
+.browse section h2 {
   font-size: 13px;
 }
-.index section small {
+.index section small,
+.browse section small {
   letter-spacing: 0;
 }
 .grid {
@@ -456,4 +537,80 @@ footer {
   margin: 0 auto;
   padding: 18px 20px 30px;
   text-wrap: balance;
+}
+
+@media (max-width: 800px) {
+  .step.close {
+    display: none;
+  }
+  .reader .crumbs > a:first-child:before {
+    content: '\ea19';
+    font: normal 17px/1 Tabler;
+    vertical-align: -3px;
+    margin-right: 7px;
+  }
+}
+/* Wide screens work like the planner: the header stays and each side scrolls by itself. */
+@media (min-width: 801px) {
+  body {
+    height: 100dvh;
+    overflow: hidden;
+  }
+  main {
+    width: 100%;
+    overflow-y: auto;
+    padding-inline: max(16px, 50% - 364px);
+    scrollbar-width: thin;
+    scrollbar-color: #444a51 transparent;
+  }
+  /* Padding here would push the sticky bars away from the top. */
+  main,
+  .index main,
+  .browse {
+    padding-top: 0;
+    scroll-padding-top: 130px;
+  }
+  main > :first-child {
+    margin-top: 20px;
+  }
+  .reader > .crumbs:first-child {
+    margin-top: 0;
+  }
+  .split {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) clamp(390px, 40vw, 680px);
+  }
+  .split > .site {
+    grid-column: 1 / -1;
+  }
+  .split > main {
+    grid-area: 2 / 2;
+  }
+  .split > .browse {
+    grid-area: 2 / 1;
+  }
+  .split > .reader {
+    padding: 0 16px 24px;
+    border-left: 1px solid var(--line);
+  }
+  /* It moves to the end of the list. */
+  .split > footer {
+    display: none;
+  }
+}
+.reader article {
+  transition: opacity 0.15s;
+}
+.waiting article {
+  opacity: 0.5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reader article {
+    animation: arrive 0.16s ease-out;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0.35;
+    }
+  }
 }

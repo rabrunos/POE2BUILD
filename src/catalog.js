@@ -100,6 +100,14 @@ const key = 'poe2-atlas-favoritos-v1',
       return d;
     }
   };
+// Another tab, the almanac or a page kept by the back button may have changed the favorites.
+const refreshFavorites = () => {
+  favs = new Set(localRead(key, []));
+  render(true);
+  nav();
+};
+window.addEventListener('storage', (e) => e.key === key && refreshFavorites());
+window.addEventListener('pageshow', (e) => e.persisted && refreshFavorites());
 let favs = new Set(localRead(key, [])),
   scope = 'A',
   onlyFav = false,

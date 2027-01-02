@@ -4,6 +4,14 @@
     navigation: auto;
   }
 }
+/* The header is the same on both pages. Only the page below it fades. */
+::view-transition-group(site),
+::view-transition-new(site) {
+  animation: none;
+}
+::view-transition-old(site) {
+  display: none;
+}
 .site {
   flex: none;
   position: relative;
@@ -58,13 +66,17 @@
   white-space: nowrap;
 }
 .siteTab small {
-  min-width: 21px;
+  min-width: 26px;
   border-radius: 5px;
   padding: 2px 6px;
   background: #282c32;
   font-size: 11px;
   font-weight: 650;
   text-align: center;
+}
+/* src/header.js knows the numbers a moment later. */
+.site:not([data-ready]) .siteTab small {
+  color: transparent;
 }
 .siteTab:hover,
 .siteTab.on,
@@ -164,7 +176,7 @@
     font-size: 13px;
   }
   .siteTab small {
-    min-width: 17px;
+    min-width: 21px;
     padding: 2px 4px;
   }
   /* A star is enough on a phone. */

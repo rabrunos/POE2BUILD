@@ -9,6 +9,10 @@ try {
   document.getElementById('favcount').textContent = +favorites;
   document.getElementById('bcount').textContent = +entries;
 } catch {}
+document.querySelector('.site').dataset.ready = '';
+// The list goes beside the entry on wide screens. Reserve its place before the first paint.
+if (document.body.classList.contains('page') && matchMedia('(min-width: 801px)').matches)
+  document.body.classList.replace('page', 'split');
 {
   // Mark the right tab at once when the app opens on favorites or on a build.
   const tab = { '#favorites': 'favorites', '#my-build': 'builder', '#tree': 'treeTab' }[location.hash];

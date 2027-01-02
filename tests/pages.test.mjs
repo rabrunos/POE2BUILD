@@ -112,3 +112,34 @@ test('Links from older releases still arrive', () => {
   assert.equal(visit('404.html', site + 'item/gone/?moved=1'), null);
   for (const page of ['b/index.html', 'b/en/index.html']) assert.match(read(page), /#build=/);
 });
+
+test('Almanac stars use the ids that the planner stores', () => {
+  const raw = json('data/catalog.json').resources.raw.flatMap(json);
+  const items = new Set(json('data/items.json').map((x) => x.u + '/' + raw[x.v[0]][3]));
+  const unescape = (text) => text.replace(/&#39;|&#039;/g, "'").replace(/&amp;/g, '&');
+  const idOf = (route) => unescape(read('en/' + route + '/index.html').match(/class="star" data-fav="([^"]+)"/)[1]);
+  const ids = new Set(routes.map(idOf));
+  assert.equal(ids.size, routes.length);
+  for (const route of routes)
+    assert.ok(route.startsWith('item/') ? items.has(idOf(route)) : /^[GSH]:/.test(idOf(route)), route);
+  // The list marks the same entries. Versions of a gem are starred inside the entry.
+  const listed = [...read('en/index.html').matchAll(/<a class="entry[^>]* data-fav="([^"]+)"/g)].map((m) => unescape(m[1]));
+  assert.ok(listed.length > 1200);
+  for (const id of listed) assert.ok(ids.has(id), id);
+  for (const { slug } of Object.values(languages))
+    for (const page of ['', 'item/headhunter/'])
+      assert.equal(read(slug + '/' + page + 'index.html').match(/data-words="([^"]+)"/)[1].split('|').length, 5);
+});
+
+test('Fonts arrive with the stylesheet, so the header has its final size on the first paint', () => {
+  const fonts = read('css/fonts.css');
+  const faces = fonts.match(/@font-face \{[\s\S]*?\n\}/g);
+  assert.deepEqual(faces.map((face) => face.match(/font-family: (\w+)/)[1]), ['Inter', 'Cinzel', 'Tabler']);
+  for (const face of faces) assert.match(face, /src: url\('data:font\/woff2;base64,/);
+  assert.ok(fonts.length < 130_000);
+  const listed = fonts.match(/\/\* Icons: ([^*]+) \*\//)[1].split(' ');
+  const used = new Set();
+  for (const sheet of readdirSync(path('css/')))
+    for (const [, code] of read('css/' + sheet).matchAll(/content:\s*'\\([ef][0-9a-f]{3})'/g)) used.add(code);
+  assert.deepEqual([...used].sort(), listed, 'Run scripts/build_fonts.py');
+});

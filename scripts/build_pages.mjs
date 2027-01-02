@@ -72,7 +72,7 @@ function atlas(language) {
     env,
   );
   return runInNewContext(
-    `({ catalog, byId, languages, esc, bold, ul, norm, cmp, sub, unique, idOf, localeText, historyLine, displayMods,
+    `({ catalog, byId, languages, esc, bold, ul, norm, cmp, sub, unique, idOf, localeText, historyLine, uniqueId, displayMods,
         levelStats, synergyGroups, relationLabel, flowLabel, flowArrows, entryRoute, familyOf, familyName,
         gradeOf, poe2db })`,
     env,
@@ -153,6 +153,9 @@ export function buildAlmanac(language) {
   const art = json('assets/preview/index.json');
   const pages = new Map();
   const anchor = (label, kind) => kind.toLowerCase() + '-' + app.norm(label).replace(/[^\p{L}\p{N}]+/gu, '-');
+  // Words that src/almanac.js needs on every page.
+  const words = ['Adicionar aos favoritos', 'Remover dos favoritos', 'Fechar'].map(localeText);
+  const main = `<main data-words="${esc([...words, t.previous, t.next].join('|'))}">`;
   const short = (s, size) => (s.length > size ? s.slice(0, size).replace(/\s+\S*$/, '') + '…' : s);
   const english = (x) => (x.n !== x.e ? x.e : '');
   const join = (...parts) => parts.filter(Boolean).join(' · ');
@@ -319,7 +322,7 @@ ${page.body}
         description: short(join(...facts) + (summary ? ' — ' + summary : ''), 240),
         image: route + '.jpg?v=' + art[route],
         size: item ? [800, 420] : [600, 315],
-        body: `<main>
+        body: `${main}
 <p class="crumbs"><a href="${slug}/">${esc(t.title)}</a> › <a href="${slug}/#${group.id}">${esc(group.label)}</a></p>
 <article>
 <div class="hero"><img src="assets/preview/${route}.jpg" alt="" width="800" height="420"><h1>${esc(x.n)}</h1><p>${esc(join(english(x), item ? x.b : x.uiTags || x.tags))}</p>${grades(x)}${
@@ -327,7 +330,7 @@ ${page.body}
             ? `<div class="req">${requirements.map((r) => `<span class="${color(r)}">${esc(r)}</span>`).join('')}</div>`
             : ''
         }</div>
-<div class="actions"><a class="main" href="${slug}/build/#${use}">${esc(t.use[x.kind])}</a><button type="button" data-share="${esc(join(x.n, 'Path of Exile 2'))}" data-done="${esc(t.copied)}">${esc(t.share)}</button></div>
+<div class="actions"><a class="main" href="${slug}/build/#${use}">${esc(t.use[x.kind])}</a><button type="button" data-share="${esc(join(x.n, 'Path of Exile 2'))}" data-done="${esc(t.copied)}">${esc(t.share)}</button><button type="button" class="star" data-fav="${esc(app.uniqueId(x))}" aria-pressed="false" aria-label="${esc(words[0])}" title="${esc(words[0])}"><i class="ti ico-star"></i></button></div>
 ${item ? itemBody(x) : gemBody(x)}${synergies(x)}${patches(x)}
 <p class="reference"><a href="${esc(app.poe2db(x.u))}" target="_blank" rel="noopener">${esc(t.reference)} ↗</a></p>
 </article>
@@ -358,11 +361,13 @@ ${item ? itemBody(x) : gemBody(x)}${synergies(x)}${patches(x)}
   const row = (x) => {
     const family = app.familyOf(x);
     const several = family.length > 1;
-    return link(x, x.kind === 'I' ? join(x.b, levelOf(x)) : x.uiTags || x.tags, {
+    const card = link(x, x.kind === 'I' ? join(x.b, levelOf(x)) : x.uiTags || x.tags, {
       name: several ? app.familyName(x) : x.n,
       badge: several ? `<i>${family.map(app.gradeOf).join(' · ')}</i>` : '',
-      data: ` data-s="${esc(searchText(x))}"`,
+      // Versions of a gem are picked one by one, inside the entry.
+      data: several ? '' : ` data-fav="${esc(app.uniqueId(x))}"`,
     });
+    return `<div class="row" data-s="${esc(searchText(x))}">${card}</div>`;
   };
   pages.set(
     slug + '/',
@@ -374,7 +379,7 @@ ${item ? itemBody(x) : gemBody(x)}${synergies(x)}${patches(x)}
       description: t.about,
       image: 'atlas.jpg',
       size: [800, 420],
-      body: `<main>
+      body: `${main}
 <h1>${esc(t.title)}</h1>
 <p class="intro">${esc(t.lead)}</p>
 <div class="finder"><input id="find" type="search" autocomplete="off" aria-label="${esc(t.search)}" placeholder="${esc(t.search)}">

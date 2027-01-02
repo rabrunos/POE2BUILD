@@ -24,6 +24,10 @@ To add a mechanic, define complementary predicates in `src/synergies.js` and sup
 
 The [almanac](https://rabrunos.github.io/POE2BUILD/en/) lists every unique item, skill and support with its own page. It shares one header with the planner, so moving between them keeps the page in place. **Equip in build** on an item page opens the planner and adds the item.
 
+On a computer the entry opens beside the list, and the list keeps its search and position. On a phone the entry takes the screen, with a bar to return to the same spot and arrows for the neighbours. The address always names the open entry, so copying it, reloading or using the back button works. `src/almanac.js` swaps the contents of the static pages, and every page still works without it.
+
+The star adds an entry to the same favorites as the planner.
+
 Numbered versions of a gem, such as Rapid Attacks I and II, share one row in the almanac and in the planner. Open it and pick a version. Each version keeps its own address, so a shared link opens the right one. Favorites list the versions you starred.
 
 ### Share an item
@@ -51,7 +55,9 @@ python3 scripts/build_previews.py  # only after artwork or entries change, needs
 node scripts/build_pages.mjs
 ```
 
-Run them after changing the catalog, translations, interaction rules or the app release. `tests/pages.test.mjs` fails when a page or picture is stale. Entries found by an online update share a planner link until the next release includes them.
+The fonts are written into `css/fonts.css`, so the header has its final size on the first paint. Run `python3 scripts/build_fonts.py` after adding an icon rule. It needs fonttools and brotli, and keeps only the icons in use.
+
+Run the page scripts after changing the catalog, translations, interaction rules or the app release. `tests/pages.test.mjs` fails when a page or picture is stale. Entries found by an online update share a planner link until the next release includes them.
 
 ## Share a build
 
