@@ -42,8 +42,8 @@ test('a price reads in divine or exalted, and stays hidden without one', async (
   const text = (html = '') => html.replace(/<img[^>]*alt="([^"]*)"[^>]*>/g, ' [$1]').replace(/<[^>]+>/g, '');
   assert.deepEqual(rows.map((el) => text(el.coin.innerHTML)), ['≈ 1,2 [Orbe Divino]', '≈ 130 [Orbe Exaltado]', '≈ 1 [Orbe Exaltado]', '']);
   assert.deepEqual(rows.map((el) => el.hidden), [false, false, false, true]);
-  // What one coin is worth, and what the price is in the other coin.
-  const divine = text(coinHint(rows[0].coin));
-  assert.match(divine, /^Orbe Divino1,16 \[Orbe Divino\] = 385,7 \[Orbe Exaltado\]1 \[Orbe Divino\] = 332,5 \[Orbe Exaltado\]poe\.ninja · Conquerors of Wraeclast · 02\/01\/2027/);
-  assert.match(text(coinHint(rows[1].coin)), /^Orbe Exaltado129 \[Orbe Exaltado\] = 0,388 \[Orbe Divino\]/);
+  // The cost in both coins, and then what one of each is worth in the other.
+  const both = (i) => text(coinHint(rows[i].coin));
+  assert.match(both(0), /^Custa em média386 \[Orbe Exaltado\]Orbe Exaltado1,16 \[Orbe Divino\]Orbe Divino1 \[Orbe Exaltado\] = 0,003 \[Orbe Divino\]1 \[Orbe Divino\] = 332,5 \[Orbe Exaltado\]poe\.ninja · Conquerors of Wraeclast · 02\/01\/2027/);
+  assert.match(both(1), /^Custa em média129 \[Orbe Exaltado\]Orbe Exaltado0,388 \[Orbe Divino\]Orbe Divino/);
 });

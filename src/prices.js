@@ -19,7 +19,7 @@ function priceOf(name) {
   const [value] = prices?.items[name] || [];
   if (!value) return null;
   const exalted = value * prices.rates.exalted;
-  return value >= 1 ? { coin: 'divine', amount: value, exalted } : { coin: 'exalted', amount: exalted, divine: value };
+  return value >= 1 ? { coin: 'divine', amount: value } : { coin: 'exalted', amount: exalted };
 }
 // Any element with the English name of a unique item in data-price, and a .coin inside.
 function paintPrices(root) {
@@ -33,20 +33,40 @@ function paintPrices(root) {
     tag.tabIndex = 0;
   }
 }
-// The name of the coin, what one is worth and what this price is in the other coin.
-function coinHint(el) {
-  const price = priceOf(el.closest('[data-price]').dataset.price);
-  if (!price) return '';
-  const row = (n, coin, m, other) => '<p class="exchange"><b>' + shortNumber(n, 4) + '</b>' + coinArt(coin) + ' = <b>' + shortNumber(m, 4) + '</b>' + coinArt(other) + '</p>';
+// The price in the two main coins, and then what one of each is worth in the other.
+const costWords = {
+  pt: 'Custa em média',
+  en: 'Average cost',
+  es: 'Cuesta de media',
+  fr: 'Coûte en moyenne',
+  de: 'Kostet im Schnitt',
+  ru: 'Средняя цена',
+  ja: '平均価格',
+  ko: '평균 가격',
+  th: 'ราคาเฉลี่ย',
+  tw: '平均價格',
+  cn: '平均价格',
+};
+function costHint(divines) {
+  const { exalted } = prices.rates;
+  const cost = (n, coin) => '<p class="exchange"><b>' + shortNumber(n, 3) + '</b>' + coinArt(coin) + plainMarkup(coinName(coin)) + '</p>';
+  const rate = (coin, m, other) => '<p class="exchange"><b>1</b>' + coinArt(coin) + ' = <b>' + shortNumber(m, m < 1 ? 2 : 4) + '</b>' + coinArt(other) + '</p>';
   const date = new Intl.DateTimeFormat(document.documentElement.lang || 'en', { dateStyle: 'short', timeStyle: 'short' });
   return (
     '<strong>' +
-    plainMarkup(coinName(price.coin)) +
+    (costWords[pageLanguage()] || costWords.en) +
     '</strong>' +
-    (price.coin === 'divine' ? row(price.amount, 'divine', price.exalted, 'exalted') : row(price.amount, 'exalted', price.divine, 'divine')) +
-    row(1, 'divine', prices.rates.exalted, 'exalted') +
-    '<small>' +
+    cost(divines * exalted, 'exalted') +
+    cost(divines, 'divine') +
+    '<div class="rates">' +
+    rate('exalted', 1 / exalted, 'divine') +
+    rate('divine', exalted, 'exalted') +
+    '</div><small>' +
     plainMarkup(['poe.ninja', prices.league, date.format(new Date(prices.at))].join(' · ')) +
     '</small>'
   );
+}
+function coinHint(el) {
+  const [value] = prices?.items[el.closest('[data-price]').dataset.price] || [];
+  return value ? costHint(value) : '';
 }

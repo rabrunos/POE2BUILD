@@ -374,6 +374,14 @@
   color: #f1e6cb;
   font-weight: 600;
 }
+#bubble .rates {
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid #ffffff1c;
+}
+#bubble .rates .exchange {
+  font-size: 12.5px;
+}
 #bubble .exchange {
   display: flex;
   align-items: center;
