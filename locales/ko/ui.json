@@ -1207,5 +1207,8 @@
  "Templar": "템플러",
  "Not in the game yet": "아직 게임에 없음",
  "Items and gems": "아이템과 젬",
- "Hide the list": "목록 접기"
+ "Hide the list": "목록 접기",
+ "Runeforging": "룬 벼림",
+ "Not forged": "벼리지 않음",
+ "Forging changes the base of the item. Its own modifiers stay.": "벼리면 아이템의 기본 유형이 바뀝니다. 고유 속성은 그대로 남습니다."
 }

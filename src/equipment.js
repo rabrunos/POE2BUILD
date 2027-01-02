@@ -241,13 +241,19 @@ function gearTotals(passiveDraft) {
   for (const [slot, id] of Object.entries(build.gear)) {
     const x = byId.get(id);
     if (!x) continue;
-    const base = baseOf(x),
+    const forged = typeof forgeOf === 'function' ? forgeOf(x, slot) : null;
+    const base = forged ? forged.stats : baseOf(x),
       w = !!base.AttackRateBase,
       def = defKeys.some((k) => base[k]),
       c = !!base.spirit;
-    const rolled = itemRolls(x, slot),
-      // Some passives raise everything that one kind of item gives.
-      raised = t.bonusPlace.filter((r) => r.place === x.t).reduce((sum, r) => sum + r.value, 0),
+    const rolled = itemRolls(x, slot);
+    if (forged) {
+      const { gone } = forgeLines(x, forged);
+      for (const i of gone) rolled.values[i] = '';
+      rolled.parts = rolled.parts.filter((part) => !gone.has(part.i));
+    }
+    // Some passives raise everything that one kind of item gives.
+    const raised = t.bonusPlace.filter((r) => r.place === x.t).reduce((sum, r) => sum + r.value, 0),
       parts = rolled.parts,
       added = typeof extraRows === 'function' ? extraRows(x, slot) : [],
       values = raised ? rolled.values.map((text) => text.replace(/\d+(?:\.\d+)?/g, (n) => scaled(+n, 1 + raised / 100))) : rolled.values,
@@ -266,7 +272,7 @@ function gearTotals(passiveDraft) {
         attack: 0,
         crit: 0,
       };
-    const row = { slot, x, values, labels, parts, local, off: [], tallied: [], summary: [], inactive, spirit: 0, w, def };
+    const row = { slot, x, values, labels, parts, local, base, off: [], tallied: [], summary: [], inactive, spirit: 0, w, def };
     t.items.push(row);
     if (inactive) {
       row.off = values.map((v, i) => i);
@@ -444,7 +450,7 @@ function gearTotals(passiveDraft) {
       return true;
     }
     values.forEach((v, i) => {
-      if (parse(v) || equipmentEffects(t, inc, x, v) || silentLines.test(flat(v))) return;
+      if (!v || parse(v) || equipmentEffects(t, inc, x, v) || silentLines.test(flat(v))) return;
       if (tally(t, v, labels[i] || v)) row.tallied.push(i);
       else row.off.push(i);
     });

@@ -736,15 +736,16 @@ function pobXML(lvl) {
     const key = slot + (n === 2 ? '2' : '') + '.' + x.id;
     const quality = build.quality?.[key] ?? x.plan?.quality ?? fullQuality,
       extras = build.extras?.[key];
-    const more = extraRows(x, slot, extras || null);
+    const more = extraRows(x, slot, extras || null),
+      way = forgeOf(x, slot, extras || null);
     const raw = x.made
       ? itemAsText(x, quality)
       : [
-          ...['Rarity: UNIQUE', x.e, baseName(x), 'Quality: ' + quality],
+          ...['Rarity: UNIQUE', x.e, way?.title || baseName(x), 'Quality: ' + quality],
           ...more.filter((row) => row.rune).map((row) => 'Rune: ' + row.rune),
           'Implicits: ' + more.length,
-          ...more.map((row) => (row.rune ? '{enchant}{rune}' : '{enchant}') + row.en),
-          ...values.slice(0, values.length - more.length),
+          ...more.map((row) => (row.rune ? '{enchant}{rune}' : row.forge ? '' : '{enchant}') + row.en),
+          ...values.slice(0, values.length - more.length).filter(Boolean),
           ...(extras?.enchant ? ['Corrupted'] : []),
         ].join('\n');
     nodes.push('<Item id="' + id + '">\n' + xml(raw) + '\n</Item>');

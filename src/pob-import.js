@@ -216,7 +216,9 @@ function uniqueExtras(x, lines) {
       extras.enchant ||= (found && tierWith(b, found, (s) => s === 'corrupted')?.id) || '';
     }
   }
-  return extras.runes.length || extras.enchant || extras.anoint ? extras : null;
+  const forge = forgeInText(x, lines);
+  if (forge) extras.forge = forge;
+  return noExtras(extras) ? null : extras;
 }
 
 async function readPobBuild(source) {

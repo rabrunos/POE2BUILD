@@ -1207,5 +1207,8 @@
  "Templar": "Templar",
  "Not in the game yet": "ยังไม่มีในเกม",
  "Items and gems": "ไอเทมและเจ็ม",
- "Hide the list": "ซ่อนรายการ"
+ "Hide the list": "ซ่อนรายการ",
+ "Runeforging": "การหลอมรูน",
+ "Not forged": "ไม่ได้หลอม",
+ "Forging changes the base of the item. Its own modifiers stay.": "การหลอมจะเปลี่ยนฐานของไอเทม คุณสมบัติเฉพาะของไอเทมยังคงอยู่"
 }

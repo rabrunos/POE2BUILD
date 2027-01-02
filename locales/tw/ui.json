@@ -1207,5 +1207,8 @@
  "Templar": "聖騎士",
  "Not in the game yet": "尚未在遊戲中推出",
  "Items and gems": "物品與寶石",
- "Hide the list": "收起清單"
+ "Hide the list": "收起清單",
+ "Runeforging": "符文鍛造",
+ "Not forged": "未鍛造",
+ "Forging changes the base of the item. Its own modifiers stay.": "鍛造會改變物品的基底，物品本身的詞綴會保留。"
 }

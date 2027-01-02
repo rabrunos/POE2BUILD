@@ -62,14 +62,16 @@ function tierTag(mod, b) {
 // Every line with its origin: { text, kind, tag, mark, parts }.
 function cardLines(x, slot, row, texts, tiers) {
   const added = (list) =>
-    list.map(({ local, en, kind }) => ({ text: local, kind, tag: kind === 'rune' ? extraText('rune') : extraText(/^Allocates /.test(en) ? 'anoint' : 'corruption') }));
+    list.map(({ local, en, kind, forge }) => ({ text: local, kind, tag: forge ? forgeText('title') : kind === 'rune' ? extraText('rune') : extraText(/^Allocates /.test(en) ? 'anoint' : 'corruption') }));
   if (!x.made) {
     const kinds = uniqueKinds(x);
     const lines = (texts || displayMods(x)).map((text, i) => ({
       ...{ text, i, kind: kinds[i] || 'explicit', tag: kinds[i] === 'implicit' ? cardText('implicit') : '' },
       parts: row?.parts.filter((part) => part.i === i),
     }));
-    return [...lines, ...(slot && typeof extraRows === 'function' ? added(extraRows(x, slot)) : [])];
+    const forged = slot && typeof forgeOf === 'function' && forgeOf(x, slot);
+    const gone = forged ? forgeLines(x, forged).gone : new Set();
+    return [...lines.filter(({ i }) => !gone.has(i)), ...(slot && typeof extraRows === 'function' ? added(extraRows(x, slot)) : [])];
   }
   const places = new Map();
   return x.rows.map((line, i) => {
@@ -147,8 +149,7 @@ function cardRows(x, { slot, row, texts, hide, marked, tiers } = {}) {
 // What those lines change is in another colour.
 function cardNumbers(x, row) {
   if (!row || row.inactive) return '';
-  const { local, w, def, quality } = row,
-    base = baseOf(x),
+  const { local, w, def, quality, base } = row,
     out = [];
   const put = (label, value, changed) => out.push('<div><dt>' + esc(label) + '</dt><dd' + (changed ? ' class="changed"' : '') + '>' + esc(value) + '</dd></div>');
   if ((w || def) && quality) put(cardText('quality'), '+' + fmtNum(quality) + '%', true);
@@ -188,7 +189,9 @@ function cardSide(x, slot) {
 }
 // The whole card. With a place, the values, quality and runes are the ones of the build.
 function itemCard(x, { slot, row = slot ? gearTotals().items.find((piece) => piece.slot === slot) : itemRow(x), art = '', note = '', marked, side = '' } = {}) {
-  const needs = x.uiReq || x.r;
+  const forged = slot && typeof forgeOf === 'function' && forgeOf(x, slot);
+  const needs = forged ? forgeNeeds(x, forged) : x.uiReq || x.r,
+    base = forged ? forgeName(forged) : x.b;
   const corrupted = x.plan?.corrupted || (slot && build.extras?.[extraKey(x, slot)]?.enchant);
   return (
     '<div class="itemCard rarity-' +
@@ -196,7 +199,7 @@ function itemCard(x, { slot, row = slot ? gearTotals().items.find((piece) => pie
     '"><header translate="no"><h3>' +
     esc(x.n) +
     '</h3>' +
-    (x.b && x.b !== x.n ? '<p>' + esc(x.b) + '</p>' : '') +
+    (base && base !== x.n ? '<p>' + esc(base) + '</p>' : '') +
     '</header>' +
     (side ? '<div class="cardBody"><div class="cardText">' : '') +
     art +

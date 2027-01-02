@@ -45,6 +45,7 @@ const appScripts = [
   'item-text',
   'pob-import',
   'unique-extras',
+  'forge',
   'rune-sockets',
   'crafting-ui',
   'updates',

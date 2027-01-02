@@ -151,7 +151,7 @@ function setRune(slot, at, name) {
     const key = extraKey(x, slot);
     const extras = { runes: [], enchant: '', anoint: '', ...build.extras?.[key], runes };
     build.extras = { ...build.extras, [key]: extras };
-    if (!runes.length && !extras.enchant && !extras.anoint) delete build.extras[key];
+    if (noExtras(extras)) delete build.extras[key];
   }
   savePlan();
   gearNotice((name ? craftName(name) : socketText('empty')) + ' · ' + x.n, snapshot);

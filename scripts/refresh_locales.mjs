@@ -251,10 +251,11 @@ const unmarked = {
 };
 function craftText(english, local, t, language) {
   const crafting = json('data/crafting.json');
+  const forged = Object.values(crafting.forge).flat();
   const bases = pairs(english.base, local.base, (x) => x.name);
   const named = (list) => Object.fromEntries(list.map((name) => [name, bases.get(name)]).filter(([, text]) => text));
   const out = {
-    bases: named(crafting.bases.map(({ n }) => n)),
+    bases: named([...crafting.bases.map(({ n }) => n), ...forged.map(([name]) => name)]),
     names: named([...crafting.essences, ...crafting.emotions, ...crafting.runes].map(([name]) => name)),
     lines: {},
     exact: {},
@@ -311,6 +312,7 @@ function craftText(english, local, t, language) {
     }
   for (const [, , , places] of crafting.runes) Object.values(places).flat().forEach(add);
   for (const { m = [], v = [] } of crafting.bases) [...m, ...v].forEach(add);
+  for (const [, , lines] of forged) lines.forEach(add);
   console.log('  crafting lines:', Object.keys(out.lines).length, 'missing:', missing);
   return out;
 }

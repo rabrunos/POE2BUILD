@@ -137,20 +137,25 @@ function effects({ list = [], statOrder = [] }) {
 
 const bases = [];
 const names = new Map();
+const everyBase = new Map();
+const numbersOf = (base) => ({ ...base.weapon, ...base.armour, ...(base.spirit ? { spirit: base.spirit } : {}) });
+const needsOf = ({ req }) => {
+  const { level = 0, str = 0, dex = 0, int = 0 } = Array.isArray(req) ? {} : req;
+  return [level, str, dex, int];
+};
 for (const file of baseFiles)
-  for (const [, entry] of readEntries(await read(`Bases/${file}.lua`), 'itemBases')) {
+  for (const [id, entry] of readEntries(await read(`Bases/${file}.lua`), 'itemBases')) {
     const base = entry.plain();
+    everyBase.set(id, base);
     if (base.hidden) continue;
     const count = (names.get(base.name) || 0) + 1;
     names.set(base.name, count);
-    const { level = 0, str = 0, dex = 0, int = 0 } = Array.isArray(base.req) ? {} : base.req;
-    const numbers = { ...base.weapon, ...base.armour };
-    if (base.spirit) numbers.spirit = base.spirit;
+    const numbers = numbersOf(base);
     const row = {
       n: base.name,
       t: base.type === 'Flask' ? base.subType + ' Flask' : base.type,
       g: Object.keys(base.tags),
-      q: [level, str, dex, int],
+      q: needsOf(base),
     };
     // Two bases can share a name. The second one and the next ones need a number.
     if (count > 1) row.k = count;
@@ -299,6 +304,26 @@ function iconOf(name) {
 for (const base of bases) base.i = iconOf(base.n);
 for (const rune of runes) rune.push(iconOf(rune[0]) ?? -1);
 
+// Runeforging turns the base of a unique item into another one, with other numbers and implicit lines.
+// Some bases have versions made for one unique item, called runemastered. Each row: the name of the new
+// base, its numbers, its implicit lines, what it asks for and the only items it is for, when not all.
+const uniqueBases = new Set(JSON.parse(readFileSync(new URL('../data/raw.json', import.meta.url), 'utf8')).map((row) => row[3]));
+const onlyFor = { 'Heavy Belt': ['Waistgate'] };
+const forge = {};
+for (const [name, ways] of Object.entries(await table('VerisiumCrafts'))) {
+  if (!uniqueBases.has(name)) continue;
+  const rows = new Map();
+  for (const { baseTypeId } of Object.values(ways)) {
+    const base = everyBase.get(baseTypeId);
+    if (!base) continue;
+    const { Range, ...numbers } = numbersOf(base);
+    const row = [base.name, numbers, effects({ list: (base.implicit || '').split('\n').filter(Boolean) }), needsOf(base)];
+    if (onlyFor[name]) row.push(onlyFor[name]);
+    rows.set(JSON.stringify(row), row);
+  }
+  if (rows.size) forge[name] = [...rows.values()];
+}
+
 // Names that changed in the game and still appear in saved items.
 const renamed = {
   ...(await table('RenamedBases_1_0')),
@@ -312,8 +337,8 @@ for (const family of list) {
   if (!family.s) delete family.s;
   if (!family.p) delete family.p;
 }
-const out = { version: ref, bases, mods: list, influences, essences, emotions, runes, icons, renamed };
+const out = { version: ref, bases, mods: list, influences, essences, emotions, runes, icons, renamed, forge };
 writeFileSync(new URL('../data/crafting.json', import.meta.url), JSON.stringify(out) + '\n');
 const count = {};
 for (const { s = 'affix', r } of list) count[s] = (count[s] || 0) + r.length;
-console.log(ref, { bases: bases.length, families: list.length, ...count, essences: essences.length, emotions: emotions.length, runes: runes.length });
+console.log(ref, { bases: bases.length, families: list.length, ...count, essences: essences.length, emotions: emotions.length, runes: runes.length, forge: Object.keys(forge).length });

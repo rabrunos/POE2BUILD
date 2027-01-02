@@ -1207,5 +1207,8 @@
  "Templar": "Жрец",
  "Not in the game yet": "Пока нет в игре",
  "Items and gems": "Предметы и камни",
- "Hide the list": "Скрыть список"
+ "Hide the list": "Скрыть список",
+ "Runeforging": "Рунная ковка",
+ "Not forged": "Без ковки",
+ "Forging changes the base of the item. Its own modifiers stay.": "Ковка меняет основу предмета. Его собственные свойства остаются."
 }

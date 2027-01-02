@@ -310,7 +310,7 @@ function showGemPicker(available, support, chooseOne, target, slot) {
       $('supportTitle').textContent = heading + ' · ' + choices.length;
       const currentRow = equipped
         ? `<div class="gearPickRow worn ${rarityClass(equipped)}"><button class="gearPresent" data-current-item="${attr(equipped.id)}"><span class="tiny">${pic(equipped)}</span><span><small>${localeText('Na build')}</small><b translate="no">${esc(equipped.n)}</b></span>${icon('chevron-right')}</button>
-          ${socketPanel(equipped, slot)}
+          ${socketPanel(equipped, slot)}${forgePanel(equipped, slot)}
           <details><summary>${localeText('Efeitos')} · ${displayMods(equipped).length}</summary>${itemCard(equipped, { slot })}</details></div>`
         : '';
       list.innerHTML =

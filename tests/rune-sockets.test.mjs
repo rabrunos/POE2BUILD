@@ -5,7 +5,7 @@ import { atlas } from '../scripts/build_pages.mjs';
 
 const app = atlas('en', {
   globals: { btoa },
-  modules: ['codec', 'build-code', 'skill-stats', 'damage-ui', 'planner', 'passives', 'passive-effects', 'named-build', 'item-text', 'inventory', 'crafting-ui', 'pob-import', 'unique-extras', 'rune-sockets'],
+  modules: ['codec', 'build-code', 'skill-stats', 'damage-ui', 'planner', 'passives', 'passive-effects', 'named-build', 'item-text', 'inventory', 'crafting-ui', 'pob-import', 'unique-extras', 'forge', 'rune-sockets'],
   names: 'items, build, setCrafting, writeMade, withRune, ringsHTML, socketRings, socketMost, socketUsual, runeListHTML, inventoryHTML, runeGives, runeHint, runePlaceName, runes: () => crafting.runes',
 });
 app.setCrafting(JSON.parse(await readFile(new URL('../data/crafting.json', import.meta.url), 'utf8')));

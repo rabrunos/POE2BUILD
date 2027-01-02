@@ -1207,5 +1207,8 @@
  "Templar": "テンプラー",
  "Not in the game yet": "まだゲームに登場していません",
  "Items and gems": "アイテムとジェム",
- "Hide the list": "リストを閉じる"
+ "Hide the list": "リストを閉じる",
+ "Runeforging": "ルーン鍛造",
+ "Not forged": "鍛造なし",
+ "Forging changes the base of the item. Its own modifiers stay.": "鍛造するとアイテムのベースが変わります。固有のモッドはそのまま残ります。"
 }

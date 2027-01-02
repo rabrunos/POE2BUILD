@@ -1207,5 +1207,8 @@
  "Templar": "圣骑士",
  "Not in the game yet": "尚未在游戏中推出",
  "Items and gems": "物品与宝石",
- "Hide the list": "收起列表"
+ "Hide the list": "收起列表",
+ "Runeforging": "符文锻造",
+ "Not forged": "未锻造",
+ "Forging changes the base of the item. Its own modifiers stay.": "锻造会改变物品的基底，物品本身的词缀会保留。"
 }

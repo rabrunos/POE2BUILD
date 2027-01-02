@@ -117,6 +117,8 @@ The scheduled **Refresh skill videos** workflow checks one seventh of the skill 
 
 Every item has the same card: in the equipment, in its sheet, in the editor and on its page. The name and the frame have the colour of the rarity, white for normal, blue for magic, yellow for rare and orange for unique, and the rarity is also written. Below come the numbers with quality and local modifiers, the requirements and one effect in each row. Lines from corruption, anoints, runes, Verisium alloys, essences and desecration, and the fractured ones, have their own colour and a small label. In the equipment, a range shows the value in use and then the range.
 
+Unique items can be forged, like in the game. In the window of a place, **Runeforging** lists the bases that the item can become, with the numbers and lines that change. The calculation, the card, the codes and Path of Building follow the choice. The table comes from Path of Building, in `forge` of `data/crafting.json`. Path of Building does not say which item each special version is for when several items share a base, so they are offered to all of them.
+
 **Build** and **My build** are the two ends of one screen. Going to **My build** pushes the list to the left and grows the equipment that was beside it, and going back does the opposite. In **My build**, the tab at the left edge opens the same list, with its search and filters, over the build. On a wide screen the build moves aside, so an item can be dragged from the list to its place. `src/one-screen.js` and `css/one-screen.css` keep this, and the browser animates it with view transitions.
 
 Over a record of the list, the mouse shows the same card as over the equipment. Gems have one too, in `src/gem-card.js`. A click opens the full sheet.
@@ -280,6 +282,7 @@ node --test tests/*.test.mjs
 | `src/rune-sockets.js`, `css/rune-sockets.css` | Sockets over the items and the choice of runes |
 | `src/gear-hint.js` | The card over the equipment and the list, Alt and pinned cards |
 | `src/gem-card.js` | The card of a gem |
+| `src/forge.js` | Runeforging of unique items |
 | `src/one-screen.js` | The move between the catalog and the build, and the list inside the build |
 | `src/hints.js` | Coins and the explained words |
 | `src/prices.js`, `scripts/refresh_prices.mjs` | Prices of unique items |

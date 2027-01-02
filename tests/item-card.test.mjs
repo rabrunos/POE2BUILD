@@ -6,7 +6,7 @@ import { atlas } from '../scripts/build_pages.mjs';
 const json = async (path) => JSON.parse(await readFile(new URL('../' + path, import.meta.url), 'utf8'));
 async function app(language) {
   const loaded = atlas(language, {
-    modules: ['codec', 'build-code', 'skill-stats', 'damage-ui', 'planner', 'passives', 'passive-effects', 'named-build', 'item-text', 'inventory', 'crafting-ui', 'pob-import', 'unique-extras', 'rune-sockets'],
+    modules: ['codec', 'build-code', 'skill-stats', 'damage-ui', 'planner', 'passives', 'passive-effects', 'named-build', 'item-text', 'inventory', 'crafting-ui', 'pob-import', 'unique-extras', 'forge', 'rune-sockets'],
     names: 'items, itemCard, uniqueKinds, cardLine, readItemText, writeMade, itemAsText, craftItem, setCrafting, build',
   });
   loaded.setCrafting(await json('data/crafting.json'), language === 'pt' ? await json('locales/pt/crafting.json') : {});

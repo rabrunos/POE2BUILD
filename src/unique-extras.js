@@ -45,6 +45,8 @@ function notableTitle(text) {
 function extraRows(x, slot, extras = build.extras?.[extraKey(x, slot)]) {
   if (!extras || x.made) return [];
   const rows = [];
+  const way = forgeOf(x, slot, extras);
+  if (way) rows.push(...forgeLines(x, way).added.map((en) => ({ en, kind: /^Grants Skill:/.test(en) ? 'skill' : 'implicit', forge: true })));
   if (extras.anoint) rows.push({ en: 'Allocates ' + extras.anoint, kind: 'enchant' });
   const b = craftBaseOf(x);
   if (b) {
@@ -66,7 +68,8 @@ function checkedExtras(value) {
       enchant: crafting?.byMod.has('corrupted:' + extras.enchant) ? extras.enchant : '',
       anoint: typeof extras.anoint === 'string' ? plainText(extras.anoint, 60) : '',
     };
-    if (clean.runes.length || clean.enchant || clean.anoint) out[key] = clean;
+    if (forgeOf(x, '', extras)) clean.forge = extras.forge;
+    if (!noExtras(clean)) out[key] = clean;
   }
   return out;
 }
@@ -91,6 +94,8 @@ function extrasHTML(x, slot) {
     choices.map(([id, text]) => '<option value="' + attr(id) + '"' + (id === value ? ' selected' : '') + '>' + esc(text) + '</option>').join('') +
     '</select></label>';
   const out = [];
+  const ways = forgeWays(x);
+  if (ways.length) out.push(pick('forge', forgeText('title'), ways.map((way) => [way.id, [forgeName(way), ...forgeSummary(x, way)].join(' · ')]), extras.forge));
   const most = b?.s || 0;
   if (most) {
     const runes = crafting.runes
@@ -143,7 +148,7 @@ function saveExtra(el) {
     if (el.value && !next.anoint) return say(extraText('search'));
   } else next[extra] = el.value;
   build.extras = { ...build.extras, [key]: next };
-  if (!next.runes.length && !next.enchant && !next.anoint) delete build.extras[key];
+  if (noExtras(next)) delete build.extras[key];
   const box = el.closest('.extras'),
     slot = box.dataset.extras;
   box.outerHTML = extrasHTML(byId.get(build.gear[slot]), slot);
