@@ -1152,5 +1152,20 @@
  "Runes and corruption": "รูนและมลทิน",
  "Rune": "รูน",
  "Takes class, tree, both weapon sets, items, jewels, gems, supports and notes. In Path of Building Community for PoE 2, paste the code on the import screen.": "ส่งออกคลาส ต้นไม้ ชุดอาวุธทั้งสอง ไอเทม จิวเวล เจม ซัพพอร์ต และบันทึก ใน Path of Building Community สำหรับ PoE 2 ให้วางโค้ดในหน้าจอนำเข้า",
- "Check item skills, conditions and the socket of each jewel in PoB. A reservation set by hand stays only in the JSON.": "ตรวจสอบสกิลจากไอเทม เงื่อนไข และช่องของจิวเวลแต่ละชิ้นใน PoB ค่าจองที่ตั้งเองจะอยู่ใน JSON เท่านั้น"
+ "Check item skills, conditions and the socket of each jewel in PoB. A reservation set by hand stays only in the JSON.": "ตรวจสอบสกิลจากไอเทม เงื่อนไข และช่องของจิวเวลแต่ละชิ้นใน PoB ค่าจองที่ตั้งเองจะอยู่ใน JSON เท่านั้น",
+ "Planned": "วางแผน",
+ "Current": "ปัจจุบัน",
+ "Equipment used in the calculations": "อุปกรณ์ที่ใช้คำนวณ",
+ "Items, values, runes and level of each one. Gems and tree are the same.": "ไอเทม ค่า รูน และเลเวลแยกกัน เจมและต้นไม้ใช้ร่วมกัน",
+ "Put the items you wear today here.": "ใส่ไอเทมที่ใช้อยู่ตอนนี้ที่นี่",
+ "Copy the planned ones": "คัดลอกจากที่วางแผน",
+ "I have it": "มีแล้ว",
+ "Already in the current ones": "อยู่ในชุดปัจจุบันแล้ว",
+ "Use the planned one": "ใช้ชิ้นที่วางแผน",
+ "Copied to the current ones": "คัดลอกไปชุดปัจจุบันแล้ว",
+ "Missing": "ยังขาด",
+ "Where to put it": "ใส่ไว้ที่ไหน",
+ "Current items of this build": "ไอเทมปัจจุบันของบิลด์นี้",
+ "Current items replaced": "เปลี่ยนไอเทมปัจจุบันแล้ว",
+ "Include current items": "รวมไอเทมปัจจุบัน"
 }

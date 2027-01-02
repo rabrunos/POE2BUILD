@@ -1152,5 +1152,20 @@
  "Runes and corruption": "ルーンとコラプト",
  "Rune": "ルーン",
  "Takes class, tree, both weapon sets, items, jewels, gems, supports and notes. In Path of Building Community for PoE 2, paste the code on the import screen.": "クラス、ツリー、両方の武器セット、アイテム、ジュエル、ジェム、サポート、メモを渡します。PoE 2 用 Path of Building Community の読み込み画面にコードを貼り付けてください。",
- "Check item skills, conditions and the socket of each jewel in PoB. A reservation set by hand stays only in the JSON.": "アイテムのスキル、条件、各ジュエルのソケットは PoB で確認してください。手動で設定したリザーブは JSON にのみ残ります。"
+ "Check item skills, conditions and the socket of each jewel in PoB. A reservation set by hand stays only in the JSON.": "アイテムのスキル、条件、各ジュエルのソケットは PoB で確認してください。手動で設定したリザーブは JSON にのみ残ります。",
+ "Planned": "計画",
+ "Current": "現在",
+ "Equipment used in the calculations": "計算に使う装備",
+ "Items, values, runes and level of each one. Gems and tree are the same.": "アイテム、数値、ルーン、レベルは別々です。ジェムとツリーは共通です。",
+ "Put the items you wear today here.": "今使っているアイテムをここに入れてください。",
+ "Copy the planned ones": "計画からコピー",
+ "I have it": "持っている",
+ "Already in the current ones": "現在の装備にあります",
+ "Use the planned one": "計画のものを使う",
+ "Copied to the current ones": "現在の装備にコピーしました",
+ "Missing": "不足",
+ "Where to put it": "取り込み先",
+ "Current items of this build": "このビルドの現在の装備",
+ "Current items replaced": "現在の装備を置き換えました",
+ "Include current items": "現在の装備を含める"
 }

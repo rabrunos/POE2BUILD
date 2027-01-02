@@ -1,16 +1,20 @@
 'use strict';
-function importSettings(tmp, v, live) {
-  if (Number.isFinite(v.level)) tmp.level = bound(Math.round(v.level), 1, 100);
+// Level, item values, quality and runes of one set of equipment.
+function readValues(v) {
+  const out = {};
+  if (Number.isFinite(v.level)) out.level = bound(Math.round(v.level), 1, 100);
   for (const group of ['rolls', 'quality']) {
-    tmp[group] = {};
+    out[group] = {};
     for (const [k, val] of Object.entries(v[group] || {})) {
-      if (!/^[a-z]+\d*\.I:[a-zA-Z0-9_.:-]+$/.test(k))
-        continue;
-      if (typeof val === 'number' && Number.isFinite(val))
-        tmp[group][k] = bound(val, group === 'rolls' ? -999999 : 0, 999999);
+      if (!/^[a-z]+\d*\.I:[a-zA-Z0-9_.:-]+$/.test(k)) continue;
+      if (typeof val === 'number' && Number.isFinite(val)) out[group][k] = bound(val, group === 'rolls' ? -999999 : 0, 999999);
     }
   }
-  if (v.extras) tmp.extras = checkedExtras(v.extras);
+  if (v.extras) out.extras = checkedExtras(v.extras);
+  return out;
+}
+function importSettings(tmp, v, live) {
+  Object.assign(tmp, readValues(v));
   tmp.combat = cleanCombat(v.combat);
   tmp.tuning = {};
   for (let id of live) {
@@ -162,6 +166,7 @@ function planStats(x) {
         damageNumber(preview) +
         '</b></span>'
       : '') +
+    otherShort(x) +
     pairs
       .map(
         ([title, base, value, c]) =>
@@ -260,6 +265,7 @@ function updateTotals() {
   const lines = (label, value) =>
     '<div class="totalrow"><span>' + esc(label) + '</span><b>' + esc(value) + '</b></div>';
   let s =
+    loadTabs('wide') +
     spiritPanel(t, b) +
     '<div class="balance">' +
     lines(ptxt('campaign'), fmtNum(baseStats().spirit));
@@ -450,7 +456,7 @@ function renderSim() {
         '> Reservar</label>'
       : '') +
     '</div>';
-  html += combatButton() + damagePanel(g, m, t);
+  html += (damageBoth(g, damageValue(m.damage)) || loadTabs()) + combatButton() + damagePanel(g, m, t);
   if (g.weapons?.length)
     html +=
       '<p class="helper">Armas aceitas · ' +

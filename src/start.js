@@ -14,6 +14,7 @@ const appScripts = [
   'crafting',
   'catalog',
   'weapon-sets',
+  'loadouts',
   'build',
   'codec',
   'build-code',

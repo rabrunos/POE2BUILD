@@ -1,6 +1,6 @@
 'use strict';
 // The app release and the Path of Building data release have independent versions.
-const atlasVersion = '3.3.0';
+const atlasVersion = '3.4.0';
 const buildLabels = [
   'Criado por|Created by|Creado por|Créé par|Erstellt von',
   'Arquivo de origem|Source file|Archivo de origen|Fichier source|Quelldatei',
@@ -211,7 +211,8 @@ function compatible(g, s) {
 function jewelPlaces(gear = build.gear) {
   const all = Object.keys(slots).filter((slot) => slot.startsWith('jewel'));
   const empty = all.find((slot) => !gear[slot]);
-  return all.filter((slot, i) => i < 3 || gear[slot] || slot === empty);
+  const planned = loadView() === 'now' ? build.loadouts.other.gear : {};
+  return all.filter((slot, i) => i < 3 || gear[slot] || slot === empty || planned[slot]);
 }
 function slotPicker(x) {
   const sl = x.t === 'Joias' ? jewelPlaces() : slotsFor(x);
@@ -258,7 +259,8 @@ function orderedSkills(p, live = liveSkills(p)) {
 const skillListBuild = () =>
   orderedSkills(build)
     .map((id) => byId.get(id))
-    .filter(Boolean);
+    // Skills of an item that only the other equipment has stay out of view.
+    .filter((g) => g && (g.kind !== 'H' || !build.loadouts || grantSets(g, build).length));
 function connect(s) {
   const targets = skillListBuild();
   if (!targets.length)
@@ -419,7 +421,7 @@ function drawBuild() {
     esc(build.notes) +
     '</textarea><p class="note">Planejamento de equipamento e vínculos. Valores parciais. Confira requisitos e efeitos condicionais no jogo. Exporte a build para usá-la em outro navegador.</p></section></div>';
   const body = $('plan').querySelector('.planbody');
-  body.insertAdjacentHTML('beforebegin', gearHTML());
+  body.insertAdjacentHTML('beforebegin', loadBar() + gearHTML());
   body.insertAdjacentHTML('beforeend', treeCard());
   hydrate($('plan'));
   drawTreeCard();
@@ -470,7 +472,7 @@ function downloadBlob(file, content, type = 'application/json') {
   setTimeout(() => URL.revokeObjectURL(a.href), 3200);
 }
 function buildFile() {
-  const { importedFrom, ...plan } = build;
+  const { importedFrom, ...plan } = plannedFirst(build);
   const names = Object.fromEntries([...allBuildIDs()].map((k) => [k, byId.get(k)?.e]));
   return {
     format: plan.weaponSets || plan.passives?.sets ? 'atlas-poe2-build-2' : 'atlas-poe2-build-1',
@@ -523,6 +525,8 @@ async function readPlan(imp) {
     (tmp.socketPositions ??= {})[k] = socketLayout(tmp.supports[k], v.socketPositions?.[k]);
   }
   importSettings(tmp, v, live);
+  const loadouts = readLoadouts(v.loadouts, v);
+  if (loadouts) tmp.loadouts = loadouts;
   if (v.passives) {
     await loadPassives(treeOf(v.passives));
     tmp.passives = checkedPassives(v.passives);
@@ -532,9 +536,13 @@ async function readPlan(imp) {
   }
   return tmp;
 }
-async function importPlan(readFile) {
+async function importPlan(readFile, where = '') {
   try {
     const tmp = await readPlan(await readFile());
+    if (where === 'now') {
+      takeAsCurrent(tmp);
+      return true;
+    }
     // Opening the same link twice selects the copy that is already here.
     const known = saved.list.findIndex((plan) => planKey(plan) === planKey(tmp));
     saved.index = known < 0 ? saved.list.push(tmp) - 1 : known;

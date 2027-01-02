@@ -1,0 +1,155 @@
+/* Planned and current equipment. */
+.loadBar {
+  position: sticky;
+  z-index: 6;
+  /* The padding of the page counts for what sticks inside it. */
+  top: -25px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+  margin: 18px 0 12px;
+  padding: 8px 0;
+  pointer-events: none;
+}
+.loadBar > * {
+  pointer-events: auto;
+}
+.loadBar p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.loadTabs {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid #3a3f46;
+  border-radius: 10px;
+  background: #14171b;
+  box-shadow: 0 4px 14px #0008;
+}
+.loadTabs.wide {
+  display: flex;
+  margin-bottom: 14px;
+  box-shadow: none;
+}
+.loadTabs.wide button {
+  flex: 1;
+  justify-content: center;
+}
+.loadTabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.loadTabs small {
+  min-width: 20px;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: #ffffff12;
+  font-size: 11px;
+  text-align: center;
+}
+.loadTabs button[aria-pressed='true'] {
+  background: #3b2f1f;
+  color: #ffdf9c;
+}
+.loadTabs button[data-loadout='now'][aria-pressed='true'] {
+  background: #1b322b;
+  color: var(--mint);
+}
+.loadTabs.mini {
+  display: flex;
+  margin: 10px 0 2px;
+}
+.loadTabs.mini button {
+  flex: 1;
+  justify-content: center;
+  min-height: 32px;
+  font-size: 13px;
+}
+.bothDamage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 10px;
+}
+.bothDamage button {
+  display: grid;
+  gap: 1px;
+  min-width: 104px;
+  padding: 7px 12px;
+  border: 1px solid #3a3f46;
+  border-radius: 8px;
+  background: #14171b;
+  color: #d9dde2;
+  text-align: left;
+  cursor: pointer;
+}
+.bothDamage button[data-loadout='plan'][aria-pressed='true'] {
+  border-color: #b18451;
+  background: #2a2218;
+}
+.bothDamage button[data-loadout='now'][aria-pressed='true'] {
+  border-color: #3c7662;
+  background: #1b322b;
+}
+.bothDamage small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.bothDamage i {
+  color: var(--muted);
+  font-style: normal;
+}
+.bothDamage .up {
+  color: var(--mint);
+}
+.bothDamage .down {
+  color: #ef9a86;
+}
+.otherShort b {
+  color: #c9ced5;
+}
+/* A place that the current equipment still has to fill. */
+.socketBox.wanted .pocket img {
+  opacity: 0.3;
+  filter: grayscale(0.85);
+}
+.socketBox.wanted .pocket {
+  border-style: dashed;
+}
+.ownedMark {
+  position: absolute;
+  z-index: 3;
+  right: 3px;
+  bottom: 3px;
+  display: grid;
+  width: 17px;
+  height: 17px;
+  place-items: center;
+  border-radius: 50%;
+  background: #2d6a55;
+  color: #e9fff6;
+  font-size: 12px;
+  pointer-events: none;
+}
+.haveRow {
+  color: var(--mint);
+}
+p.haveRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+}

@@ -11,6 +11,7 @@ const shortFields = {
   rolls: 'r',
   quality: 'q',
   extras: 'e',
+  loadouts: 'k',
   tuning: 'u',
   level: 'c',
   combat: 'f',
@@ -115,8 +116,8 @@ function shortPlan(plan, withNotes = true) {
   if (withNotes && notes) out.i = notes;
   return out;
 }
-const buildCode = (plan, withNotes) =>
-  packCode({ b: 1, v: atlasVersion, d: data.version, ...shortPlan(plan, withNotes) });
+const buildCode = (plan, withNotes, withNow) =>
+  packCode({ b: 1, v: atlasVersion, d: data.version, ...shortPlan(plannedFirst(plan, withNow), withNotes) });
 async function readBuildCode(code) {
   const { b, v, d, n, t, i, ...rest } = await unpackCode(code);
   if (b !== 1) throw Error('Not a build');
@@ -139,7 +140,7 @@ function planKey(plan) {
               .map((k) => [k, sorted(v[k])]),
           )
         : v;
-  return JSON.stringify(sorted(shortPlan(plan)));
+  return JSON.stringify(sorted(shortPlan(plannedFirst(plan))));
 }
 
 // The code sits after #, so it never leaves the browser.
@@ -156,8 +157,8 @@ async function shareBuild() {
   if (canShare() && share.url.length <= longLink) return shareLink(share);
   return exportPrompt();
 }
-async function exportPrompt(withNotes = true) {
-  const code = await buildCode(build, withNotes);
+async function exportPrompt(withNotes = true, withNow = true) {
+  const code = await buildCode(build, withNotes, withNow);
   const share = buildShare(code);
   const long = share.url.length > longLink;
   showGeneral(
@@ -178,6 +179,9 @@ async function exportPrompt(withNotes = true) {
           (withNotes ? ' checked' : '') +
           '><span></span>Incluir anotações</label>'
         : '') +
+      (loadCount('now')
+        ? '<label class="toggle"><input id="codeNow" type="checkbox"' + (withNow ? ' checked' : '') + '><span></span>' + esc(loadText('include')) + '</label>'
+        : '') +
       '<h3>Código</h3><p>Para colar em Importar, sem abrir link.</p><textarea id="buildCode" readonly translate="no" aria-label="Código" rows="3">' +
       esc(code) +
       '</textarea><button class="secondary" data-copycode>' +
@@ -186,7 +190,8 @@ async function exportPrompt(withNotes = true) {
       icon('download') +
       'Baixar arquivo</button></div>',
   );
-  if ($('codeNotes')) $('codeNotes').onchange = (e) => exportPrompt(e.target.checked);
+  const redraw = () => exportPrompt($('codeNotes')?.checked ?? true, $('codeNow')?.checked ?? true);
+  for (const id of ['codeNotes', 'codeNow']) if ($(id)) $(id).onchange = redraw;
 }
 function importPrompt() {
   showGeneral(
@@ -195,6 +200,13 @@ function importPrompt() {
       esc(pobText('how')) +
       '</p>' +
       '<textarea id="codeInput" rows="4" required spellcheck="false" autocomplete="off" aria-label="Link ou código" placeholder="Link ou código"></textarea>' +
+      '<label class="statinput"><span>' +
+      esc(loadText('where')) +
+      '</span><select id="codeWhere" translate="no"><option value="">' +
+      esc(loadText('newBuild')) +
+      '</option><option value="now">' +
+      esc(loadText('nowOf') + ' · ' + build.name) +
+      '</option></select></label>' +
       '<div class="shareActions"><button class="primary">Importar</button><button type="button" class="secondary" data-pickfile>' +
       icon('upload') +
       'Escolher arquivo</button></div></form>',
@@ -204,14 +216,14 @@ function importPrompt() {
     e.preventDefault();
     const button = e.target.querySelector('.primary');
     button.disabled = true;
-    const done = await importText($('codeInput').value);
+    const done = await importText($('codeInput').value, $('codeWhere').value);
     button.disabled = false;
     // The report of a Path of Building code takes the place of this window.
     if (done === true) $('general').close();
   };
 }
 // Accepts a link, the surrounding message, a bare code or the text of a JSON export.
-async function importText(text) {
+async function importText(text, where = '') {
   const source = text.trim();
   let pob;
   const done = await importPlan(async () => {
@@ -222,10 +234,10 @@ async function importText(text) {
     if (named) return (await readNamedBuild(named)).file;
     const code = source.match(/#(?:build=)?([zj][\w-]+)/)?.[1] || source.replace(/\s+/g, '');
     return readBuildCode(code);
-  });
+  }, where);
   if (!done || !pob) return done;
   if (view !== 'plan') goBuild();
-  pobReport(pob);
+  pobReport(pob, where);
   return 'report';
 }
 async function openBuildLink(code) {

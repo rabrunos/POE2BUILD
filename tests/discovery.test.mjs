@@ -33,6 +33,7 @@ function harness() {
     'changes',
     'catalog',
     'weapon-sets',
+    'loadouts',
     'build',
     'damage',
     'combat',

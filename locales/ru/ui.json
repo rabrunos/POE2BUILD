@@ -1152,5 +1152,20 @@
  "Runes and corruption": "Руны и осквернение",
  "Rune": "Руна",
  "Takes class, tree, both weapon sets, items, jewels, gems, supports and notes. In Path of Building Community for PoE 2, paste the code on the import screen.": "Переносит класс, дерево, оба набора оружия, предметы, самоцветы дерева, камни, поддержки и заметки. В Path of Building Community для PoE 2 вставьте код на экране импорта.",
- "Check item skills, conditions and the socket of each jewel in PoB. A reservation set by hand stays only in the JSON.": "Проверьте в PoB умения от предметов, условия и гнездо каждого самоцвета. Резерв, заданный вручную, остаётся только в JSON."
+ "Check item skills, conditions and the socket of each jewel in PoB. A reservation set by hand stays only in the JSON.": "Проверьте в PoB умения от предметов, условия и гнездо каждого самоцвета. Резерв, заданный вручную, остаётся только в JSON.",
+ "Planned": "План",
+ "Current": "Сейчас",
+ "Equipment used in the calculations": "Снаряжение для расчётов",
+ "Items, values, runes and level of each one. Gems and tree are the same.": "У каждого свои предметы, значения, руны и уровень. Камни и дерево общие.",
+ "Put the items you wear today here.": "Добавьте сюда предметы, которые носите сейчас.",
+ "Copy the planned ones": "Скопировать из плана",
+ "I have it": "Уже есть",
+ "Already in the current ones": "Уже в текущем",
+ "Use the planned one": "Взять из плана",
+ "Copied to the current ones": "Скопировано в текущее",
+ "Missing": "Не хватает",
+ "Where to put it": "Куда добавить",
+ "Current items of this build": "Текущие предметы этого билда",
+ "Current items replaced": "Текущие предметы заменены",
+ "Include current items": "Включить текущие предметы"
 }

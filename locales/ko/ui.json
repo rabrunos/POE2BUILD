@@ -1152,5 +1152,20 @@
  "Runes and corruption": "룬과 타락",
  "Rune": "룬",
  "Takes class, tree, both weapon sets, items, jewels, gems, supports and notes. In Path of Building Community for PoE 2, paste the code on the import screen.": "직업, 트리, 두 무기 세트, 아이템, 주얼, 젬, 보조, 메모를 내보냅니다. PoE 2용 Path of Building Community의 가져오기 화면에 코드를 붙여넣으세요.",
- "Check item skills, conditions and the socket of each jewel in PoB. A reservation set by hand stays only in the JSON.": "아이템 스킬, 조건, 각 주얼의 홈은 PoB에서 확인하세요. 직접 설정한 점유는 JSON에만 남습니다."
+ "Check item skills, conditions and the socket of each jewel in PoB. A reservation set by hand stays only in the JSON.": "아이템 스킬, 조건, 각 주얼의 홈은 PoB에서 확인하세요. 직접 설정한 점유는 JSON에만 남습니다.",
+ "Planned": "계획",
+ "Current": "현재",
+ "Equipment used in the calculations": "계산에 쓰는 장비",
+ "Items, values, runes and level of each one. Gems and tree are the same.": "아이템, 수치, 룬, 레벨은 따로 관리되고 젬과 트리는 같습니다.",
+ "Put the items you wear today here.": "지금 착용 중인 아이템을 여기에 넣으세요.",
+ "Copy the planned ones": "계획에서 복사",
+ "I have it": "이미 있음",
+ "Already in the current ones": "현재 장비에 있음",
+ "Use the planned one": "계획된 것 사용",
+ "Copied to the current ones": "현재 장비로 복사했습니다",
+ "Missing": "없음",
+ "Where to put it": "넣을 곳",
+ "Current items of this build": "이 빌드의 현재 아이템",
+ "Current items replaced": "현재 아이템을 바꿨습니다",
+ "Include current items": "현재 아이템 포함"
 }

@@ -338,7 +338,7 @@ async function readPobBuild(source) {
   return { file: { format, version: data.version, source: 'pob', plan }, missed: [...new Set(missed)], more };
 }
 // Say what came in and what did not.
-function pobReport({ file: { plan }, missed, more }) {
+function pobReport({ file: { plan }, missed, more }, where = '') {
   const counts = [
     [localeText('Equipamentos'), Object.keys(plan.gear).length + Object.keys(plan.weaponSets?.other || {}).length],
     [localeText('Habilidades'), plan.gems.length],
@@ -348,9 +348,9 @@ function pobReport({ file: { plan }, missed, more }) {
   showGeneral(
     pobText('done'),
     '<div class="shareBox pobReport"><h3>' +
-      esc(build.name) +
+      esc(where === 'now' ? loadText('nowOf') : plan.name) +
       '</h3><p>' +
-      counts.map(([label, n]) => esc(label) + ' <b>' + n + '</b>').join(' · ') +
+      (where === 'now' ? counts.slice(0, 1) : counts).map(([label, n]) => esc(label) + ' <b>' + n + '</b>').join(' · ') +
       '</p>' +
       (more ? '<p class="note">' + esc(pobText('others')) + '</p>' : '') +
       (missed.length

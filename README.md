@@ -111,6 +111,12 @@ Clips stream from the PoE2DB CDN when the card is visible. Playback starts muted
 
 The scheduled **Refresh skill videos** workflow checks one seventh of the skill pages each day. It reads the published video links, keeps existing entries on missing responses and commits only changes to `data/videos.json`. The browser checks the main branch index daily when automatic updates are enabled, and checks a matching filename on demand for skills without a published link. Use **Updates → Check now** for a manual index refresh. This works independently of new PoB releases. Coverage depends on PoE2DB, GitHub Actions and browser WebM support.
 
+## Planned and current equipment
+
+A build can hold two sets of equipment: **Planned**, the goal, and **Current**, what you wear today. Items, their values, runes, quality and level are separate. Gems, supports, passive points and weapon set bindings are the same. The tabs above the equipment choose which one every number uses, and they are also in the skill window and in the character stats. A skill shows the damage of both side by side.
+
+In the current equipment, an empty place shows the planned item in grey. A planned item has **I have it** in the list of its place, which copies it with its values. **Import** can put the equipment of a code or file, such as a character from Path of Building, into the current items of the open build. `src/loadouts.js` keeps the one in view in the usual fields of the plan and the other in `loadouts`. Codes and files carry both with the planned one in front, and the export window can leave the current one out.
+
 ## Weapon sets
 
 Switch between **I** and **II** over either hand in My build or the sidebar. Both hands switch together. Click a skill to set its I and II checkboxes. One mark means an exclusive binding, a blank means both, and X means none of the selected sets has a compatible weapon. Item skills follow their item. Skills stay in insertion order even when inactive. Each skill previews its own compatible setup. The overall totals, reservations and experimental PoB export use the active set.
@@ -248,6 +254,7 @@ node --test tests/*.test.mjs
 | `src/passives.js`, `src/passive-effects.js`, `src/tree.js` | Tree versions, moving points between them, calculations and the map |
 | `src/damage.js`, `src/damage-ui.js` | Hit modelling, DPS and per-support impact |
 | `src/equipment.js`, `src/skill-stats.js` | Equipment stats, reservations, costs and recognized modifiers |
+| `src/loadouts.js`, `css/loadouts.css` | Planned and current equipment of a build |
 | `src/pob-import.js` | Reads the code or XML of Path of Building 2 into a build |
 | `src/effect-grammar.js`, `src/skill-effects.js` | Effect lines of items, passives, supports, skills and buffs, and their conditions |
 | `src/pob-reader.js`, `src/changes.js`, `src/updates.js` | Release discovery, parsing, comparisons and local updates |

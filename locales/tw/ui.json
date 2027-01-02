@@ -1152,5 +1152,20 @@
  "Runes and corruption": "符文與汙染",
  "Rune": "符文",
  "Takes class, tree, both weapon sets, items, jewels, gems, supports and notes. In Path of Building Community for PoE 2, paste the code on the import screen.": "匯出職業、天賦樹、兩組武器、物品、珠寶、寶石、輔助與筆記。請在 PoE 2 版 Path of Building Community 的匯入畫面貼上代碼。",
- "Check item skills, conditions and the socket of each jewel in PoB. A reservation set by hand stays only in the JSON.": "請在 PoB 中確認物品技能、條件與每顆珠寶的插槽。手動設定的保留只存在 JSON。"
+ "Check item skills, conditions and the socket of each jewel in PoB. A reservation set by hand stays only in the JSON.": "請在 PoB 中確認物品技能、條件與每顆珠寶的插槽。手動設定的保留只存在 JSON。",
+ "Planned": "規劃",
+ "Current": "目前",
+ "Equipment used in the calculations": "用於計算的裝備",
+ "Items, values, runes and level of each one. Gems and tree are the same.": "物品、數值、符文與等級各自獨立，寶石與天賦樹共用。",
+ "Put the items you wear today here.": "把你目前使用的物品放在這裡。",
+ "Copy the planned ones": "複製規劃的物品",
+ "I have it": "我已擁有",
+ "Already in the current ones": "已在目前裝備中",
+ "Use the planned one": "使用規劃的物品",
+ "Copied to the current ones": "已複製到目前裝備",
+ "Missing": "缺少",
+ "Where to put it": "放在哪裡",
+ "Current items of this build": "此構築的目前物品",
+ "Current items replaced": "已更換目前物品",
+ "Include current items": "包含目前物品"
 }

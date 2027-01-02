@@ -74,11 +74,14 @@ function inventoryHTML(compact, meter = '') {
   const pocket = (slot, pos = '') => {
       const item = byId.get(build.gear[slot]),
         title = localeText(slotName(slot));
-      const label = title + (item ? ' · ' + item.n : '');
+      // The current equipment shows what is still missing from the plan.
+      const wanted = !item && loadView() === 'now' && byId.get(build.loadouts.other.gear[slot]);
+      const owned = item && loadView() === 'plan' && loadCount('now') && ownedPiece(item.id);
+      const label = title + (item ? ' · ' + item.n : wanted ? ' · ' + loadText('missing') + ' · ' + wanted.n : '') + (owned ? ' · ' + loadText('had') : '');
       return (
         '<div class="socketBox ' +
         slot +
-        (item ? ' occupied' : '') +
+        (item ? ' occupied' : wanted ? ' wanted' : '') +
         (pos && '" style="' + pos) +
         '" data-pocket="' +
         slot +
@@ -91,8 +94,9 @@ function inventoryHTML(compact, meter = '') {
         slot +
         '" aria-haspopup="dialog"' +
         '>' +
-        (item ? pic(item) : slotIcon(slot)) +
+        (item || wanted ? pic(item || wanted) : slotIcon(slot)) +
         '</button>' +
+        (owned ? '<span class="ownedMark" aria-hidden="true">' + icon('check') + '</span>' : '') +
         (item
           ? '<div class="gearActions"><button data-slotpick="' +
             slot +
@@ -308,6 +312,7 @@ function showGemPicker(available, support, chooseOne, target, slot) {
         : '';
       list.innerHTML =
         currentRow +
+        loadRow(slot, equipped) +
         craftRows(slot, terms, equipped) +
         (choices.map((item) => gearPickerRow(item, slot, terms)).join('') || empty);
     } else
@@ -418,6 +423,7 @@ function renderRack() {
     localeText('Abrir') +
     icon('arrow-right') +
     '</button></div>' +
+    loadTabs('mini') +
     inventoryHTML(true, compactSpirit(t, b)) +
     '<div class="miniskills" data-gem-zone><div class="flex"><h3>' +
     localeText('Habilidades') +
@@ -468,9 +474,9 @@ function undoNotice(message, undo) {
   $('toast').append(btn);
 }
 function gearNotice(message, snapshot) {
-  let undoGear = { owner: build, set: currentSet(), snapshot };
+  let undoGear = { owner: build, set: currentSet(), view: loadView(), snapshot };
   undoNotice(message, () => {
-    if (undoGear?.owner !== build || undoGear.set !== currentSet()) return;
+    if (undoGear?.owner !== build || undoGear.set !== currentSet() || undoGear.view !== loadView()) return;
     Object.assign(build, undoGear.snapshot);
     undoGear = null;
     savePlan();

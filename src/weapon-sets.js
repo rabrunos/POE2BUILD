@@ -155,7 +155,8 @@ function bindSkill(id, n) {
   else delete sets.skills[id];
   savePlan();
 }
-const allGearIDs = (p) => [...Object.values(p.gear), ...Object.values(p.weaponSets?.other || {})];
+const allGearIDs = (p) =>
+  [p.gear, p.weaponSets?.other, p.loadouts?.other?.gear, p.loadouts?.other?.hands].flatMap((gear) => Object.values(gear || {}));
 const liveSkills = (p) =>
   new Set([...p.gems, ...allGearIDs(p).flatMap((id) => (byId.get(id)?.keys || []).map(idOf))]);
 function ensureSets(p) {
@@ -173,6 +174,7 @@ function swapHands(p, target) {
   }
   sets.other = next;
   sets.active = target;
+  swapParkedHands(p);
 }
 // Exchange what belongs to sets I and II. Doing it twice restores the plan.
 function exchangeSets(p, { weapons, skills, passives }) {
