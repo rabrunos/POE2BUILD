@@ -279,48 +279,7 @@ function tierText(tier) {
   );
 }
 
-// The face of an item: picture, numbers and every line, as the game shows it.
-function itemFace(x, row) {
-  const groups = ['enchant', 'rune', 'implicit', 'explicit'];
-  const off = new Set(row?.off || []);
-  return (
-    '<div class="face rarity-' +
-    x.rarity +
-    '"><div class="faceArt">' +
-    basePicture(x.base) +
-    '</div><h3 translate="no">' +
-    esc(x.n) +
-    '</h3><p class="faceBase" translate="no">' +
-    esc([x.n !== x.b && x.b, localeText(x.t), crText(x.rarity)].filter(Boolean).join(' · ')) +
-    '</p>' +
-    (row?.summary.length ? '<p class="faceStats">' + row.summary.map((s) => '<span>' + esc(s) + '</span>').join('') + '</p>' : '') +
-    (x.uiReq ? '<p class="faceReq" translate="no">' + esc(x.uiReq) + '</p>' : '') +
-    groups
-      .map((kind) => {
-        const lines = x.rows.map((line, i) => ({ line, i })).filter(({ line }) => line.kind === kind);
-        return lines.length
-          ? '<ul class="lines-' +
-              kind +
-              '" translate="no">' +
-              lines.map(({ i }) => '<li' + (off.has(i) && !row.inactive ? ' class="pending"' : '') + '>' + esc(x.uiMods[i]) + '</li>').join('') +
-              '</ul>'
-          : '';
-      })
-      .join('') +
-    (x.plan.corrupted ? '<p class="faceCorrupted">' + esc(crText('corrupted')) + '</p>' : '') +
-    '</div>'
-  );
-}
-// Work out an item by itself, away from the build.
-function itemRow(x, slot) {
-  const original = build;
-  try {
-    build = { ...emptyPlan(), passives: undefined, gear: { [slot]: x.id } };
-    return gearTotals().items[0];
-  } finally {
-    build = original;
-  }
-}
+const itemFace = (x, row) => itemCard(x, { row, marked: true, art: '<div class="faceArt">' + basePicture(x.base) + '</div>' });
 const craftSlot = () => craft.slot || craftSlotOf(craftBase());
 
 // What the build gains or loses with the item in its slot.
@@ -513,7 +472,7 @@ function modHTML(mod, place) {
   return (
     '<div class="craftMod"><div class="craftModHead"><div translate="no">' +
     lines.map((line) => '<p>' + esc(craftLine(line)) + '</p>').join('') +
-    (note ? '<small>' + esc(note) + '</small>' : '') +
+    (note || mod.fractured ? '<small>' + esc([mod.fractured && cardText('fractured'), note].filter(Boolean).join(' · ')) + '</small>' : '') +
     '</div><button type="button" class="quiet" data-craft="drop:' +
     place +
     '" aria-label="' +
@@ -983,7 +942,7 @@ function bindCrafter() {
       tuneValue(el);
     } else if ('tier' in el.dataset) {
       const [list, at] = el.dataset.tier.split('.');
-      plan[list][+at] = { id: el.value, values: [] };
+      plan[list][+at] = { ...plan[list][+at], id: el.value, values: [] };
       drawCrafter(true);
     } else if ('craftVariant' in el.dataset) {
       plan.variant = +el.value;

@@ -1167,5 +1167,18 @@
  "Where to put it": "넣을 곳",
  "Current items of this build": "이 빌드의 현재 아이템",
  "Current items replaced": "현재 아이템을 바꿨습니다",
- "Include current items": "현재 아이템 포함"
+ "Include current items": "현재 아이템 포함",
+ "Requires": "요구 사항",
+ "Physical Damage": "물리 피해",
+ "Fire Damage": "화염 피해",
+ "Cold Damage": "냉기 피해",
+ "Lightning Damage": "번개 피해",
+ "Chaos Damage": "카오스 피해",
+ "Critical Hit Chance": "치명타 명중 확률",
+ "Attacks per Second": "초당 공격 횟수",
+ "Implicit": "고정 속성",
+ "Verisium alloy": "베리시움 합금",
+ "Essence": "에센스",
+ "Liquid emotion": "액체 감정",
+ "Fractured": "분열"
 }

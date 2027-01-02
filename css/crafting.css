@@ -177,21 +177,10 @@ button.modRow {
 .baseRow.mine > .quiet {
   margin-right: 5px;
 }
-/* Rarity colours follow the game. */
-.rarity-n b,
-.rarity-n h3,
-.craftChips .rarity-n[aria-pressed='true'] {
-  color: #d5d5d5;
-}
-.rarity-m b,
-.rarity-m h3,
-.craftChips .rarity-m[aria-pressed='true'] {
-  color: #9aa0ff;
-}
-.rarity-r b,
-.rarity-r h3,
-.craftChips .rarity-r[aria-pressed='true'] {
-  color: #f6e27a;
+/* The colours are in item-card.css. */
+.baseRow[class*='rarity-'] b,
+.craftChips [class*='rarity-'][aria-pressed='true'] {
+  color: var(--rarity);
 }
 .craftChips .rarity-n[aria-pressed='true'],
 .craftChips .rarity-m[aria-pressed='true'],
@@ -199,62 +188,17 @@ button.modRow {
   border-color: currentcolor;
   background: #202329;
 }
-.face {
-  text-align: center;
-  font-size: 13px;
-  line-height: 1.5;
-}
 .faceArt {
   display: grid;
   place-items: center;
   height: 130px;
-  margin-bottom: 8px;
+  margin-top: 10px;
 }
 .faceArt img,
 .faceArt svg {
   max-width: 130px;
   height: 130px;
   object-fit: contain;
-}
-.face h3 {
-  margin: 0;
-  font: 600 17px/1.35 var(--serif);
-}
-.faceBase,
-.faceReq {
-  color: var(--muted);
-  font-size: 12px;
-}
-.faceStats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 2px 12px;
-  margin: 9px 0 4px;
-  color: var(--fg);
-}
-.face ul {
-  list-style: none;
-  margin: 9px 0 0;
-  padding: 9px 0 0;
-  border-top: 1px solid #ffffff14;
-}
-.lines-explicit,
-.lines-implicit {
-  color: #a7adff;
-}
-.lines-enchant {
-  color: #b9dcff;
-}
-.lines-rune {
-  color: var(--mint);
-}
-.face li.pending {
-  color: var(--gold);
-}
-.faceCorrupted {
-  margin-top: 9px;
-  color: #ef6f62;
 }
 .craftSide .craftRow {
   justify-content: center;

@@ -2,6 +2,7 @@
 // Normal, magic and rare items put together by the person. There is no list of them: the id of an item
 // is the item. It starts with M: and names the base, each modifier and the values that are not the best.
 //   M:r|Spiked Club|+LocalIncreasedPhysicalDamagePercent8=170|sWarrior Rune|q30
+// A fractured modifier starts with f in place of +.
 // So a build, its code, its link and its undo steps carry these items without any extra field.
 let crafting = null;
 let craftText = {};
@@ -192,6 +193,7 @@ function readMade(id) {
     const values = at < 0 ? [] : text.slice(at + 1).split(',').map(Number);
     if (values.some((value) => !Number.isFinite(value))) return null;
     if (part[0] === '+') plan.mods.push({ id: name, values });
+    else if (part[0] === 'f') plan.mods.push({ id: name, values, fractured: true });
     else if (part[0] === 'c') {
       plan.corrupted = true;
       if (name) plan.enchants.push({ id: name, values });
@@ -221,7 +223,7 @@ function writeMade(plan) {
   if (plan.name) parts.push('n' + plainText(plan.name, 60));
   if (plan.variant) parts.push('v' + plan.variant);
   if (implicit.some((r) => r.now !== r.best)) parts.push('i=' + implicit.map((r) => r.now).join());
-  if (plan.rarity !== 'n') parts.push(...plan.mods.map(values('+')));
+  if (plan.rarity !== 'n') parts.push(...plan.mods.map((mod) => values(mod.fractured ? 'f' : '+')(mod)));
   if (plan.corrupted) parts.push(...(plan.enchants.length ? plan.enchants.map(values('c')) : ['c']));
   parts.push(...plan.runes.map((name) => 's' + name));
   if (plan.quality != null && plan.quality !== fullQuality) parts.push('q' + plan.quality);
@@ -329,7 +331,7 @@ function craftScales(texts) {
 function craftItem(plan) {
   const b = crafting.byBase.get(plan.base);
   if (!b) return null;
-  const read = ({ id, values }) => ({ id, values, ...findCraftMod(id, b) });
+  const read = ({ id, values, fractured }) => ({ id, values, fractured, ...findCraftMod(id, b) });
   const mods = (plan.rarity === 'n' ? [] : plan.mods).map(read);
   const enchants = plan.enchants.map(read);
   if ([...mods, ...enchants].some((mod) => !mod.family)) return null;

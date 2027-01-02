@@ -832,9 +832,7 @@ function gemsBody(x, lev = 0, variant = 0) {
 }
 function itemBody(x) {
   const variants = x.v.slice(1),
-    m = (lang === 'pt' ? displayMods(x) : uiLanguage === 'en' ? x.m : x.en).filter(
-      (t) => !/^Concede Habilidade:|^Grants Skill:/.test(t) || !x.keys.length,
-    );
+    m = lang === 'pt' ? displayMods(x) : uiLanguage === 'en' ? x.m : x.en;
   return (
     (x.keys.length
       ? '<h3>Habilidades do item</h3>' +
@@ -847,8 +845,10 @@ function itemBody(x) {
     '<div class="flex modhead"><h3>Modificadores</h3><button data-lang>' +
     (lang === 'pt' ? (uiLanguage === 'en' ? 'View in Portuguese' : 'Ver em inglês') : 'Idioma atual') +
     '</button></div>' +
-    ul(m) +
-    '<div class="tags">' +
+    '<div class="itemCard bare rarity-u">' +
+    cardNumbers(x, itemRow(x)) +
+    cardRows(x, { texts: m, hide: (line) => line.kind === 'skill' && x.keys.length }) +
+    '</div><div class="tags">' +
     x.g.map((t) => '<button class="tag" data-topic="' + esc(t) + '">' + esc(t) + '</button>').join('') +
     '</div>' +
     (variants.length
@@ -897,7 +897,7 @@ function card(x, level = 0, variant = 0) {
   let it = x.kind === 'I',
     saved = allBuildIDs().has(x.id),
     active = x.kind === 'H';
-  let badge = it ? localeText(x.t) : singular[x.kind],
+  let badge = it ? cardText('u') + ' · ' + localeText(x.t) : singular[x.kind],
     subt = (x.n !== x.e ? x.e + ' · ' : '') + (it ? x.b : x.uiTags || x.tags || x.cat);
   return (
     '<article data-card="' +

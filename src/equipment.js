@@ -273,6 +273,7 @@ function gearTotals(passiveDraft) {
       continue;
     }
     const quality = bound(build.quality?.[slotKey(slot) + '.' + id] ?? x.plan?.quality ?? fullQuality, 0, 40);
+    row.quality = quality;
     function parse(str) {
       const a = flat(str),
         n = +(a.match(/[+-]?\d+(?:\.\d+)?/)?.[0] || 0);

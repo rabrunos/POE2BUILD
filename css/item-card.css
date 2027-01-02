@@ -1,0 +1,202 @@
+/* Rarity colours follow the game: normal white, magic blue, rare yellow, unique orange. */
+.rarity-n {
+  --rarity: #d3d7dc;
+}
+.rarity-m {
+  --rarity: #93a0ff;
+}
+.rarity-r {
+  --rarity: #f4e26a;
+}
+.rarity-u {
+  --rarity: #f0915a;
+}
+
+/* The card of an item, one effect in each row. */
+.itemCard {
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--rarity) 52%, #14161a);
+  border-radius: 8px;
+  background: #0e1013;
+  color: #a9afb8;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.itemCard header {
+  padding: 8px 22px 9px;
+  border-bottom: 1px solid color-mix(in srgb, var(--rarity) 52%, #14161a);
+  background:
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--rarity) 24%, transparent), transparent),
+    color-mix(in srgb, var(--rarity) 9%, #0e1013);
+  color: var(--rarity);
+}
+.itemCard header h3 {
+  margin: 0;
+  color: inherit;
+  font: 600 17px/1.3 var(--serif);
+  letter-spacing: 0;
+  text-transform: none;
+  text-wrap: balance;
+}
+.itemCard header p {
+  margin: 1px 0 0;
+  color: inherit;
+  font-size: 13px;
+  opacity: 0.86;
+}
+.itemCard .cardKind {
+  margin: 9px 16px 0;
+}
+.itemCard .cardKind strong {
+  color: var(--rarity);
+  font-weight: 650;
+}
+.itemCard .cardNumbers {
+  margin: 3px 16px 0;
+}
+.cardNumbers div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 6px;
+}
+.cardNumbers dt:after {
+  content: ':';
+}
+.cardNumbers dd {
+  margin: 0;
+  color: #fff;
+  font-weight: 560;
+}
+.cardNumbers .changed {
+  color: #a6acff;
+}
+.itemCard .cardNeeds {
+  margin: 8px 0 0;
+  padding: 7px 16px 0;
+}
+.itemCard .cardNeeds b {
+  color: #fff;
+  font-weight: 560;
+}
+/* A fading line between the parts. */
+.cardNeeds,
+.itemCard ul,
+.cardCorrupted {
+  border-top: 1px solid;
+  border-image: linear-gradient(90deg, transparent 8%, color-mix(in srgb, var(--rarity) 60%, transparent), transparent 92%) 1;
+}
+.itemCard ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 6px 0 0;
+  color: #a6acff;
+}
+.itemCard > :last-child,
+.itemCard .cardCorrupted {
+  padding-bottom: 10px;
+}
+.itemCard li {
+  margin: 0;
+  padding: 2px 16px;
+  text-wrap: balance;
+}
+.itemCard li:nth-child(even) {
+  background: linear-gradient(90deg, transparent, #ffffff0c 30%, #ffffff0c 70%, transparent);
+}
+.itemCard li b {
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.itemCard li small,
+#supportOptions .itemCard li small {
+  display: inline;
+  margin-left: 3px;
+  color: #8a91a0;
+  font-size: 0.82em;
+  white-space: nowrap;
+}
+.itemCard li em {
+  display: inline-block;
+  margin-left: 8px;
+  color: inherit;
+  font-size: 0.8em;
+  font-style: normal;
+  opacity: 0.72;
+  white-space: nowrap;
+}
+/* Where a line comes from. */
+.itemCard .from-enchant {
+  color: #b9dcff;
+}
+.itemCard .from-rune,
+.itemCard .from-skill {
+  color: #87d0bd;
+}
+.itemCard .mark-alloy,
+.itemCard .mark-essence,
+.itemCard .mark-emotion {
+  color: #b9dcff;
+}
+.itemCard .mark-desecrated {
+  color: #a5d46a;
+}
+.itemCard .mark-blood {
+  color: #ec8d86;
+}
+.itemCard .mark-influence,
+.itemCard .mark-genesis {
+  color: #d3b0f2;
+}
+.itemCard .mark-fractured {
+  color: #d9bf86;
+}
+.itemCard .uncounted {
+  opacity: 0.58;
+}
+.itemCard .cardCorrupted {
+  margin: 8px 0 0;
+  padding-top: 7px;
+  color: #f0675a;
+  font-weight: 600;
+}
+/* Inside a sheet or a list that already shows the name. */
+.itemCard.bare {
+  border-color: #2b2f35;
+}
+.itemCard.bare > :first-child {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 8px;
+}
+.itemCard.bare:empty {
+  display: none;
+}
+
+/* Beside a piece of the equipment. */
+#gearHint {
+  position: fixed;
+  z-index: 32;
+  width: max-content;
+  max-width: min(680px, calc(100vw - 16px));
+  max-height: calc(100vh - 16px);
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 10px 42px #000d;
+  pointer-events: none;
+}
+#gearHint .emptyHint {
+  padding: 9px 13px;
+  border: 1px solid #6c5335;
+  border-radius: 8px;
+  background: #111316;
+  color: var(--muted);
+  font-size: 12px;
+}
+#gearHint .emptyHint b {
+  display: block;
+  color: var(--gold);
+  font-size: 13px;
+}

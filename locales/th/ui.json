@@ -1167,5 +1167,18 @@
  "Where to put it": "ใส่ไว้ที่ไหน",
  "Current items of this build": "ไอเทมปัจจุบันของบิลด์นี้",
  "Current items replaced": "เปลี่ยนไอเทมปัจจุบันแล้ว",
- "Include current items": "รวมไอเทมปัจจุบัน"
+ "Include current items": "รวมไอเทมปัจจุบัน",
+ "Requires": "ต้องการ",
+ "Physical Damage": "ความเสียหายกายภาพ",
+ "Fire Damage": "ความเสียหายไฟ",
+ "Cold Damage": "ความเสียหายน้ำแข็ง",
+ "Lightning Damage": "ความเสียหายสายฟ้า",
+ "Chaos Damage": "ความเสียหายเคออส",
+ "Critical Hit Chance": "โอกาสคริติคอล",
+ "Attacks per Second": "โจมตีต่อวินาที",
+ "Implicit": "คุณสมบัติพื้นฐาน",
+ "Verisium alloy": "โลหะผสมเวริเซียม",
+ "Essence": "เอสเซนส์",
+ "Liquid emotion": "อารมณ์เหลว",
+ "Fractured": "แตกร้าว"
 }

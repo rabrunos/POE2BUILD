@@ -1167,5 +1167,18 @@
  "Where to put it": "放在哪裡",
  "Current items of this build": "此構築的目前物品",
  "Current items replaced": "已更換目前物品",
- "Include current items": "包含目前物品"
+ "Include current items": "包含目前物品",
+ "Requires": "需求",
+ "Physical Damage": "物理傷害",
+ "Fire Damage": "火焰傷害",
+ "Cold Damage": "冰冷傷害",
+ "Lightning Damage": "閃電傷害",
+ "Chaos Damage": "混沌傷害",
+ "Critical Hit Chance": "暴擊率",
+ "Attacks per Second": "每秒攻擊次數",
+ "Implicit": "固定詞綴",
+ "Verisium alloy": "維里西姆合金",
+ "Essence": "精髓",
+ "Liquid emotion": "液態情緒",
+ "Fractured": "破裂"
 }

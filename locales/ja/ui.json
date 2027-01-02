@@ -1167,5 +1167,18 @@
  "Where to put it": "取り込み先",
  "Current items of this build": "このビルドの現在の装備",
  "Current items replaced": "現在の装備を置き換えました",
- "Include current items": "現在の装備を含める"
+ "Include current items": "現在の装備を含める",
+ "Requires": "装備要求",
+ "Physical Damage": "物理ダメージ",
+ "Fire Damage": "火ダメージ",
+ "Cold Damage": "冷気ダメージ",
+ "Lightning Damage": "雷ダメージ",
+ "Chaos Damage": "混沌ダメージ",
+ "Critical Hit Chance": "クリティカル率",
+ "Attacks per Second": "秒間アタック回数",
+ "Implicit": "暗黙",
+ "Verisium alloy": "ヴェリシウム合金",
+ "Essence": "エッセンス",
+ "Liquid emotion": "液体の感情",
+ "Fractured": "分断"
 }

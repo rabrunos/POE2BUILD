@@ -60,7 +60,7 @@ export function atlas(language, { modules: more = [], globals = {}, names = '' }
     ...globals,
   };
   const modules = ['language', 'i18n', 'pob-reader', 'changes', 'crafting', 'catalog', 'weapon-sets', 'loadouts', 'build', 'damage'];
-  modules.push('combat', 'actors', 'effect-grammar', 'skill-effects', 'equipment', 'synergies', 'interactions', 'effects', 'share', ...more);
+  modules.push('combat', 'actors', 'effect-grammar', 'skill-effects', 'equipment', 'item-card', 'synergies', 'interactions', 'effects', 'share', ...more);
   runInNewContext(
     modules.map((name) => read('src/' + name + '.js')).join('\n') +
       `
@@ -76,7 +76,7 @@ export function atlas(language, { modules: more = [], globals = {}, names = '' }
   return runInNewContext(
     `({ catalog, byId, languages, esc, bold, ul, norm, cmp, sub, unique, idOf, localeText, historyLine, uniqueId, displayMods,
         levelStats, synergyGroups, relationLabel, flowLabel, flowArrows, entryRoute, familyOf, familyName,
-        gradeOf, poe2db, ${names} })`,
+        gradeOf, poe2db, cardText, cardNumbers, cardRows, itemRow, ${names} })`,
     env,
   );
 }
@@ -148,7 +148,8 @@ export function buildPlanner(language) {
 }
 
 export function buildAlmanac(language) {
-  const app = atlas(language);
+  // The numbers on the card of an item need the same calculation as the planner.
+  const app = atlas(language, { modules: ['skill-stats', 'damage-ui', 'planner', 'passives', 'passive-effects'] });
   const t = text[language];
   const { slug, tag } = languages[language];
   const { esc, bold, ul, byId, localeText, entryRoute } = app;
@@ -177,6 +178,7 @@ ${head({ language, ...page })}
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/item-card.css">
 <link rel="stylesheet" href="css/almanac.css">
 <script src="src/language.js"></script>
 <script defer src="src/almanac.js"></script>
@@ -207,15 +209,13 @@ ${page.body}
   }
 
   function itemBody(x) {
-    const mods = app
-      .displayMods(x)
-      .filter((line) => !/^Concede Habilidade:|^Grants Skill:/.test(line) || !x.keys.length);
+    const card = app.cardNumbers(x, app.itemRow(x)) + app.cardRows(x, { hide: (line) => line.kind === 'skill' && x.keys.length });
     const granted = x.keys.map((key) => {
       const skill = byId.get(app.idOf(key));
       return link(skill, join(x.s[key] && t.level + ' ' + x.s[key], short(skill.d || '', 120)));
     });
     return (
-      section(t.mods, ul(mods)) + section(t.granted, granted.length && `<div class="list">${granted.join('')}</div>`)
+      section(t.mods, `<div class="itemCard bare rarity-u">${card}</div>`) + section(t.granted, granted.length && `<div class="list">${granted.join('')}</div>`)
     );
   }
 
@@ -328,7 +328,7 @@ ${page.body}
         body: `${main}
 <p class="crumbs"><a href="${slug}/">${esc(t.title)}</a> › <a href="${slug}/#${group.id}">${esc(group.label)}</a></p>
 <article>
-<div class="hero"><img src="assets/preview/${route}.jpg" alt="" width="800" height="420"><h1>${esc(x.n)}</h1><p>${esc(join(english(x), item ? x.b : x.uiTags || x.tags))}</p>${grades(x)}${
+<div class="hero"><img src="assets/preview/${route}.jpg" alt="" width="800" height="420"><h1>${esc(x.n)}</h1><p>${esc(join(item && app.cardText('u'), english(x), item ? x.b : x.uiTags || x.tags))}</p>${grades(x)}${
           requirements.length
             ? `<div class="req">${requirements.map((r) => `<span class="${color(r)}">${esc(r)}</span>`).join('')}</div>`
             : ''

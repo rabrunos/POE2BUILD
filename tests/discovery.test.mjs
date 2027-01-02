@@ -38,6 +38,7 @@ function harness() {
     'damage',
     'combat',
     'equipment',
+    'item-card',
     'synergies',
     'interactions',
     'effects',

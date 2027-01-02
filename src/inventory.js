@@ -81,7 +81,7 @@ function inventoryHTML(compact, meter = '') {
       return (
         '<div class="socketBox ' +
         slot +
-        (item ? ' occupied' : wanted ? ' wanted' : '') +
+        (item ? ' occupied ' + rarityClass(item) : wanted ? ' wanted' : '') +
         (pos && '" style="' + pos) +
         '" data-pocket="' +
         slot +
@@ -276,12 +276,12 @@ function gearPickerRow(item, slot, terms) {
   const mods = displayMods(item);
   const matches = mods.filter((line) => terms.some((word) => norm(line).includes(word)));
   const summary = Array.from(new Set([...matches, ...mods])).slice(0, 2);
-  return `<div class="gearPickRow"><button data-pick-one="${attr(item.id)}" title="${attr(mods.join(' · '))}">
+  return `<div class="gearPickRow ${rarityClass(item)}"><button data-pick-one="${attr(item.id)}">
   <span class="tiny">${pic(item)}</span>
   <span translate="no"><b>${esc(item.n)}</b><small class="gearBase">${esc(item.b)}${item.uiReq || item.r ? ' · ' + esc(item.uiReq || item.r) : ''}</small>
   <small class="gearSummary">${esc(summary.join(' · '))}</small>
   ${conflictItem ? '<strong class="gearWarn">' + esc(localeText('Remover')) + ' · ' + esc(conflictItem.n) + '</strong>' : ''}</span>${icon('plus')}</button>
-  ${mods.length > 2 ? `<details><summary>${localeText('Efeitos')} · ${mods.length}</summary><div translate="no">${mods.map((m) => '<div>' + esc(m) + '</div>').join('')}</div></details>` : ''}</div>`;
+  ${mods.length > 2 ? `<details><summary>${localeText('Efeitos')} · ${mods.length}</summary><div class="itemCard bare">${cardRows(item)}</div></details>` : ''}</div>`;
 }
 function showGemPicker(available, support, chooseOne, target, slot) {
   const dialog = $('supportPicker'),
@@ -308,7 +308,8 @@ function showGemPicker(available, support, chooseOne, target, slot) {
     if (slot) {
       $('supportTitle').textContent = heading + ' · ' + choices.length;
       const currentRow = equipped
-        ? `<button class="gearPresent" data-current-item="${attr(equipped.id)}"><span class="tiny">${pic(equipped)}</span><span><small>${localeText('Na build')}</small><b translate="no">${esc(equipped.n)}</b></span>${icon('chevron-right')}</button>`
+        ? `<div class="gearPickRow worn ${rarityClass(equipped)}"><button class="gearPresent" data-current-item="${attr(equipped.id)}"><span class="tiny">${pic(equipped)}</span><span><small>${localeText('Na build')}</small><b translate="no">${esc(equipped.n)}</b></span>${icon('chevron-right')}</button>
+          <details><summary>${localeText('Efeitos')} · ${displayMods(equipped).length}</summary>${itemCard(equipped, { slot })}</details></div>`
         : '';
       list.innerHTML =
         currentRow +
@@ -496,29 +497,19 @@ function hideGearHint() {
 }
 function previewGear(el) {
   if (drag || !el || !el.isConnected) return hideGearHint();
-  const s = el.dataset.pocket,
-    item = byId.get(build.gear[s]),
+  const slot = el.dataset.pocket,
     tip = $('gearHint');
-  tip.innerHTML =
-    '<span>' +
-    esc(localeText(slotName(s))) +
-    '</span><strong>' +
-    esc(item?.n || localeText('Escolher equipamento')) +
-    '</strong>' +
-    (item
-      ? '<small>' +
-        esc(item.b) +
-        '</small>' +
-        displayMods(item)
-          .slice(0, 7)
-          .map((t) => '<p>' + esc(t) + '</p>')
-          .join('')
-      : '');
+  const worn = byId.get(build.gear[slot]);
+  const wanted = !worn && loadView() === 'now' && byId.get(build.loadouts.other.gear[slot]);
+  if (worn) tip.innerHTML = itemCard(worn, { slot });
+  else if (wanted) tip.innerHTML = withLoadout('plan', () => itemCard(wanted, { slot, note: loadText('missing') }));
+  else tip.innerHTML = '<p class="emptyHint"><b>' + esc(localeText(slotName(slot))) + '</b> ' + esc(localeText('Escolher equipamento')) + '</p>';
   tip.hidden = false;
+  // Beside the piece, on the side with more room, and always whole on the screen.
   const r = el.getBoundingClientRect(),
     w = tip.offsetWidth;
-  tip.style.left =
-    Math.max(8, Math.min(innerWidth - w - 8, r.left > w + 18 ? r.left - w - 10 : r.right + 10)) + 'px';
+  const left = r.left > innerWidth - r.right ? r.left - w - 10 : r.right + 10;
+  tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, left)) + 'px';
   tip.style.top = Math.max(8, Math.min(innerHeight - tip.offsetHeight - 8, r.top)) + 'px';
 }
 for (const name of ['pointerover', 'focusin'])

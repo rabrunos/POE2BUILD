@@ -169,12 +169,19 @@ function readItemText(source) {
       continue;
     }
     // A list of Path of Building already names the modifiers of these lines.
-    if (written && !marks.includes('custom') && plan.mods.some((mod) => findCraftMod(mod.id, b).family.l.includes(line.key))) continue;
-    const mod = !grown && !marks.includes('rune') && tierWith(b, line, (s) => s !== 'corrupted');
+    const named = written && !marks.includes('custom') && plan.mods.find((mod) => findCraftMod(mod.id, b).family.l.includes(line.key));
+    if (named) {
+      if (marks.includes('fractured')) named.fractured = true;
+      continue;
+    }
+    // The mark says where to look first.
+    const from = marks.includes('desecrated') ? ['desecrated'] : marks.includes('crafted') ? ['alloy', 'essence', 'emotion'] : [];
+    const mod =
+      !grown && !marks.includes('rune') && ((from.length && tierWith(b, line, (s) => from.includes(s))) || tierWith(b, line, (s) => s !== 'corrupted'));
     const taken = mod && plan.mods.some((other) => findCraftMod(other.id, b).family.g === mod.family.g);
     if (mod && !taken && room[mod.family.p] > 0) {
       room[mod.family.p]--;
-      plan.mods.push({ id: mod.id, values: mod.values });
+      plan.mods.push({ id: mod.id, values: mod.values, ...(marks.includes('fractured') && { fractured: true }) });
     } else plan.custom.push(line.text);
   }
   const ranges = implicitLines(b, plan).ranges;
@@ -194,7 +201,9 @@ function itemAsText(x, quality = x.plan?.quality ?? fullQuality) {
   const rows = x.plan.catalyst ? craftItem({ ...x.plan, catalyst: '' }).rows : x.rows;
   const first = rows.filter((row) => row.kind !== 'explicit'),
     last = rows.filter((row) => row.kind === 'explicit');
-  const line = (row) => (row.kind === 'enchant' ? '{enchant}' : row.kind === 'rune' ? '{enchant}{rune}' : '') + row.en;
+  const mark = ({ kind, mod }) =>
+    kind === 'enchant' ? '{enchant}' : kind === 'rune' ? '{enchant}{rune}' : mod?.fractured ? '{fractured}' : mod?.family.s === 'desecrated' ? '{desecrated}' : '';
+  const line = (row) => mark(row) + row.en;
   return [
     'Rarity: ' + names[x.rarity],
     ...(x.rarity === 'r' ? [x.plan.name || 'Almanac ' + x.eb, x.eb] : [x.eb]),

@@ -111,6 +111,12 @@ Clips stream from the PoE2DB CDN when the card is visible. Playback starts muted
 
 The scheduled **Refresh skill videos** workflow checks one seventh of the skill pages each day. It reads the published video links, keeps existing entries on missing responses and commits only changes to `data/videos.json`. The browser checks the main branch index daily when automatic updates are enabled, and checks a matching filename on demand for skills without a published link. Use **Updates → Check now** for a manual index refresh. This works independently of new PoB releases. Coverage depends on PoE2DB, GitHub Actions and browser WebM support.
 
+## Item card
+
+Every item has the same card: in the equipment, in its sheet, in the editor and on its page. The name and the frame have the colour of the rarity, white for normal, blue for magic, yellow for rare and orange for unique, and the rarity is also written. Below come the numbers with quality and local modifiers, the requirements and one effect in each row. Lines from corruption, anoints, runes, Verisium alloys, essences and desecration, and the fractured ones, have their own colour and a small label. In the equipment, a range shows the value in use and then the range.
+
+`src/item-card.js` and `css/item-card.css` draw it. `scripts/base_implicits.mjs` writes the implicit lines of the bases of unique items to `data/bases.json`. Run it after `scripts/refresh_crafting.mjs`.
+
 ## Planned and current equipment
 
 A build can hold two sets of equipment: **Planned**, the goal, and **Current**, what you wear today. Items, their values, runes, quality and level are separate. Gems, supports, passive points and weapon set bindings are the same. The tabs above the equipment choose which one every number uses, and they are also in the skill window and in the character stats. A skill shows the damage of both side by side.
@@ -254,6 +260,7 @@ node --test tests/*.test.mjs
 | `src/passives.js`, `src/passive-effects.js`, `src/tree.js` | Tree versions, moving points between them, calculations and the map |
 | `src/damage.js`, `src/damage-ui.js` | Hit modelling, DPS and per-support impact |
 | `src/equipment.js`, `src/skill-stats.js` | Equipment stats, reservations, costs and recognized modifiers |
+| `src/item-card.js`, `css/item-card.css` | The card of an item |
 | `src/loadouts.js`, `css/loadouts.css` | Planned and current equipment of a build |
 | `src/pob-import.js` | Reads the code or XML of Path of Building 2 into a build |
 | `src/effect-grammar.js`, `src/skill-effects.js` | Effect lines of items, passives, supports, skills and buffs, and their conditions |

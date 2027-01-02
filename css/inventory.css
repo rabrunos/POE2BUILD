@@ -159,11 +159,11 @@
   transform: scaleX(1.8);
 }
 .socketBox.occupied {
-  --edge: #b18451;
-  --accent: #ffc47a;
+  --edge: color-mix(in srgb, var(--rarity) 72%, #16130f);
+  --accent: var(--rarity);
 }
 .occupied .pocket {
-  background: radial-gradient(#4a341f, #191511 85%);
+  background: radial-gradient(color-mix(in srgb, var(--rarity) 24%, #14120f), #151311 88%);
 }
 .pocket img {
   object-fit: contain;
@@ -438,36 +438,6 @@
   color: #a3a9b3;
   font-size: 12px;
   margin-top: 7px;
-}
-#gearHint {
-  position: fixed;
-  z-index: 32;
-  max-width: 260px;
-  max-height: 60vh;
-  overflow: hidden;
-  background: #111316f7;
-  box-shadow: 0 8px 38px #000b;
-  border: 1px solid #6c5335;
-  border-radius: 8px;
-  padding: 12px 14px;
-  pointer-events: none;
-}
-#gearHint > span,
-#gearHint small {
-  display: block;
-  font-size: 11px;
-  margin: 2px 0;
-  color: var(--muted);
-}
-#gearHint strong {
-  color: var(--gold);
-  font-size: 14px;
-  font-weight: 610;
-}
-#gearHint p {
-  font-size: 12px;
-  color: #c8d2eb;
-  margin-top: 6px;
 }
 [data-drag] {
   cursor: grab;
@@ -1246,8 +1216,8 @@ h4.flowMark {
   padding-bottom: 9px;
   align-items: center;
 }
-#supportOptions .gearPickRow b {
-  color: #ebbd84;
+#supportOptions .gearPickRow button b {
+  color: var(--rarity);
   font-size: 14px;
 }
 #supportOptions .gearBase {
@@ -1274,11 +1244,14 @@ h4.flowMark {
 .gearPickRow summary:hover {
   color: var(--mint);
 }
-.gearPickRow details[open] > div {
-  padding: 7px 8px;
-  margin: 4px 0;
-  background: #12171b;
-  border-radius: 6px;
+.gearPickRow .itemCard {
+  margin: 7px 0 4px;
+}
+.gearPickRow.worn {
+  border: 0;
+}
+.gearPickRow.worn details {
+  margin-left: 0;
 }
 #supportOptions .gearPresent {
   border: 1px solid #38534d;

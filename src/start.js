@@ -23,6 +23,7 @@ const appScripts = [
   'actors',
   'combat-ui',
   'equipment',
+  'item-card',
   'skill-stats',
   'damage-ui',
   'planner',

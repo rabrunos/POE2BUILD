@@ -629,7 +629,7 @@ hr {
 }
 .hero h2 {
   font: 600 clamp(20px, 1.6vw, 26px)/1.27 var(--serif);
-  color: #f1ae73;
+  color: #f0915a;
   text-wrap: balance;
 }
 .hero p {
@@ -1397,7 +1397,7 @@ main {
   color: #9bc9f1 !important;
 }
 .toneI {
-  color: #efaa72 !important;
+  color: #f0915a !important;
 }
 .lv {
   font-size: 11px;

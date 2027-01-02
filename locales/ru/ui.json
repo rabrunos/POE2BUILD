@@ -1167,5 +1167,18 @@
  "Where to put it": "Куда добавить",
  "Current items of this build": "Текущие предметы этого билда",
  "Current items replaced": "Текущие предметы заменены",
- "Include current items": "Включить текущие предметы"
+ "Include current items": "Включить текущие предметы",
+ "Requires": "Требуется",
+ "Physical Damage": "Физический урон",
+ "Fire Damage": "Урон от огня",
+ "Cold Damage": "Урон от холода",
+ "Lightning Damage": "Урон от молнии",
+ "Chaos Damage": "Урон хаосом",
+ "Critical Hit Chance": "Шанс крит. удара",
+ "Attacks per Second": "Атак в секунду",
+ "Implicit": "Собственное",
+ "Verisium alloy": "Веризиевый сплав",
+ "Essence": "Сущность",
+ "Liquid emotion": "Жидкая эмоция",
+ "Fractured": "Расколотое"
 }

@@ -31,7 +31,7 @@ function harness(language = 'pt-BR') {
     ...{ TextEncoder, TextDecoder, Uint8Array, atob, btoa, URLSearchParams },
   };
   const modules = ['language', 'i18n', 'pob-reader', 'changes', 'crafting', 'catalog', 'weapon-sets', 'loadouts', 'build', 'codec'];
-  modules.push('build-code', 'damage', 'combat', 'actors', 'equipment', 'skill-stats', 'planner', 'synergies', 'interactions', 'effects', 'passives', 'named-build', 'pob-import');
+  modules.push('build-code', 'damage', 'combat', 'actors', 'equipment', 'item-card', 'skill-stats', 'planner', 'synergies', 'interactions', 'effects', 'passives', 'named-build', 'pob-import');
   runInNewContext(modules.map((name) => file('src/' + name + '.js')).join('\n') + '\nreindex();', env);
   return (code) => runInNewContext(code, env);
 }
