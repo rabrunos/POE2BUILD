@@ -249,8 +249,11 @@ function gearTotals(passiveDraft) {
       // Some passives raise everything that one kind of item gives.
       raised = t.bonusPlace.filter((r) => r.place === x.t).reduce((sum, r) => sum + r.value, 0),
       parts = rolled.parts,
+      added = typeof extraRows === 'function' ? extraRows(x, slot) : [],
       values = raised ? rolled.values.map((text) => text.replace(/\d+(?:\.\d+)?/g, (n) => scaled(+n, 1 + raised / 100))) : rolled.values,
+      labels = [...displayMods(x), ...added.map((line) => line.local)],
       inactive = /^(charm|life|mana|other)/.test(slot);
+    values.push(...added.map((line) => line.en));
     const local = { ...base },
       sc = {
         Armour: 0,
@@ -263,7 +266,7 @@ function gearTotals(passiveDraft) {
         attack: 0,
         crit: 0,
       };
-    const row = { slot, x, values, parts, local, off: [], tallied: [], summary: [], inactive, spirit: 0, w, def };
+    const row = { slot, x, values, labels, parts, local, off: [], tallied: [], summary: [], inactive, spirit: 0, w, def };
     t.items.push(row);
     if (inactive) {
       row.off = values.map((v, i) => i);
@@ -441,7 +444,7 @@ function gearTotals(passiveDraft) {
     }
     values.forEach((v, i) => {
       if (parse(v) || equipmentEffects(t, inc, x, v) || silentLines.test(flat(v))) return;
-      if (tally(t, v, displayMods(x)[i] || v)) row.tallied.push(i);
+      if (tally(t, v, labels[i] || v)) row.tallied.push(i);
       else row.off.push(i);
     });
     if (c) {

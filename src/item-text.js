@@ -42,6 +42,7 @@ function englishLine(line) {
 }
 function baseInText(lines) {
   const names = new Map();
+  lines = lines.map((line) => line.replace(/^(?:Expert|Advanced) (?=\S)/, '')).map((line) => crafting.renamed?.[line] || line);
   for (const b of crafting.bases)
     for (const name of [b.n, craftBaseName(b)]) {
       const key = norm(name);
@@ -98,7 +99,7 @@ function readItemText(source) {
   const rarityText = at < 0 ? '' : lines[at].match(itemTextWords.rarity)[1];
   const body = lines.slice(at + 1);
   if (itemTextWords.u.test(rarityText)) {
-    const unique = items.find((x) => body.slice(0, 3).some((line) => [x.n, x.e].some((name) => norm(name) === norm(line))));
+    const unique = items.find((x) => body.slice(0, 3).some((line) => [x.n, x.e].some((name) => norm(name) === norm(crafting?.renamed?.[line] || line))));
     return unique ? { unique, lines: body } : null;
   }
   const b = baseInText(body);
@@ -189,13 +190,16 @@ const stepFor = (r) => (Number.isInteger(r.lo) && Number.isInteger(r.hi) ? 1 : 0
 // The same text Path of Building and the game use, for other tools.
 function itemAsText(x, quality = x.plan?.quality ?? fullQuality) {
   const names = { n: 'NORMAL', m: 'MAGIC', r: 'RARE' };
-  const first = x.rows.filter((row) => row.kind !== 'explicit'),
-    last = x.rows.filter((row) => row.kind === 'explicit');
+  // Path of Building raises the lines of a catalyst by itself.
+  const rows = x.plan.catalyst ? craftItem({ ...x.plan, catalyst: '' }).rows : x.rows;
+  const first = rows.filter((row) => row.kind !== 'explicit'),
+    last = rows.filter((row) => row.kind === 'explicit');
   const line = (row) => (row.kind === 'enchant' ? '{enchant}' : row.kind === 'rune' ? '{enchant}{rune}' : '') + row.en;
   return [
     'Rarity: ' + names[x.rarity],
     ...(x.rarity === 'r' ? [x.plan.name || 'Almanac ' + x.eb, x.eb] : [x.eb]),
     ...(takesQuality(x.base) ? ['Quality: ' + quality] : []),
+    ...(x.plan.catalyst ? ['Catalyst: ' + catalysts[x.plan.catalyst][0], 'CatalystQuality: ' + quality] : []),
     ...(x.plan.runes.length ? ['Sockets: ' + x.plan.runes.map(() => 'S').join(' '), ...x.plan.runes.map((name) => 'Rune: ' + name)] : []),
     ...(x.l ? ['LevelReq: ' + x.l] : []),
     'Implicits: ' + first.length,

@@ -7,7 +7,7 @@ let crafting = null;
 let craftText = {};
 let craftingLoad;
 const craftPattern = /^M:[nmr]\|/;
-const usesCrafting = (value) => JSON.stringify(value ?? '').includes('"M:');
+const usesCrafting = (value) => /"M:|"extras":\{"/.test(JSON.stringify(value ?? ''));
 function loadCrafting() {
   const read = async (path) => {
     const response = await fetch(path);
@@ -76,6 +76,7 @@ const craftAmounts = /\((-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)\)|\d+(?:\.\d+)?/g;
 // A line in the language of the page. Each language keeps {0}, {1} where the numbers go.
 function craftLine(line) {
   if (uiLanguage === 'en' || !line) return line;
+  if (line.startsWith('Allocates ') && typeof anointText === 'function') return anointText(line.slice(10));
   if (craftText.exact?.[line]) return craftText.exact[line];
   const found = [];
   const text = craftText.lines?.[line.replace(craftAmounts, (value) => (found.push(value), '#'))];
@@ -266,6 +267,17 @@ function runeLines(name, b) {
   return place ? rune[3][place] : [];
 }
 
+// The lines of a rune in an item that can raise the effect of its sockets.
+function runeRows(name, b, scales) {
+  const kind = ['Runes', 'Soul Cores', 'Idols'][crafting.byRune.get(name)?.[1]];
+  const more = (scales.rune['Augment Items'] || 0) + (scales.rune[kind] || 0);
+  return runeLines(name, b).map((line) => ({
+    en: more && !fixedLine.test(line) ? line.replace(/\d+(?:\.\d+)?/g, (n) => scaled(+n, 1 + more / 100)) : line,
+    kind: 'rune',
+    rune: name,
+  }));
+}
+
 // Each catalyst raises one kind of modifier on jewellery.
 const catalysts = {
   life: ['Flesh', 'Life', 'Vida|Life|Vida|Vie|Leben'],
@@ -340,15 +352,7 @@ function craftItem(plan) {
   const rows = [];
   for (const mod of enchants)
     rows.push(...craftLines(mod.family, mod.row, mod.values).lines.map((en) => ({ en, kind: 'enchant', mod })));
-  const kinds = ['Runes', 'Soul Cores', 'Idols'];
-  for (const name of plan.runes) {
-    const rune = crafting.byRune.get(name);
-    const more = (scales.rune['Augment Items'] || 0) + (scales.rune[kinds[rune?.[1]]] || 0);
-    for (const line of runeLines(name, b)) {
-      const text = more && !fixedLine.test(line) ? line.replace(/\d+(?:\.\d+)?/g, (n) => scaled(+n, 1 + more / 100)) : line;
-      rows.push({ en: text, kind: 'rune', rune: name });
-    }
-  }
+  for (const name of plan.runes) rows.push(...runeRows(name, b, scales));
   const implicit = implicitLines(b, plan, (text) => (fixedLine.test(text) ? 1 : scales.implicit));
   rows.push(...implicit.lines.map((en) => ({ en, kind: 'implicit' })));
   for (const mod of mods) {

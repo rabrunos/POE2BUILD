@@ -299,13 +299,20 @@ function iconOf(name) {
 for (const base of bases) base.i = iconOf(base.n);
 for (const rune of runes) rune.push(iconOf(rune[0]) ?? -1);
 
+// Names that changed in the game and still appear in saved items.
+const renamed = {
+  ...(await table('RenamedBases_1_0')),
+  ...{ "Aerisvane's Wings": 'Pledge of Absolution', 'Horns of Bynden': 'Horns of Brynden', Infernoclasp: 'Molten Tenet' },
+  ...{ Kingsguard: 'The Biting Gale', 'The Dancing Mirage': 'Vow of Naoma' },
+};
+
 const list = [...families.values()];
 for (const family of list) {
   family.r.sort((a, b) => a[1] - b[1]);
   if (!family.s) delete family.s;
   if (!family.p) delete family.p;
 }
-const out = { version: ref, bases, mods: list, influences, essences, emotions, runes, icons };
+const out = { version: ref, bases, mods: list, influences, essences, emotions, runes, icons, renamed };
 writeFileSync(new URL('../data/crafting.json', import.meta.url), JSON.stringify(out) + '\n');
 const count = {};
 for (const { s = 'affix', r } of list) count[s] = (count[s] || 0) + r.length;

@@ -2489,12 +2489,6 @@
   "No calculated values for this combination. Check the skill card and effects below.",
   "No calculated values for this combination. Check the skill card and effects below."
  ],
- "Exportação experimental. Confira classe, árvore, joias, habilidades de itens, tipos de arma e condições dentro do PoB. Ajustes manuais de atributos e reserva ficam apenas no JSON.": [
-  "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only kept in the JSON file.",
-  "Exportación experimental. Revisa clase, árbol, joyas, habilidades otorgadas, armas y condiciones en PoB. Los ajustes manuales solo se guardan en el JSON.",
-  "Export expérimental. Vérifiez la classe, l’arbre, les joyaux, les aptitudes accordées, les armes et les conditions dans PoB. Les réglages manuels restent dans le fichier JSON.",
-  "Experimenteller Export. Prüfe Klasse, Baum, Juwelen, gewährte Fertigkeiten, Waffen und Bedingungen in PoB. Manuelle Werte stehen nur in der JSON-Datei."
- ],
  "Com vídeo": [
   "With video",
   "Con vídeo",
@@ -3136,12 +3130,6 @@
   "Sin correspondencia para exportar",
   "Aucune correspondance à exporter",
   "Keine Entsprechung für den Export"
- ],
- "Exporte as peças ajustadas, as gemas, os vínculos reconhecidos e as anotações. No Path of Building Community para PoE 2, use a tela de importação de builds para colar o código.": [
-  "Exports adjusted items, gems, recognized links and notes. In Path of Building Community for PoE 2, paste the code on the build import screen.",
-  "Exporta las piezas ajustadas, las gemas, los vínculos reconocidos y las notas. En Path of Building Community para PoE 2, pega el código en la pantalla de importación.",
-  "Exporte les pièces réglées, les gemmes, les liens reconnus et les notes. Dans Path of Building Community pour PoE 2, collez le code dans l’écran d’import.",
-  "Exportiert angepasste Teile, Gemmen, erkannte Verbindungen und Notizen. Füge den Code in Path of Building Community für PoE 2 beim Import ein."
  ],
  "Código para importar": [
   "Import code",
@@ -3796,5 +3784,17 @@
   "Soportes",
   "Soutiens",
   "Unterstützungen"
+ ],
+ "Leva classe, árvore, os dois conjuntos de armas, itens, joias, gemas, suportes e anotações. No Path of Building Community para PoE 2, cole o código na tela de importação.": [
+  "Takes class, tree, both weapon sets, items, jewels, gems, supports and notes. In Path of Building Community for PoE 2, paste the code on the import screen.",
+  "Lleva clase, árbol, los dos conjuntos de armas, objetos, joyas, gemas, asistencias y notas. En Path of Building Community para PoE 2, pega el código en la pantalla de importación.",
+  "Emporte classe, arbre, les deux ensembles d’armes, objets, joyaux, gemmes, soutiens et notes. Dans Path of Building Community pour PoE 2, colle le code sur l’écran d’importation.",
+  "Nimmt Klasse, Baum, beide Waffensets, Gegenstände, Juwelen, Gemmen, Unterstützungen und Notizen mit. Füge den Code in Path of Building Community für PoE 2 im Importfenster ein."
+ ],
+ "Confira no PoB as habilidades de itens, as condições e o encaixe de cada joia. Reserva ajustada à mão fica só no JSON.": [
+  "Check item skills, conditions and the socket of each jewel in PoB. A reservation set by hand stays only in the JSON.",
+  "Revisa en PoB las habilidades de objetos, las condiciones y el engarce de cada joya. La reserva ajustada a mano queda solo en el JSON.",
+  "Vérifie dans PoB les compétences d’objets, les conditions et la châsse de chaque joyau. Une réservation réglée à la main reste seulement dans le JSON.",
+  "Prüfe in PoB Gegenstandsfertigkeiten, Bedingungen und die Fassung jedes Juwels. Eine von Hand gesetzte Reservierung bleibt nur im JSON."
  ]
 }

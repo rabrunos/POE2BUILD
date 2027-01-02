@@ -937,3 +937,23 @@
 .ownFlags label {
   align-items: start;
 }
+.extras {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+  padding: 12px 0 4px;
+}
+.extras select,
+.extras input,
+.craftFields .extra input {
+  width: 100%;
+  min-width: 0;
+}
+.extras ul {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding-left: 16px;
+  color: #9fb9e6;
+  font-size: 13px;
+  line-height: 1.5;
+}

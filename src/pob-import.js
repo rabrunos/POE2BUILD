@@ -33,7 +33,6 @@ const pobWords = {
     'Diese Seite lässt andere Seiten den Build nicht lesen. Öffne den Link, kopiere den Path-of-Building-Code und füge ihn hier ein.',
   ],
   nodes: ['Pontos da árvore', 'Points of the tree', 'Puntos del árbol', 'Points de l’arbre', 'Punkte des Baums'],
-  runes: ['Runas em item único', 'Runes on a unique item', 'Runas en objeto único', 'Runes sur un objet unique', 'Runen auf einzigartigem Gegenstand'],
   full: ['Sem encaixe livre', 'No free slot', 'Sin hueco libre', 'Aucun emplacement libre', 'Kein freier Platz'],
   how: [
     'Também aceita o código do Path of Building 2. No programa, abra Import/Export Build, clique em Generate e copie. Personagens do jogo entram no Path of Building pela mesma tela.',
@@ -163,6 +162,25 @@ function uniqueRolls(x, lines) {
   return rolls;
 }
 
+// Runes, a corrupted modifier and the anointed notable of a unique item.
+function uniqueExtras(x, lines) {
+  const b = craftBaseOf(x);
+  const extras = { runes: [], enchant: '', anoint: '' };
+  for (const line of lines) {
+    const rune = line.match(/^Rune: (.+)$/)?.[1];
+    const { text, marks } = cleanItemLine(line);
+    if (rune) {
+      if (b && crafting.byRune.has(rune)) extras.runes.push(rune);
+    } else if (!marks.includes('enchant') || marks.includes('rune')) continue;
+    else if (/^Allocates /.test(text)) extras.anoint = text.slice(10);
+    else {
+      const found = b && englishLine(text);
+      extras.enchant ||= (found && tierWith(b, found, (s) => s === 'corrupted')?.id) || '';
+    }
+  }
+  return extras.runes.length || extras.enchant || extras.anoint ? extras : null;
+}
+
 async function readPobBuild(source) {
   const root = readXML(source);
   const pob = childOf(root, 'PathOfBuilding2');
@@ -170,7 +188,7 @@ async function readPobBuild(source) {
   await loadCrafting();
   const info = childOf(pob, 'Build')?.attrs || {};
   const missed = [];
-  const plan = { name: '', notes: '', gear: {}, gems: [], supports: {}, rolls: {}, quality: {}, tuning: {}, level: bound(+info.level || startLevel, 1, 100) };
+  const plan = { name: '', notes: '', gear: {}, gems: [], supports: {}, rolls: {}, quality: {}, extras: {}, tuning: {}, level: bound(+info.level || startLevel, 1, 100) };
   plan.notes = (childOf(pob, 'Notes')?.text || '').replace(/\^(?:x[\da-f]{6}|\d)/gi, '').trim().slice(0, 50000);
 
   // The tree first, because two passives change what the hands can hold.
@@ -237,7 +255,8 @@ async function readPobBuild(source) {
     for (const [key, value] of Object.entries(uniqueRolls(x, lines))) plan.rolls[place + '.' + key] = value;
     const quality = lines.map((line) => line.match(itemTextWords.quality)?.[1]).find(Boolean);
     if (quality && +quality !== fullQuality) plan.quality[place] = +quality;
-    if (lines.some((line) => /^Rune: (?!None)/.test(line))) missed.push(pobText('runes') + ' · ' + x.n);
+    const extras = uniqueExtras(x, lines);
+    if (extras) plan.extras[place] = extras;
   };
   const itemSet = openSet(childrenOf(itemsNode, 'ItemSet'), itemsNode?.attrs.activeItemSet);
   const active = +(itemSet?.attrs.weaponSet || 1) === 2 || itemSet?.attrs.useSecondWeaponSet === 'true' ? 2 : 1;

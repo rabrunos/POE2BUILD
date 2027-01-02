@@ -455,6 +455,7 @@ function gearSnapshot() {
       socketPositions: build.socketPositions || {},
       rolls: build.rolls,
       quality: build.quality,
+      extras: build.extras || {},
     }),
   );
 }
@@ -618,7 +619,7 @@ document.addEventListener('drop', (e) => {
   if (other) build.gear[from] = other;
   else delete build.gear[from];
   build.gear[k] = x.id;
-  for (const field of ['quality', 'rolls']) {
+  for (const field of ['quality', 'rolls', 'extras']) {
     const dict = build[field];
     if (!dict) continue;
     const copy = { ...dict },

@@ -38,6 +38,7 @@ const appScripts = [
   'inventory',
   'item-text',
   'pob-import',
+  'unique-extras',
   'crafting-ui',
   'updates',
   'share',

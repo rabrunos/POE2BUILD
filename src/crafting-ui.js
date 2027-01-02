@@ -185,6 +185,8 @@ async function openCrafter({ slot = '', id = '' } = {}) {
   } catch {
     return say(crText('offline'));
   }
+  // The notables that an amulet can allocate come from the tree.
+  if (!passiveData) await loadPassives().catch(() => {});
   const plan = id ? readMade(id) : null;
   craft = { slot, id, plan, view: plan ? 'edit' : 'bases', query: '', shown: 40, source: '' };
   const types = craftTypesFor(slot);
@@ -669,6 +671,7 @@ function editHTML() {
           .join('') +
         '</select></label>'
       : '') +
+    (b.t === 'Amulet' ? anointField(plan.anoint, 'data-craft-anoint') : '') +
     '<label class="statinput craftName"><span>' +
     esc(crText('name')) +
     '</span><input type="text" maxlength="60" autocomplete="off" data-craft-name value="' +
@@ -995,6 +998,10 @@ function bindCrafter() {
       drawCrafter(true);
     } else if ('craftQuality' in el.dataset) {
       plan.quality = el.value = bound(Math.round(el.value), 0, 40);
+      drawCraftSide();
+    } else if ('craftAnoint' in el.dataset) {
+      plan.anoint = notableTitle(el.value) || undefined;
+      if (el.value && !plan.anoint) say(extraText('search'));
       drawCraftSide();
     } else if ('craftCatalyst' in el.dataset) {
       plan.catalyst = el.value;

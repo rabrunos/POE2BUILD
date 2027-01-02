@@ -30,13 +30,6 @@ const wsWords = {
     'Au-delà des 24 points de base',
     'Über den üblichen 24 Punkten',
   ],
-  xml: [
-    'XML e código usam só o conjunto ativo. O JSON guarda os dois.',
-    'XML and code use only the active set. JSON saves both.',
-    'XML y código usan el conjunto activo. JSON guarda ambos.',
-    'XML et code ne gardent que l’ensemble actif. JSON garde les deux.',
-    'XML und Code nutzen nur das aktive Set. JSON speichert beide.',
-  ],
   exchange: [
     'Trocar conjuntos',
     'Swap weapon sets',
@@ -191,7 +184,7 @@ function exchangeSets(p, { weapons, skills, passives }) {
     ensureSets(p).active = other[n];
     swapHands(p, n);
     // Rolls and quality are stored by hand and set, such as main and main2.
-    for (const group of ['rolls', 'quality'])
+    for (const group of ['rolls', 'quality', 'extras'])
       if (p[group])
         p[group] = Object.fromEntries(
           Object.entries(p[group]).map(([key, value]) => [

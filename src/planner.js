@@ -10,6 +10,7 @@ function importSettings(tmp, v, live) {
         tmp[group][k] = bound(val, group === 'rolls' ? -999999 : 0, 999999);
     }
   }
+  if (v.extras) tmp.extras = checkedExtras(v.extras);
   tmp.combat = cleanCombat(v.combat);
   tmp.tuning = {};
   for (let id of live) {
@@ -185,7 +186,7 @@ function openStats() {
     ptxt('fromLevel') +
     '</p><h2>Valores de cada peça</h2><p class="helper">Cada valor começa no máximo. Use o número do seu item. As linhas em dourado ficam fora do cálculo.</p>' +
     t.items
-      .map(({ x, slot, parts, off, def, w, values, inactive }) => {
+      .map(({ x, slot, parts, off, def, w, values, labels, inactive }) => {
         const ky = slotKey(slot) + '.' + x.id;
         return (
           '<details class="piece" ' +
@@ -223,7 +224,7 @@ function openStats() {
                 (off.includes(i) ? 'pending' : '') +
                 '"><span>' +
                 (off.includes(i) ? '◇ ' : '') +
-                esc(displayMods(x)[i] || v) +
+                esc(labels[i] || v) +
                 '</span><div>' +
                 (!inactive
                   ? parts
@@ -243,6 +244,7 @@ function openStats() {
                 '</div></div>',
             )
             .join('') +
+          (inactive ? '' : extrasHTML(x, slot)) +
           '</details>'
         );
       })
@@ -332,7 +334,7 @@ function updateTotals() {
             ' · ' +
             q.off.length +
             '</summary>' +
-            q.off.map((i) => '<p>' + esc(displayMods(q.x)[i] || q.values[i]) + '</p>').join('') +
+            q.off.map((i) => '<p>' + esc(q.labels[i] || q.values[i]) + '</p>').join('') +
             '</details>',
         )
         .join('');
@@ -683,10 +685,22 @@ document.addEventListener('change', (e) => {
       updateTotals();
     }
 });
+// Numbers of the classes in the files of Path of Building. The ascendancies come with the tree.
+const pobClasses = { Witch: 1, Ranger: 2, Duelist: 3, Shadow: 4, Warrior: 6, Sorceress: 7, Huntress: 8, Mercenary: 9, Monk: 10, Druid: 11 };
+// The pieces of one weapon set, with the values and quality of the build.
+function piecesOfSet(n) {
+  if (currentSet() === n) return gearTotals().items;
+  const original = build;
+  try {
+    build = { ...original, gear: { ...original.gear }, weaponSets: original.weaponSets ? { ...original.weaponSets } : undefined };
+    swapHands(build, n);
+    return gearTotals().items;
+  } finally {
+    build = original;
+  }
+}
 function pobXML(lvl) {
   const slotMap = {
-    main: 'Weapon 1',
-    off: 'Weapon 2',
     body: 'Body Armour',
     helm: 'Helmet',
     gloves: 'Gloves',
@@ -701,32 +715,51 @@ function pobXML(lvl) {
     life: 'Flask 1',
     mana: 'Flask 2',
   };
-  const t = gearTotals(),
-    links = [],
+  const links = [],
     w = [],
     nodes = [],
+    sockets = [],
     sources = {},
     groups = [];
   const xml = (s) =>
     esc(String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')).replaceAll('&#39;', '&apos;');
-  for (const { x, slot, values } of t.items) {
-    if (slot === 'other') {
-      w.push(x.n);
-      continue;
-    }
-    const n = nodes.length + 1,
-      bn = baseName(x),
-      title = x.e + ', ' + bn;
-    const quality = build.quality?.[slotKey(slot) + '.' + x.id] ?? x.plan?.quality ?? fullQuality;
+  const plan = passiveData && treeOf(build.passives) === passiveData.version ? checkedPassives(build.passives) : null;
+  const places = (plan?.ids || []).filter((id) => passiveData.nodes.get(id).kind === 'jewel');
+  function item({ x, slot, values }, name, n) {
+    const id = nodes.length + 1;
+    const key = slot + (n === 2 ? '2' : '') + '.' + x.id;
+    const quality = build.quality?.[key] ?? x.plan?.quality ?? fullQuality,
+      extras = build.extras?.[key];
+    const more = extraRows(x, slot, extras || null);
     const raw = x.made
       ? itemAsText(x, quality)
-      : ['Rarity: UNIQUE', x.e, bn, 'Quality: ' + quality, 'Implicits: 0', ...values].join('\n');
-    nodes.push('<Item id="' + n + '">\n' + xml(raw) + '\n</Item>');
-    if (slotMap[slot]) {
-      links.push('<Slot name="' + slotMap[slot] + '" itemId="' + n + '"/>');
-      for (const k of x.keys) sources[idOf(k)] = { slot: slotMap[slot], src: 'Item:' + n + ':' + title };
+      : [
+          ...['Rarity: UNIQUE', x.e, baseName(x), 'Quality: ' + quality],
+          ...more.filter((row) => row.rune).map((row) => 'Rune: ' + row.rune),
+          'Implicits: ' + more.length,
+          ...more.map((row) => (row.rune ? '{enchant}{rune}' : '{enchant}') + row.en),
+          ...values.slice(0, values.length - more.length),
+          ...(extras?.enchant ? ['Corrupted'] : []),
+        ].join('\n');
+    nodes.push('<Item id="' + id + '">\n' + xml(raw) + '\n</Item>');
+    if (name) {
+      links.push('<Slot name="' + name + '" itemId="' + id + '"/>');
+      for (const k of x.keys) sources[idOf(k)] ??= { slot: name, src: 'Item:' + id + ':' + x.e + ', ' + baseName(x) };
     }
+    return id;
   }
+  for (const row of piecesOfSet(currentSet())) {
+    if (row.slot === 'main' || row.slot === 'off') continue;
+    if (/^jewel/.test(row.slot)) {
+      const place = places.shift();
+      if (place) sockets.push('<Socket nodeId="' + place + '" itemId="' + item(row) + '"/>');
+      else w.push(row.x.n);
+    } else if (slotMap[row.slot]) item(row, slotMap[row.slot]);
+    else w.push(row.x.n);
+  }
+  for (const n of [1, 2])
+    for (const row of piecesOfSet(n))
+      if (row.slot === 'main' || row.slot === 'off') item(row, 'Weapon ' + (row.slot === 'main' ? 1 : 2) + (n === 2 ? ' Swap' : ''), n);
   function gem(x, level) {
     if (!x.pob) {
       w.push(x.n);
@@ -745,13 +778,13 @@ function pobXML(lvl) {
       '" quality="0" count="1" enableGlobal1="true" enableGlobal2="true"/>'
     );
   }
-  const active = [...build.gems.filter((id) => inSet(id)), ...nativeSkills().keys()];
-  for (const id of active) {
-    let g = byId.get(id);
+  for (const id of orderedSkills(build)) {
+    const g = byId.get(id);
     if (!g) continue;
     const source = sources[id],
       opt = build.tuning?.[id] || {},
-      supports = build.supports[id] || [];
+      supports = build.supports[id] || [],
+      sets = boundSets(g);
     if (g.kind === 'H' && !supports.length) continue;
     if (g.kind === 'H' && !source) {
       w.push(g.n);
@@ -765,7 +798,11 @@ function pobXML(lvl) {
         '" ' +
         (source ? 'source="' + xml(source.src) + '" slot="' + xml(source.slot) + '" ' : '') +
         (opt.count ? 'groupCount="' + opt.count + '" ' : '') +
-        'mainActiveSkill="1" set1="true" set2="true" set3="true">' +
+        'mainActiveSkill="1" set1="' +
+        sets.includes(1) +
+        '" set2="' +
+        sets.includes(2) +
+        '" set3="true">' +
         main +
         supports.map((k) => gem(byId.get(k), 1)).join('') +
         '</Skill>',
@@ -773,12 +810,45 @@ function pobXML(lvl) {
   }
   const { buildVersion, exportedAt } = exportMetadata();
   const stamp = "Exile's Almanac v" + buildVersion + ' · ' + exportedAt;
+  const ofSet = (n) => plan.ids.filter((id) => plan.sets?.[id] === n).join();
+  const ofAttribute = (key) => plan.ids.filter((id) => plan.attributes[id] === key).join();
+  const tree = plan
+    ? '<Tree activeSpec="1"><Spec title="' +
+      xml(build.name) +
+      '" treeVersion="' +
+      plan.tree.replace('.', '_') +
+      '" classInternalId="' +
+      (pobClasses[plan.cls] || '') +
+      '" ascendancyInternalId="' +
+      xml(passiveData.classes[plan.cls][plan.asc] || '') +
+      '" secondaryAscendClassId="0" masteryEffects="" nodes="' +
+      plan.ids.join() +
+      '">' +
+      [1, 2].map((n) => (ofSet(n) ? '<WeaponSet' + n + ' nodes="' + ofSet(n) + '"/>' : '')).join('') +
+      '<Sockets>' +
+      sockets.join('') +
+      '</Sockets><Overrides><AttributeOverride strNodes="' +
+      ofAttribute('str') +
+      '" dexNodes="' +
+      ofAttribute('dex') +
+      '" intNodes="' +
+      ofAttribute('int') +
+      '"/></Overrides></Spec></Tree>\n'
+    : '';
   const s =
     '<?xml version="1.0" encoding="UTF-8"?>\n<PathOfBuilding2>\n<Build targetVersion="0_1" viewMode="SKILLS" level="' +
     bound(Math.round(lvl), 1, 100) +
-    '" mainSocketGroup="1" characterLevelAutoMode="false"/>\n<Items activeItemSet="1" weaponSet="1">' +
+    '" ' +
+    (plan ? 'className="' + xml(plan.cls) + '" ascendClassName="' + xml(plan.asc || 'None') + '" ' : '') +
+    'mainSocketGroup="1" characterLevelAutoMode="false"/>\n' +
+    tree +
+    '<Items activeItemSet="1" weaponSet="' +
+    currentSet() +
+    '">' +
     nodes.join('\n') +
-    '<ItemSet id="1" weaponSet="1">' +
+    '<ItemSet id="1" weaponSet="' +
+    currentSet() +
+    '">' +
     links.join('') +
     '</ItemSet></Items>\n<Skills activeSkillSet="1"><SkillSet id="1">' +
     groups.join('') +
@@ -791,10 +861,9 @@ function pobPrompt() {
   const { w } = pobXML(levelOf());
   showGeneral(
     'Path of Building · PoE 2',
-    '<p>Exporte as peças ajustadas, as gemas, os vínculos reconhecidos e as anotações. No Path of Building Community para PoE 2, use a tela de importação de builds para colar o código.</p>' +
+    '<p>Leva classe, árvore, os dois conjuntos de armas, itens, joias, gemas, suportes e anotações. No Path of Building Community para PoE 2, cole o código na tela de importação.</p>' +
       field('id="pobLevel"', 'Nível do personagem', levelOf(), 1, 100) +
-      ('<p class="fine">' + wsText('xml') + '</p>') +
-      '<p class="fine">Exportação experimental. Confira classe, árvore, joias, habilidades de itens, tipos de arma e condições dentro do PoB. Ajustes manuais de atributos e reserva ficam apenas no JSON.</p>' +
+      '<p class="fine">Confira no PoB as habilidades de itens, as condições e o encaixe de cada joia. Reserva ajustada à mão fica só no JSON.</p>' +
       (w.length
         ? '<p class="warn">Sem correspondência para exportar · ' +
           w.map((xmlName) => esc(xmlName)).join(', ') +

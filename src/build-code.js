@@ -10,6 +10,7 @@ const shortFields = {
   weaponSets: 'w',
   rolls: 'r',
   quality: 'q',
+  extras: 'e',
   tuning: 'u',
   level: 'c',
   combat: 'f',

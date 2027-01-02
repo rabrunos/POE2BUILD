@@ -89,7 +89,11 @@ Pictures of the bases load from the image server of the game. Without them, the 
 
 **Import** in **My build** also takes the code of [Path of Building Community for PoE 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), or its XML file as text. In the program, open **Import/Export Build**, click **Generate** and copy. A character of an account gets there through the same screen, so this is also the way to bring one from the game.
 
-Level, class, ascendancy, tree version, points of both weapon sets, chosen attributes, items, jewels, skills with their levels, supports and notes come in. Rare and magic items become items of the editor, with the modifiers and values of the text. Only the tree, item set and skill set that were open are read. A window lists everything that found no place, such as runes on unique items. Most sites that keep codes do not let other pages read them, so a link asks for the code instead.
+Level, class, ascendancy, tree version, points of both weapon sets, chosen attributes, items, jewels, skills with their levels, supports and notes come in. Rare and magic items become items of the editor, with the modifiers and values of the text. Only the tree, item set and skill set that were open are read. Names of bases that changed in the game are recognised. A window lists everything that found no place. Most sites that keep codes do not let other pages read them, so a link asks for the code instead.
+
+**PoB · XML** goes the other way with the same content, as a code or a file. Jewels take the allocated sockets of the tree in order.
+
+Runes, a corrupted modifier and the anointed notable of a unique item are chosen under its values, in **Character stats**. They are kept in `extras`, by place and item, like `rolls` and `quality`. `src/unique-extras.js` turns them into lines. An amulet of the editor has its own anoint field. The notable counts without a passive point.
 
 ## Share a build
 
