@@ -1202,5 +1202,8 @@
  "Create a new one": "Создать новый",
  "Updating replaces only what came. Current items, tree and notes stay when they do not come. You can undo it.": "Обновление заменяет только то, что пришло. Текущие предметы, дерево и заметки остаются, если их нет в импорте. Это можно отменить.",
  "Build updated": "Билд обновлён",
- "Update the open build": "Обновить открытый билд"
+ "Update the open build": "Обновить открытый билд",
+ "Marauder": "Дикарь",
+ "Templar": "Жрец",
+ "Not in the game yet": "Пока нет в игре"
 }

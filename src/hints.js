@@ -113,7 +113,7 @@ function hideBubble() {
 async function showBubble(el) {
   if (bubbleOf === el) return;
   bubbleOf = el;
-  const html = el.classList.contains('coin') ? coinHint(el) : termHint(el, await loadTerms());
+  const html = el.classList.contains('coin') ? coinHint(el) : el.classList.contains('runeHint') ? runeHint(el) : termHint(el, await loadTerms());
   if (bubbleOf !== el || !html) return;
   bubble ??= Object.assign(document.createElement('div'), { id: 'bubble', role: 'tooltip' });
   // A window of the page covers everything outside it. A popover inside it stays on top.
@@ -123,12 +123,15 @@ async function showBubble(el) {
   bubble.hidden = false;
   bubble.showPopover?.();
   const r = el.getBoundingClientRect();
-  const left = r.left + r.width / 2 - bubble.offsetWidth / 2;
-  const above = r.top - bubble.offsetHeight - 8;
-  bubble.style.left = Math.max(8, Math.min(innerWidth - bubble.offsetWidth - 8, left)) + 'px';
-  bubble.style.top = (above >= 8 ? above : Math.min(innerHeight - bubble.offsetHeight - 8, r.bottom + 8)) + 'px';
+  const [w, h] = [bubble.offsetWidth, bubble.offsetHeight];
+  // The runes sit at the edge of the card, so beside them it covers nothing of the item.
+  const beside = el.classList.contains('runeHint') && r.right + w + 20 < innerWidth;
+  const left = beside ? r.right + 12 : r.left + r.width / 2 - w / 2;
+  const above = beside ? Math.max(8, r.top + r.height / 2 - h / 2) : r.top - h - 8;
+  bubble.style.left = Math.max(8, Math.min(innerWidth - w - 8, left)) + 'px';
+  bubble.style.top = Math.min(innerHeight - h - 8, above >= 8 ? above : r.bottom + 8) + 'px';
 }
-const explained = (target) => target?.closest?.('.term, .coin');
+const explained = (target) => target?.closest?.('.term, .coin, .runeHint');
 document.addEventListener?.('pointerover', (e) => {
   if (e.pointerType === 'touch') return;
   const el = explained(e.target);
@@ -140,7 +143,7 @@ document.addEventListener?.('click', (e) => {
   if (!el || bubbleOf === el) return hideBubble();
   showBubble(el);
 });
-document.addEventListener?.('focusin', (e) => e.target.classList?.contains('coin') && e.target.matches(':focus-visible') && showBubble(e.target));
+document.addEventListener?.('focusin', (e) => e.target.matches?.('.coin:focus-visible, .runeHint:focus-visible') && showBubble(e.target));
 document.addEventListener?.('focusout', (e) => e.target === bubbleOf && hideBubble());
 document.addEventListener?.('keydown', (e) => e.key === 'Escape' && hideBubble());
 if (typeof window !== 'undefined') window.addEventListener('scroll', hideBubble, true);

@@ -1202,5 +1202,8 @@
  "Create a new one": "สร้างใหม่",
  "Updating replaces only what came. Current items, tree and notes stay when they do not come. You can undo it.": "การอัปเดตจะเปลี่ยนเฉพาะสิ่งที่นำเข้ามา ไอเทมปัจจุบัน ต้นไม้ และบันทึกจะคงอยู่หากไม่ได้มาด้วย เลิกทำได้",
  "Build updated": "อัปเดตบิลด์แล้ว",
- "Update the open build": "อัปเดตบิลด์ที่เปิดอยู่"
+ "Update the open build": "อัปเดตบิลด์ที่เปิดอยู่",
+ "Marauder": "Marauder",
+ "Templar": "Templar",
+ "Not in the game yet": "ยังไม่มีในเกม"
 }

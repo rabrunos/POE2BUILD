@@ -28,6 +28,37 @@ function runeLook(name) {
   const rune = crafting.byRune.get(name);
   return rune?.[1] ? '' : ' lit' + (/PerfectRune/.test(crafting.icons[rune?.[5]]?.[0]) ? ' perfect' : '');
 }
+// What one of these runes gives in the item, with everything that raises it.
+function runeGives(x, slot, name) {
+  const rows = x.made ? x.rows.map((row, i) => ({ ...row, local: x.uiMods[i] })) : extraRows(x, slot);
+  const lines = rows.filter((row) => row.kind === 'rune' && row.rune === name).map((row) => row.local);
+  return lines.slice(0, lines.length / runesOf(x, slot).filter((other) => other === name).length);
+}
+// The items that a place of the data stands for.
+function runePlaceName(place) {
+  const named = { weapon: 'Armas', armour: 'Armaduras e escudos' }[place];
+  if (named) return localeText(named);
+  const types = Object.keys(craftTypes);
+  const meant = { caster: ['Wand', 'Staff', 'Sceptre'], shield: types.filter(isShield), sword: types.filter((type) => /Sword/.test(type)) }[place];
+  return (meant || types.filter((type) => type.toLowerCase() === place)).map(typeLabel).join(', ');
+}
+// The bubble of a rune: its effect in this item and then what it gives in the others.
+function runeHint({ dataset: { rune: name, gives } }) {
+  const [, , level, places] = crafting.byRune.get(name);
+  const others = new Map();
+  for (const [place, lines] of Object.entries(places)) {
+    const text = lines.map(craftLine).join('\n');
+    if (text !== gives) others.set(text, [...(others.get(text) || []), runePlaceName(place)]);
+  }
+  return (
+    '<strong>' +
+    esc(craftName(name)) +
+    '</strong>' +
+    (gives ? '<p class="gives">' + esc(gives) + '</p>' : '') +
+    (others.size ? '<dl>' + [...others].map(([text, where]) => '<dt>' + esc(where.join(', ')) + '</dt><dd>' + esc(text) + '</dd>').join('') + '</dl>' : '') +
+    (level ? '<small>' + esc(localeText('Nível') + ' ' + level) + '</small>' : '')
+  );
+}
 // Put a rune in one of the sockets, or take it out without a name. The others close the gap.
 function withRune(runes, at, name) {
   const next = [...runes];

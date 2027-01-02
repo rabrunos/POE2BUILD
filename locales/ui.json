@@ -3784,5 +3784,23 @@
   "Revisa en PoB las habilidades de objetos, las condiciones y el engarce de cada joya. La reserva ajustada a mano queda solo en el JSON.",
   "Vérifie dans PoB les compétences d’objets, les conditions et la châsse de chaque joyau. Une réservation réglée à la main reste seulement dans le JSON.",
   "Prüfe in PoB Gegenstandsfertigkeiten, Bedingungen und die Fassung jedes Juwels. Eine von Hand gesetzte Reservierung bleibt nur im JSON."
+ ],
+ "Espoliador": [
+  "Marauder",
+  "Merodeador",
+  "Maraudeur",
+  "Marodeur"
+ ],
+ "Templário": [
+  "Templar",
+  "Templario",
+  "Templier",
+  "Templer"
+ ],
+ "Ainda não está no jogo": [
+  "Not in the game yet",
+  "Aún no está en el juego",
+  "Pas encore dans le jeu",
+  "Noch nicht im Spiel"
  ]
 }

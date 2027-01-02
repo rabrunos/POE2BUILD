@@ -297,6 +297,11 @@
 .cardRunes figure {
   width: 68px;
   margin: 0;
+  border-radius: 7px;
+  cursor: help;
+}
+.cardRunes figure:hover img {
+  filter: brightness(1.3);
 }
 .cardRunes img {
   display: block;
@@ -375,6 +380,30 @@
   justify-content: center;
   gap: 5px;
   font-size: 14px;
+}
+#bubble .gives {
+  color: #87d0bd;
+  font-weight: 600;
+}
+/* What a rune gives in other items. */
+#bubble dl {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 4px 12px;
+  margin: 9px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid #ffffff1c;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: left;
+}
+#bubble dt {
+  max-width: 130px;
+  color: #8a8f98;
+}
+#bubble dd {
+  margin: 0;
+  white-space: pre-line;
 }
 #bubble small {
   display: block;

@@ -1202,5 +1202,8 @@
  "Create a new one": "建立新的",
  "Updating replaces only what came. Current items, tree and notes stay when they do not come. You can undo it.": "更新只會取代匯入的部分。目前的物品、天賦樹和筆記若未包含在內，會保持不變。可以復原。",
  "Build updated": "構築已更新",
- "Update the open build": "更新開啟中的構築"
+ "Update the open build": "更新開啟中的構築",
+ "Marauder": "野蠻人",
+ "Templar": "聖騎士",
+ "Not in the game yet": "尚未在遊戲中推出"
 }

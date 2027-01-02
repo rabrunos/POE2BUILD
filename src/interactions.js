@@ -42,20 +42,26 @@ const weaponSlots = {
   'Espadas de Uma Mão': 'One Hand Sword',
   'Espadas de Duas Mãos': 'Two Hand Sword',
 };
-// In the order of the emblems in assets/classes.webp.
+// In the order of the game: two rows, and the two classes of a column share their attributes.
 const classNames = {
-  Warrior: 'Guerreiro',
-  Duelist: 'Duelista',
-  Mercenary: 'Mercenário',
   Ranger: 'Patrulheira',
-  Huntress: 'Caçadora',
+  Warrior: 'Guerreiro',
   Druid: 'Druida',
   Witch: 'Bruxa',
-  Sorceress: 'Feiticeira',
+  Mercenary: 'Mercenário',
   Monk: 'Monge',
+  Huntress: 'Caçadora',
+  Marauder: 'Espoliador',
+  Templar: 'Templário',
+  Sorceress: 'Feiticeira',
+  Duelist: 'Duelista',
   Shadow: 'Sombra',
 };
-const classList = Object.keys(classNames);
+// The game shows these two in grey until they can be played.
+const classSoon = ['Marauder', 'Templar'];
+const classList = Object.keys(classNames).filter((k) => !classSoon.includes(k));
+// In the order of the emblems in assets/classes.webp.
+const classEmblems = ['Warrior', 'Duelist', 'Mercenary', 'Ranger', 'Huntress', 'Druid', 'Witch', 'Sorceress', 'Monk', 'Shadow', ...classSoon];
 // The classes picked in the filter. None and all of them both show everything.
 const pickedClasses = new Set();
 const classFilter = () => pickedClasses.size > 0 && pickedClasses.size < classList.length;
@@ -74,17 +80,18 @@ const classByWeapon = {
 const weaponLabel = (k) => localeText(weaponNames[k] || k);
 const classLabel = (k) => localeText(classNames[k] || k);
 const classMark = (k) =>
-  classNames[k] ? `<i class="classMark" data-class="${k}" style="--n:${classList.indexOf(k)}"></i>` : '';
+  classNames[k] ? `<i class="classMark" data-class="${k}" style="--n:${classEmblems.indexOf(k)}"></i>` : '';
 const classHint =
   'A classe indica o grupo de gemas recomendado. Outras classes também podem usá-las.';
 function classPicker() {
   const everything = !classFilter();
   const html =
     `<div class="classTop"><span class="label">${esc(localeText('Classe'))}<button type="button" class="hintMark" data-class-hint title="${attr(localeText(classHint))}" aria-label="${attr(localeText(classHint))}">?</button></span><button type="button" class="everyClass" data-pick-class="" aria-pressed="${everything}" title="${attr(localeText('Todas as classes'))}">${esc(localeText('Todas'))}</button></div>` +
-    classList
+    Object.keys(classNames)
       .map((k) => {
-        const name = attr(classLabel(k));
-        return `<button type="button" data-pick-class="${k}" aria-pressed="${pickedClasses.has(k)}" aria-label="${name}" title="${name}">${classMark(k)}<small>${esc(classLabel(k))}</small></button>`;
+        const soon = classSoon.includes(k);
+        const name = attr(classLabel(k) + (soon ? ' · ' + localeText('Ainda não está no jogo') : ''));
+        return `<button type="button" ${soon ? 'class="soon" aria-disabled="true"' : `data-pick-class="${k}" aria-pressed="${pickedClasses.has(k)}"`} aria-label="${name}" title="${name}">${classMark(k)}<small>${esc(classLabel(k))}</small></button>`;
       })
       .join('');
   for (const el of document.querySelectorAll('.classPick')) {

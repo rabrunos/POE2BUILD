@@ -182,7 +182,7 @@ function cardSide(x, slot) {
     '<div class="cardSide"><div class="cardArt">' +
     pic(x) +
     '</div>' +
-    (runes.length ? '<div class="cardRunes">' + runes.map((name) => '<figure>' + runePicture(name) + '<figcaption translate="no">' + esc(craftName(name)) + '</figcaption></figure>').join('') + '</div>' : '') +
+    (runes.length ? '<div class="cardRunes">' + runes.map((name) => '<figure class="runeHint" tabindex="0" data-rune="' + attr(name) + '" data-gives="' + attr(runeGives(x, slot, name).join('\n')) + '">' + runePicture(name) + '<figcaption translate="no">' + esc(craftName(name)) + '</figcaption></figure>').join('') + '</div>' : '') +
     '</div>'
   );
 }

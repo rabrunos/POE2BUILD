@@ -1202,5 +1202,8 @@
  "Create a new one": "새로 만들기",
  "Updating replaces only what came. Current items, tree and notes stay when they do not come. You can undo it.": "업데이트는 가져온 내용만 바꿉니다. 현재 아이템, 트리, 메모는 가져온 내용에 없으면 그대로 남습니다. 실행 취소할 수 있습니다.",
  "Build updated": "빌드를 업데이트했습니다",
- "Update the open build": "열린 빌드 업데이트"
+ "Update the open build": "열린 빌드 업데이트",
+ "Marauder": "머라우더",
+ "Templar": "템플러",
+ "Not in the game yet": "아직 게임에 없음"
 }

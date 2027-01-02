@@ -34,6 +34,11 @@ def embed(name):
     missing = set(icons()) - set(font.getBestCmap())
     if missing:
         raise SystemExit('Not in the icon font: ' + ', '.join(f'{code:x}' for code in sorted(missing)))
+    # The source says that every drawing starts at the left edge. Without its margin an icon sits off centre.
+    for glyph, (width, _) in font['hmtx'].metrics.items():
+        drawing = font['glyf'][glyph]
+        drawing.recalcBounds(font['glyf'])
+        font['hmtx'].metrics[glyph] = (width, getattr(drawing, 'xMin', 0))
     font.flavor = 'woff2'
     out = io.BytesIO()
     font.save(out)
