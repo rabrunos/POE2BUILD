@@ -1,5 +1,6 @@
 'use strict';
-const fmtNum = (n) => Number(n.toFixed(4)).toLocaleString('pt-BR', { maximumFractionDigits: 3 });
+const numberFormat = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 3 });
+const fmtNum = (n) => numberFormat.format(Number(n.toFixed(4)));
 function families(s) {
   return s.families?.length
     ? s.families
@@ -100,42 +101,25 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
     rules = [];
   const notes = [],
     apply = (r) => 1 + Number(r) / 100;
-  const tags = flat(g.te)
-      .split(',')
-      .map((s) => s.trim()),
+  const tags = gemTags(g),
     tagged = (k) => tags.includes(k),
     isAttack = tagged('attack'),
     isSpell = tagged('spell'),
     isPet = tagged('minion'),
     buff = tagged('buff');
   const cfg = build.tuning?.[g.id] || {};
-  if (gear.scoped?.length) gear = passiveGear(gear, g, tagged, cfg);
-  for (const [types, n] of gear.levels)
-    if (
-      !types ||
-      types
-        .split(' ')
-        .every((k) => tagged(k) || (k === 'elemental' && ['fire', 'cold', 'lightning'].some(tagged)))
-    )
-      lplus += n;
-  if (gear.noCrit && !isPet) critOff = true;
-  if (gear.wildsurge && isSpell && (tagged('storm') || tagged('plant'))) {
-    mana *= 0.5;
-    duration *= 0.25;
-  }
-  if (gear.doubleMana) mana *= 2;
-  if (gear.lifeCost) lifeCost = true;
-  duration *= 1 + (gear.durationInc || 0) / 100;
-  if (tagged('projectile')) proj *= 1 + (gear.projectileSpeed || 0) / 100;
-  if (isAttack) attackInc = gear.attack + (tagged('totem') ? gear.totemAttack || 0 : 0);
-  if (isSpell) castInc = gear.cast + (tagged('totem') ? gear.totemCast || 0 : 0);
-  if (isPet) {
-    attackInc = gear.petAttack || 0;
-    castInc = gear.petCast || 0;
-  }
-  areaInc = tagged('aoe') ? gear.area : 0;
-  cdInc = gear.cooldown;
-  if (isPet) pet *= apply(gear.minion + (tagged('companion') ? gear.companionDamage || 0 : 0));
+  // Rules from the supports and from the conditional lines of the skill itself.
+  const info = { conditions: new Map(), counts: new Map(), waiting: [] },
+    linked = [];
+  const row = at(base),
+    partName = hitParts(z, head, row, isAttack)[cfg.hitPart || 0]?.name;
+  if (isAttack || isSpell || isPet)
+    for (const { part, text, local } of effectLines(g, v)) {
+      if (part && part !== partName) continue;
+      const line = lineAtLevelLocal(local, g, text, row),
+        found = ownRules(lineAtLevel(text, g, row), g.e);
+      for (const r of activeRules(found, { name: g.n, local: line, id: g.id }, info, gear)) linked.push({ ...r, source: g.n, text: line });
+    }
   for (const s of sup) {
     const only = { Uhtreds_Exodus: 1, Uhtreds_Omen: 2, Uhtreds_Augury: 3 }[s.u];
     if (!g.target.size && !g.alt?.some((t) => t.allow.length)) {
@@ -146,7 +130,9 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
       rest.push([s.n, 'Fora da lista da variante escolhida. Efeitos não aplicados.']);
       continue;
     }
-    for (const [tag, str, part] of s.lines) {
+    const read = new Map(effectLines(s).map((l) => [l.line, l]));
+    for (const entry of s.lines) {
+      const [tag, str, part] = entry;
       const t = flat(str),
         first = Number(t.match(/[-+]?\d+(?:[.,]\d+)?/)?.[0]?.replace(',', '.') || 0);
       if (tag === 'p') {
@@ -159,7 +145,7 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
       }
       if (tag !== 'm') continue;
       if (part && !/^(reforço|support)$/i.test(part)) {
-        rest.push([s.n, str]);
+        rest.push([s.n, str, read.get(entry)?.local]);
         continue;
       }
       if (
@@ -248,9 +234,49 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
         kill += first;
       else if (/^precisao aumentada em \d+% enquanto uma habilidade reforcada esta ativa$/.test(t))
         acc += first;
-      else rest.push([s.n, str]);
+      else {
+        const line = read.get(entry),
+          found = line ? supportRules(line.text) : [];
+        if (!found.length || !found.every((r) => !r.damage || !r.scope || r.scope.split('+').every(tagged))) {
+          rest.push([s.n, str, line?.local]);
+          continue;
+        }
+        const text = line.local;
+        for (const r of activeRules(found, { name: s.n, local: text, id: s.id }, info, gear)) linked.push({ ...r, id: s.id, source: s.n, text });
+      }
     }
   }
+  const lasting = linked.filter((r) => !r.damage);
+  for (const r of linked) if (r.damage) rules.push({ ...r.damage, id: r.id, source: r.source, text: r.text });
+  gear = { ...gear, scoped: [...(gear.scoped || []), ...lasting.filter((r) => !r.more)], mores: [...(gear.mores || []), ...lasting.filter((r) => r.more)] };
+  if (gear.scoped.length || gear.mores.length) gear = passiveGear(gear, g, tagged, cfg);
+  lplus += addedLevels(gear, tagged);
+  if (gear.noCrit && !isPet) critOff = true;
+  if (gear.wildsurge && isSpell && (tagged('storm') || tagged('plant'))) {
+    mana *= 0.5;
+    duration *= 0.25;
+  }
+  if (gear.doubleMana) mana *= 2;
+  mana *= ((1 + (gear.manaCost || 0) / 100) * moreOf(gear, 'manaCost')) / ((1 + (gear.manaEff || 0) / 100) * moreOf(gear, 'manaEff'));
+  if (gear.lifeCost) lifeCost = true;
+  duration *= 1 + (gear.durationInc || 0) / 100;
+  if (tagged('projectile')) proj *= 1 + (gear.projectileSpeed || 0) / 100;
+  if (isAttack && !isPet) attackInc += gear.attack + (tagged('totem') ? gear.totemAttack || 0 : 0);
+  if (isSpell && !isPet) castInc += gear.cast + (tagged('totem') ? gear.totemCast || 0 : 0);
+  if (isPet) {
+    attackInc += gear.petAttack || 0;
+    castInc += gear.petCast || 0;
+  }
+  if (tagged('aoe')) areaInc += gear.area;
+  cdInc += gear.cooldown;
+  if (!isPet) {
+    attack *= moreOf(gear, 'attack');
+    cast *= moreOf(gear, 'cast');
+    if (tagged('aoe')) area *= moreOf(gear, 'area');
+  }
+  cd *= moreOf(gear, 'cooldown');
+  duration *= moreOf(gear, 'durationInc');
+  if (isPet) pet *= apply(gear.minion + (tagged('companion') ? gear.companionDamage || 0 : 0)) * moreOf(gear, 'minion');
   let level = base + lplus;
   if (tiers.length && !tiers.includes(level)) {
     notes.push('O nível efetivo está fora da tabela. Valores limitados ao último nível disponível.');
@@ -616,6 +642,9 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
     rows,
     req,
     rest,
+    waiting: info.waiting,
+    conditions: info.conditions,
+    counts: info.counts,
     notes,
     level,
     base,

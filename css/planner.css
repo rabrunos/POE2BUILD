@@ -917,3 +917,23 @@
   gap: 14px;
   margin-bottom: 10px;
 }
+.tallies p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid #ffffff0d;
+  color: #c9ced5;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.tallies small {
+  flex: none;
+  color: var(--muted);
+}
+.ownFlags {
+  grid-template-columns: 1fr;
+}
+.ownFlags label {
+  align-items: start;
+}

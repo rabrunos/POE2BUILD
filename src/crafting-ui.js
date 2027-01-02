@@ -55,11 +55,18 @@ const crWords = {
   same: ['Nada muda nos valores calculados', 'No calculated value changes', 'No cambia ningún valor calculado', 'Aucune valeur calculée ne change', 'Kein berechneter Wert ändert sich'],
   paste: ['Colar item do jogo', 'Paste item from the game', 'Pegar objeto del juego', 'Coller un objet du jeu', 'Gegenstand aus dem Spiel einfügen'],
   pasteHint: [
-    'No jogo, passe o mouse sobre o item e aperte Ctrl+C. Depois cole o texto aqui.',
-    'In the game, point at the item and press Ctrl+C. Then paste the text here.',
-    'En el juego, pasa el ratón sobre el objeto y pulsa Ctrl+C. Luego pega el texto aquí.',
-    'Dans le jeu, pointe l’objet et appuie sur Ctrl+C. Colle ensuite le texte ici.',
-    'Zeige im Spiel auf den Gegenstand und drücke Strg+C. Füge den Text dann hier ein.',
+    'No PC, dentro do jogo, passe o mouse sobre o item e aperte Ctrl+C. Não aparece nada na tela, mas o texto já foi copiado. Depois cole aqui.',
+    'In the game on PC, point at the item and press Ctrl+C. Nothing shows on the screen, but the text is copied. Then paste it here.',
+    'En el juego en PC, pasa el ratón sobre el objeto y pulsa Ctrl+C. No aparece nada en pantalla, pero el texto ya está copiado. Luego pégalo aquí.',
+    'Dans le jeu sur PC, pointe l’objet et appuie sur Ctrl+C. Rien ne s’affiche, mais le texte est copié. Colle-le ensuite ici.',
+    'Zeige im Spiel am PC auf den Gegenstand und drücke Strg+C. Es erscheint keine Meldung, aber der Text ist kopiert. Füge ihn dann hier ein.',
+  ],
+  pasteMore: [
+    'O jogo precisa estar em inglês ou no idioma desta página. Para usar no celular, mande o texto para você mesmo e copie de lá.',
+    'The game must be in English or in the language of this page. To use it on the phone, send the text to yourself and copy it there.',
+    'El juego debe estar en inglés o en el idioma de esta página. Para usarlo en el móvil, envíate el texto y cópialo allí.',
+    'Le jeu doit être en anglais ou dans la langue de cette page. Sur téléphone, envoie-toi le texte et copie-le de là.',
+    'Das Spiel muss auf Englisch oder in der Sprache dieser Seite laufen. Für das Handy schick dir den Text selbst und kopiere ihn dort.',
   ],
   pasteBad: [
     'A base deste item não está na lista',
@@ -805,6 +812,8 @@ function pickHTML() {
 const pasteHTML = () =>
   '<form class="craftScroll craftPaste" data-craft-paste><p>' +
   esc(crText('pasteHint')) +
+  '</p><p class="helper">' +
+  esc(crText('pasteMore')) +
   '</p><textarea rows="12" spellcheck="false" autocomplete="off" aria-label="' +
   attr(crText('paste')) +
   '"></textarea><p class="warn" id="pasteError" hidden></p><button class="primary">' +

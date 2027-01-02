@@ -1,6 +1,6 @@
 'use strict';
 // The app release and the Path of Building data release have independent versions.
-const atlasVersion = '3.0.0';
+const atlasVersion = '3.1.0';
 const buildLabels = [
   'Criado por|Created by|Creado por|Créé par|Erstellt von',
   'Arquivo de origem|Source file|Archivo de origen|Fichier source|Quelldatei',
@@ -78,7 +78,16 @@ function two(x) {
     !!x && (/Duas Mãos/.test(x.t) || ['Cajados', 'Bastões', 'Arcos', 'Bestas', 'Talismãs', 'Armadilhas'].includes(x.t))
   );
 }
-function slotsFor(x) {
+// Two passives change what the hands can hold.
+function holdRules(p = build) {
+  const ids = p.passives?.ids;
+  if (!ids?.length || typeof passiveData === 'undefined' || !passiveData) return {};
+  const names = new Set(ids.map((id) => passiveData.nodes.get(id)).map((n) => n && passiveText(n, p.passives).english));
+  return { giant: names.has("Giant's Blood"), staffFocus: names.has('Instruments of Power') };
+}
+const giantWeapon = (x) => /^(?:Maças|Espadas|Machados) de Duas Mãos$/.test(x?.t);
+function slotsFor(x, p = build) {
+  if (giantWeapon(x) && holdRules(p).giant) return ['main', 'off'];
   let t = x.t;
   return (
     {
@@ -103,14 +112,16 @@ function slotsFor(x) {
         : ['other'])
   );
 }
-function conflict(x, slot, gear = build.gear) {
+function conflict(x, slot, gear = build.gear, p = build) {
   const a = slot === 'main' ? x : byId.get(gear.main),
     b = slot === 'off' ? x : byId.get(gear.off);
   return (
     (slot === 'main' || slot === 'off') &&
     a &&
     b &&
-    ((two(a) && !(a.t === 'Arcos' && b.t === 'Aljavas')) || (b.t === 'Aljavas' && a.t !== 'Arcos'))
+    ((two(a) && !(a.t === 'Arcos' && b.t === 'Aljavas')) || two(b) || (b.t === 'Aljavas' && a.t !== 'Arcos')) &&
+    !(giantWeapon(a) && b.t !== 'Aljavas' && (!two(b) || giantWeapon(b)) && holdRules(p).giant) &&
+    !(a.t === 'Cajados' && b.t === 'Focos' && holdRules(p).staffFocus)
   );
 }
 function nativeSkills(all = false) {
@@ -468,6 +479,8 @@ function exportBuild() {
 async function readPlan(imp) {
   const v = imp.plan;
   if (usesCrafting(v)) await loadCrafting();
+  // The tree can let a hand hold more.
+  if (v.passives?.ids?.length && v.gear?.off) await loadPassives(treeOf(v.passives)).catch(() => {});
   if (
     !['atlas-poe2-build-1', 'atlas-poe2-build-2'].includes(imp.format) ||
     !v.name ||
@@ -481,7 +494,7 @@ async function readPlan(imp) {
   tmp.notes = v.notes.slice(0, 50000);
   for (const [slot, id] of Object.entries(v.gear)) {
     let x = byId.get(id);
-    if (!Object.hasOwn(slots, slot) || x?.kind !== 'I' || !slotsFor(x).includes(slot)) throw Error();
+    if (!Object.hasOwn(slots, slot) || x?.kind !== 'I' || !slotsFor(x, v).includes(slot)) throw Error();
     tmp.gear[slot] = id;
   }
   for (const k of v.gems) {

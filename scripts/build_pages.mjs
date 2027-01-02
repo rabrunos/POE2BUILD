@@ -60,7 +60,7 @@ export function atlas(language, { modules: more = [], globals = {}, names = '' }
     ...globals,
   };
   const modules = ['language', 'i18n', 'pob-reader', 'changes', 'crafting', 'catalog', 'weapon-sets', 'build', 'damage'];
-  modules.push('combat', 'actors', 'equipment', 'synergies', 'interactions', 'effects', 'share', ...more);
+  modules.push('combat', 'actors', 'effect-grammar', 'skill-effects', 'equipment', 'synergies', 'interactions', 'effects', 'share', ...more);
   runInNewContext(
     modules.map((name) => read('src/' + name + '.js')).join('\n') +
       `

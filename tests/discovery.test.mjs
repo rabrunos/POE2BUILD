@@ -373,3 +373,10 @@ test('Labels with units and values use the language of the page', () => {
   ])
     assert.equal(check(`translateLabel('${from}')`), to);
 });
+
+test('A Path of Building update keeps the main kind of each skill', () => {
+  const check = harness();
+  // Its list of tags has no "Attack", and without it the skill would lose its damage.
+  assert.equal(check("changedTags('Attack, AoE, Melee, Strike', 'Melee, Strike, AoE', 'Melee, Strike, AoE')"), 'Attack, AoE, Melee, Strike');
+  assert.equal(check("changedTags('Attack, AoE, Melee', 'Melee, AoE', 'Melee, Fire')"), 'Attack, Melee, Fire');
+});

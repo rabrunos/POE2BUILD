@@ -21,7 +21,12 @@ function passiveRules(text, attribute = 'str') {
   if (!parsedPassives.has(key)) parsedPassives.set(key, parsePassive(text, attribute));
   return parsedPassives.get(key);
 }
+// Exact patterns first. What they leave out goes through src/effect-grammar.js.
 function parsePassive(text, attribute = 'str') {
+  const exact = exactPassive(text, attribute);
+  return exact.length ? exact : grammarRules(flat(text));
+}
+function exactPassive(text, attribute = 'str') {
   const line = flat(text);
   const effects = (keys, value, scope) => keys.split(' ').map((key) => ({ key, value, scope }));
   let m;
@@ -98,6 +103,21 @@ function parsePassive(text, attribute = 'str') {
   };
   return Object.hasOwn(codes, stat) ? effects(codes[stat], amount, scope) : [];
 }
+// The tree breaks long effects into several lines. Join the ones that continue.
+function joinedLines({ stats, desc }) {
+  const same = desc.length === stats.length,
+    out = [];
+  stats.forEach((line, i) => {
+    const local = same ? desc[i] : line;
+    if (out.length && /^(?:[a-z]|used |\d+ Mana)/.test(line)) {
+      const last = out.at(-1);
+      last[0] += ' ' + line;
+      last[1] += ' ' + local;
+    } else out.push([line, local]);
+  });
+  // A translation that is already joined has one line for each effect.
+  return !same && desc.length === out.length ? out.map(([english], i) => [english, desc[i]]) : out;
+}
 function passiveLines(plan, n) {
   const text = passiveText(n, plan);
   if (
@@ -106,26 +126,24 @@ function passiveLines(plan, n) {
       'storm and plant spells: deal 50% more damage cost 50% less have 75% less duration'
   )
     return [{ name: text.name, line: text.desc.join(' '), rules: [{ key: 'wildsurge', value: 1 }] }];
-  return text.stats.map((line, i) => ({
+  return joinedLines(text).map(([english, line]) => ({
     name: text.name,
-    line: text.desc.length === text.stats.length ? text.desc[i] : line,
-    rules: passiveRules(line, plan.attributes?.[n.id] || 'str'),
+    line,
+    english,
+    rules: passiveRules(english, plan.attributes?.[n.id] || 'str'),
   }));
 }
 function applyStatLines(t, inc, name, line, rules) {
   for (const r of rules) {
+    noteCondition(t.conditions, r, name + ' · ' + line);
     if (r.when && !meetsCondition(r.when)) {
-      t.waiting.push({ name, line });
+      if (!t.waiting.some((other) => other.name === name && other.line === line)) t.waiting.push({ name, line });
       continue;
     }
-    if (r.step) {
-      t.perRage.push(r);
-      continue;
-    }
-    if (r.damage) t.damageRules.push({ ...r.damage, source: name, text: line });
-    else if (r.scope) t.scoped.push(r);
-    else if (r.key.startsWith('inc')) inc[r.key.slice(3)] += r.value;
-    else t[r.key] = (t[r.key] || 0) + r.value;
+    if (r.step) t.perRage.push(r);
+    else if (r.per) t.counted.push({ ...r, name, line });
+    else if (r.damage) t.damageRules.push({ ...r.damage, source: name, text: line });
+    else addRule(t, inc, r);
   }
 }
 function equipmentEffects(t, inc, item, str) {
@@ -151,16 +169,12 @@ function equipmentEffects(t, inc, item, str) {
   return true;
 }
 function applyPassives(t, inc, plan) {
-  t.scoped = [];
-  t.unmodeled = [];
-  t.perRage = [];
-  t.waiting = [];
   for (const id of plan.ids) {
     const n = passiveData.nodes.get(id);
     if (!n) continue;
     if (n.kind === 'key') t.keystones.add(flat(passiveText(n, plan).english));
-    for (const { name, line, rules } of passiveLines(plan, n)) {
-      if (!rules.length) t.unmodeled.push({ name, line });
+    for (const { name, line, english, rules } of passiveLines(plan, n)) {
+      if (!rules.length && !tally(t, english, line)) t.unmodeled.push({ name, line });
       applyStatLines(t, inc, name, line, rules);
     }
   }
@@ -168,23 +182,22 @@ function applyPassives(t, inc, plan) {
 }
 function passiveGear(gear, g, tagged, cfg) {
   const out = { ...gear };
-  for (const { key, value, scope } of gear.scoped) {
-    if (scope.startsWith('weapon:')) {
-      if (!tagged('attack')) continue;
-      const weapons = skillWeapons(gear, g, tagged);
-      const w = weapons[cfg.hand] || weapons[0];
-      if (!w) continue;
-      const kind = flat(weaponKind(w.x)),
-        required = scope.slice(7);
-      if (
-        required.endsWith(' hand')
-          ? !kind.startsWith(required + ' ')
-          : kind.replace(/^(one|two) hand /, '') !== required
-      )
-        continue;
-    } else if (scope === 'elemental' ? !['fire', 'cold', 'lightning'].some(tagged) : !tagged(scope)) continue;
-    out[key] = (out[key] || 0) + value;
-  }
+  const twoHanded = ['bow', 'crossbow', 'staff', 'talisman', 'trap'];
+  const fits = (scope) => {
+    if (!scope.startsWith('weapon:')) return scope === 'elemental' ? ['fire', 'cold', 'lightning'].some(tagged) : tagged(scope);
+    if (!tagged('attack')) return false;
+    const weapons = skillWeapons(gear, g, tagged);
+    const w = weapons[cfg.hand] || weapons[0];
+    if (!w) return false;
+    const kind = flat(weaponKind(w.x)),
+      required = scope.slice(7).replace('quarterstaff', 'staff');
+    if (required.endsWith(' hand'))
+      return kind.startsWith(required + ' ') || (!/^(one|two) hand /.test(kind) && (required === 'two hand') === twoHanded.includes(kind));
+    return kind.replace(/^(one|two) hand /, '') === required;
+  };
+  const reaches = (r) => !r.scope || r.scope.split('+').every(fits);
+  for (const r of gear.scoped) if (reaches(r)) out[r.key] = (out[r.key] || 0) + r.value;
+  if (gear.mores) out.mores = gear.mores.filter((r) => !r.scope || reaches(r)).map((r) => ({ ...r, scope: undefined }));
   return out;
 }
 
@@ -225,6 +238,14 @@ const passivePhrases = {
     'Árbol no disponible. Sin pasivas.',
     'Arbre indisponible. Passifs exclus.',
     'Baum nicht verfügbar. Ohne Passive.',
+  ],
+  tallies: ['Outros bônus somados', 'Other bonuses, added up', 'Otros bonos sumados', 'Autres bonus additionnés', 'Weitere Boni, summiert'],
+  tallyNote: [
+    'Soma dos itens e da árvore. Estes ainda não mudam o DPS mostrado.',
+    'Total from items and the tree. These do not change the DPS shown yet.',
+    'Suma de los objetos y el árbol. Todavía no cambian el DPS mostrado.',
+    'Total des objets et de l’arbre. Ils ne changent pas encore le DPS affiché.',
+    'Summe aus Gegenständen und Baum. Sie ändern den angezeigten DPS noch nicht.',
   ],
   campaign: ['Campanha', 'Campaign', 'Campaña', 'Campagne', 'Kampagne'],
 };
@@ -290,6 +311,8 @@ function alternateGear(plan, node, allocated, current, rules) {
         !r.when &&
         !r.step &&
         !r.damage &&
+        !r.more &&
+        !r.per &&
         /^(?:attack|cast|area|cooldown|crit|critDmg|damage|spell|physical|elemental|melee|attackDmg|coldDmg|fireDmg|lightningDmg|chaosDmg|projectileDmg|areaDmg|physicalAttack|elementalAttack|hitsDmg|dotDmg|minion|eff)$/.test(
           r.key,
         ),
@@ -318,6 +341,8 @@ function passiveComparison(plan, node) {
       (r) =>
         r.damage ||
         r.scope ||
+        r.more ||
+        r.per ||
         !/^(?:incArmour|incEvasion|incEnergyShield|Armour|Evasion|EnergyShield|mana|dex|int|mpMult|light|spirit|acc|accInc|move|fire|cold|lightning|chaos|stun|rarity|esRate|charges|lifePct|manaRegen)$/.test(
           r.key,
         ),
@@ -367,7 +392,8 @@ function passivePreview(plan, node) {
     );
   }
   const lines = passiveLines(plan, node);
-  const unmodeled = lines.filter((l) => !l.rules.length);
+  const unmodeled = lines.filter((l) => !l.rules.length && !tally({ tallies: new Map() }, l.english || l.line, l.line));
+  const added = lines.filter((l) => !l.rules.length && !unmodeled.includes(l));
   const waiting = lines.filter((l) =>
     l.rules.some((r) => (r.when && !meetsCondition(r.when)) || (r.step && !(build.combat?.rage >= r.step))),
   );
@@ -384,6 +410,7 @@ function passivePreview(plan, node) {
      ${changed.join('')}${!skills.length ? '<small>' + ptxt('equip') + '</small>' : ''}
      ${stats.length ? '<small class="ptGlobal">' + esc(stats.join(' · ')) + '</small>' : ''}
      ${same.length ? `<details><summary>${ptxt('unchanged')} · ${same.length}</summary>${esc(same.join(' · '))}</details>` : ''}
+     ${added.length ? '<small class="ptGlobal">' + esc(ptxt('tallies')) + ' · ' + esc(added.map((l) => l.line).join(' · ')) + '</small>' : ''}
      ${unmodeled.length ? `<details class="ptMissing"><summary>${ptxt('pending')} · ${unmodeled.length}</summary>${unmodeled.map((l) => '<div>' + esc(l.line) + '</div>').join('')}</details>` : ''}</div>`;
 }
 function passiveSummary(t) {

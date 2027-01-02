@@ -3754,5 +3754,35 @@
   "Copiado",
   "Copié",
   "Kopiert"
+ ],
+ "Resistência máxima a fogo · bônus %": [
+  "Maximum fire resistance · bonus %",
+  "Resistencia máxima al fuego · bono %",
+  "Résistance maximale au feu · bonus %",
+  "Maximaler Feuerwiderstand · Bonus %"
+ ],
+ "Resistência máxima a frio · bônus %": [
+  "Maximum cold resistance · bonus %",
+  "Resistencia máxima al frío · bono %",
+  "Résistance maximale au froid · bonus %",
+  "Maximaler Kältewiderstand · Bonus %"
+ ],
+ "Resistência máxima elétrica · bônus %": [
+  "Maximum lightning resistance · bonus %",
+  "Resistencia máxima al rayo · bono %",
+  "Résistance maximale à la foudre · bonus %",
+  "Maximaler Blitzwiderstand · Bonus %"
+ ],
+ "Resistência máxima a caos · bônus %": [
+  "Maximum chaos resistance · bonus %",
+  "Resistencia máxima al caos · bono %",
+  "Résistance maximale au chaos · bonus %",
+  "Maximaler Chaoswiderstand · Bonus %"
+ ],
+ "Cancelar": [
+  "Cancel",
+  "Cancelar",
+  "Annuler",
+  "Abbrechen"
  ]
 }

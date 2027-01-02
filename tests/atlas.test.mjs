@@ -73,6 +73,8 @@ function evaluate(expr) {
     'equipment',
     'skill-stats',
     'passives',
+    'effect-grammar',
+    'skill-effects',
     'passive-effects',
     'damage-ui',
   ].map((k) => read('src/' + k + '.js'));
@@ -96,6 +98,8 @@ function evaluate(expr) {
     uiTag: 'pt-BR',
     wording: (row) => (typeof row === 'string' ? row.split('|') : row)[0],
     localeText: (k) => k,
+    displayMods: (x) => x.m,
+    english: {},
     translateLabel: (k) => k,
     treeSnapshot: () =>
       JSON.parse(gunzipSync(readFileSync(new URL('../data/passives/1.0/tree.bin', import.meta.url)))),
@@ -240,9 +244,9 @@ test('Conditional modifiers stay outside totals and sword bonuses respect the ac
       `
     const gear=gearTotals(plan);
     const add=text=>statEngine(sand,[],{...gear,scoped:passiveRules(text)}).damage.dps;
-    [passiveRules('20% increased Damage if you have Killed Recently').length,statEngine(sand,[],gear).damage.dps,add('20% increased Damage with Swords'),add('20% increased Damage with Bows')]`,
+    [passiveRules('20% increased Damage if you have Killed Recently').every((r) => !r.when || meetsCondition(r.when)),statEngine(sand,[],gear).damage.dps,add('20% increased Damage with Swords'),add('20% increased Damage with Bows')]`,
   );
-  assert.equal(out[0], 0);
+  assert.equal(out[0], false);
   assert.ok(out[2] > out[1]);
   assert.equal(out[3], out[1]);
 });

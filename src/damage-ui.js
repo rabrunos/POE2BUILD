@@ -394,6 +394,11 @@ function bonusStatus(g, s, withGem, withoutGem) {
     info.push(dtxt('waiting') + ' · ' + why);
     style = 'wait';
   }
+  const held = withGem.waiting.filter((w) => w.id === s.id);
+  if (held.length && !issue) {
+    info.push(dtxt('waiting') + ' · ' + held[0].line);
+    if (style === 'neutral') style = 'wait';
+  }
   const pending = withGem.rest.filter(([name]) => name === s.n);
   const statChanges = withGem.rows.filter(
     (row) =>

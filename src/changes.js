@@ -191,6 +191,15 @@ function patchSkill(x, old, cur, changes) {
   if (changes.length || Object.keys(cur.meta || {}).some((k) => old.meta?.[k] !== cur.meta[k]))
     x.stale = true;
 }
+// PoB leaves the main kind of a skill, such as "Attack", out of its list of tags.
+// Only what it added or removed since its last version changes the tags of the base.
+function changedTags(current, old = '', now = '') {
+  const list = (text) => text.split(',').map((tag) => tag.trim()).filter(Boolean);
+  const tags = list(current || ''),
+    before = list(old);
+  const gone = before.length ? before.filter((tag) => !list(now).includes(tag)) : [];
+  return [...tags.filter((tag) => !gone.includes(tag)), ...list(now).filter((tag) => !tags.includes(tag))].join(', ');
+}
 function evolve(records, ver, date) {
   let edited = 0,
     added = 0;
@@ -217,7 +226,7 @@ function evolve(records, ver, date) {
       if (x.kind !== 'I') {
         if (s.weapons) x.weapons = s.weapons;
         if (s.skillTypes) x.skillTypes = s.skillTypes;
-        if (s.tags) x.te = s.tags;
+        if (s.tags) x.te = changedTags(x.te, orig.tags, s.tags);
         if (orig.desc !== s.desc) details.push([orig.desc || '', s.desc || '']);
         for (const field of new Set([...Object.keys(orig.meta || {}), ...Object.keys(s.meta || {})])) {
           let a = orig.meta?.[field],

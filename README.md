@@ -149,9 +149,11 @@ Point counts are for planning. The planner does not enforce every level, quest, 
 
 ### Combat scenarios
 
-Open **Combat** on the tree, in the skill editor or in character stats. The scenario is shared across the build and stored in the JSON file. All inputs start at zero. Enter remaining armour, final resistances after exposure and curses, and the combined effect of Shock and Wither as percentages in their own fields. Enable only simultaneous states. Recent charge spending uses the listed time window. This is a scenario, without automatic uptime or charge generation.
+Open **Combat** on the tree, in the skill editor or in character stats. The scenario is shared across the build and stored in the JSON file. All inputs start at zero. The first part of the window lists the conditions and the amounts that the items, passives, buffs, skills and supports of this build mention, such as *while you have a Power Charge* or *per stage*. None of them counts before it is ticked or filled in. Enter remaining armour, resistances after exposure, and the combined effect of Shock and Wither as percentages in their own fields. Enable only simultaneous states. Recent charge spending uses the listed time window. This is a scenario, without automatic uptime or charge generation.
 
 The implementation references PoB [offence](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Modules/CalcOffence.lua), [defence](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Modules/CalcDefence.lua), [Rage](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Modules/CalcPerform.lua) and [constants](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Data/Misc.lua). Enemy armour reduces normal and critical physical hits separately by A / (A + 10 × hit), capped at 75%. Ordinary elemental penetration stops at zero and only changes hits. Resistances here assume the standard enemy maximum of 75%. This projection does not reconstruct all enemy stats.
+
+Effect lines are read in English by two steps. `src/passive-effects.js` and `src/combat.js` hold the exact patterns. What they leave out goes through the grammar of `src/effect-grammar.js`, which splits a line into who it is about, how much, which stat, and what it depends on. `src/skill-effects.js` uses the same grammar for supports, for the conditional lines of a skill, and for the buffs, banners, marks, warcries and curses of the build. Persistent buffs count as soon as they are in the build and reserved. The ones that end, and curses, wait for their box. A line with a stat that the calculations do not use is added to the others that say the same and shown in the character stats, without changing the damage.
 
 The ailment section shows a **single successful application** based on the average source hit before target mitigation. Ignite uses 20% of fire per second, poison 20% of physical plus chaos and bleeding 30% of physical, before modifiers and exceptions. These figures never get added automatically to hit DPS. Ticking a simulation box assumes successful application, without confirming eligibility. Chance bonuses alone do not establish uptime. Review the active skill and its supports.
 
@@ -236,6 +238,7 @@ node --test tests/*.test.mjs
 | `src/passives.js`, `src/passive-effects.js`, `src/tree.js` | Tree versions, moving points between them, calculations and the map |
 | `src/damage.js`, `src/damage-ui.js` | Hit modelling, DPS and per-support impact |
 | `src/equipment.js`, `src/skill-stats.js` | Equipment stats, reservations, costs and recognized modifiers |
+| `src/effect-grammar.js`, `src/skill-effects.js` | Effect lines of items, passives, supports, skills and buffs, and their conditions |
 | `src/pob-reader.js`, `src/changes.js`, `src/updates.js` | Release discovery, parsing, comparisons and local updates |
 | `src/share.js` | Share dialog, entry links and opening a shared address |
 | `src/codec.js`, `src/build-code.js`, `b/` | Compact codes, build links and their preview page |

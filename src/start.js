@@ -30,6 +30,8 @@ const appScripts = [
   'effects',
   'videos',
   'passives',
+  'effect-grammar',
+  'skill-effects',
   'passive-effects',
   'named-build',
   'tree',

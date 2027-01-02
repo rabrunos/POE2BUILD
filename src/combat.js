@@ -45,6 +45,12 @@ function cleanCombat(input) {
   for (const [k, [min, max]] of Object.entries(combatInputs))
     if (Number.isFinite(input?.[k]) && input[k]) result[k] = bound(input[k], min, max);
   for (const k of combatFlags) if (input?.[k] === true) result[k] = true;
+  // Conditions and counts in the words of the line they come from.
+  const phrase = (text) => typeof text === 'string' && /^[\p{L}\p{N} ,.%+'-]{2,160}$/u.test(text);
+  const on = Array.isArray(input?.on) ? [...new Set(input.on.filter(phrase))].slice(0, 120) : [];
+  const count = Object.entries(input?.count || {}).filter(([text, n]) => phrase(text) && Number.isFinite(n) && n > 0);
+  if (on.length) result.on = on;
+  if (count.length) result.count = Object.fromEntries(count.slice(0, 60).map(([text, n]) => [text, bound(n, 0, 99999)]));
   return result;
 }
 const combatSuffixes = {
@@ -83,6 +89,7 @@ const combatSuffixes = {
   'while on low life': 'selfLow',
 };
 function meetsCondition(key, c = build.combat || {}) {
+  if (key.startsWith('x:')) return phraseMet(key.slice(2), c);
   if (key === 'immobilised') return !!(c.stunned || c.pinned || c.frozen);
   if (key === 'shield') return /Escudos|Tarjas/.test(byId.get(build.gear.off)?.t || '');
   if (key === 'dual')
@@ -241,12 +248,14 @@ function combatRule(line) {
         .slice(0, -suffix.length - 1)
         .replace(/^attack skills deal (\d+)% increased damage$/, '$1% increased attack damage');
       return parsePassive(base)
-        .filter((r) => !r.when)
+        .filter((r) => !r.when && !r.per)
         .map((r) => ({ ...r, when }));
     }
   return [];
 }
 function applyCombatGear(t, inc) {
+  for (const k of ['str', 'dex', 'int']) t[k] = Math.round(t[k] * (1 + (t[k + 'Inc'] || 0) / 100));
+  applyCounted(t, inc, false);
   const c = build.combat || {};
   const stacks = Math.max(0, Math.min(c.rage || 0, (30 + (t.rageMax || 0)) * (t.doubleRage ? 2 : 1)));
   t.rage = t.noRage
@@ -272,16 +281,17 @@ function targetFactor(el, amount, gear, rules, dot = false) {
   const taken =
     1 + ((c.shock || 0) + (dot || (el === 'Chaos' && gear.chaosWither) ? c.wither || 0 : 0)) / 100;
   if (el === 'Physical') {
-    const armour = c.armour || 0;
+    const armour = Math.max(0, (c.armour || 0) + (gear.enemyArmour || 0));
     return taken * (dot || !armour ? 1 : 1 - Math.min(0.75, armour / (armour + 10 * amount)));
   }
-  let res = c[el] || 0;
+  // Curses lower the resistance even below zero. Penetration stops there.
+  let res = (c[el] || 0) + (gear['enemy' + el] || 0);
   if (!dot && el !== 'Chaos') {
     const pen =
       (gear.penElemental || 0) +
       (gear['pen' + el] || 0) +
       rules.filter((r) => r.kind === 'penetrate').reduce((n, r) => n + r.value, 0);
-    if (el === 'Fire' && rules.some((r) => r.kind === 'ignoreFire')) res = 0;
+    if (el === 'Fire' && rules.some((r) => r.kind === 'ignoreFire')) res = Math.min(0, res);
     else if (res > 0) res = Math.max(0, res - pen);
   }
   return taken * (1 - res / 100);
@@ -318,6 +328,7 @@ function ailmentEstimates(result, gear, tagged, cfg, active, bleed) {
     const chance = Math.min(
       100,
       (k === 'bleeding' ? bleed : 0) +
+        (gear[k + 'Chance'] || 0) +
         mods.filter((r) => r.kind === 'ailChance').reduce((a, r) => a + r.value, 0),
     );
     const explicit = cfg[k] || chance > 0 || (k === 'ignite' && source.ignite > 0);
@@ -347,6 +358,10 @@ function ailmentEstimates(result, gear, tagged, cfg, active, bleed) {
       if (gear.moreBleed) mag *= 1.5;
       if (gear.aggravate || build.combat?.aggravated) mag *= 2;
     }
+    // Dealing damage faster also ends sooner.
+    const fast = 1 + (gear[k + 'Fast'] || 0) / 100;
+    duration /= fast;
+    mag *= fast * moreOf(gear, k + 'Mag', 'ailMag');
     const value = source[k] * base * Math.max(0, mag) * targetFactor(type, 0, gear, [], true);
     estimates.push({ k, type, value, duration, chance });
   }

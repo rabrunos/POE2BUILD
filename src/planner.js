@@ -275,6 +275,20 @@ function updateTotals() {
   s +=
     '</div><h2>Atributos calculados</h2><p class="helper">Valores parciais, sem limites de resistência nem penalidades da campanha. Os atributos das peças já incluem 2 de vida por Força e 2 de mana por Inteligência.</p>';
   for (const [k, n] of Object.entries(metricLabels)) if (t[k]) s += lines(n, fmtNum(t[k]));
+  if (t.tallies.size)
+    s +=
+      '<details class="unmapped"><summary>' +
+      esc(ptxt('tallies')) +
+      ' · ' +
+      t.tallies.size +
+      '</summary><p class="helper">' +
+      esc(ptxt('tallyNote')) +
+      '</p><div class="tallies" translate="no">' +
+      [...t.tallies.values()]
+        .sort((a, b) => b.count - a.count)
+        .map((entry) => '<p>' + esc(tallyText(entry)) + (entry.count > 1 ? '<small>× ' + entry.count + '</small>' : '') + '</p>')
+        .join('') +
+      '</div></details>';
   s += passiveSummary(t);
   if (t.waiting?.length)
     s +=
@@ -492,7 +506,19 @@ function renderSim() {
       '<p>' +
       dtxt('explain') +
       '</p>' +
-      m.rest.map(([n, v]) => '<p><b>' + esc(n) + '</b> · ' + esc(v) + '</p>').join('') +
+      m.rest.map(([n, v, local]) => '<p><b>' + esc(n) + '</b> · ' + esc(local || v) + '</p>').join('') +
+      '</details>';
+  if (m.waiting.length)
+    html +=
+      '<details class="unmapped"><summary>' +
+      dtxt('waiting') +
+      ' · ' +
+      m.waiting.length +
+      '</summary><p>' +
+      ct('ownNote') +
+      '</p>' +
+      m.waiting.map((l) => '<p translate="no"><b>' + esc(l.name) + '</b> · ' + esc(l.line) + '</p>').join('') +
+      combatButton() +
       '</details>';
   if (m.notes.length) html += m.notes.map((n) => '<p class="helper">' + esc(n) + '</p>').join('');
   html +=

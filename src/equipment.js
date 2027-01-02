@@ -105,6 +105,10 @@ const metricLabels = {
   cold: 'Resistência a frio %',
   lightning: 'Resistência elétrica %',
   chaos: 'Resistência a caos %',
+  maxFire: 'Resistência máxima a fogo · bônus %',
+  maxCold: 'Resistência máxima a frio · bônus %',
+  maxLightning: 'Resistência máxima elétrica · bônus %',
+  maxChaos: 'Resistência máxima a caos · bônus %',
   attack: 'Veloc. de ataque %',
   cast: 'Veloc. de conjuração %',
   move: 'Movimento %',
@@ -212,8 +216,17 @@ function gearTotals(passiveDraft) {
     damageRules: [],
     keystones: new Set(),
     waiting: [],
+    unmodeled: [],
     perRage: [],
     scoped: [],
+    mores: [],
+    counted: [],
+    conditions: new Map(),
+    counts: new Map(),
+    tallies: new Map(),
+    fromPlace: [],
+    bonusPlace: [],
+    flatSpell: {},
     flat: {},
     noSpirit: false,
     buffByLife: 0,
@@ -232,7 +245,11 @@ function gearTotals(passiveDraft) {
       w = !!base.AttackRateBase,
       def = defKeys.some((k) => base[k]),
       c = !!base.spirit;
-    const { values, parts } = itemRolls(x, slot),
+    const rolled = itemRolls(x, slot),
+      // Some passives raise everything that one kind of item gives.
+      raised = t.bonusPlace.filter((r) => r.place === x.t).reduce((sum, r) => sum + r.value, 0),
+      parts = rolled.parts,
+      values = raised ? rolled.values.map((text) => text.replace(/\d+(?:\.\d+)?/g, (n) => scaled(+n, 1 + raised / 100))) : rolled.values,
       inactive = /^(charm|life|mana|other)/.test(slot);
     const local = { ...base },
       sc = {
@@ -246,7 +263,7 @@ function gearTotals(passiveDraft) {
         attack: 0,
         crit: 0,
       };
-    const row = { slot, x, values, parts, local, off: [], summary: [], inactive, spirit: 0, w, def };
+    const row = { slot, x, values, parts, local, off: [], tallied: [], summary: [], inactive, spirit: 0, w, def };
     t.items.push(row);
     if (inactive) {
       row.off = values.map((v, i) => i);
@@ -423,7 +440,9 @@ function gearTotals(passiveDraft) {
       return true;
     }
     values.forEach((v, i) => {
-      if (!parse(v) && !equipmentEffects(t, inc, x, v)) row.off.push(i);
+      if (parse(v) || equipmentEffects(t, inc, x, v) || silentLines.test(flat(v))) return;
+      if (tally(t, v, displayMods(x)[i] || v)) row.tallied.push(i);
+      else row.off.push(i);
     });
     if (c) {
       row.spirit = Math.max(0, Math.round(local.spirit * (1 + sc.spirit / 100) + 1e-7));
@@ -470,21 +489,26 @@ function gearTotals(passiveDraft) {
       t.weapons.push(row);
     }
   }
+  for (const { place, names, value } of t.fromPlace)
+    for (const row of t.items)
+      if (new RegExp(place).test(row.x.t)) for (const name of names) t[name] += ((row.defences?.[name] || 0) * value) / 100;
+  if (typeof applyBuffs === 'function') applyBuffs(t, inc);
   applyCombatGear(t, inc);
   t.spiritBase = t.spirit;
   t.spirit = t.noSpirit ? 0 : Math.max(0, Math.round(t.spirit * (1 + t.spiritInc / 100)));
   const lifeBeforeCI = Math.round(
-    (t.life + 2 * t.str) * (1 + t.hpMult / 100) * (1 + (t.moreMaxLife || 0) / 100),
+    (t.life + (t.halfStrLife ? 1 : 2) * t.str) * (1 + t.hpMult / 100) * (1 + (t.moreMaxLife || 0) / 100) * moreOf(t, 'hpMult'),
   );
   t.life = t.oneLife ? 1 : lifeBeforeCI;
-  t.mana = t.noMana ? 0 : Math.round((t.mana + 2 * t.int) * (1 + t.mpMult / 100));
+  t.mana = t.noMana ? 0 : Math.round((t.mana + 2 * t.int) * (1 + t.mpMult / 100) * moreOf(t, 'mpMult'));
+  t.EnergyShield += (lifeBeforeCI * (t.esFromLife || 0) + t.mana * (t.esFromMana || 0)) / 100;
   t.allyLife += (t.life * t.allyLifePct) / 100;
   t.allyMana += (t.mana * t.allyManaPct) / 100;
   t.lifeRegen += (t.life * t.lifePct) / 100;
   t.accBase = t.acc + 6 * t.dex;
   t.acc = Math.round((t.doubleAcc ? 2 : 1) * t.accBase * (1 + t.accInc / 100));
   t.buffEff = t.buffByLife * Math.floor(t.life / 100);
-  for (let k of defKeys) t[k] = Math.round(t[k] * (1 + inc[k] / 100));
+  for (let k of defKeys) t[k] = Math.round(t[k] * (1 + inc[k] / 100) * moreOf(t, 'inc' + k));
   t.blockFinal = Math.min(
     t.blockSet || Math.min(90, 50 + t.blockMax),
     Math.round(t.BlockChance * (1 + t.blockInc / 100)),
@@ -493,7 +517,8 @@ function gearTotals(passiveDraft) {
   t.stun = Math.round(
     (lifeBeforeCI + t.stun + Math.floor((t.EnergyShield * (t.esStun || 0)) / 100)) * (1 + t.stunInc / 100),
   );
-  t.deflection = Math.floor((t.Evasion * (t.deflectFromEvasion || 0)) / 100);
+  t.deflection = Math.floor((t.Evasion * (t.deflectFromEvasion || 0) * (1 + (t.deflectInc || 0) / 100)) / 100);
+  applyCounted(t, inc, true);
   t.lifeRegen *= 1 + t.regenRate / 100;
   for (let row of t.weapons) {
     for (let k of ['lifeLeech', 'manaLeech']) row[k] = t[k] + (row.local[k] || 0);

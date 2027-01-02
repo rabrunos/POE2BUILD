@@ -262,7 +262,8 @@ function damageModel(ctx) {
       (r.scope === 'fireSpell' && isSpell && tagged('fire')) ||
       (r.scope === 'sword' && tagged('sword')) ||
       (r.scope === 'attacks' && isAttack) ||
-      (r.scope === 'spells' && isSpell),
+      (r.scope === 'spells' && isSpell) ||
+      (r.scope === 'quickSpells' && isSpell && !tagged('channelling')),
   );
   const all = [...equip, ...rules];
   const denied = (el) =>
@@ -275,20 +276,20 @@ function damageModel(ctx) {
     );
   const bonuses = (el, dot = false) => {
     const spell = isSpell && (!dot || spellDot);
-    const inc =
-      gear.damage +
-      (dot ? gear.dotDmg || 0 : gear.hitsDmg || 0) +
-      (projectile && !dot ? gear.projectileDmg || 0 : 0) +
-      (area && !dot ? gear.areaDmg || 0 : 0) +
-      (area && isAttack && !dot ? gear.attackArea || 0 : 0) +
-      (isAttack && !dot && hitElements.includes(el) ? gear.elementalAttack || 0 : 0) +
-      (isAttack && !dot && el === 'Physical' ? gear.physicalAttack || 0 : 0) +
-      (spell ? gear.spell : 0) +
-      (isAttack && !dot ? gear.attackDmg : 0) +
-      (melee && !dot ? gear.melee : 0) +
-      (el === 'Physical' ? gear.physical : gear[el.toLowerCase() + 'Dmg']) +
-      (hitElements.includes(el) ? gear.elemental : 0);
-    let more = spell ? gear.spellMore : 1;
+    // The totals that reach this damage. "More" bonuses use the same list.
+    const keys = ['damage', dot ? 'dotDmg' : 'hitsDmg', el === 'Physical' ? 'physical' : el.toLowerCase() + 'Dmg'];
+    if (hitElements.includes(el)) keys.push('elemental');
+    if (spell) keys.push('spell');
+    if (!dot) {
+      if (projectile) keys.push('projectileDmg');
+      if (area) keys.push('areaDmg', ...(isAttack ? ['attackArea'] : []));
+      if (melee) keys.push('melee', ...(el === 'Physical' ? ['meleePhysical'] : []));
+      if (isAttack) keys.push('attackDmg');
+      if (isAttack && hitElements.includes(el)) keys.push('elementalAttack');
+      if (isAttack && el === 'Physical') keys.push('physicalAttack');
+    }
+    const inc = keys.reduce((sum, key) => sum + (gear[key] || 0), 0);
+    let more = (spell ? gear.spellMore : 1) * moreOf(gear, ...keys);
     if (spell) more *= 1 + (gear.rageSpellMore || 0) / 100;
     if (!dot && isAttack) more *= 1 + (gear.rage || 0) / 100;
     if (gear.wildsurge && isSpell && (tagged('storm') || tagged('plant'))) more *= 1.5;
@@ -413,8 +414,13 @@ function damageModel(ctx) {
         base[el][j] = ((weapon.local[key] || 0) + (gear.flat[key] || 0)) * part.coef;
       }
   }
+  // Added damage only joins spells that deal damage by themselves.
+  const spellBase =
+    isSpell && !isAttack && !ctx.actor && Object.keys(gear.flatSpell || {}).length
+      ? Object.fromEntries(elements.map((el) => [el, ['Min', 'Max'].map((k, j) => base[el][j] + (gear.flatSpell[el + k] || 0))]))
+      : base;
   const converted = convertedHit(
-    base,
+    spellBase,
     skillConv,
     equip.filter((r) => r.kind === 'convert'),
   );
@@ -442,7 +448,7 @@ function damageModel(ctx) {
     if (range[1] > 0) result.types.add(el);
     result.lines.push({
       el,
-      base: base[el],
+      base: spellBase[el],
       converted: converted[el],
       total: total[el],
       inc,
@@ -491,8 +497,11 @@ function damageModel(ctx) {
   const rawCrit = isAttack ? weapon.local.crit : ctx.spellCrit;
   const chance = critOff
     ? 0
-    : (bound((rawCrit + gear.baseCrit) * (1 + gear.crit / 100) * crit, 0, 100) / 100) * accuracy;
-  const bonus = Math.max(0, (1 + gear.bonusCrit / 100) * (1 + (gear.critDmg + critInc) / 100) * critBonus);
+    : (bound((rawCrit + gear.baseCrit) * (1 + gear.crit / 100) * crit * moreOf(gear, 'crit'), 0, 100) / 100) * accuracy;
+  const bonus = Math.max(
+    0,
+    (1 + gear.bonusCrit / 100) * (1 + (gear.critDmg + critInc) / 100) * critBonus * moreOf(gear, 'critDmg'),
+  );
   result.beforeTarget = mean * (1 + chance * bonus);
   const hit = mitigateHit(result, gear, chance, bonus);
   result.ailments = ctx.actor === 'pet' ? [] : ailmentEstimates(result, gear, tagged, cfg, active, 0);

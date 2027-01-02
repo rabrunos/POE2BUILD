@@ -3,6 +3,9 @@ const combatCopy = {
   leeching: 'Roubando vida ou mana|Leeching|Absorbiendo|Drain actif|Entzug aktiv',
   closeTarget: 'Alvo na presença|Target in presence|Objetivo en presencia|Cible à proximité|Ziel in Präsenz',
   title: 'Combate|Combat|Combate|Combat|Kampf',
+  own: 'Condições dos seus itens, passivas e habilidades|Conditions of your items, passives and skills|Condiciones de tus objetos, pasivas y habilidades|Conditions de tes objets, passifs et compétences|Bedingungen deiner Gegenstände, Passive und Fertigkeiten',
+  ownNote: 'Marque as que valem na luta. Cada bônus só entra na conta depois de marcado.|Tick the ones that hold in the fight. Each bonus only counts once it is ticked.|Marca las que se cumplen en la pelea. Cada bono solo cuenta cuando está marcado.|Coche celles qui sont vraies en combat. Chaque bonus ne compte qu’une fois coché.|Hake an, was im Kampf gilt. Jeder Bonus zählt erst, wenn er angehakt ist.',
+  counts: 'Quantidades|Amounts|Cantidades|Quantités|Mengen',
   target: 'Alvo|Target|Objetivo|Cible|Ziel',
   before:
     'Acerto antes das defesas|Hit before defences|Golpe antes de defensas|Avant défenses|Treffer vor Abwehr',
@@ -10,7 +13,7 @@ const combatCopy = {
     'Uma parte, um alvo. Defesas e estados definidos em Combate.|One part, one target. See Combat for defences and conditions.|Una parte, un objetivo. Defensas en Combate.|Une partie, une cible. Défenses dans Combat.|Ein Teil, ein Ziel. Abwehr unter Kampf.',
   resWait:
     'Requer resistência positiva no alvo|Needs positive target resistance|Requiere resistencia positiva|Résistance positive requise|Positiver Widerstand nötig',
-  note: 'Vale para toda a build. Use resistências após maldições e exposição, antes da penetração. Marque apenas condições simultâneas. O cenário é salvo separadamente do caminho da árvore.|Build-wide. Enter resistances after curses and exposure, before penetration. Select simultaneous conditions. The scenario is saved separately from the tree path.|Para toda la build. Resistencias tras maldiciones y exposición, antes de penetración. Se guarda aparte del árbol.|Pour tout le build. Résistances après malédictions et exposition, avant pénétration. Enregistrement indépendant de l’arbre.|Für den ganzen Build. Widerstände nach Flüchen und Exposition, vor Durchdringung. Wird getrennt vom Baum gespeichert.',
+  note: 'Vale para toda a build. Use a resistência do alvo depois da exposição e antes da penetração. As maldições da sua build estão na lista e baixam esse valor quando marcadas. Marque apenas condições simultâneas.|Build-wide. Enter the resistances of the target after exposure and before penetration. The curses of your build are on the list and lower them when ticked. Select simultaneous conditions.|Para toda la build. Usa la resistencia del objetivo tras la exposición y antes de la penetración. Las maldiciones de tu build están en la lista y la bajan al marcarlas. Marca solo condiciones simultáneas.|Pour tout le build. Indique la résistance de la cible après exposition et avant pénétration. Les malédictions de ton build sont dans la liste et la baissent une fois cochées. Coche seulement des conditions simultanées.|Für den ganzen Build. Gib den Widerstand des Ziels nach Exposition und vor Durchdringung an. Die Flüche deines Builds stehen in der Liste und senken ihn, wenn sie angehakt sind. Hake nur an, was gleichzeitig gilt.',
   armour: 'Armadura restante|Remaining armour|Armadura restante|Armure restante|Übrige Rüstung',
   shock: 'Choque · dano recebido %|Shock · damage taken %|Electrocución %|Électrocution %|Schock %',
   wither: 'Definhar · efeito total %|Wither · total effect %|Marchitar %|Flétrissure %|Verdorren %',
@@ -58,8 +61,22 @@ function ct(key) {
   return combatCopy[key] ? wording(combatCopy[key]) : dtxt(key);
 }
 function combatButton() {
-  const n = Object.keys(build.combat || {}).length;
+  const { on = [], count = {}, ...rest } = build.combat || {};
+  const n = Object.keys(rest).length + on.length + Object.keys(count).length;
   return `<button type="button" data-combat class="combatOpen${n ? ' enabled' : ''}">${ct('title')}${n ? ' · ' + n : ''}</button>`;
+}
+// Conditions and amounts in the lines of the items, passives, buffs, skills and supports in use.
+function buildScene() {
+  const t = gearTotals();
+  const conditions = new Map([...t.conditions].map(([phrase, lines]) => [phrase, new Set(lines)])),
+    counts = new Map(t.counts);
+  for (const g of skillListBuild()) {
+    if (!inSet(g.id)) continue;
+    const m = statEngine(g, undefined, t);
+    for (const [phrase, lines] of m.conditions) conditions.set(phrase, new Set([...(conditions.get(phrase) || []), ...lines]));
+    for (const [phrase, entry] of m.counts) if (!counts.has(phrase)) counts.set(phrase, entry);
+  }
+  return { conditions, counts };
 }
 function openCombat() {
   const dlg = document.createElement('dialog');
@@ -83,23 +100,48 @@ function openCombat() {
       )
       .join('');
   const pos = combatFlags.indexOf('enemyLow');
+  // The conditions and counts that the items and passives of this build mention.
+  const scene = buildScene();
+  const own = [...scene.conditions].map(
+    ([phrase, lines]) =>
+      `<label><input type="checkbox" data-phrase="${attr(phrase)}" ${build.combat?.on?.includes(phrase) ? 'checked' : ''}><span translate="no">${[...lines].map(esc).join('<br>')}</span></label>`,
+  );
+  const counted = [...scene.counts].map(
+    ([phrase, { name, line, now }]) =>
+      `<label class="statinput"><span translate="no">${esc(name + ' · ' + line)}</span><input type="number" min="0" max="99999" data-count="${attr(phrase)}" value="${now || ''}" placeholder="0"></label>`,
+  );
   dlg.innerHTML = `<div class="dhead"><h2>${ct('title')}</h2><button data-dismiss>×</button></div>
  <div class="fightBody"><p>${ct('note')}</p>
+ ${own.length ? `<h3>${ct('own')}</h3><p class="helper">${ct('ownNote')}</p><div class="fightFlags ownFlags">${own.join('')}</div>` : ''}
+ ${counted.length ? `<h3>${ct('counts')}</h3><div class="fightGrid">${counted.join('')}</div>` : ''}
  <h3>${ct('target')} · ${ct('player')}</h3><div class="fightGrid">${fields}</div>
  <h3>${ct('player')}</h3><div class="fightFlags">${checks(combatFlags.slice(0, pos))}</div>
  <h3>${ct('status')}</h3><div class="fightFlags">${checks(combatFlags.slice(pos))}</div></div>
- <div class="dfoot"><button data-zero>${ct('reset')}</button><button class="secondary" data-dismiss>${tt('cancel')}</button><button class="primary" data-fight-save>${tt('save')}</button></div>`;
-  const inputs = Array.from(dlg.querySelectorAll('[data-battle]'));
+ <div class="dfoot"><button data-zero>${ct('reset')}</button><button class="secondary" data-dismiss>${esc(localeText('Cancelar'))}</button><button class="primary" data-fight-save>${esc(localeText('Salvar'))}</button></div>`;
+  const inputs = Array.from(dlg.querySelectorAll('[data-battle],[data-phrase],[data-count]'));
   dlg.querySelectorAll('[data-dismiss]').forEach((el) => (el.onclick = () => dlg.close()));
-  dlg.querySelector('[data-zero]').onclick = () =>
+  // What belongs to the other weapon set is not on the list and keeps its place.
+  let hidden = {
+    on: (build.combat?.on || []).filter((phrase) => !scene.conditions.has(phrase)),
+    count: Object.entries(build.combat?.count || {}).filter(([phrase]) => !scene.counts.has(phrase)),
+  };
+  dlg.querySelector('[data-zero]').onclick = () => {
+    hidden = { on: [], count: [] };
     inputs.forEach((el) => {
       if (el.type === 'checkbox') el.checked = false;
       else el.value = 0;
     });
+  };
   dlg.querySelector('[data-fight-save]').onclick = () => {
     build.combat = cleanCombat(
-      Object.fromEntries(
-        inputs.map((el) => [el.dataset.battle, el.type === 'checkbox' ? el.checked : +el.value]),
+      Object.assign(
+        Object.fromEntries(
+          inputs.filter((el) => el.dataset.battle).map((el) => [el.dataset.battle, el.type === 'checkbox' ? el.checked : +el.value]),
+        ),
+        {
+          on: [...inputs.filter((el) => el.dataset.phrase && el.checked).map((el) => el.dataset.phrase), ...hidden.on],
+          count: Object.fromEntries([...inputs.filter((el) => el.dataset.count).map((el) => [el.dataset.count, +el.value]), ...hidden.count]),
+        },
       ),
     );
     dlg.close();
