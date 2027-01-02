@@ -15,10 +15,14 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
+      # This repository uses SHA-256 objects, which actions/checkout@v4 cannot fetch.
+      - name: Get the repository
+        run: |
+          gh auth setup-git
+          gh repo clone "$GITHUB_REPOSITORY" . -- --depth 1 --branch main
       - name: Read the prices of unique items from poe.ninja
         run: node scripts/refresh_prices.mjs
       - name: Publish the new prices
