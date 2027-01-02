@@ -1137,5 +1137,17 @@
  "Maximum lightning resistance · bonus %": "ค่าต้านทานสายฟ้าสูงสุด · โบนัส %",
  "Maximum chaos resistance · bonus %": "ค่าต้านทานเคออสสูงสุด · โบนัส %",
  "Cancel": "ยกเลิก",
- "Build-wide. Enter the resistances of the target after exposure and before penetration. The curses of your build are on the list and lower them when ticked. Select simultaneous conditions.": "มีผลกับทั้งบิลด์ ใส่ค่าต้านทานของเป้าหมายหลังพ่ายแก่ธาตุและก่อนการเจาะ คำสาปในบิลด์อยู่ในรายการและจะลดค่านี้เมื่อติ๊ก เลือกเฉพาะเงื่อนไขที่เกิดพร้อมกัน"
+ "Build-wide. Enter the resistances of the target after exposure and before penetration. The curses of your build are on the list and lower them when ticked. Select simultaneous conditions.": "มีผลกับทั้งบิลด์ ใส่ค่าต้านทานของเป้าหมายหลังพ่ายแก่ธาตุและก่อนการเจาะ คำสาปในบิลด์อยู่ในรายการและจะลดค่านี้เมื่อติ๊ก เลือกเฉพาะเงื่อนไขที่เกิดพร้อมกัน",
+ "Path of Building build imported": "นำเข้าบิลด์จาก Path of Building แล้ว",
+ "Left out": "สิ่งที่ไม่ได้นำเข้า",
+ "Check these in Path of Building.": "ตรวจสอบสิ่งเหล่านี้ใน Path of Building",
+ "The code has other versions of this build. The one that was open came in.": "โค้ดนี้มีบิลด์เวอร์ชันอื่นด้วย ระบบนำเข้าเวอร์ชันที่เปิดอยู่",
+ "This code is for Path of Exile 1": "โค้ดนี้เป็นของ Path of Exile 1",
+ "This site does not let other pages read the build. Open the link, copy the Path of Building code and paste it here.": "เว็บนี้ไม่ให้หน้าอื่นอ่านบิลด์ เปิดลิงก์ คัดลอกโค้ด Path of Building แล้ววางที่นี่",
+ "Points of the tree": "แต้มในต้นไม้",
+ "Runes on a unique item": "รูนบนไอเทมยูนิค",
+ "No free slot": "ไม่มีช่องว่าง",
+ "It also takes the code of Path of Building 2. In the program, open Import/Export Build, click Generate and copy. Characters from the game get into Path of Building on the same screen.": "รับโค้ดจาก Path of Building 2 ด้วย ในโปรแกรมให้เปิด Import/Export Build กด Generate แล้วคัดลอก ตัวละครในเกมก็นำเข้า Path of Building ได้จากหน้าจอเดียวกัน",
+ "View build": "ดูบิลด์",
+ "Supports": "ซัพพอร์ต"
 }

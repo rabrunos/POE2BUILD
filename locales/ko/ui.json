@@ -1137,5 +1137,17 @@
  "Maximum lightning resistance · bonus %": "최대 번개 저항 · 보너스 %",
  "Maximum chaos resistance · bonus %": "최대 카오스 저항 · 보너스 %",
  "Cancel": "취소",
- "Build-wide. Enter the resistances of the target after exposure and before penetration. The curses of your build are on the list and lower them when ticked. Select simultaneous conditions.": "빌드 전체에 적용됩니다. 대상의 저항은 노출 적용 후, 관통 적용 전 값을 입력하세요. 빌드의 저주는 목록에 있으며 선택하면 저항을 낮춥니다. 동시에 충족되는 조건만 선택하세요."
+ "Build-wide. Enter the resistances of the target after exposure and before penetration. The curses of your build are on the list and lower them when ticked. Select simultaneous conditions.": "빌드 전체에 적용됩니다. 대상의 저항은 노출 적용 후, 관통 적용 전 값을 입력하세요. 빌드의 저주는 목록에 있으며 선택하면 저항을 낮춥니다. 동시에 충족되는 조건만 선택하세요.",
+ "Path of Building build imported": "Path of Building 빌드를 가져왔습니다",
+ "Left out": "가져오지 못한 항목",
+ "Check these in Path of Building.": "Path of Building에서 확인하세요.",
+ "The code has other versions of this build. The one that was open came in.": "이 코드에는 이 빌드의 다른 버전도 있습니다. 열려 있던 버전을 가져왔습니다.",
+ "This code is for Path of Exile 1": "이 코드는 Path of Exile 1용입니다",
+ "This site does not let other pages read the build. Open the link, copy the Path of Building code and paste it here.": "이 사이트는 다른 페이지에서 빌드를 읽을 수 없습니다. 링크를 열어 Path of Building 코드를 복사한 뒤 여기에 붙여넣으세요.",
+ "Points of the tree": "트리 포인트",
+ "Runes on a unique item": "고유 아이템의 룬",
+ "No free slot": "빈 자리 없음",
+ "It also takes the code of Path of Building 2. In the program, open Import/Export Build, click Generate and copy. Characters from the game get into Path of Building on the same screen.": "Path of Building 2 코드도 사용할 수 있습니다. 프로그램에서 Import/Export Build를 열고 Generate를 누른 뒤 복사하세요. 게임 캐릭터도 같은 화면에서 Path of Building으로 가져옵니다.",
+ "View build": "빌드 보기",
+ "Supports": "보조"
 }

@@ -37,6 +37,7 @@ const appScripts = [
   'tree',
   'inventory',
   'item-text',
+  'pob-import',
   'crafting-ui',
   'updates',
   'share',

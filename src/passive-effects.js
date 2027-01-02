@@ -146,8 +146,23 @@ function applyStatLines(t, inc, name, line, rules) {
     else addRule(t, inc, r);
   }
 }
+// "Allocates X" on an amulet gives the notable without a point.
+function anointed(t, inc, item, name) {
+  if (typeof passiveData === 'undefined' || !passiveData) return false;
+  const plan = build.passives || { cls: '', asc: '', ids: [], attributes: {} };
+  const node = [...passiveData.nodes.values()].find((n) => n.kind === 'notable' && flat(passiveText(n, plan).english) === name);
+  if (!node) return false;
+  if (plan.ids.includes(node.id) || t.anointed?.has(node.id)) return true;
+  (t.anointed ??= new Set()).add(node.id);
+  for (const { name: title, line, english, rules } of passiveLines(plan, node)) {
+    if (!rules.length && !tally(t, english, line)) t.unmodeled.push({ name: item.n + ' · ' + title, line });
+    applyStatLines(t, inc, item.n + ' · ' + title, line, rules);
+  }
+  return true;
+}
 function equipmentEffects(t, inc, item, str) {
   const line = flat(str);
+  if (line.startsWith('allocates ')) return anointed(t, inc, item, line.slice(10));
   const names = {
     'avatar of fire': ['75% of damage converted to fire damage', 'deal no non-fire damage'],
     'blood magic': ['you have no mana', 'skill mana costs converted to life costs'],

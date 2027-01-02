@@ -1137,5 +1137,17 @@
  "Maximum lightning resistance · bonus %": "最大閃電抗性 · 加成 %",
  "Maximum chaos resistance · bonus %": "最大混沌抗性 · 加成 %",
  "Cancel": "取消",
- "Build-wide. Enter the resistances of the target after exposure and before penetration. The curses of your build are on the list and lower them when ticked. Select simultaneous conditions.": "套用於整個構築。請輸入目標在曝曬之後、穿透之前的抗性。構築中的詛咒列在清單中，勾選後會降低抗性。只選擇同時成立的條件。"
+ "Build-wide. Enter the resistances of the target after exposure and before penetration. The curses of your build are on the list and lower them when ticked. Select simultaneous conditions.": "套用於整個構築。請輸入目標在曝曬之後、穿透之前的抗性。構築中的詛咒列在清單中，勾選後會降低抗性。只選擇同時成立的條件。",
+ "Path of Building build imported": "已匯入 Path of Building 構築",
+ "Left out": "未匯入",
+ "Check these in Path of Building.": "請在 Path of Building 中確認這些項目。",
+ "The code has other versions of this build. The one that was open came in.": "此代碼包含構築的其他版本。已匯入當時開啟的版本。",
+ "This code is for Path of Exile 1": "此代碼屬於 Path of Exile 1",
+ "This site does not let other pages read the build. Open the link, copy the Path of Building code and paste it here.": "此網站不允許其他頁面讀取構築。請開啟連結，複製 Path of Building 代碼並貼到這裡。",
+ "Points of the tree": "天賦樹點數",
+ "Runes on a unique item": "傳奇物品上的符文",
+ "No free slot": "沒有空位",
+ "It also takes the code of Path of Building 2. In the program, open Import/Export Build, click Generate and copy. Characters from the game get into Path of Building on the same screen.": "也接受 Path of Building 2 的代碼。在程式中開啟 Import/Export Build，按下 Generate 並複製。遊戲角色也可在同一畫面匯入 Path of Building。",
+ "View build": "查看構築",
+ "Supports": "輔助"
 }

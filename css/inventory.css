@@ -1476,3 +1476,16 @@ h4.flowMark {
     height: 30px;
   }
 }
+/* Jewels after the third sit in a row under the board. */
+.moreJewels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  padding: 2px 12px 10px;
+}
+.moreJewels .socketBox {
+  position: relative;
+  width: 10.5%;
+  aspect-ratio: 1;
+}

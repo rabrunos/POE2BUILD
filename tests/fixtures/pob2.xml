@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathOfBuilding2>
+	<Build level="92" targetVersion="0_1" className="Warrior" ascendClassName="Titan" mainSocketGroup="2" viewMode="TREE" characterLevelAutoMode="false">
+		<PlayerStat stat="Life" value="2500"/>
+	</Build>
+	<Tree activeSpec="2">
+		<Spec title="Leveling" treeVersion="0_4" nodes="1,2" classId="6" ascendClassId="0"><URL>x</URL></Spec>
+		<Spec title="End &amp; game" ascendClassId="1" secondaryAscendClassId="0" classInternalId="6" ascendancyInternalId="Warrior1" treeVersion="1_0" classId="6" masteryEffects="" nodes="47175,15484,9908,63470,50302,16090,53405,27373,22928,38323,1207,13397,3936,11753,42981,23993,14091,41646,48670,53589,25374,16168,54232,41031,23570,38646,19598,14205,25753,25990,43461,51299,58953,48121,9417,46748,60568,38172,4882,54811,16725,27860,28408,21413,37869,60068,47263,58295,14654,22616,48631,35426,6015,3762,38014,42275,35453,12000,51690,1170,99999">
+			<URL>
+				https://www.pathofexile.com/passive-skill-tree/AAAA
+			</URL>
+			<WeaponSet1 nodes="1170"/>
+			<Sockets>
+				<Socket nodeId="15484" itemId="6"/>
+				<Socket nodeId="11753" itemId="6"/>
+				<Socket nodeId="19598" itemId="6"/>
+				<Socket nodeId="58953" itemId="6"/>
+				<Socket nodeId="27860" itemId="6"/>
+			</Sockets>
+			<Overrides>
+				<AttributeOverride dexNodes="53405" strNodes="" intNodes="27373"/>
+			</Overrides>
+		</Spec>
+	</Tree>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum">
+		<SkillSet id="1">
+			<Skill enabled="true" label="" mainActiveSkill="1" set1="true" set2="true" includeInFullDPS="nil" mainActiveSkillCalcs="nil">
+				<Gem nameSpec="War Banner" skillId="WarBannerPlayer" gemId="Metadata/Items/Gems/SkillGemWarBanner" variantId="WarBanner" level="18" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true" count="1" corrupted="false"/>
+			</Skill>
+			<Skill enabled="true" label="Main" mainActiveSkill="1" set1="true" set2="false" includeInFullDPS="true" mainActiveSkillCalcs="nil">
+				<Gem nameSpec="Boneshatter" skillId="BoneshatterPlayer" gemId="Metadata/Items/Gems/SkillGemBoneshatter" variantId="Boneshatter" level="20" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true" count="1" corrupted="false"/>
+				<Gem nameSpec="Heavy Swing" skillId="SupportMeleePhysicalDamagePlayer" gemId="Metadata/Items/Gems/SupportGemHeavySwing" variantId="MeleePhysicalDamageSupport" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true" count="1" corrupted="false"/>
+				<Gem nameSpec="Close Combat II" skillId="x" gemId="Metadata/Items/Gems/SupportGemCloseCombatTwo" variantId="y" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true" count="1" corrupted="false"/>
+				<Gem nameSpec="Imaginary Support" skillId="SupportImaginary" gemId="Metadata/Items/Gems/SupportGemImaginary" variantId="z" level="1" quality="0" enabled="true" enableGlobal1="true" enableGlobal2="true" count="1" corrupted="false"/>
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Items activeItemSet="1" weaponSet="1" showStatDifferences="true">
+		<Item id="1">
+Rarity: RARE
+Doom Bludgeon
+Spiked Club
+Crafted: true
+Prefix: {range:0.5}LocalAddedPhysicalDamage5
+Prefix: None
+Suffix: {range:1}LocalIncreasedAttackSpeed3
+Item Level: 80
+Quality: 20
+Sockets: S S
+Rune: Iron Rune
+Rune: None
+LevelReq: 55
+Implicits: 1
+{enchant}{rune}20% increased Physical Damage
+{range:0.5}Adds (10-15) to (18-26) Physical Damage
+{range:1}(11-13)% increased Attack Speed
+			<ModRange id="1" range="0.5"/>
+		</Item>
+		<Item id="2">
+Rarity: UNIQUE
+Nebuloch
+Marauding Mace
+Unique ID: abcdef
+Item Level: 75
+Quality: 20
+Sockets: S
+Rune: Iron Rune
+LevelReq: 45
+Implicits: 0
+Adds 44 to 75 Physical Damage
+{range:0.5}+(20-30)% to Critical Damage Bonus
+Corrupted
+			<ModRange id="1" range="0.5"/>
+		</Item>
+		<Item id="3">
+Rarity: RARE
+Kraken Turn
+Iron Ring
+Item Level: 70
+LevelReq: 20
+Implicits: 1
+Adds 1 to 4 Physical Damage to Attacks
++85 to maximum Life
++32% to Fire Resistance
++30% to Cold Resistance
+Gain 12 Life per Enemy Killed
+			<ModRange id="1" range="0.5"/>
+		</Item>
+		<Item id="4">
+Rarity: RARE
+Dread Gorget
+Gold Amulet
+Catalyst: Flesh
+CatalystQuality: 20
+Item Level: 81
+LevelReq: 40
+Implicits: 2
+{enchant}Allocates Heavy Blade
+15% increased Rarity of Items found
++100 to maximum Life
+			<ModRange id="1" range="0.5"/>
+		</Item>
+		<Item id="5">
+Rarity: MAGIC
+Ample Ultimate Life Flask of the Foliage
+Item Level: 80
+LevelReq: 60
+Implicits: 0
+50% increased Charges
+			<ModRange id="1" range="0.5"/>
+		</Item>
+		<Item id="6">
+Rarity: RARE
+Foe Eye
+Ruby
+Item Level: 80
+Implicits: 0
+15% increased Fire Damage
+12% increased Maximum Life
+			<ModRange id="1" range="0.5"/>
+		</Item>
+		<Item id="7">
+Rarity: NORMAL
+Crude Bow
+Item Level: 1
+Implicits: 0
+			<ModRange id="1" range="0.5"/>
+		</Item>
+		<ItemSet id="1" weaponSet="1">
+			<Slot name="Weapon 1" itemId="1" itemPbURL=""/>
+			<Slot name="Weapon 2" itemId="0" itemPbURL=""/>
+			<Slot name="Weapon 1 Swap" itemId="2" itemPbURL=""/>
+			<Slot name="Weapon 2 Swap" itemId="0" itemPbURL=""/>
+			<Slot name="Ring 1" itemId="3" itemPbURL=""/>
+			<Slot name="Ring 2" itemId="0" itemPbURL=""/>
+			<Slot name="Amulet" itemId="4" itemPbURL=""/>
+			<Slot name="Flask 1" itemId="5" itemPbURL=""/>
+			<Slot name="Helmet" itemId="7" itemPbURL=""/>
+		</ItemSet>
+	</Items>
+	<Notes>
+^1Use ^xE05030Boneshatter&#10;and run
+	</Notes>
+	<Config activeConfigSet="1"/>
+</PathOfBuilding2>

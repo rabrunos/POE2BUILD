@@ -71,27 +71,15 @@ function compactSpirit(t, b) {
 }
 function inventoryHTML(compact, meter = '') {
   const count = Object.keys(build.gear).length;
-  const board = Object.entries(equipmentLayout)
-    .map(([slot, [left, top, width, height]]) => {
+  const pocket = (slot, pos = '') => {
       const item = byId.get(build.gear[slot]),
         title = localeText(slotName(slot));
       const label = title + (item ? ' · ' + item.n : '');
-      const pos =
-        'left:' +
-        left / 3.6 +
-        '%;top:' +
-        top / 3.54 +
-        '%;width:' +
-        width / 3.6 +
-        '%;height:' +
-        height / 3.54 +
-        '%';
       return (
         '<div class="socketBox ' +
         slot +
         (item ? ' occupied' : '') +
-        '" style="' +
-        pos +
+        (pos && '" style="' + pos) +
         '" data-pocket="' +
         slot +
         '">' +
@@ -122,8 +110,14 @@ function inventoryHTML(compact, meter = '') {
           : '') +
         '</div>'
       );
-    })
+    };
+  const board = Object.entries(equipmentLayout)
+    .map(([slot, [left, top, width, height]]) =>
+      pocket(slot, `left:${left / 3.6}%;top:${top / 3.54}%;width:${width / 3.6}%;height:${height / 3.54}%`),
+    )
     .join('');
+  // Jewels beyond the third, and one more place when every other is taken.
+  const shown = jewelPlaces().filter((slot) => !equipmentLayout[slot]);
   return (
     '<div class="loadout ' +
     (compact ? 'mini' : 'large') +
@@ -133,13 +127,15 @@ function inventoryHTML(compact, meter = '') {
     handTabs('off') +
     exchangeButton('weapons', 'onBoard') +
     board +
-    '</div></div>' +
+    '</div>' +
+    (shown.length ? '<div class="moreJewels">' + shown.map((slot) => pocket(slot)).join('') + '</div>' : '') +
+    '</div>' +
     '<div class="gearLegend"><span>' +
     icon('sword') +
     ' ' +
     count +
     ' / ' +
-    Object.keys(slots).length +
+    (Object.keys(equipmentLayout).length + shown.length) +
     '</span><span class="gearMessage">' +
     localeText('Clique ou arraste para equipar') +
     '</span></div>'

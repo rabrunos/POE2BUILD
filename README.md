@@ -85,6 +85,12 @@ node scripts/refresh_locales.mjs --crafting   # their text in every language
 
 Pictures of the bases load from the image server of the game. Without them, the outline of the slot appears.
 
+## Import from Path of Building
+
+**Import** in **My build** also takes the code of [Path of Building Community for PoE 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2), or its XML file as text. In the program, open **Import/Export Build**, click **Generate** and copy. A character of an account gets there through the same screen, so this is also the way to bring one from the game.
+
+Level, class, ascendancy, tree version, points of both weapon sets, chosen attributes, items, jewels, skills with their levels, supports and notes come in. Rare and magic items become items of the editor, with the modifiers and values of the text. Only the tree, item set and skill set that were open are read. A window lists everything that found no place, such as runes on unique items. Most sites that keep codes do not let other pages read them, so a link asks for the code instead.
+
 ## Share a build
 
 Open **My build** and press **Share**. Phones open the system share sheet with a link. Anyone who opens it gets a copy of the build, and builds already in that browser are kept. Opening the same link again selects the existing copy. **Export** offers the link, the bare code and the JSON file. **Import** accepts a link, a code or a file.
@@ -238,6 +244,7 @@ node --test tests/*.test.mjs
 | `src/passives.js`, `src/passive-effects.js`, `src/tree.js` | Tree versions, moving points between them, calculations and the map |
 | `src/damage.js`, `src/damage-ui.js` | Hit modelling, DPS and per-support impact |
 | `src/equipment.js`, `src/skill-stats.js` | Equipment stats, reservations, costs and recognized modifiers |
+| `src/pob-import.js` | Reads the code or XML of Path of Building 2 into a build |
 | `src/effect-grammar.js`, `src/skill-effects.js` | Effect lines of items, passives, supports, skills and buffs, and their conditions |
 | `src/pob-reader.js`, `src/changes.js`, `src/updates.js` | Release discovery, parsing, comparisons and local updates |
 | `src/share.js` | Share dialog, entry links and opening a shared address |

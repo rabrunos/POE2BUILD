@@ -31,7 +31,7 @@ Write names as in the files: letters and numbers, with `_` for spaces and withou
 | `weapon1`, `offhand1` | Main and off hand of weapon set I |
 | `weapon2`, `offhand2` | Main and off hand of weapon set II |
 | `helmet`, `body`, `gloves`, `boots`, `belt`, `amulet`, `ring1`, `ring2` | One item each |
-| `lifeflask`, `manaflask`, `charm1` to `charm3`, `jewel1` to `jewel3` | One item each |
+| `lifeflask`, `manaflask`, `charm1` to `charm3`, `jewel1` to `jewel12` | One item each |
 | `skill` | A skill used with both weapon sets, `Skill:Support,Support`. Repeat the parameter for each skill |
 | `skill1`, `skill2` | The same, for a skill used only with set I or only with set II |
 | `tree` | Notables and keystones for both sets, including the ones of the ascendancy, most important first |

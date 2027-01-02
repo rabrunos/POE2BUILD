@@ -1137,5 +1137,17 @@
  "Maximum lightning resistance · bonus %": "Максимальное сопротивление молнии · бонус %",
  "Maximum chaos resistance · bonus %": "Максимальное сопротивление хаосу · бонус %",
  "Cancel": "Отмена",
- "Build-wide. Enter the resistances of the target after exposure and before penetration. The curses of your build are on the list and lower them when ticked. Select simultaneous conditions.": "Для всего билда. Указывайте сопротивления цели после восприимчивости и до пробивания. Проклятия вашего билда есть в списке и снижают их, если отмечены. Отмечайте только одновременные условия."
+ "Build-wide. Enter the resistances of the target after exposure and before penetration. The curses of your build are on the list and lower them when ticked. Select simultaneous conditions.": "Для всего билда. Указывайте сопротивления цели после восприимчивости и до пробивания. Проклятия вашего билда есть в списке и снижают их, если отмечены. Отмечайте только одновременные условия.",
+ "Path of Building build imported": "Билд из Path of Building импортирован",
+ "Left out": "Не вошло",
+ "Check these in Path of Building.": "Проверьте это в Path of Building.",
+ "The code has other versions of this build. The one that was open came in.": "В коде есть другие версии этого билда. Импортирована та, что была открыта.",
+ "This code is for Path of Exile 1": "Этот код для Path of Exile 1",
+ "This site does not let other pages read the build. Open the link, copy the Path of Building code and paste it here.": "Этот сайт не даёт другим страницам читать билд. Откройте ссылку, скопируйте код Path of Building и вставьте его сюда.",
+ "Points of the tree": "Очки дерева",
+ "Runes on a unique item": "Руны на уникальном предмете",
+ "No free slot": "Нет свободного места",
+ "It also takes the code of Path of Building 2. In the program, open Import/Export Build, click Generate and copy. Characters from the game get into Path of Building on the same screen.": "Подходит и код Path of Building 2. В программе откройте Import/Export Build, нажмите Generate и скопируйте. Персонажи из игры загружаются в Path of Building на том же экране.",
+ "View build": "Открыть билд",
+ "Supports": "Камни поддержки"
 }

@@ -5,7 +5,7 @@ const namedSlots = {
   ...{ weapon: 'main', weapon1: 'main', offhand: 'off', offhand1: 'off', weapon2: 'main2', offhand2: 'off2' },
   ...{ helmet: 'helm', helm: 'helm', body: 'body', gloves: 'gloves', boots: 'boots', amulet: 'neck', belt: 'belt' },
   ...{ ring: 'ring1', ring1: 'ring1', ring2: 'ring2', lifeflask: 'life', manaflask: 'mana' },
-  ...{ charm1: 'charm1', charm2: 'charm2', charm3: 'charm3', jewel1: 'jewel1', jewel2: 'jewel2', jewel3: 'jewel3' },
+  ...{ charm1: 'charm1', charm2: 'charm2', charm3: 'charm3', ...Object.fromEntries(Object.keys(slots).filter((slot) => slot.startsWith('jewel')).map((slot) => [slot, slot])) },
 };
 const treeLimits = { points: 123, set: 24, asc: 8 };
 const mainAttribute = {

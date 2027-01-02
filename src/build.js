@@ -1,6 +1,6 @@
 'use strict';
 // The app release and the Path of Building data release have independent versions.
-const atlasVersion = '3.1.0';
+const atlasVersion = '3.2.0';
 const buildLabels = [
   'Criado por|Created by|Creado por|Créé par|Erstellt von',
   'Arquivo de origem|Source file|Archivo de origen|Fichier source|Quelldatei',
@@ -16,16 +16,18 @@ function setupCredits() {
 function exportMetadata() {
   return { buildVersion: atlasVersion, exportedAt: new Date().toISOString(), version: data.version };
 }
-function importOrigin({ buildVersion, exportedAt }) {
+function importOrigin({ buildVersion, exportedAt, source }) {
   const validVersion = typeof buildVersion === 'string' && /^\d{1,6}\.\d{1,6}\.\d{1,6}$/.test(buildVersion);
   const date = typeof exportedAt === 'string' && exportedAt.length <= 30 ? new Date(exportedAt) : null;
   return {
     buildVersion: validVersion ? buildVersion : null,
     exportedAt: date && Number.isFinite(date.getTime()) ? date.toISOString() : null,
+    ...(source === 'pob' ? { source } : {}),
   };
 }
 function originLabel(origin) {
   if (!origin) return '';
+  if (origin.source === 'pob') return 'Path of Building';
   const { buildVersion: v, exportedAt: date } = importOrigin(origin);
   const [, source, unknown, older, newer, currentVersion] = buildLabels.map(wording);
   const status = !v
@@ -68,6 +70,8 @@ const slots = {
   jewel1: 'Joia 1',
   jewel2: 'Joia 2',
   jewel3: 'Joia 3',
+  // The ones after the third show up when the first ones are in use.
+  ...Object.fromEntries([4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => ['jewel' + n, 'Joia ' + n])),
   other: 'Extra',
 };
 function slotName(k) {
@@ -99,7 +103,7 @@ function slotsFor(x, p = build) {
       Luvas: ['gloves'],
       Botas: ['boots'],
       Patuás: ['charm1', 'charm2', 'charm3'],
-      Joias: ['jewel1', 'jewel2', 'jewel3'],
+      Joias: Object.keys(slots).filter((slot) => slot.startsWith('jewel')),
       'Frascos de Vida': ['life'],
       'Frascos de Mana': ['mana'],
     }[t] ||
@@ -203,8 +207,14 @@ function compatible(g, s) {
     (g.target.has(s.u) || g.alt?.some((a) => a.allow.includes(s.u)) || (!g.target.size && !g.excluded))
   );
 }
+// The jewel places in use and the next empty one.
+function jewelPlaces(gear = build.gear) {
+  const all = Object.keys(slots).filter((slot) => slot.startsWith('jewel'));
+  const empty = all.find((slot) => !gear[slot]);
+  return all.filter((slot, i) => i < 3 || gear[slot] || slot === empty);
+}
 function slotPicker(x) {
-  const sl = slotsFor(x);
+  const sl = x.t === 'Joias' ? jewelPlaces() : slotsFor(x);
   if (filterSlot && sl.includes(filterSlot) && !build.gear[filterSlot] && !conflict(x, filterSlot))
     return equip(x, filterSlot);
   if (sl.length === 1 && !build.gear[sl[0]] && !conflict(x, sl[0])) return equip(x, sl[0]);
@@ -501,7 +511,7 @@ async function readPlan(imp) {
     if (byId.get(k)?.kind !== 'G') throw Error();
     if (!tmp.gems.includes(k)) tmp.gems.push(k);
   }
-  if (v.weaponSets) readSets(tmp, v.weaponSets);
+  if (v.weaponSets) readSets(tmp, v.weaponSets, v);
   if (imp.format === 'atlas-poe2-build-2' && !v.weaponSets && !v.passives?.sets)
     throw Error('Missing set data');
   const live = liveSkills(tmp);
@@ -532,9 +542,9 @@ async function importPlan(readFile) {
     savePlan();
     say(known < 0 ? 'Build importada como nova cópia' : 'Esta build já estava na sua lista');
     return true;
-  } catch {
+  } catch (error) {
     syncTree();
-    say('Build inválida ou com registros ausentes nesta base. Suas builds foram preservadas.');
+    say(error?.shown || 'Build inválida ou com registros ausentes nesta base. Suas builds foram preservadas.');
   }
 }
 async function importFile(f) {

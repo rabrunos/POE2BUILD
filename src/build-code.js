@@ -190,7 +190,9 @@ async function exportPrompt(withNotes = true) {
 function importPrompt() {
   showGeneral(
     'Importar build',
-    '<form class="shareBox" id="codeForm"><p>Cole o link ou o código que você recebeu. A build entra como uma nova cópia.</p>' +
+    '<form class="shareBox" id="codeForm"><p>Cole o link ou o código que você recebeu. A build entra como uma nova cópia.</p><p class="note">' +
+      esc(pobText('how')) +
+      '</p>' +
       '<textarea id="codeInput" rows="4" required spellcheck="false" autocomplete="off" aria-label="Link ou código" placeholder="Link ou código"></textarea>' +
       '<div class="shareActions"><button class="primary">Importar</button><button type="button" class="secondary" data-pickfile>' +
       icon('upload') +
@@ -199,19 +201,31 @@ function importPrompt() {
   if (!small.matches) $('codeInput').focus();
   $('codeForm').onsubmit = async (e) => {
     e.preventDefault();
-    if (await importText($('codeInput').value)) $('general').close();
+    const button = e.target.querySelector('.primary');
+    button.disabled = true;
+    const done = await importText($('codeInput').value);
+    button.disabled = false;
+    // The report of a Path of Building code takes the place of this window.
+    if (done === true) $('general').close();
   };
 }
 // Accepts a link, the surrounding message, a bare code or the text of a JSON export.
-function importText(text) {
+async function importText(text) {
   const source = text.trim();
-  return importPlan(async () => {
+  let pob;
+  const done = await importPlan(async () => {
     if (source[0] === '{') return JSON.parse(source);
+    const xml = await findPob(source);
+    if (xml) return (pob = await readPobBuild(xml)).file;
     const named = source.match(/(?:^|#)plan[?&]\S+/)?.[0];
     if (named) return (await readNamedBuild(named)).file;
     const code = source.match(/#(?:build=)?([zj][\w-]+)/)?.[1] || source.replace(/\s+/g, '');
     return readBuildCode(code);
   });
+  if (!done || !pob) return done;
+  if (view !== 'plan') goBuild();
+  pobReport(pob);
+  return 'report';
 }
 async function openBuildLink(code) {
   if (await importText(code)) goBuild();

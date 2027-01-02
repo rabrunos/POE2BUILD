@@ -117,18 +117,21 @@ function readItemText(source) {
     const quality = line.match(itemTextWords.quality);
     if (quality) plan.quality = bound(+quality[1], 0, 100);
     else if (itemTextWords.corrupted.test(line)) plan.corrupted = true;
+    else if (/^Catalyst: /.test(line)) plan.catalyst = Object.keys(catalysts).find((key) => catalysts[key][0] === line.slice(10)) || undefined;
+    else if (/^CatalystQuality: /.test(line)) plan.quality = bound(+line.slice(17), 0, 100);
     else if (/^Rune: /.test(line)) {
       const name = line.slice(6);
       if (crafting.byRune.has(name)) plan.runes.push(name);
     } else if (/^Implicits: /.test(line)) implicits = +line.slice(11) || 0;
     else if (/^(?:Prefix|Suffix): /.test(line)) {
       // Path of Building names the modifier and the place of its value, from 0 to 1.
-      const [, range, id] = line.match(/^\w+: (?:\{range:([\d.]+)\})?(.*)$/);
+      const [, flags, id] = line.match(/^\w+: ((?:\{[^}]*\})*)(.*)$/);
+      const range = flags.match(/\{range:([\d.,]+)\}/)?.[1].split(',').map(Number);
       const mod = id !== 'None' && findCraftMod(id, b);
       if (!mod) continue;
       written = true;
-      const values = craftLines(mod.family, mod.row).ranges.map((r) => {
-        const value = r.worst + (r.best - r.worst) * (range === undefined ? 1 : +range);
+      const values = craftLines(mod.family, mod.row).ranges.map((r, i) => {
+        const value = r.worst + (r.best - r.worst) * (range ? (range[i] ?? range[0]) : 1);
         return stepFor(r) === 1 ? Math.round(value) : Math.round(value * 100) / 100;
       });
       plan.mods.push({ id, values });

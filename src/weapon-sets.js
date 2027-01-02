@@ -277,18 +277,18 @@ function exchangeButton(from, className = '') {
   const label = attr(wsText('exchange') + ' · I ⇄ II');
   return `<button type="button" class="swapSets ${className}" data-swap-sets="${from}" title="${label}" aria-label="${label}" aria-haspopup="dialog">${icon('arrows-exchange')}</button>`;
 }
-function readSets(p, src) {
+function readSets(p, src, whole = p) {
   if (!src || ![1, 2].includes(src.active) || !src.other || !src.skills) throw Error('Invalid weapon sets');
   const sets = ensureSets(p);
   sets.active = src.active;
   for (const [slot, id] of Object.entries(src.other)) {
     const item = byId.get(id);
-    if (!['main', 'off'].includes(slot) || item?.kind !== 'I' || !slotsFor(item).includes(slot))
+    if (!['main', 'off'].includes(slot) || item?.kind !== 'I' || !slotsFor(item, whole).includes(slot))
       throw Error('Invalid hand');
     sets.other[slot] = id;
   }
   for (const gear of [p.gear, sets.other])
-    if (gear.main && conflict(byId.get(gear.main), 'main', gear)) throw Error('Conflicting hands');
+    if (gear.main && conflict(byId.get(gear.main), 'main', gear, whole)) throw Error('Conflicting hands');
   for (const [id, n] of Object.entries(src.skills)) {
     if (!p.gems.includes(id) || ![1, 2].includes(n)) throw Error('Invalid skill set');
     sets.skills[id] = n;

@@ -1891,3 +1891,12 @@ main {
   padding-left: 20px;
   line-height: 1.7;
 }
+.pobReport ul {
+  max-height: 40vh;
+  margin: 8px 0 14px;
+  padding: 0 0 0 18px;
+  overflow: auto;
+  color: #c9ced5;
+  font-size: 13px;
+  line-height: 1.55;
+}
