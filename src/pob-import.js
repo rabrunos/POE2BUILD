@@ -34,15 +34,60 @@ const pobWords = {
   ],
   nodes: ['Pontos da árvore', 'Points of the tree', 'Puntos del árbol', 'Points de l’arbre', 'Punkte des Baums'],
   full: ['Sem encaixe livre', 'No free slot', 'Sin hueco libre', 'Aucun emplacement libre', 'Kein freier Platz'],
-  how: [
-    'Também aceita o código do Path of Building 2. No programa, abra Import/Export Build, clique em Generate e copie. Personagens do jogo entram no Path of Building pela mesma tela.',
-    'It also takes the code of Path of Building 2. In the program, open Import/Export Build, click Generate and copy. Characters from the game get into Path of Building on the same screen.',
-    'También acepta el código de Path of Building 2. En el programa, abre Import/Export Build, pulsa Generate y copia. Los personajes del juego entran en Path of Building por la misma pantalla.',
-    'Accepte aussi le code de Path of Building 2. Dans le programme, ouvre Import/Export Build, clique sur Generate et copie. Les personnages du jeu entrent dans Path of Building par le même écran.',
-    'Nimmt auch den Code von Path of Building 2 an. Öffne im Programm Import/Export Build, klicke auf Generate und kopiere. Charaktere aus dem Spiel kommen über denselben Bildschirm in Path of Building.',
+  intro: [
+    'Cole o link ou o código que você recebeu. Também vale o código do Path of Building 2.',
+    'Paste the link or code you got. The code of Path of Building 2 works too.',
+    'Pega el enlace o código que recibiste. También sirve el código de Path of Building 2.',
+    'Colle le lien ou le code reçu. Le code de Path of Building 2 marche aussi.',
+    'Füge den erhaltenen Link oder Code ein. Auch der Code von Path of Building 2 geht.',
+  ],
+  how: ['Trazer o seu personagem do jogo', 'Bring your character from the game', 'Traer tu personaje del juego', 'Récupérer ton personnage du jeu', 'Deinen Charakter aus dem Spiel holen'],
+  step1: [
+    'No PC, instale o {site} e abra uma build nova.',
+    'On the PC, install {site} and open a new build.',
+    'En el PC, instala {site} y abre una build nueva.',
+    'Sur PC, installe {site} et ouvre un nouveau build.',
+    'Installiere {site} am PC und öffne einen neuen Build.',
+  ],
+  step2: [
+    'Em Import/Export Build, clique em Authorize with Path of Exile e entre com a sua conta no site do jogo.',
+    'In Import/Export Build, click Authorize with Path of Exile and sign in on the site of the game.',
+    'En Import/Export Build, pulsa Authorize with Path of Exile e inicia sesión en el sitio del juego.',
+    'Dans Import/Export Build, clique sur Authorize with Path of Exile et connecte-toi sur le site du jeu.',
+    'Klicke in Import/Export Build auf Authorize with Path of Exile und melde dich auf der Website des Spiels an.',
+  ],
+  step3: [
+    'Clique em Start, escolha o personagem e use os dois botões: Passive Tree and Jewels e Items and Skills.',
+    'Click Start, choose the character and use both buttons: Passive Tree and Jewels, and Items and Skills.',
+    'Pulsa Start, elige el personaje y usa los dos botones: Passive Tree and Jewels e Items and Skills.',
+    'Clique sur Start, choisis le personnage et utilise les deux boutons : Passive Tree and Jewels et Items and Skills.',
+    'Klicke auf Start, wähle den Charakter und nutze beide Knöpfe: Passive Tree and Jewels und Items and Skills.',
+  ],
+  step4: [
+    'Em Build Sharing, clique em Generate e depois em Copy.',
+    'In Build Sharing, click Generate and then Copy.',
+    'En Build Sharing, pulsa Generate y luego Copy.',
+    'Dans Build Sharing, clique sur Generate puis sur Copy.',
+    'Klicke in Build Sharing auf Generate und dann auf Copy.',
+  ],
+  step5: [
+    'Cole aqui e escolha onde colocar: uma build nova ou os itens atuais desta.',
+    'Paste it here and choose where to put it: a new build or the current items of this one.',
+    'Pégalo aquí y elige dónde ponerlo: una build nueva o los objetos actuales de esta.',
+    'Colle-le ici et choisis où le mettre : un nouveau build ou les objets actuels de celui-ci.',
+    'Füge ihn hier ein und wähle, wohin damit: ein neuer Build oder die aktuellen Gegenstände von diesem.',
   ],
 };
 const pobText = (key) => wording(pobWords[key]);
+// How to get a character of the game into the import window, with the names of the buttons there.
+const pobGuide = () =>
+  '<details class="pobGuide"><summary>' +
+  esc(pobText('how')) +
+  '</summary><ol>' +
+  ['step1', 'step2', 'step3', 'step4', 'step5']
+    .map((step) => '<li>' + esc(pobText(step)).replace('{site}', '<a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/latest" target="_blank" rel="noopener">Path of Building 2</a>') + '</li>')
+    .join('') +
+  '</ol></details>';
 
 // Elements, attributes and text. Path of Building writes nothing else.
 function readXML(source) {

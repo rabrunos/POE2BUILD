@@ -238,6 +238,7 @@ function arrange() {
 }
 // The bar of the entry: back to the list, the neighbours and, beside the list, a button to close it.
 function dress() {
+  paintPrices(entry);
   const near = entry.querySelector('.near');
   const crumbs = entry.querySelector('.crumbs');
   const around = list?.around();
@@ -439,3 +440,4 @@ if (document.body.classList.contains('index')) {
   follow();
   if (wide.matches) addList();
 }
+loadPrices();

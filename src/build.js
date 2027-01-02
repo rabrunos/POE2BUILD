@@ -1,6 +1,6 @@
 'use strict';
 // The app release and the Path of Building data release have independent versions.
-const atlasVersion = '3.5.0';
+const atlasVersion = '3.6.0';
 const buildLabels = [
   'Criado por|Created by|Creado por|Créé par|Erstellt von',
   'Arquivo de origem|Source file|Archivo de origen|Fichier source|Quelldatei',
@@ -555,12 +555,10 @@ async function importPlan(readFile, where = '') {
     say(error?.shown || 'Build inválida ou com registros ausentes nesta base. Suas builds foram preservadas.');
   }
 }
-async function importFile(f) {
-  if (f.size > 1200000) throw Error();
-  return JSON.parse(await f.text());
-}
+// A file goes the same way as a pasted code: an export of this site or a build saved by Path of Building.
 $('restore').onchange = async (e) => {
   const file = e.target.files[0];
-  if (file && (await importPlan(() => importFile(file))) && $('general').open) $('general').close();
+  const text = file && file.size < 1200000 ? await file.text() : '';
+  if (file && (await importText(text, $('codeWhere')?.value || '')) === true && $('general').open) $('general').close();
   e.target.value = '';
 };

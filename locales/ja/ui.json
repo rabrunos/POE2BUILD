@@ -426,7 +426,6 @@
  "Complete backup as JSON.": "JSON形式の完全なバックアップ。",
  "Download file": "ファイルをダウンロード",
  "Import build": "ビルドをインポート",
- "Paste the link or code you received. The build is added as a new copy.": "受け取ったリンクかコードを貼り付けてください。ビルドは新しいコピーとして追加されます。",
  "Link or code": "リンクまたはコード",
  "Choose file": "ファイルを選ぶ",
  "Created by": "作成者",
@@ -1180,5 +1179,13 @@
  "Verisium alloy": "ヴェリシウム合金",
  "Essence": "エッセンス",
  "Liquid emotion": "液体の感情",
- "Fractured": "分断"
+ "Fractured": "分断",
+ "Approximate price": "参考価格",
+ "Paste the link or code you got. The code of Path of Building 2 works too.": "受け取ったリンクかコードを貼り付けてください。Path of Building 2のコードも使えます。",
+ "Bring your character from the game": "ゲームのキャラクターを取り込む",
+ "On the PC, install {site} and open a new build.": "PCに{site}をインストールし、新しいビルドを開きます。",
+ "In Import/Export Build, click Authorize with Path of Exile and sign in on the site of the game.": "Import/Export BuildでAuthorize with Path of Exileを押し、ゲームのサイトでログインします。",
+ "Click Start, choose the character and use both buttons: Passive Tree and Jewels, and Items and Skills.": "Startを押してキャラクターを選び、Passive Tree and JewelsとItems and Skillsの両方のボタンを押します。",
+ "In Build Sharing, click Generate and then Copy.": "Build SharingでGenerateを押し、次にCopyを押します。",
+ "Paste it here and choose where to put it: a new build or the current items of this one.": "ここに貼り付けて、入れる場所を選びます。新しいビルドか、このビルドの現在の装備です。"
 }

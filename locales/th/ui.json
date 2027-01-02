@@ -426,7 +426,6 @@
  "Complete backup as JSON.": "ข้อมูลสำรองทั้งหมดในรูปแบบ JSON",
  "Download file": "ดาวน์โหลดไฟล์",
  "Import build": "นำเข้าบิลด์",
- "Paste the link or code you received. The build is added as a new copy.": "วางลิงก์หรือโค้ดที่ได้รับ บิลด์จะถูกเพิ่มเป็นสำเนาใหม่",
  "Link or code": "ลิงก์หรือโค้ด",
  "Choose file": "เลือกไฟล์",
  "Created by": "สร้างโดย",
@@ -1180,5 +1179,13 @@
  "Verisium alloy": "โลหะผสมเวริเซียม",
  "Essence": "เอสเซนส์",
  "Liquid emotion": "อารมณ์เหลว",
- "Fractured": "แตกร้าว"
+ "Fractured": "แตกร้าว",
+ "Approximate price": "ราคาโดยประมาณ",
+ "Paste the link or code you got. The code of Path of Building 2 works too.": "วางลิงก์หรือโค้ดที่ได้รับ ใช้โค้ดของ Path of Building 2 ได้ด้วย",
+ "Bring your character from the game": "นำตัวละครจากเกมเข้ามา",
+ "On the PC, install {site} and open a new build.": "บนพีซี ติดตั้ง {site} แล้วเปิดบิลด์ใหม่",
+ "In Import/Export Build, click Authorize with Path of Exile and sign in on the site of the game.": "ใน Import/Export Build กด Authorize with Path of Exile แล้วเข้าสู่ระบบที่เว็บของเกม",
+ "Click Start, choose the character and use both buttons: Passive Tree and Jewels, and Items and Skills.": "กด Start เลือกตัวละคร แล้วกดทั้งสองปุ่ม: Passive Tree and Jewels และ Items and Skills",
+ "In Build Sharing, click Generate and then Copy.": "ใน Build Sharing กด Generate แล้วกด Copy",
+ "Paste it here and choose where to put it: a new build or the current items of this one.": "วางที่นี่แล้วเลือกว่าจะใส่ที่ไหน: บิลด์ใหม่ หรือไอเทมปัจจุบันของบิลด์นี้"
 }

@@ -1713,6 +1713,30 @@ main {
   color: var(--muted);
   font-size: 12px;
 }
+.pobGuide {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #15181c;
+  font-size: 13px;
+}
+.pobGuide summary {
+  padding: 11px 13px;
+  color: var(--mint);
+  cursor: pointer;
+}
+.pobGuide ol {
+  margin: 0;
+  padding: 0 16px 13px 32px;
+  color: #c5c9d1;
+  line-height: 1.5;
+}
+.pobGuide li + li {
+  margin-top: 7px;
+}
+.pobGuide a {
+  color: var(--gold);
+  text-decoration: underline;
+}
 .shareBox textarea {
   width: 100%;
   min-height: 0;

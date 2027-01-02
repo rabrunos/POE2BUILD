@@ -20,6 +20,7 @@ const cardWords = {
   influence: ['Influência de runa', 'Rune influence', 'Influencia de runa', 'Influence runique', 'Runeneinfluss'],
   genesis: ['Árvore do Gênese', 'Genesis Tree', 'Árbol del Génesis', 'Arbre de la Genèse', 'Genesisbaum'],
   blood: ['Marcado com sangue', 'Bloodmarked', 'Marcado con sangre', 'Marqué de sang', 'Blutgezeichnet'],
+  price: ['Preço aproximado', 'Approximate price', 'Precio aproximado', 'Prix approximatif', 'Ungefährer Preis'],
   fractured: ['Fraturado', 'Fractured', 'Fracturado', 'Fracturé', 'Frakturiert'],
 };
 const cardText = (key) => wording(cardWords[key]);
@@ -155,6 +156,8 @@ function itemRow(x, slot = slotsFor(x)[0]) {
     build = original;
   }
 }
+// src/prices.js fills it in.
+const priceRow = (x) => '<p class="cardPrice" data-price="' + attr(x.e) + '" hidden>' + esc(cardText('price')) + ' <b></b> <small>poe.ninja</small></p>';
 // The whole card. With a place, the values, quality and runes are the ones of the build.
 function itemCard(x, { slot, row = slot ? gearTotals().items.find((piece) => piece.slot === slot) : itemRow(x), art = '', note = '', marked } = {}) {
   const needs = x.uiReq || x.r;
@@ -178,6 +181,7 @@ function itemCard(x, { slot, row = slot ? gearTotals().items.find((piece) => pie
     (needs ? '<p class="cardNeeds" translate="no">' + esc(cardText('needs')) + ' ' + cardLine(needs) + '</p>' : '') +
     cardRows(x, { slot, row, marked }) +
     (corrupted ? '<p class="cardCorrupted">' + esc(crText('corrupted')) + '</p>' : '') +
+    (x.made ? '' : priceRow(x)) +
     '</div>'
   );
 }

@@ -196,9 +196,10 @@ async function exportPrompt(withNotes = true, withNow = true) {
 function importPrompt() {
   showGeneral(
     'Importar build',
-    '<form class="shareBox" id="codeForm"><p>Cole o link ou o código que você recebeu. A build entra como uma nova cópia.</p><p class="note">' +
-      esc(pobText('how')) +
+    '<form class="shareBox" id="codeForm"><p>' +
+      esc(pobText('intro')) +
       '</p>' +
+      pobGuide() +
       '<textarea id="codeInput" rows="4" required spellcheck="false" autocomplete="off" aria-label="Link ou código" placeholder="Link ou código"></textarea>' +
       '<label class="statinput"><span>' +
       esc(loadText('where')) +

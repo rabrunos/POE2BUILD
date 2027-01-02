@@ -23,24 +23,24 @@
     <link rel="apple-touch-icon" href="./assets/icon.png" />
     <link rel="preload" href="./data/catalog.json" as="fetch" crossorigin />
     <link rel="stylesheet" href="./css/fonts.css" />
-    <link rel="stylesheet" href="./css/header.css?v=v3.5.0" />
-    <link rel="stylesheet" href="./css/catalog.css?v=v3.5.0" />
-    <link rel="stylesheet" href="./css/build.css?v=v3.5.0" />
-    <link rel="stylesheet" href="./css/planner.css?v=v3.5.0" />
-    <link rel="stylesheet" href="./css/start.css?v=v3.5.0" />
-    <script src="./src/language.js?v=v3.5.0"></script>
-    <script defer src="./src/start.js?v=v3.5.0"></script>
-    <link rel="stylesheet" href="./css/inventory.css?v=v3.5.0" />
-    <link rel="stylesheet" href="./css/loadouts.css?v=v3.5.0" />
+    <link rel="stylesheet" href="./css/header.css?v=v3.6.0" />
+    <link rel="stylesheet" href="./css/catalog.css?v=v3.6.0" />
+    <link rel="stylesheet" href="./css/build.css?v=v3.6.0" />
+    <link rel="stylesheet" href="./css/planner.css?v=v3.6.0" />
+    <link rel="stylesheet" href="./css/start.css?v=v3.6.0" />
+    <script src="./src/language.js?v=v3.6.0"></script>
+    <script defer src="./src/start.js?v=v3.6.0"></script>
+    <link rel="stylesheet" href="./css/inventory.css?v=v3.6.0" />
+    <link rel="stylesheet" href="./css/loadouts.css?v=v3.6.0" />
     <link rel="stylesheet" href="./css/videos.css" />
-    <link rel="stylesheet" href="./css/tree.css?v=v3.5.0" />
-    <link rel="stylesheet" href="./css/weapon-sets.css?v=v3.5.0" />
-    <link rel="stylesheet" href="./css/crafting.css?v=v3.5.0" />
-    <link rel="stylesheet" href="./css/item-card.css?v=v3.5.0" />
+    <link rel="stylesheet" href="./css/tree.css?v=v3.6.0" />
+    <link rel="stylesheet" href="./css/weapon-sets.css?v=v3.6.0" />
+    <link rel="stylesheet" href="./css/crafting.css?v=v3.6.0" />
+    <link rel="stylesheet" href="./css/item-card.css?v=v3.6.0" />
   </head>
   <body aria-busy="true">
     <header class="site"><div class="siteBar"><a class="siteBrand" href="ko/"><img src="assets/icon.svg" alt="" width="42" height="42"><span><small>Path of Exile 2</small>추방자 도감</span></a><nav class="siteTabs" aria-label="구역" translate="no"><a class="siteTab" id="almanac" href="ko/"><i class="ti ico-book-2"></i><span>도감</span></a><a class="siteTab on" aria-current="page" id="catalog" href="ko/build/"><i class="ti ico-layout-list"></i><span>플래너</span></a><a class="siteTab" id="builder" href="ko/build/#my-build" aria-label="내 빌드"><i class="ti ico-sword"></i><span>내 빌드</span> <small id="bcount">0</small></a><a class="siteTab" id="treeTab" href="ko/build/#tree"><i class="ti ico-tree"></i><span>트리</span></a><a class="siteTab" id="favorites" href="ko/build/#favorites" aria-label="즐겨찾기"><i class="ti ico-star"></i><span>즐겨찾기</span> <small id="favcount">0</small></a></nav><div class="siteTools"><select id="language" aria-label="언어" translate="no"><option value="pt">PT-BR · Português (Brasil)</option><option value="en">EN · English</option><option value="es">ES · Español</option><option value="fr">FR · Français</option><option value="de">DE · Deutsch</option><option value="ru">RU · Русский</option><option value="ja">JA · 日本語</option><option value="ko" selected>KO · 한국어</option><option value="th">TH · ไทย</option><option value="tw">繁中 · 繁體中文</option><option value="cn">简中 · 简体中文</option><option value="auto">Auto · 브라우저 언어</option></select><a id="refresh" href="ko/build/#updates" title="업데이트"><i class="ti ico-refresh"></i><span>업데이트</span></a><a id="about" href="ko/build/#about" title="데이터 출처" aria-label="데이터 출처"><i class="ti ico-database"></i></a></div></div></header>
-    <script src="./src/header.js?v=v3.5.0"></script>
+    <script src="./src/header.js?v=v3.6.0"></script>
     <section id="loading" role="status">
       <p id="loadState">카탈로그 불러오는 중…</p>
       <progress id="progress"></progress>
@@ -219,7 +219,7 @@
       </div>
       <div id="sheetContent"></div>
     </dialog>
-    <input type="file" id="restore" accept=".json,application/json" hidden />
+    <input type="file" id="restore" accept=".json,.xml,application/json,text/xml" hidden />
     <dialog id="itemModal" aria-label="Ficha">
       <div class="flex mobilebar">
         <button class="link" data-close><i class="ti ico-arrow-left"></i> Voltar à lista</button

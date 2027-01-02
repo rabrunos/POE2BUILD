@@ -60,7 +60,7 @@ export function atlas(language, { modules: more = [], globals = {}, names = '' }
     ...globals,
   };
   const modules = ['language', 'i18n', 'pob-reader', 'changes', 'crafting', 'catalog', 'weapon-sets', 'loadouts', 'build', 'damage'];
-  modules.push('combat', 'actors', 'effect-grammar', 'skill-effects', 'equipment', 'item-card', 'synergies', 'interactions', 'effects', 'share', ...more);
+  modules.push('combat', 'actors', 'effect-grammar', 'skill-effects', 'equipment', 'item-card', 'prices', 'synergies', 'interactions', 'effects', 'share', ...more);
   runInNewContext(
     modules.map((name) => read('src/' + name + '.js')).join('\n') +
       `
@@ -76,7 +76,7 @@ export function atlas(language, { modules: more = [], globals = {}, names = '' }
   return runInNewContext(
     `({ catalog, byId, languages, esc, bold, ul, norm, cmp, sub, unique, idOf, localeText, historyLine, uniqueId, displayMods,
         levelStats, synergyGroups, relationLabel, flowLabel, flowArrows, entryRoute, familyOf, familyName,
-        gradeOf, poe2db, cardText, cardNumbers, cardRows, itemRow, ${names} })`,
+        gradeOf, poe2db, cardText, cardNumbers, cardRows, priceRow, itemRow, ${names} })`,
     env,
   );
 }
@@ -181,6 +181,7 @@ ${head({ language, ...page })}
 <link rel="stylesheet" href="css/item-card.css">
 <link rel="stylesheet" href="css/almanac.css">
 <script src="src/language.js"></script>
+<script defer src="src/prices.js"></script>
 <script defer src="src/almanac.js"></script>
 </head>
 <body class="${page.kind}">
@@ -209,7 +210,7 @@ ${page.body}
   }
 
   function itemBody(x) {
-    const card = app.cardNumbers(x, app.itemRow(x)) + app.cardRows(x, { hide: (line) => line.kind === 'skill' && x.keys.length });
+    const card = app.cardNumbers(x, app.itemRow(x)) + app.cardRows(x, { hide: (line) => line.kind === 'skill' && x.keys.length }) + app.priceRow(x);
     const granted = x.keys.map((key) => {
       const skill = byId.get(app.idOf(key));
       return link(skill, join(x.s[key] && t.level + ' ' + x.s[key], short(skill.d || '', 120)));

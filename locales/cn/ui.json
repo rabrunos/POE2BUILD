@@ -426,7 +426,6 @@
  "Complete backup as JSON.": "JSON 格式的完整备份。",
  "Download file": "下载文件",
  "Import build": "导入构筑",
- "Paste the link or code you received. The build is added as a new copy.": "粘贴收到的链接或代码。构筑会添加为副本。",
  "Link or code": "链接或代码",
  "Choose file": "选择文件",
  "Created by": "制作",
@@ -1180,5 +1179,13 @@
  "Verisium alloy": "维里西姆合金",
  "Essence": "精华",
  "Liquid emotion": "液态情绪",
- "Fractured": "破裂"
+ "Fractured": "破裂",
+ "Approximate price": "参考价格",
+ "Paste the link or code you got. The code of Path of Building 2 works too.": "粘贴你收到的链接或代码。Path of Building 2 的代码也可以。",
+ "Bring your character from the game": "导入游戏中的角色",
+ "On the PC, install {site} and open a new build.": "在电脑上安装 {site}，并打开新的流派。",
+ "In Import/Export Build, click Authorize with Path of Exile and sign in on the site of the game.": "在 Import/Export Build 点击 Authorize with Path of Exile，并在游戏官网登录。",
+ "Click Start, choose the character and use both buttons: Passive Tree and Jewels, and Items and Skills.": "点击 Start，选择角色，然后使用两个按钮：Passive Tree and Jewels 和 Items and Skills。",
+ "In Build Sharing, click Generate and then Copy.": "在 Build Sharing 点击 Generate，再点击 Copy。",
+ "Paste it here and choose where to put it: a new build or the current items of this one.": "粘贴到这里并选择放在哪里：新的流派，或这个流派目前的装备。"
 }

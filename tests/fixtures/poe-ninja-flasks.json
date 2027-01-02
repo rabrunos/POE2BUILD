@@ -1,0 +1,47 @@
+{
+ "core": {
+  "rates": {
+   "exalted": 332.5,
+   "chaos": 18.04
+  },
+  "primary": "divine",
+  "secondary": "chaos"
+ },
+ "lines": [
+  {
+   "name": "Lavianga's Spirits",
+   "baseType": "Gargantuan Mana Flask",
+   "primaryValue": 1.16,
+   "listingCount": 1862,
+   "corrupted": false
+  },
+  {
+   "name": "Uhtred's Chalice",
+   "baseType": "Transcendent Mana Flask",
+   "primaryValue": 0.3881,
+   "listingCount": 4274,
+   "corrupted": false
+  },
+  {
+   "name": "Olroth's Resolve",
+   "baseType": "Ultimate Life Flask",
+   "primaryValue": 0.05544,
+   "listingCount": 993,
+   "corrupted": false
+  },
+  {
+   "name": "Opportunity",
+   "baseType": "Ultimate Life Flask",
+   "primaryValue": 0.0388,
+   "listingCount": 8631,
+   "corrupted": false
+  },
+  {
+   "name": "Blood of the Warrior",
+   "baseType": "Gargantuan Life Flask",
+   "primaryValue": 0.00301,
+   "listingCount": 8874,
+   "corrupted": false
+  }
+ ]
+}

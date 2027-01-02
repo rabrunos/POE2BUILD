@@ -278,7 +278,7 @@ function gearPickerRow(item, slot, terms) {
   const summary = Array.from(new Set([...matches, ...mods])).slice(0, 2);
   return `<div class="gearPickRow ${rarityClass(item)}"><button data-pick-one="${attr(item.id)}">
   <span class="tiny">${pic(item)}</span>
-  <span translate="no"><b>${esc(item.n)}</b><small class="gearBase">${esc(item.b)}${item.uiReq || item.r ? ' · ' + esc(item.uiReq || item.r) : ''}</small>
+  <span translate="no"><b>${esc(item.n)}</b><small class="gearBase">${esc(item.b)}${item.uiReq || item.r ? ' · ' + esc(item.uiReq || item.r) : ''}${item.made ? '' : `<span class="rowPrice" data-price="${attr(item.e)}" hidden> · <b></b></span>`}</small>
   <small class="gearSummary">${esc(summary.join(' · '))}</small>
   ${conflictItem ? '<strong class="gearWarn">' + esc(localeText('Remover')) + ' · ' + esc(conflictItem.n) + '</strong>' : ''}</span>${icon('plus')}</button>
   ${mods.length > 2 ? `<details><summary>${localeText('Efeitos')} · ${mods.length}</summary><div class="itemCard bare">${cardRows(item)}</div></details>` : ''}</div>`;
@@ -338,6 +338,7 @@ function showGemPicker(available, support, chooseOne, target, slot) {
           .join('') || '<p class="helper">' + localeText('Nenhum resultado') + '</p>';
     list.scrollTop = 0;
     hydrate(list);
+    paintPrices(list);
     if (target) previewImpacts(list, target);
   }
   input.value = '';
@@ -504,6 +505,7 @@ function previewGear(el) {
   if (worn) tip.innerHTML = itemCard(worn, { slot });
   else if (wanted) tip.innerHTML = withLoadout('plan', () => itemCard(wanted, { slot, note: loadText('missing') }));
   else tip.innerHTML = '<p class="emptyHint"><b>' + esc(localeText(slotName(slot))) + '</b> ' + esc(localeText('Escolher equipamento')) + '</p>';
+  paintPrices(tip);
   tip.hidden = false;
   // Beside the piece, on the side with more room, and always whole on the screen.
   const r = el.getBoundingClientRect(),

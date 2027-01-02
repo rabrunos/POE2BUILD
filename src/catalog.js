@@ -289,6 +289,7 @@ function pic(x) {
 function hydrate(el) {
   observeArtwork(el);
   observePreviews(el);
+  paintPrices(el);
 }
 function say(msg) {
   const t = $('toast');
@@ -848,6 +849,7 @@ function itemBody(x) {
     '<div class="itemCard bare rarity-u">' +
     cardNumbers(x, itemRow(x)) +
     cardRows(x, { texts: m, hide: (line) => line.kind === 'skill' && x.keys.length }) +
+    priceRow(x) +
     '</div><div class="tags">' +
     x.g.map((t) => '<button class="tag" data-topic="' + esc(t) + '">' + esc(t) + '</button>').join('') +
     '</div>' +

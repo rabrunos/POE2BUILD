@@ -1,0 +1,32 @@
+name: Refresh prices
+# The economy data of poe.ninja, twice a day: seven requests each time, however many people visit the site.
+on:
+  schedule:
+    - cron: '17 9,21 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/prices.yml', 'scripts/refresh_prices.mjs']
+permissions:
+  contents: write
+concurrency:
+  group: prices
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Read the prices of unique items from poe.ninja
+        run: node scripts/refresh_prices.mjs
+      - name: Publish the new prices
+        run: |
+          git add -- data/prices.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh prices of unique items"
+          git pull --rebase origin main
+          git push origin HEAD:main

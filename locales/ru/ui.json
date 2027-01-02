@@ -426,7 +426,6 @@
  "Complete backup as JSON.": "Полная копия в JSON.",
  "Download file": "Скачать файл",
  "Import build": "Импорт билда",
- "Paste the link or code you received. The build is added as a new copy.": "Вставьте полученную ссылку или код. Билд добавится как новая копия.",
  "Link or code": "Ссылка или код",
  "Choose file": "Выбрать файл",
  "Created by": "Автор",
@@ -1180,5 +1179,13 @@
  "Verisium alloy": "Веризиевый сплав",
  "Essence": "Сущность",
  "Liquid emotion": "Жидкая эмоция",
- "Fractured": "Расколотое"
+ "Fractured": "Расколотое",
+ "Approximate price": "Примерная цена",
+ "Paste the link or code you got. The code of Path of Building 2 works too.": "Вставьте полученную ссылку или код. Подходит и код Path of Building 2.",
+ "Bring your character from the game": "Перенести персонажа из игры",
+ "On the PC, install {site} and open a new build.": "На ПК установите {site} и откройте новый билд.",
+ "In Import/Export Build, click Authorize with Path of Exile and sign in on the site of the game.": "В Import/Export Build нажмите Authorize with Path of Exile и войдите на сайте игры.",
+ "Click Start, choose the character and use both buttons: Passive Tree and Jewels, and Items and Skills.": "Нажмите Start, выберите персонажа и используйте обе кнопки: Passive Tree and Jewels и Items and Skills.",
+ "In Build Sharing, click Generate and then Copy.": "В Build Sharing нажмите Generate, затем Copy.",
+ "Paste it here and choose where to put it: a new build or the current items of this one.": "Вставьте код сюда и выберите, куда его поместить: в новый билд или в текущие предметы этого."
 }

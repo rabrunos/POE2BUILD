@@ -117,6 +117,10 @@ Every item has the same card: in the equipment, in its sheet, in the editor and 
 
 `src/item-card.js` and `css/item-card.css` draw it. `scripts/base_implicits.mjs` writes the implicit lines of the bases of unique items to `data/bases.json`. Run it after `scripts/refresh_crafting.mjs`.
 
+## Prices
+
+Unique items show their general price from [poe.ninja](https://poe.ninja/poe2/economy), whatever they rolled. A browser cannot read poe.ninja from another site, so the workflow in `.github/workflows/prices.yml` runs `scripts/refresh_prices.mjs` twice a day and saves the answer in `data/prices.json`. That is seven requests each time, however many people visit the site. `src/prices.js` fills in every element with `data-price`, in the planner and in the almanac. Without the file, or for an item without a price, nothing shows.
+
 ## Planned and current equipment
 
 A build can hold two sets of equipment: **Planned**, the goal, and **Current**, what you wear today. Items, their values, runes, quality and level are separate. Gems, supports, passive points and weapon set bindings are the same. The tabs above the equipment choose which one every number uses, and they are also in the skill window and in the character stats. A skill shows the damage of both side by side.
@@ -261,6 +265,7 @@ node --test tests/*.test.mjs
 | `src/damage.js`, `src/damage-ui.js` | Hit modelling, DPS and per-support impact |
 | `src/equipment.js`, `src/skill-stats.js` | Equipment stats, reservations, costs and recognized modifiers |
 | `src/item-card.js`, `css/item-card.css` | The card of an item |
+| `src/prices.js`, `scripts/refresh_prices.mjs` | Prices of unique items |
 | `src/loadouts.js`, `css/loadouts.css` | Planned and current equipment of a build |
 | `src/pob-import.js` | Reads the code or XML of Path of Building 2 into a build |
 | `src/effect-grammar.js`, `src/skill-effects.js` | Effect lines of items, passives, supports, skills and buffs, and their conditions |
@@ -273,6 +278,6 @@ node --test tests/*.test.mjs
 
 ## Credits
 
-Unofficial fan project. Path of Exile 2, its artwork and game content belong to Grinding Gear Games. Data sources include [Path of Exile trade](https://www.pathofexile.com/api/trade2/data/items), [PoE2DB](https://poe2db.tw/us/), [Path of Building Community for PoE 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) and [RePoE for PoE 2](https://github.com/repoe-fork/poe2). The addresses of the base pictures come from [Exiled Exchange 2](https://github.com/Kvan7/Exiled-Exchange-2). The Simplified Chinese character table comes from [OpenCC](https://github.com/BYVoid/OpenCC), under the Apache 2.0 license.
+Unofficial fan project. Path of Exile 2, its artwork and game content belong to Grinding Gear Games. Data sources include [Path of Exile trade](https://www.pathofexile.com/api/trade2/data/items), [PoE2DB](https://poe2db.tw/us/), [Path of Building Community for PoE 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) and [RePoE for PoE 2](https://github.com/repoe-fork/poe2). The addresses of the base pictures come from [Exiled Exchange 2](https://github.com/Kvan7/Exiled-Exchange-2). Prices come from [poe.ninja](https://poe.ninja). The Simplified Chinese character table comes from [OpenCC](https://github.com/BYVoid/OpenCC), under the Apache 2.0 license.
 
 Original code is provided under the [MIT license](LICENSE). Third-party content, artwork and fonts retain their respective rights and licenses. See the notices for [Path of Building](licenses/path-of-building.md), [Tabler Icons](licenses/tabler.txt), [Inter](licenses/inter.txt) and [Cinzel](licenses/cinzel.txt).

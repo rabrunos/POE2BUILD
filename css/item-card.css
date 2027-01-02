@@ -15,6 +15,7 @@
 /* The card of an item, one effect in each row. */
 .itemCard {
   overflow: hidden;
+  padding-bottom: 10px;
   border: 1px solid color-mix(in srgb, var(--rarity) 52%, #14161a);
   border-radius: 8px;
   background: #0e1013;
@@ -83,6 +84,7 @@
 /* A fading line between the parts. */
 .cardNeeds,
 .itemCard ul,
+.cardPrice,
 .cardCorrupted {
   border-top: 1px solid;
   border-image: linear-gradient(90deg, transparent 8%, color-mix(in srgb, var(--rarity) 60%, transparent), transparent 92%) 1;
@@ -93,10 +95,7 @@
   padding: 6px 0 0;
   color: #a6acff;
 }
-.itemCard > :last-child,
-.itemCard .cardCorrupted {
-  padding-bottom: 10px;
-}
+
 .itemCard li {
   margin: 0;
   padding: 2px 16px;
@@ -162,6 +161,26 @@
   color: #f0675a;
   font-weight: 600;
 }
+.itemCard .cardPrice {
+  margin: 8px 0 0;
+  padding: 7px 16px 0;
+}
+.cardPrice b {
+  color: #f3d9a4;
+  font-weight: 650;
+}
+.itemCard .cardPrice small,
+#supportOptions .itemCard .cardPrice small {
+  display: inline;
+  margin-left: 4px;
+  color: #8a91a0;
+  font-size: 0.82em;
+}
+#supportOptions .gearBase .rowPrice b {
+  color: #f3d9a4;
+  font-size: inherit;
+  font-weight: 600;
+}
 /* Inside a sheet or a list that already shows the name. */
 .itemCard.bare {
   border-color: #2b2f35;
@@ -171,7 +190,7 @@
   margin-top: 0;
   padding-top: 8px;
 }
-.itemCard.bare:empty {
+.itemCard.bare:not(:has(> :not([hidden]))) {
   display: none;
 }
 

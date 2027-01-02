@@ -24,6 +24,7 @@ const appScripts = [
   'combat-ui',
   'equipment',
   'item-card',
+  'prices',
   'skill-stats',
   'damage-ui',
   'planner',
@@ -137,6 +138,7 @@ async function startAtlas() {
     const init = boot();
     document.body.removeAttribute('aria-busy');
     document.getElementById('loading').remove();
+    loadPrices();
     await init;
     restoreView();
     await openLinked(linkedHash);
