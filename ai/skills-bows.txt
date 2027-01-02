@@ -1,0 +1,211 @@
+# Skills for bows
+
+Skill gems. Open the address of a skill to see every support that fits it.
+
+## Barrage
+Link name: Barrage
+Tags: Spell, Buff
+Weapons: Bow, Spear
+Usual classes: Huntress, Ranger
+Does: Ready a volley of arrows or spears, Empowering your next Repeatable Bow or Projectile Spear Attack to Repeat multiple times. Consumes your Frenzy Charges on use to add additional repeats.
+Numbers from level 1 to 20: Cost: (18-51) Mana; Cooldown Time: 2.00 s; Cast Time: 0.70 sec; Requires: Bows, Spears
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/barrage.txt
+
+## Detonating Arrow
+Link name: Detonating_Arrow
+Tags: Attack, Projectile, AoE, Fire, Channelling, Detonator, Staged, Repeatable
+Weapons: Bow
+Usual classes: Ranger
+Does: Channel to charge up before firing off a burning arrow. At maximum stages, the arrow will create a Detonating explosion at the end of its flight.
+Numbers from level 1 to 20: Cost: (14.25-36.85) Mana per second; Attack Speed: 45% of base; Attack Damage: (99-192)% of base; Requires: Bows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/detonating-arrow.txt
+
+## Eclipse
+Link name: Eclipse
+Tags: Spell, Buff, Conditional
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword, None
+Usual classes: Shadow
+Does: Build Glory by gaining Darkness. When you have maximum Glory, you may entreat Prospero for aid, binding your Shades to your will. While the Skill lasts, every Attack you make counts as being used from Stealth and your Shades cannot expire. However, your Darkness drains at an accelerating rate, and the Skill ends when you run out.
+Numbers from level 1 to 20: Cost: (65-116) Mana; Cast Time: 0.75 sec; Requires: Any Martial Weapon, Unarmed
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/eclipse.txt
+
+## Electrocuting Arrow
+Link name: Electrocuting_Arrow
+Tags: Attack, Projectile, AoE, Lightning, Duration, Repeatable
+Weapons: Bow
+Usual classes: Ranger
+Does: Fire an electrifying arrow that explodes in an Area on Hit. Hitting an enemy will attach an Electrocuting Rod to them, causing all incoming Lightning damage to build up Electrocution. This rod is removed when the enemy is next Electrocuted.
+Numbers from level 1 to 20: Cost: (11-46) Mana; Attack Speed: 110% of base; Attack Damage: (114-250)% of base; Projectile Speed: 54 metres per Second; Requires: Bows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/electrocuting-arrow.txt
+
+## Escape Shot
+Link name: Escape_Shot
+Tags: Attack, Trigger, Projectile, AoE, Cold, Fragment
+Weapons: Bow
+Usual classes: Ranger
+Does: Leap backwards, firing an icy arrow which can Chill or Freeze enemies around the location from which you escaped. This arrow will Trigger Ice Fragments on impact.
+Numbers from level 1 to 20: Cost: (11-74) Mana; Added Attack Time: +0.4 s; Attack Damage: (65-265)% of base; Projectile Speed: 30 metres per Second; Requires: Bows; Ice Fragments: Attack Damage: (60-245)% of base; Ice Fragments: Projectile Speed: 3.2 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/escape-shot.txt
+
+## Freezing Salvo
+Link name: Freezing_Salvo
+Tags: Attack, Projectile, AoE, Cold, Repeatable
+Weapons: Bow
+Usual classes: Ranger
+Does: Passively gains Seals over time. Using the skill fires a projectile, and breaks the Seals, Repeating for each of them, and for each additional projectile the skill is given. For each time it Repeats normally, it will also Repeat an additional time targeting a different Ice Fragment in its area of effect if able, Detonating those Ice Fragments immediately.
+Numbers from level 1 to 20: Cost: (20-105) Mana; Attack Damage: (58-150)% of base; Projectile Speed: 7.5 metres per Second; Requires: Bows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/freezing-salvo.txt
+
+## Gas Arrow
+Link name: Gas_Arrow
+Tags: Attack, Projectile, AoE, Fire, Chaos, Duration, Repeatable
+Weapons: Bow
+Usual classes: Ranger
+Does: Fire a noxious arrow at the ground, creating a cloud of flammable gas that inflicts Necrotic Poison on enemies within it. The cloud will detonate if hit by a Detonator Skill, creating a fiery blast.
+Numbers from level 1 to 20: Cost: (19-62) Mana; Attack Damage: (49-94)% of base; Projectile Speed: 32.6 metres per Second; Requires: Bows; Gas Cloud: Attack Damage: (273-779)%; Explosion: Attack Damage: (307-876)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/gas-arrow.txt
+
+## Ice Shot
+Link name: Ice_Shot
+Tags: Attack, Projectile, Cold, Repeatable
+Weapons: Bow
+Usual classes: Ranger
+Does: Fire an icy arrow that sprays a cone of ice shards when it hits a target.
+Numbers from level 1 to 20: Cost: (10-40) Mana; Attack Speed: 90% of base; Attack Damage: (136-344)% of base; Projectile Speed: 32.6 metres per Second; Requires: Bows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ice-shot.txt
+
+## Ice-Tipped Arrows
+Link name: Ice_Tipped_Arrows
+Tags: Spell, Attack, Buff, Trigger, Projectile, AoE, Cold, Duration, Fragment
+Weapons: Bow, Spear
+Usual classes: Ranger
+Does: Ready your active Bow or Spear, Empowering your next Repeatable Bow or Projectile Spear Attacks to Convert Physical Damage to Cold Damage and Trigger Ice Fragments on Hit at most once per enemy per Skill use. This Skill's cooldown can be bypassed by expending a Frenzy Charge. Cannot Empower Sustained Skills.
+Numbers from level 1 to 20: Cost: (31-63) Mana; Cooldown Time: 12.00 s; Cast Time: 0.70 sec; Requires: Bows, Spears; Ice Fragments: Cooldown Time: 0.15 s; Ice Fragments: Cast Time: 1.00 sec; Ice Fragments: Attack Damage: (109-187)% of base; Ice Fragments: Projectile Speed: 3.2 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ice-tipped-arrows.txt
+
+## Lightning Arrow
+Link name: Lightning_Arrow
+Tags: Attack, Projectile, AoE, Lightning, Chaining, Repeatable
+Weapons: Bow
+Usual classes: Ranger
+Does: Fire a charged arrow at the target. On hitting an enemy or wall, the arrow will fire Chaining Lightning beams at nearby enemies.
+Numbers from level 1 to 20: Cost: (6-40) Mana; Attack Damage: (80-250)% of base; Projectile Speed: 54 metres per Second; Requires: Bows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/lightning-arrow.txt
+
+## Lightning Rod
+Link name: Lightning_Rod
+Tags: Attack, Projectile, AoE, Sustained, Lightning, Duration, Repeatable
+Weapons: Bow
+Usual classes: Ranger
+Does: Fire an arrow that drops from above, creating a Lightning burst. The arrow remains in the ground, and any Chaining Lightning beams can Chain to it. When Chained to, the arrows charge up for a brief period before releasing another Lightning burst. The Lightning Arrow Skill reduces this delay, causing bursts to happen more quickly.
+Numbers from level 1 to 20: Cost: (4-30) Mana; Attack Speed: 120% of base; Attack Damage: (26-94)% of base; Projectile Speed: 32.6 metres per Second; Requires: Bows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/lightning-rod.txt
+
+## Magnetic Salvo
+Link name: Magnetic_Salvo
+Tags: Attack, Projectile, AoE, Lightning
+Weapons: Bow
+Usual classes: Ranger
+Does: Aim skyward and fire energy missiles at lingering bolts or arrows created by other Lightning Attacks in front of you. The missiles explode if they land close to a lingering bolt or arrow, dealing more damage in a larger area but destroying that bolt or arrow in the process.
+Numbers from level 1 to 20: Cost: (91-162) Mana; Attack Speed: 50% of base; Attack Damage: (111-156)% of base; Projectile Speed: 7.5 metres per Second; Requires: Bows; Explosion: Attack Damage: (174-286)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/magnetic-salvo.txt
+
+## Poisonburst Arrow
+Link name: Poisonburst_Arrow
+Tags: Attack, Projectile, AoE, Chaos, Duration, Repeatable
+Weapons: Bow
+Usual classes: Ranger
+Does: Fire a virulent arrow that creates a burst of Poison on hit, affecting all enemies in an area.
+Numbers from level 1 to 20: Cost: (5-38) Mana; Attack Damage: (88-274)% of base; Projectile Speed: 32.6 metres per Second; Requires: Bows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/poisonburst-arrow.txt
+
+## Rain of Arrows
+Link name: Rain_of_Arrows
+Tags: Attack, Projectile, AoE, Sustained
+Weapons: Bow
+Usual classes: Ranger
+Does: Fire a hail of arrows into the air, causing them to rain from above. Consumes a Frenzy Charge to fire more arrows.
+Numbers from level 1 to 20: Cost: (40-103) Mana; Attack Speed: 80% of base; Attack Damage: (93-181)% of base; Projectile Speed: 32.6 metres per Second; Requires: Bows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/rain-of-arrows.txt
+
+## Shockchain Arrow
+Link name: Shockchain_Arrow
+Tags: Attack, Projectile, AoE, Lightning, Duration, Chaining, Payoff, Repeatable
+Weapons: Bow
+Usual classes: Ranger
+Does: Fire a Lightning-charged arrow that homes in on enemies afflicted by Lightning Ailments. Hitting such an enemy will cause your arrow to release a damaging shockwave and Chain towards nearby targets, with those Chaining Hits also releasing a shockwave. After the final Chain, the arrow lodges into the ground as a Lightning Rod. Consumes Shock from enemies it Hits, but not Electrocution.
+Numbers from level 1 to 20: Cost: (32-68) Mana; Attack Speed: 70% of base; Attack Damage: (141-218)% of base; Projectile Speed: 32.6 metres per Second; Requires: Bows; Shockwave: Attack Damage: (293-507)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shockchain-arrow.txt
+
+## Shockwave Totem
+Link name: Shockwave_Totem
+Tags: Attack, Totem, Melee, Slam, AoE, Duration, Nova
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword
+Usual classes: Druid, Warrior
+Does: Raise a Totem that Slams the ground around it, repeatedly damaging nearby enemies. Jagged Ground erupts when hit by this Slam, damaging enemies standing on it. The Totem cannot create Jagged Ground. This Skill can be used while Shapeshifted.
+Numbers from level 1 to 20: Cost: (6-30) Mana; Requires: Any Martial Weapon; Slam: Cost: (6-30) Mana; Slam: Attack Speed: 50% of base; Slam: Attack Damage: (30-66)% of base; Jagged Ground Eruption: Attack Damage: (108-237)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shockwave-totem.txt
+
+## Snipe
+Link name: Snipe
+Tags: Attack, Projectile, AoE, Cold, Channelling, Payoff, Repeatable
+Weapons: Bow
+Usual classes: Ranger
+Does: Channel to charge up your bow before releasing a powerful shot. Releasing with Perfect Timing causes the arrow to explode on impact and Consume Freeze on directly Hitting. Consuming Freeze enhances the explosion.
+Numbers from level 1 to 20: Cost: (11.62-59.28) Mana per second; Attack Speed: 45% of base; Attack Damage: (121-312)% of base; Projectile Speed: 32.6 metres per Second; Requires: Bows; Explosion: Attack Damage: (484-1449)%; Icy Blast: Attack Damage: (582-2337)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/snipe.txt
+
+## Spiral Volley
+Link name: Spiral_Volley
+Tags: Attack, Projectile, Sustained
+Weapons: Bow
+Usual classes: Ranger
+Does: Load your Bow with a volley of enchanted arrows and fire them in a circle as you spin forward, firing directly at targets if possible. Consumes Frenzy Charges to cause the arrows to deal more damage and Chain to other targets. Each target can only be Hit once.
+Numbers from level 1 to 20: Cost: (31-64) Mana; Added Attack Time: +0.4 s; Attack Damage: (146-206)% of base; Projectile Speed: 32.6 metres per Second; Requires: Bows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/spiral-volley.txt
+
+## Stormcaller Arrow
+Link name: Stormcaller_Arrow
+Tags: Attack, Projectile, AoE, Lightning, Duration, Repeatable
+Weapons: Bow
+Usual classes: Ranger
+Does: Fire an arrow that embeds where it lands for a short duration. At the end of the duration, a Lightning Bolt strikes the arrow, disintegrating it and damaging enemies, with a high chance to Shock. Shocking any enemy with the Bolt also applies Shock to all enemies near the impact.
+Numbers from level 1 to 20: Cost: (9-50) Mana; Attack Speed: 90% of base; Attack Damage: (24-62)% of base; Projectile Speed: 54 metres per Second; Requires: Bows; Bolt: Attack Damage: (110-367)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/stormcaller-arrow.txt
+
+## Tornado Shot
+Link name: Tornado_Shot
+Tags: Attack, Projectile, AoE, Physical, Duration, Repeatable, Wind
+Weapons: Bow
+Usual classes: Ranger
+Does: Fire a skyward shot that whips up a Tornado where it lands, dealing Physical damage over time and Hindering enemies standing in it. Arrows, thrown Spears and Crossbow bolts fired at the Tornado are sucked into it, causing the Tornado to spit out a ring of copied Projectiles. Copied Projectiles cannot be copied again, even by further Tornados. Returning Projectiles cannot be copied.
+Numbers from level 1 to 20: Cost: (41-88) Mana; Attack Speed: 120% of base; Attack Damage: (101-156)% of base; Projectile Speed: 21.73 metres per Second; Requires: Bows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/tornado-shot.txt
+
+## Toxic Domain
+Link name: Toxic_Domain
+Tags: Buff, Attack, AoE, Physical, Chaos, Duration, Plant
+Weapons: Bow, Crossbow, Spear
+Usual classes: Ranger
+Does: Create an area of Toxic Bloom on the ground around you. While in the Bloom, you have increased Skill costs, Regenerate Life, and your Projectile Attacks Trigger Toxic Pustule on Hit.
+Numbers from level 1 to 20: Cost: (70-106) Mana; Cooldown Time: 11.00 s; Attack Damage: (222-312)% of base; Requires: Bows, Spears, Crossbows; Toxic Pustule: Attack Damage: (89-138)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/toxic-domain.txt
+
+## Toxic Growth
+Link name: Toxic_Growth
+Tags: Attack, Projectile, AoE, Chaos, Repeatable, Plant
+Weapons: Bow
+Usual classes: Ranger
+Does: Fire a rain of Toxic Pustules into the air. The Pustules deal damage on impact, then Detonate after a delay. They can also be Poisoned, causing them to Detonate faster and more violently.
+Numbers from level 1 to 20: Cost: (16-64) Mana; Attack Damage: (28-62)% of base; Projectile Speed: 32.6 metres per Second; Requires: Bows; Explosion: Attack Damage: (45-93)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/toxic-growth.txt
+
+## Vine Arrow
+Link name: Vine_Arrow
+Tags: Attack, Projectile, AoE, Chaos, Duration, Repeatable, Plant
+Weapons: Bow
+Usual classes: Ranger
+Does: Fire an arrow into the air that lands after a short delay, damaging enemies and causing a plant to spring up at the impact location. The plant sprouts vines that latch onto nearby enemies, Slowing their movement speed and dealing Chaos damage over time. The plant can be Poisoned, causing it to deal more damage.
+Numbers from level 1 to 20: Cost: (9-47) Mana; Attack Damage: (85-218)% of base; Projectile Speed: 32.6 metres per Second; Requires: Bows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/vine-arrow.txt
+

@@ -1,0 +1,52 @@
+# Weaver's Trap
+
+Link name: Weavers_Trap
+Tags: Attack, Trap, Hazard, Meta
+Weapons: any
+Usual classes: Shadow
+Does: Throws all Socketed Traps at once, expending their cooldowns. Traps that Trigger immediately on arming do so in the order they are Socketed, from left to right. If a Socketed Skill has no Cooldowns available or this Skill throws more Traps than the number of Socketed Skills, the next Trap in order is thrown.
+Numbers from level 1 to 20: Cost: 0 Mana; Attack Speed: 70% of base; Requires: Traps
+
+## Effects
+
+- Throw: This Skill's base cost is equal to 70% of the base costs of Socketed Skills
+- Socketed Skills have (3-10)% increased Cooldown Recovery Rate
+
+## Supports that fit (34)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Ataluis_Bloodletting [lineage, rare drop]: Supported Skills have Mana Costs Converted to Life Costs; Supported Skills Gain 2% of Damage as extra Physical Damage per 20 Life cost, up to 40% {Lifetap}
+- Cadence: Supported Skills have 8% more Attack speed for each time they've been used Recently; Supported Skills are unusable for 10 seconds after being used 6 or more times within four seconds
+- Calculated_Traps: Supported Skills deal 15% more Trap Damage; Supported Traps cannot be Triggered by Enemies; Supported Traps can be Detonated by Detonator skills [cost 110%]
+- Catharsis: Disabled, does nothing.
+- Chain_Reaction: Supported Skills deal 25% less Trap Damage; Supported Skills deal 10% more Damage for each previous Trap Triggered when leaving Stealth [cost 120%]
+- Charge_Inhibitor: Supported Skills cannot consume Charges; Supported Skills deal 15% more damage if you have a Charge
+- Combustion: Adds (2-27) to (3-41) Fire damage to Attacks for 8 seconds on Killing Enemies Ignited by Supported Skills [cost 120%]
+- Controlled_Hazard: Hazards cannot be triggered for 3 seconds after being created {Delayed Reaction}
+- Defy_II (weaker: I): Attack Damage with Hits with Supported Skills is Lucky while you are Surrounded; Insufficient Mana doesn't prevent the use of Supported Skills while Surrounded
+- Delayed_Reaction: Hazards created by Supported Skills cannot be triggered by enemies unless triggered immediately on creation Hazards created by Supported Skills trigger at the end of their duration; Hazards created by Supported Skills that have no duration gain a base duration of 2 seconds; Hazards created by Supported Skills deal 15% more Damage
+- Derange: Supported Skills Gain 100% of Mana Cost as Extra Energy Shield Cost; Supported Skills deal 30% more non-Ailment Damage over time
+- Efficiency_II (weaker: I): Supported Skills have 40% less Cost
+- Fluke: Skills Triggered by Supported Skills deal between 40% less and 60% more Damage; Skills Triggered by Supported Skills recover between % and 20% of cost on use [cost 120%]
+- Grounding_Rod: Supported Skills apply Grounding Rod when Electrocuting an enemy; Lightning Burst: Explosion radius is 2 metres; Lightning Burst: Converts 100% of Physical damage to Lightning damage
+- Hit_and_Run: Supported Skills become usable after you have moved 10 metres Supported Skills become unusable again after use; Supported Skills have 40% more Skill Speed
+- Immolate: Supported Skills cannot Ignite; Supported Attacks Gain 30% of Damage as extra Fire Damage against Ignited enemies
+- Inner_Rage: Supported Skills grant Rage equal to 100% of Darkness Consumed [cost 110%]
+- Ixchels_Torment [lineage, rare drop]: Skills Triggered by Supported Skills have between 40% less and 50% more Area of Effect; Skills Triggered by Supported Skills have between 40% less and 50% more Projectile Speed; Skills Triggered by Supported Skills deal between 40% less and 60% more Damage; Skills Triggered by Supported Skills recover between % and 20% of cost on use [cost 120%] {Fluke}
+- Lifetap: Supported Skills have Mana Costs Converted to Life Costs
+- Multitrap: Supported Skills deal 20% less Damage; Supported Skills have -1 Cooldown use; Supported Skills throw 2 additional Traps [cost 150%]
+- Pervasive_Profanity: Supported Skills consume up to 10 Corpses within 5 metres on use, if possible; Supported Skills deal 5% more Chaos Damage for each Corpse consumed this way {Profanity}
+- Potent_Exposure: Exposure applied by Supported Skills has 30% increased effect
+- Profanity: Supported Skills consume a Corpse within 5 metres on use, if possible; Supported Skills deal 30% more Chaos Damage if consuming a Corpse
+- Rapid_Attacks_II (weaker: I): Supported Skills have 20% increased Attack Speed
+- Rearm_II (weaker: I): Hazards created by Supported Skills have 35% Surpassing Chance to Rearm [cost 110%]
+- Reprieve: Reprieve radius is 3.5 metres; Reprieve duration is 1 second; Reprieve Slows targets by 40%
+- Rigwalds_Ferocity [lineage, rare drop]: Supported Skills have 30% increased Attack Speed if used in Weapon Set I; Supported Skills deal 15% less Damage if used in Weapon Set I; Supported Skills have 10% reduced Attack Speed if used in Weapon Set II; Supported Skills deal 30% more Damage if used in Weapon Set II {Rapid Attacks}
+- Runic_Infusion: Supported Skills cost an additional 20% of maximum Runic Ward; Supported Skills deal added Physical damage equal to 25% of Runic Ward cost
+- Skitterbots: Traps thrown by Supported Skills land in front of you and run at enemies, Triggering once in range; Traps thrown by Supported Skills have 60% less Trigger range
+- Slow_Potency: Debuffs inflicted with Supported Skills have 15% increased Slow Magnitude
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}
+- Zerphis_Infamy [lineage, rare drop]: Supported Skills require 50 Glory to use; Supported Skills gain Glory equal to 5% of Life spent on other Skills; Supported Skills have 50% increased Area of Effect; Supported Skills deal 50% more Damage {Zerphi's Legacy}

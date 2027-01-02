@@ -1,0 +1,46 @@
+# Soul Offering
+
+Link name: Soul_Offering
+Tags: Minion, Buff, Duration
+Weapons: any
+Usual classes: Witch
+Does: Skewer a Skeleton on a bone spike, granting you a powerful Spell damage Buff as long as the spike remains. Does not affect your Minions. The bone spike is itself a Minion. If it dies, the effect ends immediately.
+Numbers from level 1 to 20: Cost: (94-141) Mana
+
+## Effects
+
+- Limit 1 Soul Offering Spikes
+- Spike duration is 6 seconds
+- Buff grants you (56-77)% increased Spell damage
+
+## Supports that fit (27)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Ataluis_Bloodletting [lineage, rare drop]: Supported Skills have Mana Costs Converted to Life Costs; Supported Skills Gain 2% of Damage as extra Physical Damage per 20 Life cost, up to 40% {Lifetap}
+- Brutus_Brain [lineage, rare drop]: Minions from Supported Skills cannot be Damaged; Minions from Supported Skills deal no Damage {Meat Shield}
+- Catharsis: Disabled, does nothing.
+- Compressed_Duration_II (weaker: I): Supported Skills have 35% less Skill Effect Duration
+- Danse_Macabre: Supported Offering Skills have 30% increased Buff effect; Supported Offering Skills target an additional skeletal Minion Support Effects are only applied if an additional skeletal Minion is targeted; Supported Offering Skills deal 30% more Damage
+- Deliberation: Supported Skills deal 20% more Damage; 30% more Movement Speed penalty while using Supported Skills
+- Efficiency_II (weaker: I): Supported Skills have 40% less Cost
+- Elemental_Army: Minions from Supported Skills have +30% to all Elemental Resistances
+- Feeding_Frenzy_II (weaker: I): Minions from Supported Skills deal 35% more Damage; Minions from Supported Skills take 30% more Damage
+- Guatelitzis_Ablation [lineage, rare drop]: When an Offering from Supported Skills dies, Regenerate 5% of your Life and Mana per second, for as long as that Offering was alive; Supported Skills Sacrifice 25% of Life on use; Offerings from Supported Skills grant you a Power Charge every 4 seconds {Sacrificial Offering}
+- Infernal_Legion_III (weaker: I, II): Minions from Supported Skills take 20% of their maximum Life as Fire Damage per second; Minions from Supported Skills Ignite Enemies within a radius of 2 metres as though dealing Base Fire Damage equal to 15% of Minion's Maximum Life
+- Kulemaks_Dominion [lineage, rare drop]: Spells you cast which affect an area around you or a targeted location also affect an area around Supported Offerings Spells deal 50% less damage when affecting areas around Offerings this way [cost 130%]
+- Lifetap: Supported Skills have Mana Costs Converted to Life Costs
+- Meat_Shield_II (weaker: I): Minions from Supported Skills deal 40% less Damage; Minions from Supported Skills take 40% less Damage
+- Minion_Instability: Minions from Supported Skills explode when reduced to Low Life, dealing 15% of their maximum Life as Fire Damage to surrounding Enemies
+- Minion_Mastery: +1 to Level of Supported Minion Skills {Mastery}
+- Mobility: 25% less Movement Speed penalty while using Supported Skills
+- Overabundance_III (weaker: I, II): A random Curse is inflicted on you when you use Supported Skills, ignoring Curse limit; Limits of Supported Skills are doubled
+- Pervasive_Profanity: Supported Skills consume up to 10 Corpses within 5 metres on use, if possible; Supported Skills deal 5% more Chaos Damage for each Corpse consumed this way {Profanity}
+- Profanity: Supported Skills consume a Corpse within 5 metres on use, if possible; Supported Skills deal 30% more Chaos Damage if consuming a Corpse
+- Prolonged_Duration_II (weaker: I): Supported Skills have 35% more Skill Effect Duration [cost 120%]
+- Reprieve: Reprieve radius is 3.5 metres; Reprieve duration is 1 second; Reprieve Slows targets by 40%
+- Sacrificial_Lamb_II (weaker: I): Minions created by Supported Skills are always considered to be Detonatable; Your Skills target Minions from Supported Skills within 6 metres if possible
+- Sacrificial_Offering: Supported Offering Skills have 30% increased Buff effect; Supported Skills Sacrifice 15% of Life on use; Supported Offering Skills deal 30% more Damage
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}

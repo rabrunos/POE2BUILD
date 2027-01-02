@@ -1,0 +1,71 @@
+# Cluster Trap
+
+Link name: Cluster_Trap
+Tags: Attack, Trigger, Trap, Projectile, AoE, Physical, Hazard
+Weapons: any
+Usual classes: Shadow
+Does: Throw a Trap that fires a mass of small bomb Projectiles when Triggered. The bombs explode after a delay, or when Detonated. Both the Trap and the bombs Impale enemies with shrapnel when they explode.
+Numbers from level 1 to 20: Cost: (60-107) Mana; Cooldown Time: 8.00 s; Requires: Traps; Trap: Attack Damage: (117-181)% of base; Trap: Projectile Speed: 4.5 metres per Second; Projectiles: Attack Damage: (44-62)%
+
+## Effects
+
+- Trap: Impales 3 times on Hit
+- Trap: 200% more Impale Magnitude
+- Trap: Explosion radius is 2.4 metres
+- Projectiles: Detonation Time is 3 seconds
+- Projectiles: Number of Projectiles cannot be modified
+- Projectiles: Fires 15 Projectiles
+- Projectiles: Impales 1 times on Hit
+- Projectiles: 200% more Impale Magnitude
+- Projectiles: Projectiles cannot Fork
+- Projectiles: Fires Projectiles in a circle
+- Projectiles: Explosion radius is 1.2 metres
+
+## Supports that fit (44)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Ataluis_Bloodletting [lineage, rare drop]: Supported Skills have Mana Costs Converted to Life Costs; Supported Skills Gain 2% of Damage as extra Physical Damage per 20 Life cost, up to 40% {Lifetap}
+- Atziris_Impatience [lineage, rare drop]: Lose 25% of maximum Life, Mana, and Energy Shield when you use Supported Skills; Supported Skills have 100% increased cooldown recovery rate {Cooldown Recovery}
+- Break_Endurance: 10% Surpassing Chance to gain an Endurance Charge per Power of enemies Fully Armour Broken by Supported Skills
+- Break_Posture: Supported Skills apply Daze when fully Breaking Armour; Daze lasts for 8 seconds
+- Cadence: Supported Skills have 8% more Attack speed for each time they've been used Recently; Supported Skills are unusable for 10 seconds after being used 6 or more times within four seconds
+- Calculated_Traps: Supported Skills deal 15% more Trap Damage; Supported Traps cannot be Triggered by Enemies; Supported Traps can be Detonated by Detonator skills [cost 110%]
+- Catharsis: Disabled, does nothing.
+- Chain_Reaction: Supported Skills deal 25% less Trap Damage; Supported Skills deal 10% more Damage for each previous Trap Triggered when leaving Stealth [cost 120%]
+- Charge_Inhibitor: Supported Skills cannot consume Charges; Supported Skills deal 15% more damage if you have a Charge
+- Combustion: Adds (2-27) to (3-41) Fire damage to Attacks for 8 seconds on Killing Enemies Ignited by Supported Skills [cost 120%]
+- Controlled_Hazard: Hazards cannot be triggered for 3 seconds after being created {Delayed Reaction}
+- Cooldown_Recovery_II (weaker: I): Supported Skills have 40% increased cooldown recovery rate [cost 130%]
+- Defy_II (weaker: I): Attack Damage with Hits with Supported Skills is Lucky while you are Surrounded; Insufficient Mana doesn't prevent the use of Supported Skills while Surrounded
+- Delayed_Reaction: Hazards created by Supported Skills cannot be triggered by enemies unless triggered immediately on creation Hazards created by Supported Skills trigger at the end of their duration; Hazards created by Supported Skills that have no duration gain a base duration of 2 seconds; Hazards created by Supported Skills deal 15% more Damage
+- Derange: Supported Skills Gain 100% of Mana Cost as Extra Energy Shield Cost; Supported Skills deal 30% more non-Ailment Damage over time
+- Efficiency_II (weaker: I): Supported Skills have 40% less Cost
+- Fluke: Skills Triggered by Supported Skills deal between 40% less and 60% more Damage; Skills Triggered by Supported Skills recover between % and 20% of cost on use [cost 120%]
+- Grounding_Rod: Supported Skills apply Grounding Rod when Electrocuting an enemy; Lightning Burst: Explosion radius is 2 metres; Lightning Burst: Converts 100% of Physical damage to Lightning damage
+- Immolate: Supported Skills cannot Ignite; Supported Attacks Gain 30% of Damage as extra Fire Damage against Ignited enemies
+- Inner_Rage: Supported Skills grant Rage equal to 100% of Darkness Consumed [cost 110%]
+- Ixchels_Torment [lineage, rare drop]: Skills Triggered by Supported Skills have between 40% less and 50% more Area of Effect; Skills Triggered by Supported Skills have between 40% less and 50% more Projectile Speed; Skills Triggered by Supported Skills deal between 40% less and 60% more Damage; Skills Triggered by Supported Skills recover between % and 20% of cost on use [cost 120%] {Fluke}
+- Lifetap: Supported Skills have Mana Costs Converted to Life Costs
+- Morrigans_Insight [lineage, rare drop]: Supported Skills trigger Nature's Exchange when Consuming Freeze; Supported Skills cannot cause Freeze buildup; Supported Skills Consume Freeze on enemies to deal 50% more Damage; Nature's Exchange: Buff duration is 8 seconds; Nature's Exchange: Grants (16-531) Guard; Nature's Exchange: Grants (3-106) to (5-159) Cold Thorns damage {Biting Frost}
+- Multitrap: Supported Skills deal 20% less Damage; Supported Skills have -1 Cooldown use; Supported Skills throw 2 additional Traps [cost 150%]
+- Oisins_Oath [lineage, rare drop]: Mana Leech from Supported Skills recovers based on Elemental Damage Types instead of Physical Damage {Mana Leech}
+- Overabundance_III (weaker: I, II): A random Curse is inflicted on you when you use Supported Skills, ignoring Curse limit; Limits of Supported Skills are doubled
+- Pervasive_Profanity: Supported Skills consume up to 10 Corpses within 5 metres on use, if possible; Supported Skills deal 5% more Chaos Damage for each Corpse consumed this way {Profanity}
+- Potent_Exposure: Exposure applied by Supported Skills has 30% increased effect
+- Profanity: Supported Skills consume a Corpse within 5 metres on use, if possible; Supported Skills deal 30% more Chaos Damage if consuming a Corpse
+- Rapid_Attacks_II (weaker: I): Supported Skills have 20% increased Attack Speed
+- Rearm_II (weaker: I): Hazards created by Supported Skills have 35% Surpassing Chance to Rearm [cost 110%]
+- Reprieve: Reprieve radius is 3.5 metres; Reprieve duration is 1 second; Reprieve Slows targets by 40%
+- Ricochet_III (weaker: I, II): Projectiles from Supported Skills Pierce all Targets; Modifiers to number of Projectiles instead apply to the number times Projectiles from Supported Skills Chain from terrain [cost 120%]
+- Rigwalds_Ferocity [lineage, rare drop]: Supported Skills have 30% increased Attack Speed if used in Weapon Set I; Supported Skills deal 15% less Damage if used in Weapon Set I; Supported Skills have 10% reduced Attack Speed if used in Weapon Set II; Supported Skills deal 30% more Damage if used in Weapon Set II {Rapid Attacks}
+- Runic_Infusion: Supported Skills cost an additional 20% of maximum Runic Ward; Supported Skills deal added Physical damage equal to 25% of Runic Ward cost
+- Second_Wind_III (weaker: I, II): Supported Skills have 40% less Cooldown Recovery Rate; When a Supported Skill is used and goes on cooldown, recover 1% of maximum Life per second of cooldown; Supported Skills have twice as many Cooldown Uses [cost 150%]
+- Skitterbots: Traps thrown by Supported Skills land in front of you and run at enemies, Triggering once in range; Traps thrown by Supported Skills have 60% less Trigger range
+- Slow_Potency: Debuffs inflicted with Supported Skills have 15% increased Slow Magnitude
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Constellation [lineage, rare drop]: Supported Non-Instant Skills have +2 Cooldown uses; Supported Skills have 50% less Cooldown Recovery Rate; Supported Skills deal 8% more Damage for each different Skill with a Cooldown you have used in the past 8 seconds [cost 150%] {Second Wind}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}
+- Uhtreds_Rite [lineage, rare drop]: Supported Skills grant Overflowing Chalice for 1 second per 1 second of their cooldown; Supported Skills deal 20% more damage if you've used a Life Flask in the past 8 seconds; Supported Skills have 20% increased Mana Cost Efficiency if you've used a Mana Flask in the past 8 seconds
+- Zerphis_Infamy [lineage, rare drop]: Supported Skills require 50 Glory to use; Supported Skills gain Glory equal to 5% of Life spent on other Skills; Supported Skills have 50% increased Area of Effect; Supported Skills deal 50% more Damage {Zerphi's Legacy}

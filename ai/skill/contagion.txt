@@ -1,0 +1,69 @@
+# Contagion
+
+Link name: Contagion
+Tags: Spell, AoE, Chaos, Duration, Repeatable
+Weapons: any
+Usual classes: Witch
+Does: Afflict a single enemy with a Debuff that deals Chaos damage over time. If the enemy dies while affected by Contagion, it spreads itself, Curses, and other Chaos damage over time Debuffs on the target to nearby enemies. Each Poison Spread this way is spread to one target in range, other spread Debuffs are spread to all targets. Reanimating or detonating a corpse affected by Contagion will cause the Minion or explosion to spread Contagion on hit.
+Numbers from level 1 to 20: Cost: (8-83) Mana; Cast Time: 1.00 sec
+
+## Effects
+
+- Deals (2-93.9) Chaos damage per second
+- Inflicts (1-47) Decay per second
+- Modifiers to Spell Damage apply to Debuff's Damage over Time
+- Debuff deals 100% more Damage for each time it has spread, up to 300%
+- Spread radius is 1.7 metres
+- Debuff duration is 5 seconds
+- Spreads Poison to (3-5) enemies
+
+## Supports that fit (46)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Acrimony: Enemies affected by non-Ailment Damage over time from Supported Skills have 100% reduced Life regeneration rate; Supported Skills deal 20% more non-Ailment Damage over Time [cost 120%]
+- Acute_Affliction: Supported Skills deal 50% more non-Ailment damage over time if their duration is less than one second; 30% less Duration of Supported Skills and Damaging Ailments they inflict {Swift Affliction}
+- Arcane_Surge: Gain Arcane Surge after Spending a total of 40% of your Maximum Mana on Supported Skills
+- Ataluis_Bloodletting [lineage, rare drop]: Supported Skills have Mana Costs Converted to Life Costs; Supported Skills Gain 2% of Damage as extra Physical Damage per 20 Life cost, up to 40% {Lifetap}
+- Atziris_Call [lineage, rare drop]: [DNT-UNUSED] Supports Spells you use yourself which Hit targets. On Critical Hit with Supported Spells, Trigger Atziri's Storm at the location of the nearest target.
+- Brutality_II (weaker: I): Supported Skills Gain 30% of Damage as Extra Physical Damage; Supported Skills deal 50% less Elemental Damage [cost 120%]
+- Catharsis: Disabled, does nothing.
+- Chaos_Mastery: +1 to Level of Supported Chaos Skills {Mastery}
+- Chaotic_Freeze: Chaos damage Contributes to Freeze buildup for Hits against targets taking damage over time from Supported Skills
+- Charge_Inhibitor: Supported Skills cannot consume Charges; Supported Skills deal 15% more damage if you have a Charge
+- Compressed_Duration_II (weaker: I): Supported Skills have 35% less Skill Effect Duration
+- Concentrated_Area: Supported Skills deal 30% more Area Damage; Supported Skills have 50% less Area of Effect
+- Considered_Casting: Supported Spell Skills have 15% less Cast Speed; Supported Spells deal 35% more Damage [cost 115%]
+- Decay: Supported Skills deal 25% less Damage; Supported Skills inflict 100% more Decay
+- Deliberation: Supported Skills deal 20% more Damage; 30% more Movement Speed penalty while using Supported Skills
+- Derange: Supported Skills Gain 100% of Mana Cost as Extra Energy Shield Cost; Supported Skills deal 30% more non-Ailment Damage over time
+- Drain_Ailments: Supported Skills Consume all Ailments of a random type on the target when inflicting damage over time Debuffs, causing the Debuff to deal 35% more damage if any Ailments were consumed
+- Efficiency_II (weaker: I): Supported Skills have 40% less Cost
+- Expand: Supported Spells gain a Seal every 200% of cast time; Supported Skills have a maximum of 3 Seals; Supported Skills get 30% increased area of effect per Seal broken [cost 120%] {Seal, Increased Area of Effect}
+- Expanse: Supported Skills have 100% increased Area of Effect; Supported Skills have a Cooldown of 8 seconds {Grants Cooldown, Increased Area of Effect}
+- Hourglass: Supported Skills deal 30% more Damage; Supported Skills have a Cooldown of 10 seconds {Grants Cooldown}
+- Intense_Agony: Damage over time with non-Ailment Debuffs inflicted on full-life enemies by Supported Skills deal 50% more damage; Supported Skills have 25% less Skill Effect Duration
+- Lifetap: Supported Skills have Mana Costs Converted to Life Costs
+- Magnified_Area_II (weaker: I): Supported Skills have 45% increased Area of Effect [cost 130%] {Increased Area of Effect}
+- Minion_Pact_II (weaker: I): Supported Skills remove 150% of your maximum Life from a nearby Minion on use to deal 35% more damage
+- Mobility: 25% less Movement Speed penalty while using Supported Skills
+- Pervasive_Profanity: Supported Skills consume up to 10 Corpses within 5 metres on use, if possible; Supported Skills deal 5% more Chaos Damage for each Corpse consumed this way {Profanity}
+- Potent_Exposure: Exposure applied by Supported Skills has 30% increased effect
+- Profanity: Supported Skills consume a Corpse within 5 metres on use, if possible; Supported Skills deal 30% more Chaos Damage if consuming a Corpse
+- Prolonged_Duration_II (weaker: I): Supported Skills have 35% more Skill Effect Duration [cost 120%]
+- Pure_Brutality: Supported Skills deal 30% more Physical Damage; Supported Skills deal no Chaos Damage; Supported Skills deal no Elemental Damage [cost 120%] {Brutality}
+- Rageforged_II (weaker: I): Supported Skills have 30% chance to gain the benefits of this Support without spending additional Rage; Supported Skills spend 10 Rage if possible to deal 35% more Damage
+- Rapid_Casting_II (weaker: I): Supported Skills have 20% increased Cast Speed
+- Reprieve: Reprieve radius is 3.5 metres; Reprieve duration is 1 second; Reprieve Slows targets by 40%
+- Runic_Extraction: Remnants created by Supported Skills last for 8 seconds; Supported Skills Gain 20% of Life and Mana Cost as Extra Runic Ward Cost; Supported Skills have 35% chance create a Verisium Infusion Remnant on kill
+- Shifting_Rapid_Casting: Supported Skills have 10% increased Cast Speed for each different Spell you've Cast in the last eight seconds {Rapid Casting}
+- Slow_Potency: Debuffs inflicted with Supported Skills have 15% increased Slow Magnitude
+- Swift_Affliction_II (weaker: I): Supported Skills deal 30% more non-Ailment Damage over Time; 30% more Magnitude of Damaging Ailments inflicted with Supported Skills; 10% less Duration of Supported Skills and Damaging Ailments they inflict
+- Tricksters_Shard [lineage, rare drop]: Supported Spells Trigger Fragment Self; Supported Spells deal 50% less Damage when cast by Fractured Mimics; Fragment Self: Fractured Mimics are created within 1.5 metres; Fragment Self: Fractured Mimic duration is 5 seconds; Fragment Self: Limit 4 Fractured Mimics {Spell Echo}
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}
+- Unleash: Supported Spells gain a Seal every 200% of cast time; Supported Skills have a maximum of 2 Seals; Supported Skills Repeat 1 time per Seal broken; Supported Skills deal 50% less Damage when Repeating [cost 150%] {Seal}
+- Varashtas_Blessing [lineage, rare drop]: Supported Skills deal 10% more Damage for each different Command Skill you have used in the last 15 seconds [cost 120%]
+- Zarokhs_Revolt: Supported Spells gain a Seal every 50% of cast time; Supported Skills have a maximum of 5 Seals; Supported Skills Repeat 1 time per Seal broken; Supported Skills deal 20% less Damage when Repeating [cost 200%] {Seal}
+- Zenith_II (weaker: I): Supported Skills have 25% increased Mana Cost Efficiency; Supported Spells deal 30% more Damage while you are above 90% of your Maximum Mana

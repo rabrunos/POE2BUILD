@@ -1,0 +1,211 @@
+# Skills for swords
+
+Skill gems. Open the address of a skill to see every support that fits it.
+
+## Ancestral Cry
+Link name: Ancestral_Cry
+Tags: Warcry, Attack, Buff, Trigger, Melee, Slam, Projectile, AoE, Fire, Duration, Nova, Conditional
+Weapons: Claw, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword, None
+Usual classes: Warrior
+Does: Perform a Warcry using Glory gained by Igniting enemies to turn you into an embodiment of Kaom. While embodying Kaom, you Trigger Volcanic Steps while travelling, Melee Strikes and Slams you use are Ancestrally Boosted, and your Melee Strikes Trigger Volcanic Eruption.
+Numbers from level 1 to 20: Cost: (29-44) Mana; Use Time: 0.80 sec; Projectile Speed: 4 metres per Second; Requires: Any Melee Martial Weapon or Unarmed; Volcanic Steps: Use Time: 1.00 sec; Volcanic Steps: Attack Damage: (149-245)% of base; Volcanic Steps: Projectile Speed: 4 metres per Second; Volcanic Eruption: Cooldown Time: 0.40 s; Volcanic Eruption: Use Time: 1.00 sec; Volcanic Eruption: Attack Damage: (165-211)% of base; Volcanic Eruption: Projectile Speed: 4 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ancestral-cry.txt
+
+## Blade Conduit
+Link name: Blade_Conduit
+Tags: Attack, Sword, AoE, Lightning, Duration, Nova
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Use your Sword as a conduit for Lightning, calling down a surging Nova around you, leaving behind Shocked Ground.
+Numbers from level 1 to 20: Cost: (48-124) Mana; Cooldown Time: 6.00 s; Attack Speed: 65% of base; Attack Damage: (219-374)% of base; Requires: One Hand Swords, Two Hand Swords
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/blade-conduit.txt
+
+## Blade Plunge
+Link name: Blade_Plunge
+Tags: Attack, Sword, Trigger, Melee, AoE, Sustained, Physical, Duration, Channelling
+Weapons: Two Hand Sword
+Usual classes: Duelist
+Does: Plunge your blade into the ground, damaging nearby targets and sending out multiple fissures that Trigger Buried Blade when they end. All Buried Blades explode after you finish Channelling. Channelling for an additional attack time primes the Buried Blades, causing their explosions to deal more damage in a larger area. Using this Skill from Blood Stance or Sand Stance creates Blood Pools or sand disks around the Buried Blades, damaging nearby enemies for as long as you hold the Skill.
+Numbers from level 1 to 20: Cost: (13.43-53.45) Mana per second; Attack Speed: 90% of base; Attack Damage: (43-94)% of base; Requires: Two Hand Swords; Explosion: Attack Damage: (47-120)%; Lightning Bolts: Attack Damage: (32-80)%; Sand Disks: Attack Damage: (17-43)%; Eruption: Cost: 0 Mana; Eruption: Attack Damage: (36-78)% of base; Charged Blades: Attack Damage: (17-43)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/blade-plunge.txt
+
+## Bloodied Blade
+Link name: Bloodied_Blade
+Tags: Attack, Sword, Melee, Strike, AoE, Physical, Channelling
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Whirl forward and perform two slashing Strikes. Hitting a Parried target Consumes the Debuff to cause an explosion of gore that inflicts Bleeding, and expending a Frenzy Charge to use this Skill causes the explosion from every target Hit. Holding down the Skill places you in Ready Stance, or Blood Stance if it Consumed Parried or expended a Frenzy Charge.
+Numbers from level 1 to 20: Cost: (9-62) Mana; Added Attack Time: +0.5 s; Attack Speed: 90% of base; Attack Damage: (60-187)% of base; Requires: One Hand Swords, Two Hand Swords; Explosion: Attack Damage: (65-265)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/bloodied-blade.txt
+
+## Charged Slash
+Link name: Charged_Slash
+Tags: Attack, Sword, Melee, Strike, Projectile, AoE, Lightning
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Slash in front of you, dealing Shocking Hits. If used from Ready Stance, instead perform a spinning slash that creates Chaining Projectiles of electricity. Charges Buried Blades on Hit.
+Numbers from level 1 to 20: Cost: (4-33) Mana; Attack Damage: (65-203)% of base; Projectile Speed: 42.5 metres per Second; Requires: One Hand Swords, Two Hand Swords; Readied Spin: Attack Damage: (65-203)%; Projectiles: Attack Damage: (60-187)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/charged-slash.txt
+
+## Cyclone
+Link name: Cyclone
+Tags: Attack, Sword, Melee, Strike, AoE, Sustained, Duration, Channelling, Wind
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Channel to spin rapidly, damaging targets around you and moving forward. Overlapping an Elemental Ground Surface takes on that Element, applying the Elemental Ground Surface's Debuff to enemies Hit. Using this Skill from Blood or Sand Stances causes blood waves or sand disks to fly out for the first few seconds of Channelling, and spinning over Blood Ground causes it to become Blood-Enhanced.
+Numbers from level 1 to 20: Cost: (15.5-49.28) Mana per second; Attack Speed: 330% of base; Attack Damage: (38-72)% of base; Requires: Dual Swords, Two Hand Sword; Sand-Enhanced: Attack Damage: (16-31)%; Blood-Enhanced: Attack Damage: (115-218)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/cyclone.txt
+
+## Earthrend
+Link name: Earthrend
+Tags: Attack, Sword, Trigger, Melee, AoE, Sustained, Duration
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Gouge the ground with your sword, creating a damaging fissure that causes a blade to erupt at its terminus. If used from Ready Stance, instead create a series of blades along the length of the fissure.
+Numbers from level 1 to 20: Cost: (6-34) Mana; Attack Damage: (36-94)% of base; Requires: One Hand Swords, Two Hand Swords; Fissures: Attack Damage: (36-94)%; Eruption: Cost: 0 Mana; Eruption: Attack Damage: (30-78)% of base; Charged Blades: Attack Damage: (15-43)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/earthrend.txt
+
+## Echoing Strikes
+Link name: Echoing_Strikes
+Tags: Spell, Buff, Sword, Conditional
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Consume all Frenzy Charges to Empower your next Strike with unnatural swiftness. The Empowered Strike creates fleeting afterimages of yourself that Echo the Strike in additional locations. Requires at least one Frenzy Charge to use.
+Numbers from level 1 to 20: Cost: (39-78) Mana; Cooldown Time: (11.20-9.00) s; Cast Time: 0.80 sec; Requires: One Hand Swords, Two Hand Swords
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/echoing-strikes.txt
+
+## Eclipse
+Link name: Eclipse
+Tags: Spell, Buff, Conditional
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword, None
+Usual classes: Shadow
+Does: Build Glory by gaining Darkness. When you have maximum Glory, you may entreat Prospero for aid, binding your Shades to your will. While the Skill lasts, every Attack you make counts as being used from Stealth and your Shades cannot expire. However, your Darkness drains at an accelerating rate, and the Skill ends when you run out.
+Numbers from level 1 to 20: Cost: (65-116) Mana; Cast Time: 0.75 sec; Requires: Any Martial Weapon, Unarmed
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/eclipse.txt
+
+## Engage
+Link name: Engage
+Tags: Attack, Sword, Melee, Strike, AoE, Payoff
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Stab forward with your weapon, causing Knockback and Stun buildup. Hitting an enemy that has been Parried Consumes the Debuff to cause an explosion around them and grant you a Frenzy Charge. This Skill can be used while using other Skills to interrupt them.
+Numbers from level 1 to 20: Cost: (10-69) Mana; Attack Damage: (60-187)% of base; Requires: One Hand Swords, Two Hand Swords; Explosion: Attack Damage: (90-367)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/engage.txt
+
+## Eviscerate
+Link name: Eviscerate
+Tags: Attack, Sword, Melee, Strike, AoE, Physical, Conditional
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Consumes your Frenzy Charges to teleport to enemies around you and Strike them. Killing blows Dismember enemies and prolong the Skill use, causing you to teleport and Strike even more times in a larger area.
+Numbers from level 1 to 20: Cost: (40-85) Mana; Attack Speed: 140% of base; Attack Damage: (142-265)% of base; Requires: One Hand Swords, Two Hand Swords
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/eviscerate.txt
+
+## Gladiator's Prowess
+Link name: Gladiators_Prowess
+Tags: Attack, Sword, Melee, Strike, AoE, Sustained, Physical, Duration, Channelling
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Whirl around you, Striking with both of your Swords. Hitting a Parried target Consumes the Debuff to cause an explosion of gore that inflicts Bleeding, and Hitting an enemy that is Primed for Stun will Heavy Stun them. Holding down the Skill places you in a Ready Stance. This Skill can place you in both Blood and Sand Stances. Gain Blood Stance if you caused a blood explosion and Sand Stance if you Heavy Stunned an enemy with this Skill. Consumes a Frenzy Charge if possible to cause Blood explosions on Hit, send out Sand Disks on use, and automatically enter Blood and Sand Stance.
+Numbers from level 1 to 20: Cost: (24-62) Mana; Added Attack Time: +0.45 s; Attack Damage: (91-156)% of base; Requires: Dual Swords; Explosion: Attack Damage: (116-245)%; Sand Disks: Attack Damage: (27-47)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/gladiators-prowess.txt
+
+## Haemorrhage
+Link name: Haemorrhage
+Tags: Attack, Sword, Melee, Strike, AoE, Physical, Payoff
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Perform a series of three extended slashes that open wounds in your target. Bleeding targets Hit have their Bleeding Ruptured, causing the Bleeding damage to be dealt more quickly. The Final Strike has a longer range, Ruptures more Bleeding, and is performed immediately if you use this Skill from Ready Stance. Hitting a Bleeding target causes its blood to erupt in an explosion of gore.
+Numbers from level 1 to 20: Cost: (5-30) Mana; Attack Speed: 125% of base; Attack Damage: (31-81)% of base; Requires: One Hand Swords, Two Hand Swords; Explosion: Attack Damage: (18-47)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/haemorrhage.txt
+
+## Perforate
+Link name: Perforate
+Tags: Attack, Sword, Melee, Strike, AoE, Sustained, Physical, Duration
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Stab forward three times in rapid succession. The Final Strike in the sequence drills forward, causing rapid additional Hits that inflict Bleeding. Using this Skill from Ready Stance immediately performs the Final Strike, and additionally causes the drill's first Hit against each enemy to release a Blood Nova if you are in Blood Stance or Sand Disks if you are in Sand Stance.
+Numbers from level 1 to 20: Cost: (7-29) Mana; Attack Speed: 130% of base; Attack Damage: (64-140)% of base; Requires: One Hand Swords, Two Hand Swords; Drill: Attack Damage: (23-50)%; Blood Waves: Attack Damage: (121-265)%; Sand Disks: Attack Damage: (71-156)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/perforate.txt
+
+## Rain of Steel
+Link name: Rain_of_Steel
+Tags: Attack, Sword, Trigger, Melee, Projectile, AoE, Sustained, Duration, Conditional
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Build Glory by Heavy Stunning enemies. When you have maximum Glory, you can call forth a hail of swords at the target location. Each sword damages enemies as it lands and leaves behind a Buried Blade.
+Numbers from level 1 to 20: Cost: (41-73) Mana; Attack Speed: 50% of base; Attack Damage: (235-362)% of base; Requires: One Hand Swords, Two Hand Swords; Eruption: Cost: 0 Mana; Eruption: Attack Damage: (55-78)% of base; Charged Blades: Attack Damage: (28-43)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/rain-of-steel.txt
+
+## Rending Dash
+Link name: Rending_Dash
+Tags: Attack, Sword, Melee, AoE, Physical, Travel, Payoff
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Dash through an enemy or target location, dealing damage as you travel and Culling enemies with low enough Life. Wind Blades on enemies you Hit are activated immediately and deal extra damage, and enemies suffering from Blood Loss lose extra life. Can be used in Ready Stance without breaking the stance. Each enemy killed by this dash grants a Frenzy Charge, with higher Rarity monsters granting additional Charges. Enemies around you that can be Culled will be highlighted.
+Numbers from level 1 to 20: Cost: (23-92) Mana; Cooldown Time: (4.90-4.10) s; Attack Speed: 90% of base; Attack Damage: (86-217)% of base; Requires: One Hand Swords, Two Hand Swords
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/rending-dash.txt
+
+## Sand Scour
+Link name: Sand_Scour
+Tags: Attack, Sword, Melee, Strike, AoE, Sustained, Duration, Channelling
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Step backwards and slash forward while flinging sand, Blinding enemies and Heavy Stunning enemies that are Primed for Stun. Consumes a Frenzy Charge if possible to additionally fire Sand Disks. This Skill can be used while using other Skills to interrupt them, and can be held to enter Ready Stance after use, or Sand Stance instead if an enemy was Heavy Stunned or a Frenzy Charge was Consumed.
+Numbers from level 1 to 20: Cost: (8-54) Mana; Added Attack Time: +0.25 s; Attack Damage: (60-187)% of base; Requires: One Hand Swords, Two Hand Swords; Sand Disks: Attack Damage: (20-62)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/sand-scour.txt
+
+## Sandblast
+Link name: Sandblast
+Tags: Attack, Sword, Melee, Strike, AoE, Sustained, Physical, Duration, Conditional
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Build Glory by Hitting enemies with Attacks. When you have maximum Glory, whip up a deadly Sand Disk that remains centred on you for a duration, dealing damage to nearby enemies at an interval. Creating additional Sand Disks while the disk is attached to you extends its duration, up to a maximum extension.
+Numbers from level 1 to 20: Cost: (33-60) Mana; Requires: One Hand Swords, Two Hand Swords; Sand Disk: Attack Damage: (23-36)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/sandblast.txt
+
+## Shock and Awe
+Link name: Shock_and_Awe
+Tags: Spell, Attack, Buff, Sword, Projectile, Lightning, Duration, Conditional
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Build Glory by applying Shock. When at maximum Glory, Buff your weapons with Lightning for a duration, Triggering Charged Bolts on Melee Hit and gaining added Lightning damage with Attacks.
+Numbers from level 1 to 20: Cost: (43-65) Mana; Cast Time: 0.75 sec; Requires: One Hand Swords, Two Hand Swords; Charged Bolts: Cooldown Time: 0.10 s (3 Times); Charged Bolts: Cast Time: 1.00 sec; Charged Bolts: Attack Damage: (66-94)% of base; Charged Bolts: Projectile Speed: 42.5 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shock-and-awe.txt
+
+## Shockwave Totem
+Link name: Shockwave_Totem
+Tags: Attack, Totem, Melee, Slam, AoE, Duration, Nova
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword
+Usual classes: Druid, Warrior
+Does: Raise a Totem that Slams the ground around it, repeatedly damaging nearby enemies. Jagged Ground erupts when hit by this Slam, damaging enemies standing on it. The Totem cannot create Jagged Ground. This Skill can be used while Shapeshifted.
+Numbers from level 1 to 20: Cost: (6-30) Mana; Requires: Any Martial Weapon; Slam: Cost: (6-30) Mana; Slam: Attack Speed: 50% of base; Slam: Attack Damage: (30-66)% of base; Jagged Ground Eruption: Attack Damage: (108-237)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shockwave-totem.txt
+
+## Skewer
+Link name: Skewer
+Tags: Attack, Sword, Melee, Strike, Physical, Travel
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Dash to your target and gut them to Inflict a Weakness, with Heavy Stunned targets having more of their Life affected. Enemies which have had a Weakness applied this way are immune to additional Inflicted Weaknesses until they are Heavy Stunned. Apply an additional Weakness if used while dual-wielding.
+Numbers from level 1 to 20: Cost: (38-121) Mana; Attack Speed: 70% of base; Attack Damage: (147-281)% of base; Requires: One Hand Swords, Two Hand Swords
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/skewer.txt
+
+## Slicing Winds
+Link name: Slicing_Winds
+Tags: Spell, Attack, Buff, Sword, AoE, Physical, Duration, Conditional
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: Consume all Frenzy Charges to envelop your Sword with wind, adding Physical damage, causing your Sword Attacks to apply Wind Blades, and adding a Physical wind wave to your Sword Attacks. Reusing this Skill while the Buff is active adds to the Buff's duration and damage.
+Numbers from level 1 to 20: Cost: (27-65) Mana; Cast Time: 0.75 sec; Requires: One Hand Swords, Two Hand Swords; Shockwave: Cast Time: 1.00 sec; Shockwave: Attack Damage: (40-66)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/slicing-winds.txt
+
+## Worldcutter
+Link name: Worldcutter
+Tags: Attack, Sword, Melee, Strike, AoE, Duration, Channelling, Staged
+Weapons: Two Hand Sword
+Usual classes: Duelist
+Does: Channel to encase your sword with power and release to cleave the world in twain. Using this Skill from Blood or Sand Stances creates Blood Ground or a damaging wall of wind. Each Stage increases the area and damage of Strike. This Skill has its own Attack time.
+Numbers from level 1 to 20: Cost: (65-140) Mana; Attack Time: 2.67 sec; Attack Damage: (192-333)% of base; Requires: Two Hand Swords; Sand-Enhanced: Attack Damage: (24-37)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/worldcutter.txt
+

@@ -1,0 +1,71 @@
+# Ancestral Cry
+
+Link name: Ancestral_Cry
+Tags: Warcry, Attack, Buff, Trigger, Melee, Slam, Projectile, AoE, Fire, Duration, Nova, Conditional
+Weapons: Claw, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword, None
+Usual classes: Warrior
+Does: Perform a Warcry using Glory gained by Igniting enemies to turn you into an embodiment of Kaom. While embodying Kaom, you Trigger Volcanic Steps while travelling, Melee Strikes and Slams you use are Ancestrally Boosted, and your Melee Strikes Trigger Volcanic Eruption.
+Numbers from level 1 to 20: Cost: (29-44) Mana; Use Time: 0.80 sec; Projectile Speed: 4 metres per Second; Requires: Any Melee Martial Weapon or Unarmed; Volcanic Steps: Use Time: 1.00 sec; Volcanic Steps: Attack Damage: (149-245)% of base; Volcanic Steps: Projectile Speed: 4 metres per Second; Volcanic Eruption: Cooldown Time: 0.40 s; Volcanic Eruption: Use Time: 1.00 sec; Volcanic Eruption: Attack Damage: (165-211)% of base; Volcanic Eruption: Projectile Speed: 4 metres per Second
+
+## Effects
+
+- Warcry: Requires 100 Glory to use
+- Warcry: This skill generates 100% of Monster Power as Glory when you Ignite a target
+- Warcry: Warcry radius is 4 metres
+- Warcry: Knocks back and interrupts enemies in a smaller area
+- Warcry: Warcry duration is 8 seconds
+- Warcry: Consumes all Endurance Charges to increase Warcry duration by 50% per charge
+- Warcry: Converts 100% of Physical Damage to Fire damage with Boosted Attacks
+- Warcry: Trigger Volcanic Steps every 1.2 metres travelled
+- Volcanic Steps: Slam radius is 1.2 metres
+- Volcanic Steps: Converts 100% of Physical damage to Fire damage
+- Volcanic Eruption: Converts 100% of Physical damage to Fire damage
+- Volcanic Eruption: Impact Radius is 0.8 metres
+- Volcanic Eruption: Fires 3 Molten Projectiles
+
+## Supports that fit (42)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Astral_Projection: Supported Skills Cast at the targeted location instead of around you
+- Ataluis_Bloodletting [lineage, rare drop]: Supported Skills have Mana Costs Converted to Life Costs; Supported Skills Gain 2% of Damage as extra Physical Damage per 20 Life cost, up to 40% {Lifetap}
+- Battershout: Supported Skills cannot Break Armour; Supported Skills Consume Fully Broken Armour on Enemies within range to Trigger Battershout; Deals (3-215) to (5-322) Physical Damage; +5% to Critical Hit Chance; 50% more damage against Unique enemies; Cannot Break Armour; Explosion radius is 2 metres; Deals Physical Damage equal to 40% Broken Armour of the target Triggered from Does not take into account Overbroken Armour [cost 130%]
+- Break_Endurance: 10% Surpassing Chance to gain an Endurance Charge per Power of enemies Fully Armour Broken by Supported Skills
+- Break_Posture: Supported Skills apply Daze when fully Breaking Armour; Daze lasts for 8 seconds
+- Compressed_Duration_II (weaker: I): Supported Skills have 35% less Skill Effect Duration
+- Concentrated_Area: Supported Skills deal 30% more Area Damage; Supported Skills have 50% less Area of Effect
+- Corrupting_Cry_II (weaker: I): Supported Skills Trigger Corrupted Cry for each enemy in range; Corrupted Cry: Inflicts more Corrupted Blood based on the targets Monster Power; Corrupted Cry: Inflicts (13-1458) Corrupted Blood; Corrupted Cry: Inflict 50% less Corrupted Blood on Unique enemies
+- Delayed_Gratification: Supported Conditional Skills can be used an additional time within 10 seconds of using them after meeting their requirements; Conditional requirements of Supported Skills are 150% harder to meet
+- Deliberation: Supported Skills deal 20% more Damage; 30% more Movement Speed penalty while using Supported Skills
+- Efficiency_II (weaker: I): Supported Skills have 40% less Cost
+- Enraged_Warcry_II (weaker: I): Supported Warcries spend 15 Rage to bypass their Cooldown, instead of an Endurance Charge
+- Expanse: Supported Skills have 100% increased Area of Effect; Supported Skills have a Cooldown of 8 seconds {Grants Cooldown, Increased Area of Effect}
+- Exposing_Cry: Supported Skills apply Exposure on Hit for 5 seconds [cost 130%]
+- Fire_Mastery: +1 to Level of Supported Fire Skills {Mastery}
+- Fluke: Skills Triggered by Supported Skills deal between 40% less and 60% more Damage; Skills Triggered by Supported Skills recover between % and 20% of cost on use [cost 120%]
+- Glorious_Carnage: Supported Skills generate 1 Glory when you kill an enemy
+- Heightened_Charges: Benefits from consuming Charges for Supported Skill have 25% chance to be doubled [cost 115%]
+- Ice_Bite_II (weaker: I): Supported Skills grant Ice Bite Buff when Freezing a target Ice Bite grants 30% of Damage Gained as Extra Cold Damage; 50% more Ice Bite duration when Freezing a Unique target; Ice Bite duration is 6 seconds
+- Infernal_Empowerment: Melee Attacks Empowered by Supported Skills Trigger Combust on Killing Blow; Combust: Converts 100% of Physical damage to Fire damage; Combust: Deals 10% more Fire Damage per 1 Power of exploding Corpse; Combust: Explosion radius is 1.6 metres
+- Ixchels_Torment [lineage, rare drop]: Skills Triggered by Supported Skills have between 40% less and 50% more Area of Effect; Skills Triggered by Supported Skills have between 40% less and 50% more Projectile Speed; Skills Triggered by Supported Skills deal between 40% less and 60% more Damage; Skills Triggered by Supported Skills recover between % and 20% of cost on use [cost 120%] {Fluke}
+- Lifetap: Supported Skills have Mana Costs Converted to Life Costs
+- Magnified_Area_II (weaker: I): Supported Skills have 45% increased Area of Effect [cost 130%] {Increased Area of Effect}
+- Mobility: 25% less Movement Speed penalty while using Supported Skills
+- Morrigans_Insight [lineage, rare drop]: Supported Skills trigger Nature's Exchange when Consuming Freeze; Supported Skills cannot cause Freeze buildup; Supported Skills Consume Freeze on enemies to deal 50% more Damage; Nature's Exchange: Buff duration is 8 seconds; Nature's Exchange: Grants (16-531) Guard; Nature's Exchange: Grants (3-106) to (5-159) Cold Thorns damage {Biting Frost}
+- Murderous_Intent: Skills Empowered by Supported Skills have Culling Strike [cost 120%]
+- Oisins_Oath [lineage, rare drop]: Mana Leech from Supported Skills recovers based on Elemental Damage Types instead of Physical Damage {Mana Leech}
+- Olroths_Conviction [lineage, rare drop]: Supported Skills Cost 500 Runic Ward; Support empowers x additional other skills: 2
+- Overpowering_Fury: Gain 25% of Damage as Physical Damage for 5 seconds on Heavy Stunning an enemy with Supported Skills; Supported Skills have 50% less Stun buildup
+- Paquates_Pact [lineage, rare drop]: Supported Skills Cost 10% of maximum Life for each time they have been used or Triggered Recently, up to a maximum of 30%; Supported Skills Trigger Twisted Pact for each enemy in range; Twisted Pact: Inflicts more Corrupted Blood based on the targets Monster Power; Twisted Pact: Inflicts (25-2372) Corrupted Blood; Twisted Pact: Inflict (1.05-2)% more Corrupted Blood per 10 Upfront Life Cost of Triggered Skill; Twisted Pact: Inflict 50% less Corrupted Blood on Unique enemies {Corrupting Cry}
+- Perpetual_Charge: Supported Skills have 25% chance to not remove Charges but still count as consuming them [cost 130%]
+- Pervasive_Profanity: Supported Skills consume up to 10 Corpses within 5 metres on use, if possible; Supported Skills deal 5% more Chaos Damage for each Corpse consumed this way {Profanity}
+- Profanity: Supported Skills consume a Corpse within 5 metres on use, if possible; Supported Skills deal 30% more Chaos Damage if consuming a Corpse
+- Prolonged_Duration_II (weaker: I): Supported Skills have 35% more Skill Effect Duration [cost 120%]
+- Raging_Cry: Supported Skills grant 4 Rage per 5 Power of counted Enemies in range {Enraged Warcry}
+- Reprieve: Reprieve radius is 3.5 metres; Reprieve duration is 1 second; Reprieve Slows targets by 40%
+- Tireless: Supported Skills have 25% chance to not count Attacks they Empower [cost 120%]
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}
+- Vruuns_Aftermath [lineage, rare drop]: Supported Warcries cause Ice Crystals to explode; Supported Warcries Detonate your Ice Fragments; Supported Warcries Empower 3 additional Attacks if they destroy at least 5 total Ice Crystals and Ice Fragments
+- Zerphis_Infamy [lineage, rare drop]: Supported Skills require 50 Glory to use; Supported Skills gain Glory equal to 5% of Life spent on other Skills; Supported Skills have 50% increased Area of Effect; Supported Skills deal 50% more Damage {Zerphi's Legacy}

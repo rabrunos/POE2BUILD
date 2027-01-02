@@ -1,0 +1,256 @@
+# Skills for crossbows
+
+Skill gems. Open the address of a skill to see every support that fits it.
+
+## Armour Piercing Rounds
+Link name: Armour_Piercing_Rounds
+Tags: Attack, Ammunition, Projectile, Physical
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Load your Crossbow with a clip of bolts that can be fired rapidly and Break enemy Armour. Using this Skill again Reloads the clip.
+Numbers from level 1 to 20: Requires: Crossbows; Projectile: Cost: (1-7) Mana; Projectile: Attack Speed: 425% of base; Projectile: Attack Damage: (25-91)% of base; Projectile: Projectile Speed: 32.5 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/armour-piercing-rounds.txt
+
+## Artillery Ballista
+Link name: Artillery_Ballista
+Tags: Attack, Totem, Projectile, AoE, Sustained, Duration
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Deploy a Ballista Totem that rains down a salvo of Pinning, Maiming bolts.
+Numbers from level 1 to 20: Cost: (30-95) Mana; Requires: Crossbows; Bolts: Attack Speed: 25% of base; Bolts: Attack Damage: (29-52)% of base; Bolts: Projectile Speed: 32.6 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/artillery-ballista.txt
+
+## Cluster Grenade
+Link name: Cluster_Grenade
+Tags: Attack, Projectile, AoE, Grenade, Fire
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Fire a bouncing Grenade that explodes when its fuse expires, throwing out a ring of mini Grenades that explode when they come to a stop.
+Numbers from level 1 to 20: Cost: (56-99) Mana; Cooldown Time: 10.00 s; Attack Speed: 75% of base; Attack Damage: (299-490)% of base; Projectile Speed: 8 metres per Second; Requires: Crossbows; Mini Grenades: Attack Damage: (174-286)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/cluster-grenade.txt
+
+## Eclipse
+Link name: Eclipse
+Tags: Spell, Buff, Conditional
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword, None
+Usual classes: Shadow
+Does: Build Glory by gaining Darkness. When you have maximum Glory, you may entreat Prospero for aid, binding your Shades to your will. While the Skill lasts, every Attack you make counts as being used from Stealth and your Shades cannot expire. However, your Darkness drains at an accelerating rate, and the Skill ends when you run out.
+Numbers from level 1 to 20: Cost: (65-116) Mana; Cast Time: 0.75 sec; Requires: Any Martial Weapon, Unarmed
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/eclipse.txt
+
+## Emergency Reload
+Link name: Emergency_Reload
+Tags: Buff
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Instantly Reload all your Crossbow Ammunition clips and Empower each clip's Ammunition to deal more damage for a duration.
+Numbers from level 1 to 20: Cost: (38-82) Mana; Cooldown Time: 45.00 s; Requires: Crossbows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/emergency-reload.txt
+
+## Explosive Grenade
+Link name: Explosive_Grenade
+Tags: Attack, Projectile, AoE, Grenade, Fire, Detonator
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Fire a bouncing Grenade that unleashes a devastating fiery blast when its fuse expires.
+Numbers from level 1 to 20: Cost: (10-68) Mana; Cooldown Time: 5.00 s (3 Times); Attack Speed: 75% of base; Attack Damage: (215-878)% of base; Projectile Speed: 8 metres per Second; Requires: Crossbows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/explosive-grenade.txt
+
+## Explosive Shot
+Link name: Explosive_Shot
+Tags: Attack, Ammunition, Projectile, AoE, Fire, Detonator
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Load your Crossbow with flaming bolts that explode on impact. The explosion will cause any Grenades in its area of effect to also explode.
+Numbers from level 1 to 20: Requires: Crossbows; Projectile: Cost: (20-64) Mana; Projectile: Attack Speed: 70% of base; Projectile: Attack Damage: (213-405)% of base; Projectile: Projectile Speed: 23.4 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/explosive-shot.txt
+
+## Flash Grenade
+Link name: Flash_Grenade
+Tags: Attack, Projectile, AoE, Grenade
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Fire a bouncing Grenade that unleashes a Blinding, Stunning explosion when its fuse expires.
+Numbers from level 1 to 20: Cost: (10-53) Mana; Cooldown Time: 5.00 s; Attack Speed: 75% of base; Attack Damage: (122-408)% of base; Projectile Speed: 8 metres per Second; Requires: Crossbows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/flash-grenade.txt
+
+## Fragmentation Rounds
+Link name: Fragmentation_Rounds
+Tags: Attack, Ammunition, Projectile, AoE, Payoff, Merging
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Load your Crossbow with Piercing bolts that fragment in flight. Bolts that hit a Frozen enemy Consume the Freeze and cause an explosion of shrapnel. Bolts that hit an Ice Crystal cause it to explode. These fragments can Merge.
+Numbers from level 1 to 20: Requires: Crossbows; Projectile: Cost: (6-42) Mana; Projectile: Attack Damage: (20-72)% of base; Projectile: Projectile Speed: 40 metres per Second; Vs Frozen: Attack Damage: (350-1429)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/fragmentation-rounds.txt
+
+## Galvanic Rounds
+Link name: Galvanic_Rounds
+Tags: Attack, Ammunition, Projectile, AoE, Lightning
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Load your Crossbow with a clip of charged bolts which emit Chaining Lightning beams when they Hit enemies. Using this Skill again Reloads the clip.
+Numbers from level 1 to 20: Requires: Crossbows; Projectile: Cost: (2-7) Mana; Projectile: Attack Speed: 400% of base; Projectile: Attack Damage: (43-109)% of base; Projectile: Projectile Speed: 35 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/galvanic-rounds.txt
+
+## Gas Grenade
+Link name: Gas_Grenade
+Tags: Attack, Projectile, AoE, Grenade, Fire, Chaos, Duration
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Fire a bouncing Grenade that causes a burst of Poison gas when its fuse expires, damaging enemies and leaving behind a growing gas cloud that inflicts Necrotic Poison on enemies within it. Detonator skills will cause the cloud to explode in a fiery blast.
+Numbers from level 1 to 20: Cost: (21-86) Mana; Cooldown Time: 3.00 s ((3-6) Times); Attack Speed: 75% of base; Attack Damage: (58-163)% of base; Projectile Speed: 8 metres per Second; Requires: Crossbows; Gas Cloud: Attack Damage: (232-779)%; Explosion: Attack Damage: (261-735)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/gas-grenade.txt
+
+## Glacial Bolt
+Link name: Glacial_Bolt
+Tags: Attack, Ammunition, Projectile, AoE, Cold, Duration
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Load your Crossbow with icy bolts that create two walls of Ice Crystals at the end of their flight.
+Numbers from level 1 to 20: Requires: Crossbows; Projectile: Cost: (15-49) Mana; Projectile: Attack Damage: (66-145)% of base; Projectile: Projectile Speed: 40 metres per Second; Wall: Attack Damage: (102-245)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/glacial-bolt.txt
+
+## Hailstorm Rounds
+Link name: Hailstorm_Rounds
+Tags: Attack, Ammunition, Projectile, AoE, Sustained, Cold
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Passively generate bolts of ice at a frequency equal to Reload time, up to a cap. Activate to Load the accumulated bolts into your Crossbow. All loaded bolts are fired at once, causing them to rain down over the target area.
+Numbers from level 1 to 20: Requires: Crossbows; Impact: Cost: (76-163) Mana; Impact: Attack Speed: 55% of base; Impact: Attack Damage: (132-228)% of base; Impact: Projectile Speed: 14 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/hailstorm-rounds.txt
+
+## High Velocity Rounds
+Link name: High_Velocity_Rounds
+Tags: Attack, Ammunition, Projectile, Physical, Duration, Payoff
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Load your Crossbow with Piercing bolts that apply Riven Armour to enemies with Fully Broken Armour, causing any Hits against those enemies to deal extra damage.
+Numbers from level 1 to 20: Requires: Crossbows; Projectile: Cost: (10-53) Mana; Projectile: Attack Damage: (194-464)% of base; Projectile: Projectile Speed: 42 metres per Second; Vs Armour Broken: Attack Damage: (265-580)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/high-velocity-rounds.txt
+
+## Ice Shards
+Link name: Ice_Shards
+Tags: Attack, Ammunition, Projectile, AoE, Sustained, Cold, Duration, Hazard
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Load your Crossbow with a clip of icy bolts that rapidly fire at the ground, leaving a shard of ice at the impact location that arms after a duration. After arming, the ice shards explode when enemies step on them, dealing more damage the longer they have been armed, up to a maximum. Using this Skill again Reloads the clip.
+Numbers from level 1 to 20: Requires: Crossbows; Projectile: Cost: (1-6) Mana; Projectile: Attack Speed: 550% of base; Projectile: Attack Damage: (11-29)% of base; Projectile: Projectile Speed: 29.25 metres per Second; Shard: Attack Damage: (29-82)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ice-shards.txt
+
+## Incendiary Shot
+Link name: Incendiary_Shot
+Tags: Attack, Ammunition, Projectile, AoE, Fire, Merging
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Load your Crossbow with flaming bolts that fragment in flight, damaging and Igniting enemies on hit and in a small cone behind their final target. These fragments can Merge.
+Numbers from level 1 to 20: Requires: Crossbows; Projectile: Cost: (7-38) Mana; Projectile: Attack Damage: (13-40)% of base; Projectile: Projectile Speed: 34.2 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/incendiary-shot.txt
+
+## Mortar Cannon
+Link name: Mortar_Cannon
+Tags: Totem, Grenade, Duration, Meta
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Raise a cannon Ballista Totem which uses socketed Grenade Skills, with significantly improved Cooldown Recovery Rate.
+Numbers from level 1 to 20: Cost: (28-60) Mana; Cooldown Time: 1.00 s; Requires: Crossbows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/mortar-cannon.txt
+
+## Oil Grenade
+Link name: Oil_Grenade
+Tags: Attack, Projectile, AoE, Grenade, Fire, Duration
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Fire a bouncing Grenade that bursts in a spray of Oil when the fuse expires or when it impacts an Enemy, dealing minimal damage but covering the ground and nearby enemies in Oil. Oil created this way can be Ignited by Detonator Skills or Ignited Ground.
+Numbers from level 1 to 20: Cost: (23-60) Mana; Cooldown Time: 4.00 s (3 Times); Attack Speed: 75% of base; Attack Damage: (193-408)% of base; Projectile Speed: 8 metres per Second; Requires: Crossbows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/oil-grenade.txt
+
+## Permafrost Bolts
+Link name: Permafrost_Bolts
+Tags: Attack, Ammunition, Projectile, AoE, Cold, Merging
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Load your Crossbow with icy bolts that fragment in flight, damaging enemies on hit and in a small cone behind their final target. The icy coating on the bolts makes them extremely potent at Freezing enemies. These fragments can Merge.
+Numbers from level 1 to 20: Requires: Crossbows; Projectile: Cost: (6-44) Mana; Projectile: Attack Damage: (17-49)% of base; Projectile: Projectile Speed: 28 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/permafrost-bolts.txt
+
+## Plasma Blast
+Link name: Plasma_Blast
+Tags: Attack, Ammunition, Projectile, AoE, Lightning, Channelling
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Load your Crossbow with unstable bolts that require a lengthy charging period to fire but deal devastating damage, Pierce through enemies, and explode upon hitting terrain. Additional Projectiles are fired in a spread, unlike other Crossbow Skills.
+Numbers from level 1 to 20: Requires: Crossbows; Projectile: Cost: (69-122) Mana; Projectile: Added Attack Time: +2 s; Projectile: Attack Damage: (2067-3389)% of base; Projectile: Projectile Speed: 72 metres per Second; Explosion: Attack Damage: (747-1225)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/plasma-blast.txt
+
+## Rapid Shot
+Link name: Rapid_Shot
+Tags: Attack, Ammunition, Projectile, Fire
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Load your Crossbow with a large clip of heated bolts. Heat builds up on your Crossbow as you fire them. Other Skills can Consume Heat for extra benefits. Using this Skill again Reloads the clip.
+Numbers from level 1 to 20: Requires: Crossbows; Projectile: Cost: (1-5) Mana; Projectile: Attack Speed: 550% of base; Projectile: Attack Damage: (37-94)% of base; Projectile: Projectile Speed: 32.5 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/rapid-shot.txt
+
+## Shockburst Shards
+Link name: Shockburst_Shards
+Tags: Attack, Ammunition, Projectile, Lightning, Chaining, Payoff, Merging
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Load your Crossbow with charged bolts that fragment in flight, releasing damaging pulses upon Hitting an enemy affected by a Lightning Ailment. These fragments can Merge.
+Numbers from level 1 to 20: Requires: Crossbows; Projectile: Cost: (15-35) Mana; Projectile: Attack Damage: (28-54)% of base; Projectile: Projectile Speed: 50 metres per Second; Pulse: Attack Damage: (24-47)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shockburst-shards.txt
+
+## Shockwave Totem
+Link name: Shockwave_Totem
+Tags: Attack, Totem, Melee, Slam, AoE, Duration, Nova
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword
+Usual classes: Druid, Warrior
+Does: Raise a Totem that Slams the ground around it, repeatedly damaging nearby enemies. Jagged Ground erupts when hit by this Slam, damaging enemies standing on it. The Totem cannot create Jagged Ground. This Skill can be used while Shapeshifted.
+Numbers from level 1 to 20: Cost: (6-30) Mana; Requires: Any Martial Weapon; Slam: Cost: (6-30) Mana; Slam: Attack Speed: 50% of base; Slam: Attack Damage: (30-66)% of base; Jagged Ground Eruption: Attack Damage: (108-237)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shockwave-totem.txt
+
+## Siege Ballista
+Link name: Siege_Ballista
+Tags: Attack, Totem, Projectile, AoE, Sustained, Fire, Duration, Repeatable
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Deploy a Ballista Totem that fires bolts skyward, to explode a short time after landing.
+Numbers from level 1 to 20: Cost: (47-121) Mana; Requires: Crossbows; Artillery: Attack Speed: 25% of base; Artillery: Attack Damage: (54-87)% of base; Artillery: Projectile Speed: 20 metres per Second; Explosion: Attack Damage: (108-174)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/siege-ballista.txt
+
+## Siege Cascade
+Link name: Siege_Cascade
+Tags: Attack, Ammunition, Projectile, AoE, Sustained
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Load your Crossbow with enemy-seeking payloads which are fired into the air, dropping a bolt near every enemy in the target area. These bolts lodge in the ground and explode after a short delay.
+Numbers from level 1 to 20: Requires: Crossbows; Impact: Cost: (45-81) Mana; Impact: Attack Speed: 75% of base; Impact: Attack Damage: (94-145)% of base; Impact: Projectile Speed: 20 metres per Second; Explosion: Attack Damage: (352-543)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/siege-cascade.txt
+
+## Stormblast Bolts
+Link name: Stormblast_Bolts
+Tags: Attack, Ammunition, Projectile, AoE, Lightning, Duration
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Load your Crossbow with charged bolts that land around the target location and explode if hit by a Detonator Skill or if a Lightning beam has chained to it. Using this Skill again Reloads the clip.
+Numbers from level 1 to 20: Requires: Crossbows; Impact: Cost: (25-53) Mana; Impact: Attack Damage: (42-72)% of base; Impact: Projectile Speed: 20 metres per Second; Explosion: Attack Damage: (186-347)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/stormblast-bolts.txt
+
+## Toxic Domain
+Link name: Toxic_Domain
+Tags: Buff, Attack, AoE, Physical, Chaos, Duration, Plant
+Weapons: Bow, Crossbow, Spear
+Usual classes: Ranger
+Does: Create an area of Toxic Bloom on the ground around you. While in the Bloom, you have increased Skill costs, Regenerate Life, and your Projectile Attacks Trigger Toxic Pustule on Hit.
+Numbers from level 1 to 20: Cost: (70-106) Mana; Cooldown Time: 11.00 s; Attack Damage: (222-312)% of base; Requires: Bows, Spears, Crossbows; Toxic Pustule: Attack Damage: (89-138)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/toxic-domain.txt
+
+## Voltaic Grenade
+Link name: Voltaic_Grenade
+Tags: Attack, Projectile, AoE, Grenade, Lightning, Duration
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Fire a bouncing Grenade that discharges an Electrocuting Lightning blast when its fuse expires, causing all Lightning Hits against enemies to contribute to Electrocution buildup for a duration.
+Numbers from level 1 to 20: Cost: (23-73) Mana; Cooldown Time: 4.00 s (3 Times); Attack Speed: 75% of base; Attack Damage: (136-327)% of base; Projectile Speed: 8 metres per Second; Requires: Crossbows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/voltaic-grenade.txt
+

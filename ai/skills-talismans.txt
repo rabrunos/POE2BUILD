@@ -1,0 +1,166 @@
+# Skills for talismans
+
+Skill gems. Open the address of a skill to see every support that fits it.
+
+## Ancestral Cry
+Link name: Ancestral_Cry
+Tags: Warcry, Attack, Buff, Trigger, Melee, Slam, Projectile, AoE, Fire, Duration, Nova, Conditional
+Weapons: Claw, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword, None
+Usual classes: Warrior
+Does: Perform a Warcry using Glory gained by Igniting enemies to turn you into an embodiment of Kaom. While embodying Kaom, you Trigger Volcanic Steps while travelling, Melee Strikes and Slams you use are Ancestrally Boosted, and your Melee Strikes Trigger Volcanic Eruption.
+Numbers from level 1 to 20: Cost: (29-44) Mana; Use Time: 0.80 sec; Projectile Speed: 4 metres per Second; Requires: Any Melee Martial Weapon or Unarmed; Volcanic Steps: Use Time: 1.00 sec; Volcanic Steps: Attack Damage: (149-245)% of base; Volcanic Steps: Projectile Speed: 4 metres per Second; Volcanic Eruption: Cooldown Time: 0.40 s; Volcanic Eruption: Use Time: 1.00 sec; Volcanic Eruption: Attack Damage: (165-211)% of base; Volcanic Eruption: Projectile Speed: 4 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ancestral-cry.txt
+
+## Arctic Howl
+Link name: Arctic_Howl
+Tags: Warcry, Shapeshift, Buff, Werewolf, AoE, Cold, Duration, Nova
+Weapons: Talisman
+Usual classes: Druid
+Does: Shapeshift into a Werewolf and let out an icy howl that damages enemies and Freezes Primed enemies. If an enemy is Frozen or a Frozen enemy is Hit, this Skill Empowers your attacks with added Cold damage, causes Empowered Slams to create Chilled Ground, and grants your Allies added Cold damage. This Skill's cooldown can be bypassed by expending an Endurance Charge.
+Numbers from level 1 to 20: Cost: (30-85) Mana; Cooldown Time: 8.00 s; Use Time: 0.80 sec; Critical Hit Chance: 10.00%; Requires: Talismans
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/arctic-howl.txt
+
+## Cross Slash
+Link name: Cross_Slash
+Tags: Attack, Shapeshift, Werewolf, Melee, AoE
+Weapons: Talisman
+Usual classes: Druid
+Does: Shapeshift into a Werewolf and leap backwards as you gouge the ground with both claws. Enemies can be Hit separately by both gouges. Hitting a Marked enemy with both gouges will Activate the Mark and cause an additional shockwave. Fragments will be pulled into the location where the gouges cross and explode immediately. This skill can be used while using other skills to interrupt them.
+Numbers from level 1 to 20: Cost: (21-67) Mana; Cooldown Time: 2.00 s; Attack Speed: 110% of base; Attack Damage: (108-235)% of base; Requires: Talismans; Shockwave: Attack Damage: (221-531)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/cross-slash.txt
+
+## Devour
+Link name: Devour
+Tags: Attack, Shapeshift, Wyvern, Melee, Slam, AoE
+Weapons: Talisman
+Usual classes: Druid
+Does: Shapeshift into a Wyvern and devour a Corpse or Cullable enemy, and additional nearby Corpses. For each enemy or corpse devoured, you regenerate life and gain a Power Charge. If the target is far enough away, you will leap to them and damage nearby enemies where you land. Targeting nearby enemies or corpses will not perform a leap or a Slam.
+Numbers from level 1 to 20: Cost: (13-55) Mana; Attack Speed: 170% of base; Attack Damage: (93-235)% of base; Requires: Talismans
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/devour.txt
+
+## Eclipse
+Link name: Eclipse
+Tags: Spell, Buff, Conditional
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword, None
+Usual classes: Shadow
+Does: Build Glory by gaining Darkness. When you have maximum Glory, you may entreat Prospero for aid, binding your Shades to your will. While the Skill lasts, every Attack you make counts as being used from Stealth and your Shades cannot expire. However, your Darkness drains at an accelerating rate, and the Skill ends when you run out.
+Numbers from level 1 to 20: Cost: (65-116) Mana; Cast Time: 0.75 sec; Requires: Any Martial Weapon, Unarmed
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/eclipse.txt
+
+## Ferocious Roar
+Link name: Ferocious_Roar
+Tags: Warcry, Shapeshift, Bear, AoE, Nova, Meta
+Weapons: Talisman
+Usual classes: Druid
+Does: Shapeshift into a Bear and roar in defiance, immediately gaining Rage if there are enemies nearby and Empowering subsequent Attacks to Break Armour. Alternatively, socketing a human-form Warcry into this Skill triggers that Warcry instead, and augments its damage and area. This Skill's cooldown can be bypassed by expending an Endurance Charge.
+Numbers from level 1 to 20: Cost: (36-85) Mana; Cooldown Time: 8.00 s; Use Time: 1.10 sec; Requires: Talismans; Socketed Warcry: Cost Multiplier: 200%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ferocious-roar.txt
+
+## Flame Breath
+Link name: Flame_Breath
+Tags: Attack, Shapeshift, Wyvern, AoE, Sustained, Fire, Duration, Channelling, Detonator
+Weapons: Talisman
+Usual classes: Druid
+Does: Shapeshift into a Wyvern and take to the skies, immolating enemies with a jet of fire. Channelling ends after a short amount of time but can be prolonged by spending Rage. Consumes a Power Charge if possible to Empower the Skill, Gaining extra Lightning damage and spending Rage more slowly.
+Numbers from level 1 to 20: Cost: (88-157) Mana 6 Rage per second; Cooldown Time: 6.00 s; Attack Speed: 800% of base; Attack Damage: (70-109)% of base; Requires: Talismans
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/flame-breath.txt
+
+## Furious Slam
+Link name: Furious_Slam
+Tags: Attack, Shapeshift, Bear, Melee, Slam, AoE, Duration
+Weapons: Talisman
+Usual classes: Druid
+Does: Shapeshift into a Bear and Slam the ground with great force, causing a pair of shockwaves. Can spend Rage to create larger shockwaves that leave behind Jagged Ground.
+Numbers from level 1 to 20: Cost: (10-69) Mana; Attack Speed: 70% of base; Attack Damage: (70-254)% of base; Requires: Talismans; Enraged: Attack Damage: (110-398)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/furious-slam.txt
+
+## Fury of the Mountain
+Link name: Fury_of_the_Mountain
+Tags: Attack, Shapeshift, Bear, Melee, Slam, AoE, Sustained, Fire, Duration, Channelling
+Weapons: Talisman
+Usual classes: Druid
+Does: Shapeshift into a Bear and repeatedly pound the ground, creating Molten Fissures that travel randomly in a wide arc in front of you.
+Numbers from level 1 to 20: Cost: (12.55-49.95) Mana per second; Attack Speed: 70% of base; Attack Damage: (77-145)% of base; Requires: Talismans
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/fury-of-the-mountain.txt
+
+## Lunar Assault
+Link name: Lunar_Assault
+Tags: Attack, Shapeshift, Werewolf, Melee, Strike, AoE, Cold
+Weapons: Talisman
+Usual classes: Druid
+Does: Shapeshift into a Werewolf and swipe with your claws, projecting an arc of moonlight and ice forward in a crescent.
+Numbers from level 1 to 20: Cost: (6-46) Mana; Attack Speed: 110% of base; Attack Damage: (40-125)% of base; Requires: Talismans
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/lunar-assault.txt
+
+## Lunar Blessing
+Link name: Lunar_Blessing
+Tags: Warcry, Attack, Shapeshift, Buff, Werewolf, Trigger, AoE, Cold, Duration
+Weapons: Talisman
+Usual classes: Druid
+Does: Shapeshift into a Werewolf and offer your Rage to the moon to receive a blessing, gaining bonus Cold damage for yourself and any Wolf Minions you have from Wolf Pack or Predator's Mark. Spends all Rage to extend the Buff's duration. While the Buff is active, your Werewolf Melee Attacks call down Moonbeams on Hit.
+Numbers from level 1 to 20: Cost: (93-166) Mana; Cooldown Time: 22.00 s; Use Time: 1.00 sec; Requires: Talismans; Moonbeam: Cooldown Time: 1.00 s; Moonbeam: Use Time: 1.00 sec; Moonbeam: Attack Damage: (153-235)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/lunar-blessing.txt
+
+## Oil Barrage
+Link name: Oil_Barrage
+Tags: Attack, Shapeshift, Wyvern, Projectile, AoE, Sustained, Duration, Channelling
+Weapons: Talisman
+Usual classes: Druid
+Does: Shapeshift into a Wyvern and spit Oil at enemies, creating Oil Ground where the Projectiles land. Consumes Power Charges if possible to instead Channel a sustained barrage of electrified Oil that does not create Oil Ground. Projectiles are fired in sequence, allowing multiple Projectiles to Hit the same target.
+Numbers from level 1 to 20: Cost: (16-41) Mana (15.67-40.5) Mana per second; Attack Speed: 300% of base; Attack Damage: (164-281)% of base; Projectile Speed: 15 metres per Second; Requires: Talismans; Empowered: Attack Damage: (182-312)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/oil-barrage.txt
+
+## Pounce
+Link name: Pounce
+Tags: Attack, Minion, Shapeshift, Werewolf, Trigger, Melee, Slam, AoE, Mark, Duration, Travel, Meta
+Weapons: Talisman
+Usual classes: Druid
+Does: Shapeshift into a Werewolf and leap to a target location, damaging enemies in an area around where you land. Predator's Mark will be Triggered targeting the highest Rarity enemy Hit, or if a Mark gem is socketed into this Skill, that Mark will be Triggered instead. Using this Skill allows any Wolf Minions you have to leap immediately.
+Numbers from level 1 to 20: Cost: (20-102) Mana; Cooldown Time: (6.00-5.10) s; Added Attack Time: +0.35 s; Attack Damage: (121-312)% of base; Requires: Talismans
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/pounce.txt
+
+## Rampage
+Link name: Rampage
+Tags: Attack, Shapeshift, Bear, Melee, Slam, AoE, Sustained, Channelling, Travel
+Weapons: Talisman
+Usual classes: Druid
+Does: Shapeshift into a Bear and charge forward, Slamming the ground as you run. Channelling ends after a short amount of time but can be prolonged by spending Rage.
+Numbers from level 1 to 20: Cost: (45-97) Mana 4 Rage per second; Attack Speed: 70% of base; Attack Damage: (175-327)% of base; Requires: Talismans
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/rampage.txt
+
+## Rolling Magma
+Link name: Rolling_Magma
+Tags: Attack, Shapeshift, Wyvern, Projectile, AoE, Fire, Detonator
+Weapons: Talisman
+Usual classes: Druid
+Does: Shapeshift into a Wyvern and lob a ball of magma that deals area damage as it hits the ground. The skill Chains, bouncing forward to deal damage multiple times. Impacts on Molten Fissures or Volcanos will activate them as though they were Slammed.
+Numbers from level 1 to 20: Cost: (11-83) Mana; Attack Damage: (85-218)% of base; Projectile Speed: 7.5 metres per Second; Requires: Talismans
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/rolling-magma.txt
+
+## Shockwave Totem
+Link name: Shockwave_Totem
+Tags: Attack, Totem, Melee, Slam, AoE, Duration, Nova
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword
+Usual classes: Druid, Warrior
+Does: Raise a Totem that Slams the ground around it, repeatedly damaging nearby enemies. Jagged Ground erupts when hit by this Slam, damaging enemies standing on it. The Totem cannot create Jagged Ground. This Skill can be used while Shapeshifted.
+Numbers from level 1 to 20: Cost: (6-30) Mana; Requires: Any Martial Weapon; Slam: Cost: (6-30) Mana; Slam: Attack Speed: 50% of base; Slam: Attack Damage: (30-66)% of base; Jagged Ground Eruption: Attack Damage: (108-237)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shockwave-totem.txt
+
+## Walking Calamity
+Link name: Walking_Calamity
+Tags: Attack, Shapeshift, Buff, Bear, Trigger, AoE, Fire, Duration, Conditional
+Weapons: Talisman
+Usual classes: Druid
+Does: Build Glory by gaining Rage while already at maximum Rage. When you have maximum Glory, roar to the heavens to bring them down upon your enemies. For the duration of the Skill, meteors rain down around you and you Gain Fire damage and Rage regeneration. This Skill's effects are suppressed if you leave Bear form, but will resume if you return to Bear form before the duration expires.
+Numbers from level 1 to 20: Cost: (93-166) Mana; Attack Speed: 70% of base; Attack Damage: 0% of base; Requires: Talismans; Small Meteor: Attack Damage: (149-245)% of base; Large Meteor: Attack Damage: (374-612)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/walking-calamity.txt
+
+## Wing Blast
+Link name: Wing_Blast
+Tags: Attack, Shapeshift, Wyvern, Melee, AoE, Wind
+Weapons: Talisman
+Usual classes: Druid
+Does: Shapeshift into a Wyvern and launch yourself backwards with a powerful wingbeat that Knocks Back enemies. Enemies Primed for Heavy Stun will be stunned, release a shockwave, and have a chance to grant you a Power Charge. This skill can be used while using other skills to interrupt them.
+Numbers from level 1 to 20: Cost: (10-55) Mana; Added Attack Time: +0.3 s; Attack Damage: (103-265)% of base; Requires: Talismans; Shockwave: Attack Damage: (236-608)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/wing-blast.txt
+

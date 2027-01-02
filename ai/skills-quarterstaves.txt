@@ -1,0 +1,211 @@
+# Skills for quarterstaves
+
+Skill gems. Open the address of a skill to see every support that fits it.
+
+## Ancestral Cry
+Link name: Ancestral_Cry
+Tags: Warcry, Attack, Buff, Trigger, Melee, Slam, Projectile, AoE, Fire, Duration, Nova, Conditional
+Weapons: Claw, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword, None
+Usual classes: Warrior
+Does: Perform a Warcry using Glory gained by Igniting enemies to turn you into an embodiment of Kaom. While embodying Kaom, you Trigger Volcanic Steps while travelling, Melee Strikes and Slams you use are Ancestrally Boosted, and your Melee Strikes Trigger Volcanic Eruption.
+Numbers from level 1 to 20: Cost: (29-44) Mana; Use Time: 0.80 sec; Projectile Speed: 4 metres per Second; Requires: Any Melee Martial Weapon or Unarmed; Volcanic Steps: Use Time: 1.00 sec; Volcanic Steps: Attack Damage: (149-245)% of base; Volcanic Steps: Projectile Speed: 4 metres per Second; Volcanic Eruption: Cooldown Time: 0.40 s; Volcanic Eruption: Use Time: 1.00 sec; Volcanic Eruption: Attack Damage: (165-211)% of base; Volcanic Eruption: Projectile Speed: 4 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ancestral-cry.txt
+
+## Charged Staff
+Link name: Charged_Staff
+Tags: Spell, Attack, Buff, AoE, Lightning, Duration, Conditional
+Weapons: Staff
+Usual classes: Monk
+Does: Consume all Power Charges to charge your Quarterstaff with electricity, adding Lightning damage and a Lightning shockwave to your Quarterstaff Attacks. Reusing this skill while the Buff is active adds to the Buff's duration and damage.
+Numbers from level 1 to 20: Cost: (32-65) Mana; Cast Time: 0.75 sec; Requires: Quarterstaves; Shockwave: Cast Time: 0.75 sec; Shockwave: Attack Damage: (44-66)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/charged-staff.txt
+
+## Eclipse
+Link name: Eclipse
+Tags: Spell, Buff, Conditional
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword, None
+Usual classes: Shadow
+Does: Build Glory by gaining Darkness. When you have maximum Glory, you may entreat Prospero for aid, binding your Shades to your will. While the Skill lasts, every Attack you make counts as being used from Stealth and your Shades cannot expire. However, your Darkness drains at an accelerating rate, and the Skill ends when you run out.
+Numbers from level 1 to 20: Cost: (65-116) Mana; Cast Time: 0.75 sec; Requires: Any Martial Weapon, Unarmed
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/eclipse.txt
+
+## Falling Thunder
+Link name: Falling_Thunder
+Tags: Attack, Melee, Slam, Projectile, AoE, Lightning
+Weapons: Staff
+Usual classes: Monk
+Does: Suffuse your Quarterstaff with electrical energy, then Slam the ground to deal damage in a large cone in front of you. Consumes your Power Charges to fire Lightning Projectiles forwards from the impact.
+Numbers from level 1 to 20: Cost: (11-76) Mana; Attack Speed: 60% of base; Attack Damage: (140-437)% of base; Projectile Speed: 16 metres per Second; Requires: Quarterstaves
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/falling-thunder.txt
+
+## Flicker Strike
+Link name: Flicker_Strike
+Tags: Attack, Melee, Strike, AoE
+Weapons: Staff
+Usual classes: Monk
+Does: Teleport to an enemy and Strike them. Consumes Power Charges to perform additional teleporting Strikes on nearby enemies.
+Numbers from level 1 to 20: Cost: (48-85) Mana; Attack Speed: 50% of base; Attack Damage: (199-327)% of base; Requires: Quarterstaves
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/flicker-strike.txt
+
+## Frozen Locus
+Link name: Frozen_Locus
+Tags: Attack, Melee, AoE, Cold, Duration
+Weapons: Staff
+Usual classes: Monk
+Does: Leap backward and crack the ground with your staff to call forth an Ice Crystal which can be damaged by you and enemies. If the Crystal is destroyed it causes an icy explosion. This skill can be used while using other skills.
+Numbers from level 1 to 20: Cost: (12-81) Mana; Attack Speed: 70% of base; Requires: Quarterstaves; Explosion: Attack Damage: (150-612)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/frozen-locus.txt
+
+## Gathering Storm
+Link name: Gathering_Storm
+Tags: Attack, Melee, AoE, Lightning, Duration, Channelling, Travel
+Weapons: Staff
+Usual classes: Monk
+Does: Flip backward and Channel to charge your Quarterstaff with Lightning. Releasing causes you to dash towards the target location, damaging enemies along the way. Releasing with Perfect Timing performs a Lightning-assisted dash that releases shockwaves from enemies you dash through. Perfectly Timed dash also explodes Tempest Bells on hit creating a shockwave that deals more damage and has a larger area, leaving Shocked Ground in its wake. This skill cannot be Ancestrally Boosted.
+Numbers from level 1 to 20: Cost: (30.05-53.38) Mana per second; Added Attack Time: +0.8 s; Attack Damage: (282-435)% of base; Requires: Quarterstaves; Perfect Dash: Attack Damage: (658-1014)%; Shockwave: Attack Damage: (282-435)%; Tempest Shockwave: Attack Damage: (564-869)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/gathering-storm.txt
+
+## Glacial Cascade
+Link name: Glacial_Cascade
+Tags: Attack, Melee, AoE, Cold, Payoff
+Weapons: Staff
+Usual classes: Monk
+Does: Sweep your Quarterstaff upwards, releasing an icy fissure which deals damage in a series of bursts culminating in a large spike. Frozen enemies hit by the final spike are dealt heavy damage but the Freeze is Consumed. Ice Crystals hit by the final spike explode.
+Numbers from level 1 to 20: Cost: (9-63) Mana; Attack Speed: 80% of base; Attack Damage: (40-125)% of base; Requires: Quarterstaves; Final Burst: Attack Damage: (120-374)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/glacial-cascade.txt
+
+## Hand of Chayula
+Link name: Hand_of_Chayula
+Tags: Attack, Melee, Strike, AoE, Chaos, Meta
+Weapons: Staff
+Usual classes: Monk
+Does: Dash to an enemy and Strike them, triggering socketed Marks with increased effect and applying socketed Curses with increased duration.
+Numbers from level 1 to 20: Cost: (30-79) Mana; Added Attack Time: +0.5 s; Attack Damage: (122-209)% of base; Requires: Quarterstaves
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/hand-of-chayula.txt
+
+## Ice Strike
+Link name: Ice_Strike
+Tags: Attack, Melee, Strike, AoE, Cold
+Weapons: Staff
+Usual classes: Monk
+Does: Perform a fast icy Strike. Using this Attack three times in quick succession causes a final strike that is slower and more powerful.
+Numbers from level 1 to 20: Cost: (9-36) Mana; Attack Speed: 140% of base; Attack Damage: (85-187)% of base; Requires: Quarterstaves; Third Strike: Attack Damage: (185-405)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ice-strike.txt
+
+## Killing Palm
+Link name: Killing_Palm
+Tags: Attack, Melee, Strike, AoE, Physical
+Weapons: Staff
+Usual classes: Monk
+Does: Dash to an enemy and Strike them, Culling enemies if their life is low enough and performing additional dashing Strikes to other Cullable targets in range if your target was Culled. Each enemy killed by this strike grants a Power Charge, with higher Rarity monsters granting additional Charges. Enemies around you that can be Culled will be highlighted.
+Numbers from level 1 to 20: Cost: (6-42) Mana; Attack Speed: 75% of base; Attack Damage: (90-281)% of base; Requires: Quarterstaves
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/killing-palm.txt
+
+## Mantra of Destruction
+Link name: Mantra_of_Destruction
+Tags: Spell, Buff, Chaos, Conditional
+Weapons: Staff
+Usual classes: Monk
+Does: Build Combo by successfully Striking Enemies with other skills. After reaching maximum Combo, use this skill to Empower your next Quarterstaff Attack, causing it to deal additional Chaos damage. Each kill with the Empowered Attack grants Purple Flames of Chayula for a duration.
+Numbers from level 1 to 20: Cost: 0 Mana; Cast Time: 0.60 sec; Requires: Quarterstaves
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/mantra-of-destruction.txt
+
+## Shattering Palm
+Link name: Shattering_Palm
+Tags: Attack, Trigger, Melee, Strike, AoE, Cold
+Weapons: Staff
+Usual classes: Monk
+Does: Dash to an enemy and Strike them with an Attack that manifests a wave of cold, coating nearby enemies in shards of ice. Dealing enough damage to these enemies will shatter the shards, causing an icy explosion that deals Attack damage.
+Numbers from level 1 to 20: Cost: (18-40) Mana; Attack Speed: 75% of base; Attack Damage: (70-109)% of base; Requires: Quarterstaves; Explosion: Attack Damage: (241-374)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shattering-palm.txt
+
+## Shockwave Totem
+Link name: Shockwave_Totem
+Tags: Attack, Totem, Melee, Slam, AoE, Duration, Nova
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword
+Usual classes: Druid, Warrior
+Does: Raise a Totem that Slams the ground around it, repeatedly damaging nearby enemies. Jagged Ground erupts when hit by this Slam, damaging enemies standing on it. The Totem cannot create Jagged Ground. This Skill can be used while Shapeshifted.
+Numbers from level 1 to 20: Cost: (6-30) Mana; Requires: Any Martial Weapon; Slam: Cost: (6-30) Mana; Slam: Attack Speed: 50% of base; Slam: Attack Damage: (30-66)% of base; Jagged Ground Eruption: Attack Damage: (108-237)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shockwave-totem.txt
+
+## Siphoning Strike
+Link name: Siphoning_Strike
+Tags: Attack, Melee, Strike, AoE, Lightning, Payoff
+Weapons: Staff
+Usual classes: Monk
+Does: Dash to a target and Strike them with your Quarterstaff. If the target is Shocked, Consume their Shock to release a Lightning shockwave around the target and grant you a Power Charge. This skill cannot be Ancestrally Boosted.
+Numbers from level 1 to 20: Cost: (14-47) Mana; Attack Damage: (123-234)% of base; Requires: Quarterstaves; Shockwave: Attack Damage: (332-724)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/siphoning-strike.txt
+
+## Staggering Palm
+Link name: Staggering_Palm
+Tags: Attack, Buff, Melee, Strike, Projectile, AoE, Physical, Duration, Wind
+Weapons: Staff
+Usual classes: Monk
+Does: Dash to an enemy and Strike them, instantly Heavily Stunning enemies which are Primed for Stun and performing additional dashing Strikes to other Primed targets in range if your first target was Stunned. Heavy Stunning an enemy with this Skill grants you a Buff that causes your Quarterstaff Attacks to also fire Projectiles for a short duration. Heavy Stunning additional enemies adds to the Buff's duration.
+Numbers from level 1 to 20: Cost: (9-47) Mana; Attack Speed: 75% of base; Attack Damage: (97-250)% of base; Requires: Quarterstaves; Projectile: Attack Damage: (61-204)% of base; Projectile: Projectile Speed: 31.5 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/staggering-palm.txt
+
+## Storm Wave
+Link name: Storm_Wave
+Tags: Attack, Melee, AoE, Lightning
+Weapons: Staff
+Usual classes: Monk
+Does: Sweep your Quarterstaff, projecting a bolt of Lightning through the ground in a long fissure ahead of you.
+Numbers from level 1 to 20: Cost: (17-54) Mana; Attack Speed: 75% of base; Attack Damage: (180-343)% of base; Requires: Quarterstaves
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/storm-wave.txt
+
+## Tempest Bell
+Link name: Tempest_Bell
+Tags: Attack, Melee, AoE, Sustained, Duration, Conditional
+Weapons: Staff
+Usual classes: Monk
+Does: Build Combo by successfully Striking Enemies with other skills. After reaching maximum Combo, use this skill to cause the Bell on your staff to grow to massive size as you drop it on the ground. The Bell damages enemies on impact and can be Hit by your skills, creating a damaging shockwave. Elemental Ailments applied to the Bell cause its shockwaves to deal extra damage of the corresponding type, and Hits which would have caused Knockback increase the area of effect of the shockwaves.
+Numbers from level 1 to 20: Cost: (19-98) Mana; Cooldown Time: 0.50 s; Attack Speed: 120% of base; Requires: Quarterstaves; Impact: Attack Damage: (122-408)%; Shockwave: Attack Damage: (54-119)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/tempest-bell.txt
+
+## Tempest Flurry
+Link name: Tempest_Flurry
+Tags: Attack, Melee, Strike, AoE, Lightning
+Weapons: Staff
+Usual classes: Monk
+Does: Perform a series of aggressive Strikes. When used in quick succession, the third use Strikes three times, and the fourth use performs a Final Strike that calls down a powerful Shocking bolt.
+Numbers from level 1 to 20: Cost: (9-37) Mana; Attack Speed: 140% of base; Attack Damage: (64-140)% of base; Requires: Quarterstaves; Fourth Strike: Attack Damage: (207-452)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/tempest-flurry.txt
+
+## Vaulting Impact
+Link name: Vaulting_Impact
+Tags: Attack, Melee, Slam, AoE, Physical, Duration, Travel, Payoff
+Weapons: Staff
+Usual classes: Monk
+Does: Leap forward and Slam the ground, sending out a shockwave. The shockwave applies Broken Stance to Dazed enemies, causing any Hits against those enemies to deal extra damage.
+Numbers from level 1 to 20: Cost: (20-83) Mana; Added Attack Time: +1 s; Attack Damage: (225-422)% of base; Requires: Quarterstaves
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/vaulting-impact.txt
+
+## Wave of Frost
+Link name: Wave_of_Frost
+Tags: Attack, Melee, AoE, Cold
+Weapons: Staff
+Usual classes: Monk
+Does: Flip backwards and send forth a Freezing wave in front of you, immediately Freezing enemies which are Primed for Freeze.
+Numbers from level 1 to 20: Cost: (31-100) Mana; Attack Speed: 55% of base; Attack Damage: (125-272)% of base; Requires: Quarterstaves
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/wave-of-frost.txt
+
+## Whirling Assault
+Link name: Whirling_Assault
+Tags: Attack, Melee, Strike, AoE
+Weapons: Staff
+Usual classes: Monk
+Does: Advance while hitting enemies around you with a series of spinning Strikes.
+Numbers from level 1 to 20: Cost: (59-126) Mana; Added Attack Time: +1.5 s; Attack Damage: (87-163)% of base; Requires: Quarterstaves
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/whirling-assault.txt
+
+## Wind Blast
+Link name: Wind_Blast
+Tags: Attack, Melee, AoE, Wind
+Weapons: Staff
+Usual classes: Monk
+Does: Batter enemies at range by generating a gust of wind as you swing. Enemies will be Dazed and Knocked Back based on how close they are to you.
+Numbers from level 1 to 20: Cost: (12-63) Mana; Attack Speed: 75% of base; Attack Damage: (115-296)% of base; Requires: Quarterstaves
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/wind-blast.txt
+

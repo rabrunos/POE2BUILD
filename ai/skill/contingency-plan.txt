@@ -1,0 +1,38 @@
+# Contingency Plan
+
+Link name: Contingency_Plan
+Tags: Buff, Trap, Duration
+Weapons: any
+Usual classes: Shadow
+Does: Dip into your emergency reserves, gaining a temporary Buff that lets you throw more Traps. Each Trap thrown spends a Cooldown use.
+Numbers from level 1 to 20: Cost: (48-102) Mana; Cooldown Time: 50.00 s; Requires: Traps
+
+## Effects
+
+- Cooldown does not recover during Buff effect
+- Buff duration is 6 seconds
+- Trap Skills throw 2 additional Traps during Buff effect
+- +4 to Trap Limit during Buff effect
+- (4-40)% increased Trap Cooldown Recovery Rate during Buff effect
+
+## Supports that fit (17)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Ataluis_Bloodletting [lineage, rare drop]: Supported Skills have Mana Costs Converted to Life Costs; Supported Skills Gain 2% of Damage as extra Physical Damage per 20 Life cost, up to 40% {Lifetap}
+- Atziris_Impatience [lineage, rare drop]: Lose 25% of maximum Life, Mana, and Energy Shield when you use Supported Skills; Supported Skills have 100% increased cooldown recovery rate {Cooldown Recovery}
+- Catharsis: Disabled, does nothing.
+- Compressed_Duration_II (weaker: I): Supported Skills have 35% less Skill Effect Duration
+- Cooldown_Recovery_II (weaker: I): Supported Skills have 40% increased cooldown recovery rate [cost 130%]
+- Efficiency_II (weaker: I): Supported Skills have 40% less Cost
+- Lifetap: Supported Skills have Mana Costs Converted to Life Costs
+- Pervasive_Profanity: Supported Skills consume up to 10 Corpses within 5 metres on use, if possible; Supported Skills deal 5% more Chaos Damage for each Corpse consumed this way {Profanity}
+- Profanity: Supported Skills consume a Corpse within 5 metres on use, if possible; Supported Skills deal 30% more Chaos Damage if consuming a Corpse
+- Prolonged_Duration_II (weaker: I): Supported Skills have 35% more Skill Effect Duration [cost 120%]
+- Reprieve: Reprieve radius is 3.5 metres; Reprieve duration is 1 second; Reprieve Slows targets by 40%
+- Second_Wind_III (weaker: I, II): Supported Skills have 40% less Cooldown Recovery Rate; When a Supported Skill is used and goes on cooldown, recover 1% of maximum Life per second of cooldown; Supported Skills have twice as many Cooldown Uses [cost 150%]
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Constellation [lineage, rare drop]: Supported Non-Instant Skills have +2 Cooldown uses; Supported Skills have 50% less Cooldown Recovery Rate; Supported Skills deal 8% more Damage for each different Skill with a Cooldown you have used in the past 8 seconds [cost 150%] {Second Wind}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}
+- Uhtreds_Rite [lineage, rare drop]: Supported Skills grant Overflowing Chalice for 1 second per 1 second of their cooldown; Supported Skills deal 20% more damage if you've used a Life Flask in the past 8 seconds; Supported Skills have 20% increased Mana Cost Efficiency if you've used a Mana Flask in the past 8 seconds

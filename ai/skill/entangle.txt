@@ -1,0 +1,194 @@
+# Entangle
+
+Link name: Entangle
+Tags: Spell, AoE, Sustained, Physical, Duration, Repeatable, Plant
+Weapons: any
+Usual classes: Druid
+Does: Conjures a rootbound fissure that crawls forward, damaging enemies in its path. While the fissure persists, vines lash out from it and attach to nearby enemies, damaging and Slowing them.
+Numbers from level 1 to 20: Cost: (9-95) Mana; Cast Time: 0.90 sec; Critical Hit Chance: 10.00%
+
+## Effects
+
+- Fissures: Deals (4-111) to (6-167) Physical Damage
+- Fissures: Fissure length is 8 metres
+- Fissures: Attaches Vines to enemies within 1.5 metres
+- Fissures: Limit (4-8) Fissures
+- Fissures: Fissure duration is 8 seconds
+- Fissures: Attaches a Vine every 0.1 seconds
+- Fissures: Overgrown fissures expire 25% slower
+- Vines: Vines can stretch to a 2 metre length before breaking
+- Vines: Each attached Vine Slows enemy by 15%
+- Vines: Vines remain attached for up to 1 second
+- Vines: Can attach up to 3 Vines to each enemy
+- Vines: Overgrown fissures can attach up to 3 additional Vines
+
+## Supports that fit (166)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Accelerated_Growth: Plants from Supported Skills Trigger the Matching Accelerated Growth skill when Overgrowing; Deals (3-150) to (5-225) Physical Damage; Explosion radius is 1.8 metres; Explosion occurs after 1.2 seconds
+- Acute_Affliction: Supported Skills deal 50% more non-Ailment damage over time if their duration is less than one second; 30% less Duration of Supported Skills and Damaging Ailments they inflict {Swift Affliction}
+- Admixture: 20% more Magnitude of Bleeding inflicted by Supported Skills against Poisoned Enemies; 20% more Magnitude of Poison inflicted by Supported Skills against Bleeding Enemies [cost 120%]
+- Amanamus_Tithe [lineage, rare drop]: Gain an Abyssal Monster Modifier for 20 seconds when Supported Skills Cull an Enemy Maximum 1 Abyssal Monster Modifiers gained this way
+- Ambrosia_II (weaker: I): Supported Skills consume 35% of your maximum Mana Flask charges on use Supported Skills Gain 1% of Damage as extra Lightning Damage per Mana Flask charge consumed
+- Amplification: 30% increased Magnitude of Shocks inflicted with Supported Skills [cost 120%]
+- Arakaalis_Lust [lineage, rare drop]: Supported Skills deal 8% more Damage with Hits for each Poison on the Enemy, up to 40%
+- Arbiters_Ignition [lineage, rare drop]: Gain Elemental Archon when you Ignite an Enemy
+- Arcane_Surge: Gain Arcane Surge after Spending a total of 40% of your Maximum Mana on Supported Skills
+- Armour_Break_III (weaker: II): 10% Surpassing Chance to gain an Endurance Charge per Power of enemies Fully Armour Broken by Supported Skills {Break Endurance}
+- Armour_Demolisher_II (weaker: I): Supported Skills Break 70% more Armour
+- Ataluis_Bloodletting [lineage, rare drop]: Supported Skills have Mana Costs Converted to Life Costs; Supported Skills Gain 2% of Damage as extra Physical Damage per 20 Life cost, up to 40% {Lifetap}
+- Atziris_Call [lineage, rare drop]: [DNT-UNUSED] Supports Spells you use yourself which Hit targets. On Critical Hit with Supported Spells, Trigger Atziri's Storm at the location of the nearest target.
+- Biting_Frost_II (weaker: I): Supported Skills cannot cause Freeze buildup; Supported Skills Consume Freeze on enemies to deal 40% more Damage; Freezes Consumed by Supported Skills Chill the target [cost 120%]
+- Blazing_Critical: Attacks Gain 15% of Damage as Fire Damage for 5 seconds on Critically Hitting with Supported Skills
+- Bleed_IV (weaker: I, II, III): Supported Skills deal 30% more Melee Physical Damage against Bleeding enemies; Hits from Supported Skills inflict 1 Incision; Supported Skills cannot inflict Bleeding
+- Blinding_Potency: Blind inflicted with Supported Skills has 40% increased Effect [cost 110%] {Blind}
+- Blindside: Supported Skills cannot inflict Blind; Supported Skills have 15% more Critical Damage Bonus with Hits against Blinded Enemies; Supported Skills have 15% more chance to Critically Hit Blinded Enemies [cost 120%]
+- Bone_Shrapnel: Supported Skills cannot cause Pin buildup; Supported Skills trigger Bone Shrapnel Explosions on Killing Blow against Pinned Enemies; Bone Shrapnel Explosion: Cannot cause Pin buildup; Bone Shrapnel Explosion: Explosion radius is 2 metres
+- Bounty_II (weaker: Bounty): Enemies killed by Hits from Supported Skills grant 100% more Charm charges; Enemies killed by Hits from Supported Skills grant 100% more Life Flask Charges; Enemies killed by Hits from Supported Skills grant 100% more Mana Flask Charges
+- Branching_Fissures_II (weaker: I): Supported Skills' Fissures branch 2 times; Supported Skills' Branched Fissures deal 30% less damage; Supported Skills' Branched Fissures have 35% less area of effect [cost 120%] {Fissures}
+- Break_Endurance: 10% Surpassing Chance to gain an Endurance Charge per Power of enemies Fully Armour Broken by Supported Skills
+- Breaking_Pin: Pinned inflicted by Supported Skills also causes Hits against enemies to Break (1-1639) Armour [cost 120%]
+- Brittle_Armour: Hits against targets Frozen by Supported Skills Break Armour equal to 100% of Physical damage dealt; Fully Broken Armour you inflict with Supported Skill also increases Cold Damage Taken from Hits {Armour Break}
+- Brutality_II (weaker: I): Supported Skills Gain 30% of Damage as Extra Physical Damage; Supported Skills deal 50% less Elemental Damage [cost 120%]
+- Bursting_Plague: Poison from Supported Skills also adds 100% of Damage per Second to Enemy as Plague, up to a maximum of 20% of Enemy's maximum Life; Plague Burst: +5% to Critical Hit Chance; Plague Burst: Deals Physical Damage equal to 100% of Plague on Triggering Enemy; Plague Burst: Has up to 100% more Area of Effect at maximum Plague; Plague Burst: This Skill is Triggered when an Enemy Dies with Plague on it; Plague Burst: Burst radius is 1.8 metres [cost 120%]
+- Catharsis: Disabled, does nothing.
+- Chaos_Attunement: Supported Skills Gain 20% of Damage as extra Chaos Damage [cost 120%]
+- Charge_Inhibitor: Supported Skills cannot consume Charges; Supported Skills deal 15% more damage if you have a Charge
+- Cold_Attunement: Supported Skills Gain 25% of Damage as Extra Cold Damage; Supported Skills deal 50% less Fire and Lightning Damage
+- Cold_Exposure: Supported Skills inflict Exposure for 8 seconds on inflicting Freeze [cost 120%]
+- Commiserate: Ailments inflicted by Supported Skills have 40% more Magnitude if you are afflicted with that Ailment when inflicting it; When inflicting an Ailment with Supported Skill, remove that Ailment from yourself
+- Compound_Fracture: Supported Skills Aggravate Bleeding on Hitting Heavy Stunned Enemies
+- Compressed_Duration_II (weaker: I): Supported Skills have 35% less Skill Effect Duration
+- Concentrated_Area: Supported Skills deal 30% more Area Damage; Supported Skills have 50% less Area of Effect
+- Concoct_II (weaker: I): Supported Skills consume 30% of your maximum Life Flask charges on use Supported Skills have 3% more Magnitude of Bleeding they inflict per Life Flask charge consumed
+- Concussive_Spells: Supported Skills Daze on Critically Hitting enemies with Physical damage
+- Considered_Casting: Supported Spell Skills have 15% less Cast Speed; Supported Spells deal 35% more Damage [cost 115%]
+- Controlled_Destruction: Supported Spells deal 30% more Hit Damage; Supported Skills cannot deal Critical Hits
+- Corrosion: Poison applied by supported Skills also Breaks Armour equal to 30% of Poison damage [cost 110%]
+- Coursing_Current: Trigger the Matching Coursing Current skill when a Hit from Supported Skills Shocks or Electrocutes; Deals (1-8) to (11-294) Lightning Damage; Chains 6 times; Projectiles can only collide with Drenched targets; Converts 100% of Physical damage to Lightning damage
+- Darktongues_Reproach [lineage, rare drop]: Supported Skills cannot cause Pin buildup; Supported Skills Trigger Bone Spire on hitting Pinned enemies; Bone Spire: Deals (14-473) to (21-709) Physical Damage; Bone Spire: Cannot cause Pin buildup; Bone Spire: Spire radius is 1 metre
+- Dauntless: Supported Skills cannot be used unless you have been stationary for 1.5 seconds This timer resets when you move; Supported Skills deal 3% more Damage with Hits for each quarter second you have been stationary, up to 45% This Damage bonus resets when you move [cost 110%]
+- Deadly_Poison_II (weaker: I): Supported Skills deal 30% less Damage with Hits; 100% more Magnitude of Poison inflicted with Supported Skills
+- Deep_Cuts_II (weaker: I): 100% more Magnitude of Bleeding inflicted with Supported Skills; Supported Skills deal 30% less Damage with Hits
+- Deep_Freeze: Supported Skills have 50% increased Freeze Duration on Enemies [cost 120%]
+- Deliberation: Supported Skills deal 20% more Damage; 30% more Movement Speed penalty while using Supported Skills
+- Derange: Supported Skills Gain 100% of Mana Cost as Extra Energy Shield Cost; Supported Skills deal 30% more non-Ailment Damage over time
+- Efficiency_II (weaker: I): Supported Skills have 40% less Cost
+- Electrocute: Lightning Damage from Supported Skills Contributes to Electrocution Buildup
+- Electromagnetism: On Hitting an enemy where there are at least 3 Shocked or Electrocuted enemies within 4 metres that are not already in a Shocking Rift, Supported Skills Consume Shock of all enemies within 4 metres to Trigger the Matching Shocking Rift skill; Pulse: Deals (1-8) to (6-153) Lightning Damage; Pulse: Cannot Contribute to Electrocution Buildup; Pulse: Cannot Shock; Pulse: Shocking Rift radius is 2 metres; Pulse: Shocking Rift pull radius is 2.5 metres; Pulse: Limit 3 Shocking Rifts; Pulse: 20% more Damage per pulse performed; Pulse: Pulses apply Hinder for 0.9 seconds; Pulse: Shocking Rift pulses every 0.85 seconds, up to 5 times; Pulse: 25% increased pulse speed for each Shock Consumed by the rift; Final Pulse: Deals (2-24) to (17-460) Lightning Damage; Final Pulse: Cannot Contribute to Electrocution Buildup; Final Pulse: Cannot Shock; Final Pulse: Shocking Rift radius is 2 metres; Final Pulse: 20% more Damage per pulse performed; Final Pulse: Pulses apply Hinder for 0.9 seconds; Pulse: Converts 100% of Physical damage to Lightning damage; Final Pulse: Converts 100% of Physical damage to Lightning damage
+- Elemental_Discharge: Supported Skills Cannot inflict Freeze, Shock or Ignite; Supported Skills Consume Freeze, Shock and Ignite on hit to trigger Elemental Discharge; Deals (6-301) to (9-451) Fire Damage; Deals (16-751) to (23-1127) Cold Damage; Deals (1-38) to (15-714) Lightning Damage; Only deals Damage of Elements matching Consumed Ailments Deals no Damage of other Damage Types; Discharge radius is 2 metres
+- Elemental_Focus: Supported Skills deal 25% more Elemental Damage; Supported Skills cannot inflict Elemental Ailments
+- Elemental_Penetration: Supported Skills Penetrate 30% of Enemy Elemental Resistances [cost 120%]
+- Embitter: If Supported Skills would gain extra Damage of any Type other than Cold, they gain extra Cold Damage instead
+- Enduring_Impact_II (weaker: I): 15% Surpassing Chance per enemy Power to gain an Endurance Charge on Heavy Stunning with Supported Skills
+- Eonyrs_Thunder [lineage, rare drop]: Supported Skills Cannot inflict Shock; Lightning Damage from Supported Skills Contributes to Electrocution Buildup; Enemies Electrocuted by Supported Skills Trigger Voltaic Fulmination on death; Voltaic Fulmination: Explosion radius is 2 metres; Voltaic Fulmination: Cannot Contribute to Electrocution Buildup; Voltaic Fulmination: Deals Lightning damage equal to 15% of Corpse's maximum Life {Electrocute}
+- Escalating_Poison: Targets can be affected by +1 Poisons from Supported Skills at the same time; Supported Skills have 20% less Poison Duration
+- Eshs_Radiance [lineage, rare drop]: Chaos Damage from Hits with Supported Skills also Contributes to Shock Chance; Supported Skills Gain 40% of Lightning Damage as Extra Chaos Damage [cost 120%] {Breachlord}
+- Eternal_Flame_II (weaker: I): Supported Skills have 100% increased Ignite Duration on Enemies [cost 120%]
+- Excise: Supported Skills have 40% more chance to Critically Hit; Supported Skills have a Cooldown of 8 seconds {Grants Cooldown}
+- Execrate: Supported Skills have 100% more chance to inflict Ailments; Supported Skills have a Cooldown of 8 seconds {Grants Cooldown}
+- Execute_III (weaker: I, II): Supported Skills deal 30% more Damage with Hits while you are on Low Life; Supported Skills deal 30% more Damage with Hits against Enemies that are on Low Life [cost 110%]
+- Expand: Supported Spells gain a Seal every 200% of cast time; Supported Skills have a maximum of 3 Seals; Supported Skills get 30% increased area of effect per Seal broken [cost 120%] {Seal, Increased Area of Effect}
+- Expanse: Supported Skills have 100% increased Area of Effect; Supported Skills have a Cooldown of 8 seconds {Grants Cooldown, Increased Area of Effect}
+- Exploit_Weakness: Supported Skills cannot Break Armour; Supported Skills Consume Enemy Fully Broken Armour to deal 40% more Damage [cost 120%]
+- Extraction: Supported Skills Gain 35% of Damage as extra Chaos Damage; Supported Skills Sacrifice 10% of Life on use
+- Ferocity: Supported Skills cannot generate Frenzy Charges; Supported Skills will consume a Frenzy Charge on use if possible Supported Skills have 40% more Skill Speed when consuming Frenzy Charges
+- Fiery_Death: Enemies Ignited by Supported Skills have 60% chance to explode on death; Explosion: Explosion deals base Fire Damage equal to 10% of the Corpse's Maximum Life; Explosion: Explosion radius is 2 metres [cost 120%]
+- Find_Weakness: Supported Skill inflicts 5 Critical Weakness on Hit against Enemies on Full Life [cost 120%]
+- Fire_Attunement: Supported Skills Gain 25% of Damage as Extra Fire Damage; Supported Skills deal 50% less Cold and Lightning Damage
+- Fire_Exposure: Supported Skills inflict Exposure for 8 seconds on Igniting a target [cost 120%]
+- Fire_Penetration_II: Hits from Supported Skills ignore enemy Fire Resistance [cost 120%]
+- Freeze: Supported Skills cause 50% more Freeze Buildup [cost 120%]
+- Frost_Nexus: Supported Skills create Chilled Ground for 8 seconds when they Freeze an Enemy [cost 120%]
+- Frostfire: Supported Skills Consume all remaining consumptions of Freeze from enemies they Ignite; 25% more Magnitude of Ignite inflicted on Frozen targets with Supported Skills; Supported Skills cannot cause Freeze buildup; 25% more Magnitude of Ignite inflicted on enemies with Supported Skills per Freeze consumption
+- Frozen_Spite: Supported Skills trigger Ice Fragments on Killing Blow against Frozen Enemies; Ice Fragments: Detonation Time is 1.5 seconds; Ice Fragments: Fires 3 Projectiles; Ice Fragments: Cannot Freeze; Ice Fragments: Explosion radius is 1.5 metres; Ice Fragments: Deals 10% of slain target's Maximum Life as Cold Damage
+- Heft: Supported Skills deal 30% more Maximum Physical Hit Damage [cost 120%]
+- Hourglass: Supported Skills deal 30% more Damage; Supported Skills have a Cooldown of 10 seconds {Grants Cooldown}
+- Ice_Bite_II (weaker: I): Supported Skills grant Ice Bite Buff when Freezing a target Ice Bite grants 30% of Damage Gained as Extra Cold Damage; 50% more Ice Bite duration when Freezing a Unique target; Ice Bite duration is 6 seconds
+- Ignite_III (weaker: I, II): Ignites from Supported Skills deal Damage 30% faster; Supported Skills have 50% more Flammability Magnitude [cost 120%]
+- Inferno: Supported Skills have 20% chance to refresh Ignite duration on Critical Hit [cost 120%]
+- Innervate: Gain 25% of Damage as Lightning Damage for 5 seconds on Shocking or Electrocuting targets with Supported Skills; Supported Skills have 50% less chance to Shock
+- Kaoms_Madness [lineage, rare drop]: Supported Skills create 3 additional fissures; Supported Skills deal 20% less Damage; Supported Skills have 20% less Skill Speed; Supported Skills have 30% less Area of Effect {Fissures}
+- Knockback: Supported Skills Knock Enemies Back on Hit; Supported Skills have 40% more Knockback Distance
+- Lasting_Shock: Supported Skills have 100% increased Shock Duration; Supported Skills have 30% less chance to Shock
+- Life_Bounty: Enemies killed by Hits from Supported Skills grant 100% more Life Flask Charges {Bounty}
+- Life_Drain: Recover 12% of maximum Life over four seconds when Supported Skills Cull an Enemy
+- Lifetap: Supported Skills have Mana Costs Converted to Life Costs
+- Lightning_Attunement: Supported Skills Gain 25% of Damage as Extra Lightning Damage; Supported Skills deal 50% less Cold and Fire Damage
+- Lightning_Exposure: Supported Skills inflict Exposure for 8 seconds on Shocking a target [cost 120%]
+- Living_Lightning_II (weaker: I): Supported Skill Triggers Living Lightning on dealing Lightning Damage Hits; Living Lightning: Living Lightning duration is 30 seconds; Living Lightning: Limit 8 Living Lightnings; Living Lightning: Living Lightnings disperse after 3 Bolts; Converts 100% of Physical damage to Lightning damage; Chains 3 times; Deals (1-3) to (2-58) Lightning Damage
+- Lockdown: Supported Skills have 120% more Pin Buildup against enemies within 2 metres of you, scaling to no change at 12 metres
+- Magnified_Area_II (weaker: I): Supported Skills have 45% increased Area of Effect [cost 130%] {Increased Area of Effect}
+- Malady: Chance to inflict Bleeding with Supported Skills is calculated from their base chance to Poison instead; Chance to Poison with Supported Skills is calculated from their base chance to inflict Bleeding instead
+- Malignant_Growth: Plants from Supported Skills Trigger the Matching Accelerated Growth skill when Overgrowing; Malignant Growth (<span class="KeywordPopups" data-hover="?s=LZ4ujEwczH8fIdDA7bvjeiRmjWnyc%2BlHPMQH5YS">S</span>): Deals (5-225) to (7-338) Physical Damage; Malignant Growth (<span class="KeywordPopups" data-hover="?s=LZ4ujEwczH8fIdDA7bvjeiRmjWnyc%2BlHPMQH5YS">S</span>): Explosion radius is 2.5 metres; Malignant Growth (<span class="KeywordPopups" data-hover="?s=LZ4ujEwczH8fIdDA7bvjeiRmjWnyc%2BlHPMQH5YS">S</span>): Explosion occurs after 3 seconds; Malignant Growth (<span class="KeywordPopups" data-hover="?s=LZ4ujEwczH8fIdDA7bvjeiRmjWnyc%2BlHPMQH5YS">A</span>): Explosion radius is 2.5 metres; Malignant Growth (<span class="KeywordPopups" data-hover="?s=LZ4ujEwczH8fIdDA7bvjeiRmjWnyc%2BlHPMQH5YS">A</span>): Explosion occurs after 3 seconds {Accelerated Growth}
+- Mana_Bounty: Enemies killed by Hits from Supported Skills grant 100% more Mana Flask Charges {Bounty}
+- Mana_Flare: Supported Skills Trigger the Matching Mana Flare skill on Critical Hit; Flare radius is 2 metres; Consumes 25% of current Mana to deal that much Fire damage
+- Minion_Pact_II (weaker: I): Supported Skills remove 150% of your maximum Life from a nearby Minion on use to deal 35% more damage
+- Mobility: 25% less Movement Speed penalty while using Supported Skills
+- Momentum: After moving at least 2 metres during a single use of a Supported Skill, the rest of that use deals 40% more Damage [cost 120%]
+- Morrigans_Insight [lineage, rare drop]: Supported Skills trigger Nature's Exchange when Consuming Freeze; Supported Skills cannot cause Freeze buildup; Supported Skills Consume Freeze on enemies to deal 50% more Damage; Nature's Exchange: Buff duration is 8 seconds; Nature's Exchange: Grants (16-531) Guard; Nature's Exchange: Grants (3-106) to (5-159) Cold Thorns damage {Biting Frost}
+- Neural_Overload: Supported Skills Electrocute Primed enemies on Hit {Electrocute}
+- Oisins_Oath [lineage, rare drop]: Mana Leech from Supported Skills recovers based on Elemental Damage Types instead of Physical Damage {Mana Leech}
+- Overabundance_III (weaker: I, II): A random Curse is inflicted on you when you use Supported Skills, ignoring Curse limit; Limits of Supported Skills are doubled
+- Overamplification: 50% increased Magnitude of Shocks inflicted with Supported Skills; Shocks caused by Supported Skills are reflected back to you {Amplification}
+- Overpowering_Fury: Gain 25% of Damage as Physical Damage for 5 seconds on Heavy Stunning an enemy with Supported Skills; Supported Skills have 50% less Stun buildup
+- Pervasive_Profanity: Supported Skills consume up to 10 Corpses within 5 metres on use, if possible; Supported Skills deal 5% more Chaos Damage for each Corpse consumed this way {Profanity}
+- Physical_Mastery: +1 to Level of Supported Physical Skills {Mastery}
+- Pin_III (weaker: Pin, II): Modifiers to Stun Buildup for Supported Skills instead apply to Pin Buildup Supported Skills cannot cause Stun Buildup; Physical Damage from Supported Skill is Pinning; Hits with Supported Skills cause 60% less Pin buildup; Pin caused by Supported Skills has 30% more duration
+- Pinned: Pin caused by Supported Skills has 50% more duration [cost 120%]
+- Pinpoint_Critical: Supported Skills have 60% more Critical Hit Chance; Supported Skills have 30% less Critical Damage Bonus
+- Poison_III (weaker: I, II): Supported Skills have 60% chance to Poison on Hit; 20% more Magnitude of Poison inflicted by Supported Skills against Bleeding Enemies [cost 120%]
+- Poison_Spores: Supported Skills Trigger Toxic Pustule on Hitting an enemy; Poison Pustule: Detonation Time is 15 seconds; Poison Pustule: 100% chance to Poison on Hit; Poison Pustule: Explosion radius is 1 metre; Poison Pustule: Overgrown Pustules gain bonuses as though target is taking (0.8-172.6) additional Poison damage per second; Poison Pustule: Each enemy can have up to 1 Pustule attached; Poison Pustule: Pustules Detonate 1% faster per (0.03-11.65) damage target has taken from Poison; Poison Pustule: Poison damage taken adds up to 1.5 metres to explosion radius; Poison Pustule: Poison damage taken grants up to 300% more damage; Poison Pustule: Pustules have maximum bonus to damage and radius once target has taken (85-17605) total damage from Poison
+- Potent_Exposure: Exposure applied by Supported Skills has 30% increased effect
+- Practical_Magic_II (weaker: Magic): Gain 40% more Spell damage for 8 seconds on Heavy Stunning an enemy with Supported Skills
+- Profanity: Supported Skills consume a Corpse within 5 metres on use, if possible; Supported Skills deal 30% more Chaos Damage if consuming a Corpse
+- Prolonged_Duration_II (weaker: I): Supported Skills have 35% more Skill Effect Duration [cost 120%]
+- Prolonged_Electrocution: Supported Skills have 25% more Electrocution Duration; Targets Electrocuted by Supported Skills gain 1 Jolt each second, up to a maximum of 6 After Electrocution ends on the target, Jolts persist for a duration equal to the Electrocution's duration [cost 120%]
+- Prototype_Seventeen [lineage, rare drop]: Supported Skills get 20% increased Critical Hit chance per 5 Rage; Lose all Rage when you deal a Critical Hit with Supported Skills
+- Pure_Brutality: Supported Skills deal 30% more Physical Damage; Supported Skills deal no Chaos Damage; Supported Skills deal no Elemental Damage [cost 120%] {Brutality}
+- Rageforged_II (weaker: I): Supported Skills have 30% chance to gain the benefits of this Support without spending additional Rage; Supported Skills spend 10 Rage if possible to deal 35% more Damage
+- Rakiatas_Flow [lineage, rare drop]: Hits with Supported Skills treat Enemy Monster Elemental Resistance values as inverted if Empowered [cost 120%]
+- Rapid_Casting_II (weaker: I): Supported Skills have 20% increased Cast Speed
+- Relentless_Stun: Supported Skills deal 50% less Damage; Hits with Supported Skills cause 300% more Stun buildup [cost 120%] {Stun}
+- Reprieve: Reprieve radius is 3.5 metres; Reprieve duration is 1 second; Reprieve Slows targets by 40%
+- Rising_Tempest: Supported Skills deal 12% more Elemental Damage for each Elemental Type of Skills used in the past 8 seconds [cost 120%]
+- Runic_Extraction: Remnants created by Supported Skills last for 8 seconds; Supported Skills Gain 20% of Life and Mana Cost as Extra Runic Ward Cost; Supported Skills have 35% chance create a Verisium Infusion Remnant on kill
+- Rusted_Spikes: Supported Skills Aggravate Bleeding on Enemies when Pinning them [cost 110%]
+- Scouring_Flame: Supported Skills Gain 25% of Life and Mana Cost as Extra Runic Ward Cost; 50% more Magnitude of Ignite inflicted with Supported Skills {Searing Flame}
+- Searing_Flame_III (weaker: I, II): Supported Skills deal 40% less Damage with Hits; 150% more Magnitude of Ignite inflicted with Supported Skills
+- Seismic_Upheaval: Supported Skills create 2 additional fissures; Supported Skills deal 40% less Damage; Supported Skills have 20% less Skill Speed {Fissures}
+- Seviras_Malice [lineage, rare drop]: Supported Skills Consume Freeze on enemies to inflict Corrupted Blood equal to 60% of Damage dealt; Hit Damage from Supported Skills does not remove Corrupted Blood; Supported Skills cannot cause Freeze buildup {Biting Frost}
+- Shifting_Rapid_Casting: Supported Skills have 10% increased Cast Speed for each different Spell you've Cast in the last eight seconds {Rapid Casting}
+- Shock: Supported Skills have 100% more chance to Shock [cost 120%]
+- Shock_Conduction_II (weaker: I): Hits from Supported Skills always Shock Drenched targets; Shocking Hits from supported Skills have a 50% chance to also Shock enemies in a 2.5 metre radius [cost 120%]
+- Shock_Siphon: Recover 4% of maximum Energy Shield when a Supported Skill deals a Killing Blow to a Shocked enemy [cost 120%]
+- Sitting_Duck: Enemies Pinned by Supported Skills take 20% increased Physical damage while Pinned [cost 120%]
+- Slow_Potency: Debuffs inflicted with Supported Skills have 15% increased Slow Magnitude
+- Solerais_Spite [lineage, rare drop]: Supported Skills cannot Ignite; Solerai's Sun: Ignite radius is 3 metres; Solerai's Sun: Orb duration is 5 seconds
+- Soul_Drain: Recover 12% of maximum Mana over four seconds when Supported Skills Cull an Enemy
+- Static_Shocks: Supported Skills Trigger the Matching Static Shocks skill when Shocking or Electrocuting an enemy; Deals (1-7) to (4-142) Lightning Damage; Cannot Contribute to Electrocution Buildup; Cannot Shock; Static Shocks target enemies within 3 metres of affected target; Static Shocks duration is 4 seconds; Static Shocks pulses towards up to 6 enemies; Static Shocks pulse every 0.65 seconds; Maximum 5 attached Static Shocks; (1-7) to (4-142) base Lightning Damage
+- Stormfire: Ignite on Targets Shocked by Supported Skills deals 25% of Fire damage as additional Lightning damage
+- Stun_II (weaker: I): Hits with Supported Skills cause 70% more Stun buildup [cost 120%]
+- Supercritical: Supported Skills have 75% increased Critical Damage Bonus; Supported Skills have 20% less Critical Hit chance
+- Surprise_Attack: Supported Skills Blind full life Enemies on Hit [cost 110%] {Blind}
+- Swift_Affliction_II (weaker: I): Supported Skills deal 30% more non-Ailment Damage over Time; 30% more Magnitude of Damaging Ailments inflicted with Supported Skills; 10% less Duration of Supported Skills and Damaging Ailments they inflict
+- Tacatis_Ire [lineage, rare drop]: Poisons from Supported Skills deal Damage 2% faster per Rage
+- Thrill_of_the_Kill_II (weaker: I): Gain Thrill of the Kill Buff for 8 seconds on Culling a Shocked or Electrocuted target with Supported Skills; Thrill of the Kill Buff grants 25% of Damage Gained as extra Lightning Damage; Thrill of the Kill Buff grants 40% increased Shock chance
+- Tricksters_Shard [lineage, rare drop]: Supported Spells Trigger Fragment Self; Supported Spells deal 50% less Damage when cast by Fractured Mimics; Fragment Self: Fractured Mimics are created within 1.5 metres; Fragment Self: Fractured Mimic duration is 5 seconds; Fragment Self: Limit 4 Fractured Mimics {Spell Echo}
+- Tuls_Stillness [lineage, rare drop]: Chaos Damage from Hits with Supported Skills also Contributes to Freeze Buildup; Supported Skills Gain 40% of Cold Damage as Extra Chaos Damage [cost 120%] {Breachlord}
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}
+- Unleash: Supported Spells gain a Seal every 200% of cast time; Supported Skills have a maximum of 2 Seals; Supported Skills Repeat 1 time per Seal broken; Supported Skills deal 50% less Damage when Repeating [cost 150%] {Seal}
+- Upheaval: Supported Skills create 1 additional fissures; Supported Skills deal 20% less Damage; Supported Skills have 20% less Skill Speed {Fissures}
+- Uul_Netols_Embrace [lineage, rare drop]: Break Armour equal to 5% of Chaos Damage dealt by Supported Skills; Supported Skills Gain 40% of Physical Damage as Extra Chaos Damage [cost 120%] {Breachlord}
+- Varashtas_Blessing [lineage, rare drop]: Supported Skills deal 10% more Damage for each different Command Skill you have used in the last 15 seconds [cost 120%]
+- Verglas: Destroying an Ice Crystal grants Supported Skills 1% of Damage Gained as extra Cold for 6 seconds, per two thousand maximum Life of the destroyed Ice Crystal [cost 120%]
+- Volatility: Supported Skills grant Volatility on Critical Hit
+- Voranas_Siege [lineage, rare drop]: Supported Skills have 35% increased Area of Effect; Supported Skills deal 25% more Damage with Hits against Isolated targets {Increased Area of Effect, Concentrated Area}
+- Wildfire: Ignites inflicted by Supported Skills Spread to other enemies that stay within 1.5 metres for 0.5 seconds [cost 120%]
+- Withering_Touch: Withered lasts 4 seconds; Chance to inflict Withered on Hit with Supported Skills can Surpass 100%; Supported Skills have 1% chance to inflict Withered on Hit for every 0.57142857142857% of enemy Ailment Threshold dealt as Chaos damage
+- Xophs_Pyre [lineage, rare drop]: Chaos Damage from Hits with Supported Skills also Contributes to Flammability and Ignite Magnitudes; Supported Skills Gain 40% of Fire Damage as Extra Chaos Damage [cost 120%] {Breachlord}
+- Zarokhs_Revolt: Supported Spells gain a Seal every 50% of cast time; Supported Skills have a maximum of 5 Seals; Supported Skills Repeat 1 time per Seal broken; Supported Skills deal 20% less Damage when Repeating [cost 200%] {Seal}
+- Zenith_II (weaker: I): Supported Skills have 25% increased Mana Cost Efficiency; Supported Spells deal 30% more Damage while you are above 90% of your Maximum Mana

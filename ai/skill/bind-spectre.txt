@@ -1,0 +1,28 @@
+# Bind Spectre
+
+Link name: Bind_Spectre
+Tags: Minion, Persistent
+Weapons: any
+Usual classes: Witch
+Does: Capture the spirit of a defeated monster, transforming this gem to instead allow you to summon the monster's ghost as a Reviving Minion.
+Numbers from level 1 to 20: Cost: (42-99) Mana
+
+## Effects
+
+
+
+## Supports that fit (11)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Ataluis_Bloodletting [lineage, rare drop]: Supported Skills have Mana Costs Converted to Life Costs; Supported Skills Gain 2% of Damage as extra Physical Damage per 20 Life cost, up to 40% {Lifetap}
+- Catharsis: Disabled, does nothing.
+- Efficiency_II (weaker: I): Supported Skills have 40% less Cost
+- Lifetap: Supported Skills have Mana Costs Converted to Life Costs
+- Minion_Mastery: +1 to Level of Supported Minion Skills {Mastery}
+- Pervasive_Profanity: Supported Skills consume up to 10 Corpses within 5 metres on use, if possible; Supported Skills deal 5% more Chaos Damage for each Corpse consumed this way {Profanity}
+- Profanity: Supported Skills consume a Corpse within 5 metres on use, if possible; Supported Skills deal 30% more Chaos Damage if consuming a Corpse
+- Reprieve: Reprieve radius is 3.5 metres; Reprieve duration is 1 second; Reprieve Slows targets by 40%
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}

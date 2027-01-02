@@ -1,0 +1,365 @@
+# Passive tree for the Witch
+
+Points for the link parameter tree. The number in brackets is how many points the node costs alone, from the start of the Witch. "near" lists the closest notables and the extra points to go from one to the other, so chosen nodes that are near each other share the way.
+
+## Ascendancy Infernalist
+
+- Vassal_of_KTash (2): Grants Skill: Demon Magus
+- Loyal_Hellhound (2): Grants Skill: Summon Infernal Hound
+- Infernal_Covenant (2): 
+- Altered_Flesh (2): 15% of Physical Damage taken as Fire Damage; 20% of Lightning Damage taken as Fire Damage; 20% of Cold Damage taken as Fire Damage
+- Demonic_Possession (2): Grants Skill: Demon Form
+- Pyromantic_Pact (2): Gain 5% of Damage as Extra Fire Damage; Grants Skill: Pyromantic Pact
+- Loyal_Pack (4): Summon 2 additional Infernal Hounds
+- Beidats_Hand (4): Reserves 33% of Life; +1 to Maximum Energy Shield per 8 Maximum Life
+- Beidats_Gaze (4): Reserves 33% of Life; +1 to Maximum Mana per 6 Maximum Life
+- Beidats_Will (4): Reserves 33% of Life; +1 to Maximum Spirit per 25 Maximum Life
+- Mastered_Darkness (4): Demonflame has no maximum
+
+## Ascendancy Blood_Mage
+
+- Sanguimancy (1): Skills gain a Base Life Cost equal to Base Mana Cost; Grants Skill: Life Remnants
+- Vitality_Siphon (3): 20% of Spell Damage Leeched as Life
+- Blood_Barbs (3): Grants Skill: Exsanguinate
+- Sunder_the_Flesh (3): Base Critical Hit Chance for Spells is 15%
+- Whispers_of_the_Flesh (3): Targets Cursed by you have 100% reduced Life Regeneration Rate; Targets Cursed by you have at least 15% of Life Reserved
+- Grasping_Wounds (3): 25% of Life Loss from Hits is prevented, then that much Life is lost over 4 seconds instead
+- Dominion_of_Blood (3): Grants Skill: Dominate
+- Crimson_Power (5): Gain additional maximum Life equal to 100% of the Item Energy Shield on Equipped Body Armour
+- Sanguine_Tides (5): Life Leech effects are not removed when Unreserved Life is Filled; Grants Skill: Blood Reservoir
+
+## Ascendancy Lich
+
+- Price_of_Power (2): Spells which do not already consume Power Charges consume a Power Charge if able to deal 40% more Damage
+- Crystalline_Phylactery (2): Can Socket a non-Unique Basic Jewel into the Phylactery; 100% increased Effect of bonuses gained from Socketed Jewel; 50% more Mana Cost of Skills if you have no Energy Shield
+- Rupture_the_Soul (2): Cursed Enemies killed by you, or by Allies in your Presence, have a 33% chance to explode, dealing a quarter of their maximum Life as Chaos damage
+- Necromantic_Conduit (2): While you are not on Low Mana, you and Allies in your Presence have Unholy Might; Lose 5% of maximum Mana per Second
+- Soulless_Form (2): 10% of Damage taken bypasses Energy Shield; No inherent Mana Regeneration; Regenerate Mana equal to 6% of maximum Life per second
+- Eldritch_Empowerment (2): Sacrificing Energy Shield does not interrupt Recharge; Sacrifice 5% of maximum Energy Shield when you Cast a Spell; Spells for which this Sacrifice was fully made deal 30% more Damage
+- Incessant_Cacophony (4): Curses you inflict have infinite Duration; You can apply an additional Curse
+- Blackened_Heart (4): 4% increased Magnitude of Unholy Might Buffs you grant per 100 maximum Mana
+- Eternal_Life (4): Your Life cannot change while you have Energy Shield
+
+## Ascendancy Abyssal_Lich
+
+
+
+## Notables up to 18 points away
+
+- Pure_Energy (5): 30% increased maximum Energy Shield; +10 to Intelligence | near: Dampening_Shield +2, Living_Death +2, Open_Mind +2
+- Raw_Destruction (5): 16% increased Spell Damage; Minions deal 16% increased Damage; +10 to Intelligence | near: Practiced_Signs +2, Open_Mind +2, Jagged_Shards +3
+- Dampening_Shield (7): 28% increased maximum Energy Shield; Add 12% of maximum Energy Shield to your Stun Threshold; Add 12% of maximum Energy Shield to your Ailment Threshold | near: Mana_Blessing +2, Pure_Energy +2, Living_Death +4
+- Living_Death (7): Minions have 15% increased maximum Life; Minions Revive 15% faster | near: Pure_Energy +2, Mana_Blessing +2, Dampening_Shield +4
+- Practiced_Signs (7): 8% increased Cast Speed | near: Raw_Destruction +2, Pure_Energy +2, Critical_Overload +3
+- Open_Mind (7): 25% increased Mana Regeneration Rate | near: Raw_Destruction +2, Pure_Energy +2, Practiced_Signs +4
+- Power_of_the_Dead (8): Minions deal 20% increased Damage; Minions have 4% increased Attack and Cast Speed | near: Raw_Destruction +3, Jagged_Shards +4, Entropy +4
+- Jagged_Shards (8): Gain 5% of Damage as Extra Physical Damage; 20% increased Physical Damage | near: Raw_Destruction +3, Power_of_the_Dead +4, Entropy +4
+- Mana_Blessing (8): +20 to maximum Mana; 20% increased Mana Regeneration Rate | near: Dampening_Shield +2, Living_Death +2, Pure_Energy +4
+- Entropy (8): 20% increased Chaos Damage; 18% increased Skill Effect Duration | near: Raw_Destruction +3, Jagged_Shards +4, Power_of_the_Dead +4
+- Devoted_Protector (9): 15% increased Armour; +15% of Armour also applies to Elemental Damage; 10% faster start of Energy Shield Recharge; +5 to Strength and Intelligence | near: Radial_Force +2, Grounded_in_the_Earth +2, Sturdy_Mind +3
+- Arcane_Mixtures (9): 10% increased Cast Speed if you've used a Mana Flask in the past 8 seconds; Mana Flasks gain 0.25 charges per Second | near: Flow_Like_Water +6, Pure_Energy +6, Infused_Flesh +6
+- Flow_Like_Water (9): 8% increased Skill Speed; +5 to Dexterity and Intelligence | near: Crashing_Wave +2, Flow_State +2, Mindful_Awareness +2
+- Infused_Flesh (9): +20 to maximum Life; 10% of Damage taken Recouped as Life | near: Flow_Like_Water +6, Pure_Energy +6, Arcane_Mixtures +6
+- Efficient_Killing (10): 15% increased Mana Regeneration Rate; Recover 2% of maximum Mana on Kill | near: Melding +6, Mana_Blessing +6, Dampening_Shield +6
+- Melding (10): 40% increased maximum Energy Shield; 10% reduced maximum Mana | near: Insightfulness +5, Mana_Blessing +6, Dampening_Shield +6
+- Critical_Overload (10): 20% increased Critical Spell Damage Bonus; 20% increased Spell Damage if you've dealt a Critical Hit Recently | near: Practiced_Signs +3, Raw_Destruction +5, Pure_Energy +5
+- Empowering_Remains (10): 40% increased Spell Damage if a Minion has been killed Recently | near: Emboldening_Lead +4, Essence_Infusion +7, Hastening_Barrier +7
+- Efficient_Casting (10): 15% increased Mana Regeneration Rate; 20% increased Mana Cost Efficiency | near: Melding +6, Mana_Blessing +6, Dampening_Shield +6
+- Emboldening_Lead (10): Minions deal 30% increased Damage if you've Hit Recently | near: Empowering_Remains +4, Essence_Infusion +7, Hastening_Barrier +7
+- Taut_Flesh (10): 20% of Physical Damage taken Recouped as Life | near: Loose_Flesh +5, Critical_Overload +6, Mana_Blessing +6
+- Infinite_Incantation (10): 6% increased Cast Speed per Spell Echoed Recently, up to 30% | near: Critical_Overload +6, Mana_Blessing +6, Dampening_Shield +6
+- Insightfulness (11): 18% increased maximum Energy Shield; 12% increased Mana Regeneration Rate; 6% increased Intelligence | near: Melding +5, Mana_Blessing +7, Dampening_Shield +7
+- Spiral_into_Insanity (11): 29% increased Chaos Damage; 20% increased Armour, Evasion and Energy Shield
+- Echoing_Frost (11): 30% increased Elemental Damage if you've Chilled an Enemy Recently | near: Echoing_Thunder +2, Echoing_Flames +2, Psychic_Fragmentation +6
+- Life_from_Death (11): Recover 3% of maximum Life on Kill | near: Flow_Like_Water +2, Step_Like_Mist +2, Crashing_Wave +4
+- Radial_Force (11): 10% increased Area of Effect; 12% increased Immobilisation Buildup | near: Relentless_Vindicator +2, Devoted_Protector +2, Bolstering_Presence +3
+- Loose_Flesh (11): 20% of Elemental Damage taken Recouped as Life | near: Taut_Flesh +5, Gravedigger +6, Stripped_Defences +6
+- Breath_of_Ice (11): 15% increased Cold Damage; Damage Penetrates 15% Cold Resistance; +10 to Intelligence | near: Breath_of_Lightning +6, Breath_of_Fire +6, Critical_Overload +7
+- Potent_Incantation (11): 25% increased Spell Damage; 25% increased Mana Cost Efficiency while on Low Mana | near: Critical_Overload +7, Mana_Blessing +7, Dampening_Shield +7
+- Breath_of_Fire (11): 15% increased Fire Damage; Damage Penetrates 15% Fire Resistance; +10 to Strength | near: Breath_of_Lightning +6, Breath_of_Ice +6, Critical_Overload +7
+- Grounded_in_the_Earth (11): 16% increased Stun Threshold; 16% increased Skill Effect Duration | near: Relentless_Vindicator +2, Devoted_Protector +2, Radial_Force +4
+- Flow_of_Time (11): Buffs on you expire 10% slower; 20% increased speed of Recoup Effects | near: Flow_of_Life +2, Conduit +6, Direct_Approach +7
+- Stripped_Defences (11): Exposure you inflict lowers Resistances by an additional 5% | near: Gravedigger +6, Arcane_Remnants +6, Vigorous_Remnants +6
+- Crashing_Wave (11): 35% increased Damage if you've dealt a Critical Hit in the past 8 seconds | near: Flow_Like_Water +2, Flow_State +4, Mindful_Awareness +4
+- Flow_State (11): 5% increased Skill Speed; 15% increased Mana Regeneration Rate | near: Flow_Like_Water +2, Crashing_Wave +4, Mindful_Awareness +4
+- Essence_of_the_Storm (11): Gain 5% of Damage as Extra Lightning Damage; 30% increased chance to Shock | near: Flow_Like_Water +2, Flow_State +4, Crashing_Wave +4
+- Gravedigger (11): Minions Revive 15% faster; Recover 2% of maximum Life when one of your Minions is Revived | near: Necrotised_Flesh +3, Relentless_Fallen +4, Madness_in_the_Bones +4
+- Essence_Infusion (11): 12% faster start of Energy Shield Recharge; +12 to Intelligence | near: Empowering_Remains +7, Emboldening_Lead +7
+- Hastening_Barrier (11): 5% increased Cast Speed; 10% increased Cast Speed when on Full Life | near: Exploit_the_Elements +7, Empowering_Remains +7, Emboldening_Lead +7
+- Arcane_Remnants (11): Regenerate 2% of maximum Mana per second if you have collected a Remnant Recently | near: Vigorous_Remnants +2, Gravedigger +6, Stripped_Defences +6
+- Flow_of_Life (11): 10% of Damage taken Recouped as Life; Debuffs on you expire 10% faster | near: Flow_of_Time +2, Conduit +6, Direct_Approach +7
+- Echoing_Flames (11): 30% increased Elemental Damage if you've Ignited an Enemy Recently | near: Echoing_Frost +2, Echoing_Thunder +2, Alternating_Current +7
+- Breath_of_Lightning (11): 15% increased Lightning Damage; Damage Penetrates 15% Lightning Resistance; +10 to Dexterity | near: Breath_of_Ice +6, Breath_of_Fire +6, Critical_Overload +7
+- Mindful_Awareness (11): 24% increased Evasion Rating; 24% increased maximum Energy Shield | near: Flow_Like_Water +2, Step_Like_Mist +2, Crashing_Wave +4
+- Vigorous_Remnants (11): Regenerate 2% of maximum Life per second if you have collected a Remnant Recently | near: Arcane_Remnants +2, Gravedigger +6, Stripped_Defences +6
+- Deadly_Swarm (12): Minions deal 15% increased Damage; Minions gain 20% increased Movement Speed if they have dealt a Critical Hit Recently | near: Cruel_Fate +4, Bolstering_Presence +4, Sturdy_Mind +4
+- Planned_Departure (12): 35% increased Critical Damage Bonus against Enemies that have exited your Presence Recently | near: Direct_Approach +4, Conduit +5, Chronomancy +6
+- Sudden_Escalation (12): 8% increased Cast Speed if you've dealt a Critical Hit Recently; 25% increased Spell Damage if you've dealt a Critical Hit Recently | near: Empowering_Remnants +6, Frozen_Limit +7, Infernal_Limit +7
+- Asceticism (12): Stun Threshold is based on 30% of your Energy Shield instead of Life | near: Self_Mortification +4, Anticipation +6, Endured_Suffering +6
+- Arcane_Blossom (12): 15% increased Mana Recovery rate
+- Necrolyte (12): Enemies you Kill inflict 20% of their Decay on another enemy within 3 metres
+- Spiral_into_Mania (12): 10% increased Cast Speed; +13% to Chaos Resistance
+- Endured_Suffering (12): 12% of Physical Damage taken Recouped as Life; 20% increased Physical Damage | near: Anticipation +6, Self_Mortification +6, Asceticism +6
+- Alternating_Current (12): 25% increased Mana Regeneration Rate if you have Shocked an Enemy Recently; 20% increased Magnitude of Shock you inflict | near: Echoing_Flames +7, Echoing_Frost +7
+- Direct_Approach (12): 40% increased Critical Damage Bonus against Unique Enemies | near: Planned_Departure +4, Conduit +5, Chronomancy +6
+- Chronomancy (12): 20% increased Skill Effect Duration; Debuffs you inflict have 10% increased Slow Magnitude | near: Conduit +5, Direct_Approach +6, Planned_Departure +6
+- Empowering_Remnants (12): 15% chance for Remnants you create to grant their effects twice | near: Sudden_Escalation +6, Frozen_Limit +7, Infernal_Limit +7
+- Self_Mortification (12): Add 20% of maximum Energy Shield to your Stun Threshold; 20% increased Stun Threshold while on Full Life | near: Asceticism +4, Anticipation +6, Endured_Suffering +6
+- Exploit_the_Elements (12): 24% increased Damage with Hits against Enemies affected by Elemental Ailments; 30% increased chance to inflict Ailments against Rare or Unique Enemies | near: Hastening_Barrier +7
+- Zone_of_Control (12): 20% increased Area of Effect of Curses; 10% increased Curse Magnitudes; Enemies you Curse are Hindered, with 15% reduced Movement Speed | near: Echoing_Flames +7, Echoing_Frost +7
+- Soul_Bloom (12): 15% faster start of Energy Shield Recharge
+- Lingering_Horror (12): 29% increased Chaos Damage; 15% increased Skill Effect Duration
+- Sturdy_Mind (12): +30 to maximum Mana; 14% increased Mana Regeneration Rate | near: Devoted_Protector +3, Deadly_Swarm +4, Bolstering_Presence +4
+- Necrotised_Flesh (12): Minions have 40% increased maximum Life; Minions have 10% reduced Life Recovery rate | near: Relentless_Fallen +3, Gravedigger +3, Madness_in_the_Bones +3
+- Roil (12): 10% reduced Spell Area Damage; Spell Skills have 25% increased Area of Effect | near: Gravedigger +7, Stripped_Defences +7, Arcane_Remnants +7
+- Anticipation (12): Sealed Skills have 25% increased Seal gain frequency | near: Self_Mortification +6, Asceticism +6, Endured_Suffering +6
+- Bolstering_Presence (12): Aura Skills have 12% increased Magnitudes | near: Relentless_Vindicator +3, Radial_Force +3, Devoted_Protector +3
+- Dynamism (13): 40% increased Damage if you've Triggered a Skill Recently; Meta Skills gain 15% increased Energy | near: Echoing_Thunder +6, Echoing_Frost +6, Psychic_Fragmentation +6
+- Echoing_Thunder (13): 30% increased Elemental Damage if you've Shocked an Enemy Recently | near: Echoing_Frost +2, Echoing_Flames +2, Psychic_Fragmentation +6
+- Relentless_Vindicator (13): 15% increased Stun Threshold if you've been Stunned Recently; 10% increased Damage; +5 to Strength and Intelligence | near: Radial_Force +2, Grounded_in_the_Earth +2, Resilient_Soul +3
+- Boundless_Growth (13): Plants have a 20% chance to immediately Overgrow | near: Constricting +3
+- Moment_of_Truth (13): 40% increased Critical Damage Bonus if you haven't dealt a Critical Hit Recently | near: Essence_of_the_Storm +5, Flow_State +5, Crashing_Wave +5
+- Madness_in_the_Bones (13): Gain 8% of Physical Damage as extra Chaos Damage | near: Necrotised_Flesh +3, Relentless_Fallen +4, Gravedigger +4
+- The_Power_Within (13): 40% increased Critical Damage Bonus if you've gained a Power Charge Recently | near: Essence_of_the_Storm +6, Flow_State +6, Crashing_Wave +6
+- Heavy_Buffer (13): 40% increased maximum Energy Shield; 5% of Damage taken bypasses Energy Shield | near: Hallowed +3, Illuminated_Crown +3, Conduit +4
+- Shocking_Limit (13): +1 to maximum Lightning Infusions | near: Frozen_Limit +2, Infernal_Limit +2, Whispers_of_Doom +5
+- One_For_All (13): 40% increased Presence Area of Effect; 8% reduced Area of Effect | near: All_For_One +6
+- Full_Recovery (13): 15% increased Life Regeneration rate; 15% increased Mana Regeneration Rate; 12% increased Cast Speed while on Full Mana | near: Deadly_Swarm +6, Devoted_Protector +7, Scarred_Faith +7
+- Psychic_Fragmentation (13): 12% chance for Spell Skills to fire 2 additional Projectiles | near: Echoing_Thunder +6, Echoing_Frost +6, Hindered_Capabilities +6
+- Restless_Dead (13): Minions Revive 25% faster | near: Growing_Swarm +4, Crystalline_Flesh +4, Conduit +4
+- All_For_One (13): 20% reduced Presence Area of Effect; 12% increased Area of Effect | near: One_For_All +6
+- Step_Like_Mist (13): 4% increased Movement Speed; 15% increased Mana Regeneration Rate; +5 to Dexterity and Intelligence | near: Mindful_Awareness +2, Life_from_Death +2, Mystic_Stance +2
+- Shattering (13): 30% increased Freeze Buildup; 20% increased Chill Duration on Enemies; 20% increased Magnitude of Chill you inflict
+- Frozen_Limit (13): +1 to maximum Cold Infusions | near: Infernal_Limit +2, Shocking_Limit +2, Whispers_of_Doom +5
+- Excruciation (13): 30% increased Damage with Hits against Pinned Enemies; Impales inflicted on targets Pinned by you have 50% increased Magnitude | near: Conduit +4, Restless_Dead +6, Crystalline_Flesh +6
+- Briny_Carapace (13): 100% increased Stun Threshold for each time you've been Stunned Recently | near: The_Power_Within +6, Essence_of_the_Storm +6, Flow_State +6
+- Shimmering (13): 10% faster start of Energy Shield Recharge; 20% increased Evasion Rating if you haven't been Hit Recently; 3% increased Movement Speed while you have Energy Shield | near: Immaterial +4, Conservative_Casting +5, Finesse +5
+- Hindered_Capabilities (13): 30% increased Damage with Hits against Hindered Enemies; Debuffs you inflict have 10% increased Slow Magnitude | near: Echoing_Thunder +6, Echoing_Frost +6, Psychic_Fragmentation +6
+- Relentless_Fallen (13): 3% increased Movement Speed; Minions have 20% increased Movement Speed; Minions have 8% increased Attack and Cast Speed | near: Ruin +2, Necrotised_Flesh +3, Armed_Force +3
+- Crystalline_Flesh (13): Minions have +20% to all Elemental Resistances; Minions have +5% to all Maximum Elemental Resistances | near: Restless_Dead +4, Conduit +4, Growing_Swarm +4
+- Infernal_Limit (13): +1 to maximum Fire Infusions | near: Frozen_Limit +2, Shocking_Limit +2, Whispers_of_Doom +5
+- Breaking_Point (14): 10% increased Duration of Elemental Ailments on Enemies; 30% increased Magnitude of Non-Damaging Ailments you inflict | near: All_Natural +4, Stormcharged +4, Mind_Over_Matter +5
+- Mental_Perseverance (14): 10% of Damage is taken from Mana before Life; +15 to Intelligence | near: Conduit +5, Restless_Dead +7, Crystalline_Flesh +7
+- Resilient_Soul (14): 20% increased Life Regeneration rate; 6% of Damage taken Recouped as Life | near: Relentless_Vindicator +3, Bolstering_Presence +4, Cruel_Fate +4
+- Hidden_Hand (14): 35% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill | near: Frozen_Limit +5, Infernal_Limit +5, Shocking_Limit +5
+- Sacrificial_Blood (14): 15% increased Life Cost of Skills; 40% increased Spell Damage with Spells that cost Life | near: Blood_Transfusion +4, Mind_Over_Matter +5, Indomitable_Will +5
+- Conjurers_Cocktail (14): 30% chance to gain a random Elemental Infusion when you use a Mana Flask | near: Echoing_Thunder +7, Echoing_Frost +7, Psychic_Fragmentation +7
+- Cruel_Fate (14): 30% increased Critical Damage Bonus; 20% increased Magnitude of Non-Damaging Ailments you inflict with Critical Hits | near: Bolstering_Presence +4, Deadly_Swarm +4, Relentless_Vindicator +4
+- Ice_Storm (14): Gain 6% of Cold damage as Extra Lightning damage; 15% reduced Effect of Chill on you; 15% increased Magnitude of Chill you inflict | near: Lightning_Storm +2, Blackflame_Covenant +5, Frozen_Limit +7
+- Meat_Recycling (14): 15% chance to not destroy Corpses when Consuming them | near: Pliable_Flesh +6, Eldritch_Battery +6, Utmost_Offering +6
+- Slow_Burn (14): 20% increased Ignite Magnitude; 20% increased Ignite Duration on Enemies | near: Firestarter +2, Conduit +5, Restless_Dead +7
+- Chakra_of_Breathing (14): 20% faster start of Energy Shield Recharge when not on Full Life; 20% increased Evasion Rating while you have Energy Shield | near: The_Power_Within +7, Essence_of_the_Storm +7, Flow_State +7
+- Essence_of_the_Mountain (14): Gain 5% of Damage as Extra Cold Damage; 20% increased Freeze Buildup | near: Step_Like_Mist +2, Mystic_Stance +4, Mindful_Awareness +4
+- Personal_Touch (14): 20% increased Attack Damage; 12% increased Immobilisation Buildup | near: Viciousness +2, Scarred_Faith +5, Wasting_Casts +6
+- Hallowed (14): Add 20% of maximum Energy Shield to your Stun Threshold; Add 20% of maximum Energy Shield to your Ailment Threshold | near: Illuminated_Crown +2, Heavy_Buffer +3, Conduit +5
+- Pliable_Flesh (14): 8% of Damage taken Recouped as Life; 25% increased speed of Recoup Effects | near: Meat_Recycling +6, Eldritch_Battery +6, Utmost_Offering +6
+- Utmost_Offering (14): Offerings cannot be damaged if they have been created Recently | near: Pliable_Flesh +6, Meat_Recycling +6, Eldritch_Battery +6
+- Stigmata (14): Offerings have 30% increased Maximum Life; Recover 3% of maximum Life when you create an Offering | near: Ritual_Cadence +5, Hidden_Hand +6, Climate_Change +7
+- Blood_Transfusion (14): 25% increased Life Regeneration rate; 25% of Spell Mana Cost Converted to Life Cost | near: Sacrificial_Blood +4, Mind_Over_Matter +5, Indomitable_Will +5
+- Firestarter (14): 80% increased Flammability Magnitude; Enemies Ignited by you have -15% to Fire Resistance | near: Slow_Burn +2, Conduit +5, Restless_Dead +7
+- All_Natural (14): +5% to all Elemental Resistances; 30% increased Elemental Damage | near: Breaking_Point +4, Stormcharged +4, Ancestral_Bond +4
+- Lasting_Incantations (14): 20% increased Spell Damage; 15% increased Skill Effect Duration | near: Wasting_Casts +2, Scarred_Faith +5, Cruel_Fate +6
+- Lightning_Storm (14): Gain 6% of Lightning damage as Extra Cold damage; 15% reduced effect of Shock on you; 15% increased Magnitude of Shock you inflict | near: Ice_Storm +2, Blackflame_Covenant +5, Frozen_Limit +7
+- Wasting_Casts (14): 25% increased Damage with Hits against Hindered Enemies; 15% chance to Hinder Enemies on Hit with Spells | near: Lasting_Incantations +2, Scarred_Faith +5, Cruel_Fate +6
+- Mystic_Stance (14): 12% faster start of Energy Shield Recharge; 30% increased Stun Threshold while on Full Life | near: Step_Like_Mist +2, Essence_of_the_Mountain +4, Mindful_Awareness +4
+- Viciousness (14): 3% increased Attack Speed per Enemy within 2 metres; +10 to Dexterity | near: Personal_Touch +2, Scarred_Faith +5, Wasting_Casts +6
+- Remnant_Attraction (15): 10% chance to create an additional Remnant; Remnants can be collected from 50% further away | near: Celestial_Concoction +2, Eldritch_Battery +7, Chaos_Inoculation +7
+- Spiral_into_Depression (15): 3% increased Movement Speed; 25% increased Armour; 25% increased maximum Energy Shield
+- Illuminated_Crown (15): 20% increased Light Radius; 70% increased Energy Shield from Equipped Helmet | near: Hallowed +2, Heavy_Buffer +3, Blackflame_Covenant +4
+- Climate_Change (15): Gain 25% of Cold Damage as Extra Fire Damage against Frozen targets; 20% increased Freeze Buildup | near: Ritual_Cadence +7, Stigmata +7
+- Dependable_Ward (15): +8% to Chaos Resistance; 12% faster start of Energy Shield Recharge | near: Mind_Over_Matter +4, Indomitable_Will +4, Conduit +6
+- Ruin (15): 35% increased Spell Area Damage; Spell Skills have 10% reduced Area of Effect | near: Relentless_Fallen +2, Necrotised_Flesh +5, Armed_Force +5
+- Empowering_Infusions (15): 35% increased Spell Damage if you have consumed an Elemental Infusion Recently | near: Everlasting_Infusions +2, Blackflame_Covenant +6, Ice_Storm +7
+- Necrotic_Touch (15): Enemies your Undead Minions Critically Hit have 75% reduced Life Regeneration Rate for 4 seconds | near: Dead_can_Dance +2, Whispers_of_Doom +4, Frozen_Limit +5
+- Siphon (15): Recover 2% of maximum Mana on Kill; 25% increased amount of Mana Leeched | near: Pin_and_Run +4, Mystic_Stance +5, Essence_of_the_Mountain +5
+- Whispers_from_the_Dark (15): Enemies within 2 metres of your Shades are Haunted | near: Efficient_Inscriptions +6, Inner_Faith +6, Pliable_Flesh +7
+- Everlasting_Infusions (15): Skills have 10% chance to not remove Elemental Infusions but still count as consuming them | near: Empowering_Infusions +2, Blackflame_Covenant +6, Ice_Storm +7
+- Refocus (15): 20% increased Mana Regeneration Rate; 20% increased Mana Regeneration Rate while stationary | near: Frozen_Limit +6, Infernal_Limit +6, Shocking_Limit +6
+- Lust_for_Sacrifice (15): 50% increased Minion Damage while you have at least two different active Offerings | near: Frozen_Limit +5, Infernal_Limit +5, Shocking_Limit +5
+- Dead_can_Dance (15): Minions have 25% increased maximum Life; Minions have 25% increased Evasion Rating | near: Necrotic_Touch +2, Whispers_of_Doom +4, Frozen_Limit +5
+- Inner_Faith (15): 20% increased Evasion Rating; 20% increased maximum Energy Shield; 25% reduced effect of Curses on you | near: Efficient_Inscriptions +6, Whispers_from_the_Dark +6, Pliable_Flesh +7
+- Conservative_Casting (15): 20% increased Mana Regeneration Rate; 15% increased Mana Cost Efficiency | near: Shimmering +5, Finesse +6, Spell_Haste +7
+- At_your_Command (15): Minions deal 10% increased Damage with Command Skills for each different type of Persistent Minion in your Presence | near: Mind_Over_Matter +6, Indomitable_Will +6, Conduit +6
+- Vile_Mending (15): Minions have 20% increased maximum Life; Minions Regenerate 3% of maximum Life per second; Minions have +13% to Chaos Resistance | near: Blackflame_Covenant +4, Illuminated_Crown +6, Void +7
+- Concussive_Attack (15): 15% increased Stun Buildup; 25% increased Attack Damage | near: Shimmering +6, Mystic_Stance +7, Essence_of_the_Mountain +7
+- Finesse (15): 10% increased Accuracy Rating; Gain Accuracy Rating equal to your Intelligence | near: Shimmering +5, Conservative_Casting +6, Spell_Haste +7
+- Resolution (15): 25% increased Stun Threshold; 10% increased Armour, Evasion and Energy Shield | near: Quick_Recovery +3, Cruel_Fate +5, Scarred_Faith +6
+- Efficient_Inscriptions (15): Meta Skills have 20% increased Reservation Efficiency | near: Deadly_Invocations +2, Inner_Faith +6, Whispers_from_the_Dark +6
+- Stormbreaker (15): 20% increased Damage for each type of Elemental Ailment on Enemy | near: Overexposure +3, Blackflame_Covenant +6, Ice_Storm +7
+- Eye_for_Trouble (15): 30% increased Damage against High Alert Enemies; 30% increased Flask Charges gained on kill from High Alert Enemies | near: Mystic_Stance +5, Essence_of_the_Mountain +5, Step_Like_Mist +6
+- Overload (15): Damage Penetrates 10% Lightning Resistance if on Low Mana; Damage Penetrates 15% Lightning Resistance | near: Thin_Ice +4, Harsh_Winter +4, Heavy_Frost +6
+- Quick_Recovery (15): 40% increased Stun Recovery; Regenerate 5% of maximum Life over 1 second when Stunned | near: Resolution +3, Cruel_Fate +5, Scarred_Faith +6
+- Overexposure (15): 40% increased Exposure Effect | near: Stormbreaker +3, Blackflame_Covenant +6, Ice_Storm +7
+- Celestial_Concoction (15): Increases and Reductions to Mana Regeneration Rate also; apply to amount of Mana Recovered by Flasks | near: Remnant_Attraction +2, Eldritch_Battery +5, Ritual_Cadence +6
+- Profane_Commander (15): 30% increased Presence Area of Effect; 4% increased Spirit | near: Wildsurge_Incantation +5, Mind_Over_Matter +6, Indomitable_Will +6
+- Sling_Shots (15): 20% increased Projectile Damage; 20% increased chance to inflict Ailments with Projectiles | near: Scarred_Faith +4, Wasting_Casts +7, Lasting_Incantations +7
+- Pin_and_Run (15): 30% increased Pin Buildup; 5% increased Movement Speed if you've Pinned an Enemy Recently | near: Siphon +4, Mystic_Stance +5, Essence_of_the_Mountain +5
+- Storm_Driven (16): 15% of Elemental Damage taken Recouped as Energy Shield | near: Remnant_Attraction +7
+- Void (16): 29% increased Chaos Damage; Enemies you Curse have -3% to Chaos Resistance | near: Blackflame_Covenant +5, Illuminated_Crown +7, Vile_Mending +7
+- Raw_Mana (16): 8% increased maximum Mana; 10% increased Mana Cost of Skills | near: Eldritch_Battery +4, Arcane_Intensity +4, Ether_Flow +4
+- Adverse_Growth (16): 20% reduced Life Regeneration rate; 20% of Damage taken Recouped as Mana | near: Indomitable_Will +5, Mind_Over_Matter +7, Conduit +7
+- Decrepifying_Curse (16): 20% increased duration of Ailments you inflict against Cursed enemies | near: Eldritch_Battery +6, Ritual_Cadence +7, Celestial_Concoction +7
+- Dreamcatcher (16): 25% increased Spell Damage while on Full Energy Shield; 75% increased Energy Shield from Equipped Focus | near: Eldritch_Battery +4, Raw_Mana +6, Arcane_Intensity +6
+- Growing_Swarm (16): Minions have 20% increased Area of Effect; Minions have 20% increased Cooldown Recovery Rate | near: Crystalline_Flesh +4, Wildsurge_Incantation +4, Restless_Dead +4
+- Might_of_the_Ossuary (16): Hits ignore Physical Damage Reduction of Pinned Enemy Monsters | near: Chaos_Inoculation +6, Mental_Alacrity +6, Remnant_Attraction +7
+- Ether_Flow (16): 25% reduced Mana Regeneration Rate while stationary; 50% increased Mana Regeneration Rate while moving; 5% reduced Movement Speed Penalty from using Skills while moving | near: Raw_Mana +4, Eldritch_Battery +4, Arcane_Intensity +4
+- Mental_Alacrity (16): 5% increased Cast Speed; 15% increased Mana Regeneration Rate; +10 to Intelligence | near: Chaos_Inoculation +6, Might_of_the_Ossuary +6, Remnant_Attraction +7
+- Arcane_Nature (16): 12% increased Area of Effect while you have Arcane Surge; 30% increased Spell Damage while you have Arcane Surge | near: Scarred_Faith +5, Surging_Beast +6, Sling_Shots +7
+- Spell_Haste (16): 15% increased Evasion Rating; 8% increased Cast Speed | near: Spellblade +4, Resonance +5, Stylebender +6
+- Ruinic_Helm (16): +1 to Maximum Energy Shield per 8 Item Armour on Equipped Helmet | near: Mind_Over_Matter +5, Indomitable_Will +7, Conduit +7
+- Arcane_Intensity (16): 3% increased Spell Damage per 100 maximum Mana | near: Raw_Mana +4, Eldritch_Battery +4, Ether_Flow +4
+- Immaterial (16): 50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds; 30% increased Evasion Rating while you have Energy Shield | near: Shimmering +4, Conservative_Casting +7, Finesse +7
+- Erraticism (16): 16% increased Cast Speed if you've dealt a Critical Hit Recently; 10% reduced Critical Hit Chance | near: Wildsurge_Incantation +6, Mind_Over_Matter +7, Indomitable_Will +7
+- Regenerative_Flesh (16): 8% of Damage taken Recouped as Life; Minions Recoup 15% of Damage taken as Life | near: Indomitable_Will +5, Intense_Flames +6, Illuminated_Crown +6
+- Tenfold_Attacks (16): 4% increased Attack Speed; 6% increased Attack Speed if you've been Hit Recently; +10 to Strength | near: Killer_Instinct +4, Hollow_Palm_Technique +5, Shimmering +6
+- Potent_Port (16): 40% increased Mana Recovery from Flasks; 30% increased Spell Damage if you've used a Mana Flask in the past 8 seconds | near: Illuminated_Crown +5, Blackflame_Covenant +5, Indomitable_Will +6
+- Total_Incineration (16): 10% increased Ignite Duration on Enemies; 25% increased Damage with Hits against Ignited Enemies | near: Scarred_Faith +5, Zealots_Oath +7, Sling_Shots +7
+- Surging_Beast (16): Gain Arcane Surge when you Shapeshift to Human form after; being Shapeshifted for at least 8 seconds | near: Scarred_Faith +5, Arcane_Nature +6, Sling_Shots +7
+- Entropic_Incarnation (16): Minions have +13% to Chaos Resistance; Minions Gain 10% of Physical Damage as Chaos Damage | near: Grip_of_Evil +3, Blackflame_Covenant +5, Illuminated_Crown +7
+- Focused_Channel (16): 50% increased Stun Threshold while Channelling; Channelling Skills deal 25% increased Damage | near: Scarred_Faith +5, Sling_Shots +7
+- Deep_Trance (16): 8% increased Attack Speed; 15% increased Cost Efficiency | near: The_Soul_Meridian +3, Resonance +6, Oath_of_the_Brotherhood +7
+- Master_of_Hexes (16): 25% reduced Curse Duration; 18% increased Curse Magnitudes | near: Ritual_Cadence +6, Stigmata +7, Hidden_Hand +7
+- Insulating_Hide (16): 20% faster start of Energy Shield Recharge while Shapeshifted; +20% of Armour also applies to Elemental Damage while Shapeshifted | near: Relentless_Vindicator +5, Cruel_Fate +6, Resolution +7
+- Armed_Force (16): Minions deal 30% increased Physical Damage | near: Relentless_Fallen +3, Ruin +5, Ritual_Cadence +5
+- Shattered_Crystal (16): 60% reduced Ice Crystal Life | near: Ice_Walls +2, Ritual_Cadence +4, Infusion_of_Power +6
+- Spellblade (16): 40% increased Spell Damage while wielding a Martial Weapon; +10 to Dexterity | near: Spell_Haste +4, Resonance +5, Stylebender +6
+- Constricting (16): Debuffs you inflict have 5% increased Slow Magnitude; 25% increased Physical Damage | near: Boundless_Growth +3, Lust_for_Power +7, Saqawals_Guidance +7
+- Ice_Walls (16): 200% increased Ice Crystal Life | near: Shattered_Crystal +2, Ritual_Cadence +4, Infusion_of_Power +6
+- Killer_Instinct (16): 40% increased Attack Damage while on Full Life; 60% increased Attack Damage while on Low Life | near: Tenfold_Attacks +4, Hollow_Palm_Technique +5, Immortal_Thirst +6
+- Infusion_of_Power (16): Gain a Power Charge when you consume an Elemental Infusion | near: Ritual_Cadence +4, Shattered_Crystal +6, Ice_Walls +6
+- Endless_Dance (16): 15% increased Mana Cost Efficiency of Command Skills; +1 maximum stacks of Puppet Master | near: Mind_Over_Matter +5, Elemental_Equilibrium +6, Indomitable_Will +7
+- Lasting_Anguish (16): 20% reduced Life Regeneration Rate of targets per Impale you have Extracted from them in the past 8 seconds; 25% Surpassing chance to extract an additional Impale | near: Pin_and_Run +5, Siphon +5, Mystic_Stance +6
+- Chakra_of_Elements (16): Gain 8% of Physical Damage as Extra Lightning Damage against Chilled Enemies; Gain 8% of Physical Damage as Extra Cold Damage against Shocked Enemies | near: Remnant_Attraction +7
+- Intense_Flames (16): 35% increased Damage with Hits against Burning Enemies | near: Explosive_Impact +5, Indomitable_Will +5, Illuminated_Crown +6
+- Dizzying_Sweep (17): 20% increased Attack Area Damage; 10% increased Area of Effect for Attacks | near: Shimmering +7, Spell_Haste +7, Spellblade +7
+- Dangerous_Blossom (17): Gain 10% of Damage as Extra Physical Damage | near: Return_to_Nature +4, Proliferating_Weeds +4, Wildsurge_Incantation +5
+- Crypt_Acolyte (17): +12% to Chaos Resistance; 25% increased Damage if you have Consumed a Corpse Recently | near: Illuminated_Crown +6, Blackflame_Covenant +6, Indomitable_Will +7
+- Tempered_Mind (17): 15% increased effect of Fully Broken Armour; +10 to Strength; 20% increased Physical Damage | near: Chaos_Inoculation +7, Might_of_the_Ossuary +7, Mental_Alacrity +7
+- Bashing_Beast (17): Enemies you Heavy Stun while Shapeshifted are Intimidated for 6 seconds | near: Mauling_Stuns +6, Cruel_Fate +7
+- Return_to_Nature (17): 25% increased Damage if you've Killed Recently; 20% increased Skill Effect Duration for Plant Skills | near: Dangerous_Blossom +4, Proliferating_Weeds +4, Wildsurge_Incantation +5
+- Heartstopping_Presence (17): Enemies in your Presence have 75% reduced Life Regeneration rate | near: Sanguimantic_Rituals +6, Mind_Over_Matter +6, Endless_Dance +7
+- Bestial_Rage (17): Gain 1 Rage on Melee Hit; Every 10 Rage also grants 12% increased Physical Damage | near: Boon_of_the_Beast +6, Scarred_Faith +6, Total_Incineration +7
+- Mauling_Stuns (17): 40% increased Stun Buildup against enemies within 2 metres; 20% increased Melee Damage against Heavy Stunned enemies | near: Bashing_Beast +6, Cruel_Fate +7
+- Rhythm_of_Ice (17): 20% increased Cold Damage; 5% Surpassing chance per monster Power for Freeze you inflict to be Consumable +1 time before being removed | near: Rhythm_of_Fire +2, Scarred_Faith +6, Total_Incineration +7
+- Thin_Ice (17): 20% increased Freeze Buildup; 50% increased Damage with Hits against Frozen Enemies | near: Harsh_Winter +2, Heavy_Frost +2, Overload +4
+- Endless_Blizzard (17): +1 to Level of all Cold Skills | near: Inescapable_Cold +2, Glaciation +2, Chilled_to_the_Bone +4
+- Oath_of_the_Brotherhood (17): Collect all Remnants in your Presence when Stealth breaks; Remnants you create have 20% increased effect | near: Silent_Steps +3, Finish_the_Job +4, Resonance +5
+- Blinding_Strike (17): 10% increased Stun Buildup; 20% increased Attack Damage; 10% increased Blind Effect | near: Pin_and_Run +6, Siphon +6, Arcane_Archery +7
+- Explosive_Impact (17): 15% increased Area of Effect; Burning Enemies you kill have a 5% chance to Explode, dealing a; tenth of their maximum Life as Fire Damage | near: Intense_Flames +5, Indomitable_Will +6, Illuminated_Crown +7
+- Impending_Doom (17): 40% faster Curse Activation; Your Curses have 20% increased Effect if 50% of Curse Duration expired | near: Resonance +7, Deep_Trance +7
+- Chilled_to_the_Bone (17): 20% increased Chill Duration on Enemies; 30% increased Magnitude of Chill you inflict | near: Inescapable_Cold +2, Glaciation +4, Endless_Blizzard +4
+- Harsh_Winter (17): 8% increased Cast Speed with Cold Skills; 16% increased Skill Effect Duration | near: Thin_Ice +2, Heavy_Frost +2, Overload +4
+- Touch_the_Arcane (17): 40% increased effect of Arcane Surge on you | near: Mind_Over_Matter +6, Endless_Dance +7, Elemental_Equilibrium +7
+- Frantic_Swings (17): 20% increased Blind Effect; Enemies Blinded by you have 30% reduced Critical Hit Chance | near: Distracted_Target +2, Shimmering +7, Spell_Haste +7
+- Deadly_Invocations (17): Invocation Spells have 50% increased Critical Damage Bonus | near: Efficient_Inscriptions +2
+- Fortified_Flask (17): 20% of Damage is taken from Mana before Life if you've; used a Mana Flask in the past 8 seconds | near: Chaos_Inoculation +7, Might_of_the_Ossuary +7, Mental_Alacrity +7
+- Grip_of_Evil (17): Minions have 40% increased Critical Damage Bonus | near: Entropic_Incarnation +3, Blackflame_Covenant +6
+- Iron_Slippers (17): +2 to Armour per 1 Item Energy Shield on Equipped Boots; 12% reduced Slowing Potency of Debuffs on You | near: Grit +7, Tasalios_Torrent +7, Cruel_Fate +7
+- Distracted_Target (17): 20% increased Damage with Hits against Blinded Enemies; 20% increased Damage with Ambushing Skills | near: Frantic_Swings +2, Shimmering +7, Spell_Haste +7
+- Instilled_Venom (17): 15% increased Poison Duration; 10% chance to Wither on Hit for 4 seconds per Necrotic Poison on targets | near: Resonance +7, Deep_Trance +7
+- Conall_the_Hunted (17): +15% of Armour also applies to Elemental Damage; 5% faster start of Energy Shield Recharge; Immune to Bleeding while Shapeshifted; Immune to Maim while Shapeshifted | near: Morgana_the_Storm_Seer +2, Wildsurge_Incantation +5, Crystalline_Flesh +7
+- Wyverns_Breath (17): 40% increased Elemental Ailment Application if you have Shapeshifted to an Animal form Recently | near: Bears_Roar +4, Wolfs_Claw +4, Scarred_Faith +6
+- Branching_Bolts (17): 60% chance for Lightning Skills to Chain an additional time | near: Ritual_Cadence +6, Drenched +6, Eldritch_Battery +7
+- Ingenuity (17): +25 to Intelligence | near: Patient_Barrier +3, Withering_Disintegration +3, Whispers_of_Doom +4
+- Drenched (17): Gain 5% of Lightning damage as Extra Cold damage; 40% increased chance to Shock | near: Ritual_Cadence +6, Branching_Bolts +6, Eldritch_Battery +7
+- Bears_Roar (17): 40% increased Stun buildup if you have Shapeshifted to an Animal form Recently | near: Wyverns_Breath +4, Wolfs_Claw +4, Scarred_Faith +6
+- Glaciation (17): Gain 6% of Elemental Damage as Extra Cold Damage; Damage Penetrates 18% Cold Resistance | near: Endless_Blizzard +2, Chilled_to_the_Bone +4, Inescapable_Cold +4
+- Defensive_Reflexes (17): 12% increased Block chance; 5 Mana gained when you Block | near: Cruel_Fate +7
+- Proliferating_Weeds (17): Fissure Skills have +1 to Limit | near: Return_to_Nature +4, Dangerous_Blossom +4, Wildsurge_Incantation +5
+- Inescapable_Cold (17): 40% increased Freeze Buildup; 20% increased Freeze Duration on Enemies | near: Endless_Blizzard +2, Chilled_to_the_Bone +2, Glaciation +4
+- Secrets_of_the_Orb (17): Orb Skills have +1 to Limit | near: Illuminated_Crown +6, Blackflame_Covenant +6, Indomitable_Will +7
+- Boon_of_the_Beast (17): When you Shapeshift to Human form, gain 10% increased Spell Damage per second you were Shapeshifted, up to a maximum of 80%, for 8 seconds | near: Bestial_Rage +6, Scarred_Faith +6, Total_Incineration +7
+- Licking_Wounds (17): Minions have 15% increased maximum Life; 5% increased Life and Mana Regeneration Rate for each Minion in your Presence, up to a maximum of 40% | near: Wildsurge_Incantation +5, Lust_for_Power +7, Saqawals_Guidance +7
+- Wolfs_Claw (17): 40% increased Attack Damage if you have Shapeshifted to an Animal form Recently | near: Bears_Roar +4, Wyverns_Breath +4, Scarred_Faith +6
+- Sanguimantic_Rituals (17): Regenerate 1% of maximum Life per second; Arcane Surge grants more Life Regeneration Rate instead of Mana Regeneration Rate | near: Heartstopping_Presence +6, Mind_Over_Matter +6, Endless_Dance +7
+- Finish_the_Job (17): 25% increased Critical Damage Bonus against High Alert Enemies; 25% increased Critical Damage Bonus against Enemies that are on Low Life | near: Oath_of_the_Brotherhood +4, Resonance +5, Spell_Haste +6
+- Morgana_the_Storm_Seer (17): +8% of Armour also applies to Elemental Damage; 10% faster start of Energy Shield Recharge; You cannot be Electrocuted; 50% reduced effect of Shock on you | near: Conall_the_Hunted +2, Wildsurge_Incantation +5, Crystalline_Flesh +7
+- Blackfire_Brew (18): 13% increased Fire Damage; 13% increased Chaos Damage; Remove Ignite on you when you use a Mana Flask | near: Whispers_of_Doom +5, Withering_Disintegration +6, Ingenuity +7
+- Invocated_Limit (18): Invocated skills have 30% increased Maximum Energy | near: Ritual_Cadence +6
+- Lust_for_Power (18): 20% chance when you gain a Power Charge to gain an additional Power Charge | near: Saqawals_Guidance +6, Wildsurge_Incantation +6, Mind_Eraser +7
+- Turn_the_Clock_Forward (18): 20% increased Spell Damage; 15% increased Projectile Speed for Spell Skills | near: Turn_the_Clock_Back +4, Chaos_Inoculation +6, Withering_Disintegration +6
+- Perpetual_Freeze (18): 20% increased Freeze Buildup; 15% increased Chill and Freeze Duration on Enemies; 15% increased Magnitude of Chill you inflict | near: Relentless_Vindicator +5, Radial_Force +7, Grounded_in_the_Earth +7
+- Final_Barrage (18): 20% increased Cast Speed when on Low Life; 10% reduced Cast Speed when on Full Life | near: Overzealous +2, Casting_Cascade +4, Ancestral_Bond +5
+- Eldritch_Will (18): Add 15% of maximum Energy Shield to your Stun Threshold; Add 15% of maximum Energy Shield to your Ailment Threshold; 3% increased maximum Life, Mana and Energy Shield | near: Necromantic_Talisman +4, Glazed_Flesh +6, Elemental_Equilibrium +6
+- Left_Ventricle (18): 20% increased speed of Recoup Effects | near: Heart_Tissue +2, Lust_for_Power +7, Saqawals_Guidance +7
+- Crypt_Keeper (18): Every 3 seconds, Consume a Corpse in your Presence to gain 1 Defiler | near: Touch_of_the_Grave +2, Bone_Spike +2, Bone_Armour +2
+- Seeing_Stars (18): 20% increased Stun Buildup; 20% increased Daze Duration; 20% increased Magnitude of Daze | near: Stylebender +4, Resonance +5, Eternal_Youth +5
+- Shimmering_Mirage (18): Add 30% of maximum Energy Shield to your Ailment Threshold; 10% reduced duration of Ailments on you | near: Abasement +4, Chaos_Inoculation +4, Thin_Ice +7
+- Abasement (18): 20% increased Stun Recovery; Add 30% of maximum Energy Shield to your Stun Threshold | near: Shimmering_Mirage +4, Chaos_Inoculation +4, Thin_Ice +7
+- Reverberation (18): Spell Skills have 15% increased Area of Effect | near: Repulsion +6, Wildsurge_Incantation +6, Licking_Wounds +7
+- Repulsion (18): Area Skills have 20% chance to Knock Enemies Back on Hit; 20% increased Spell Area Damage | near: Reverberation +6, Wildsurge_Incantation +6, Licking_Wounds +7
+- Overzealous (18): 16% increased Cast Speed; 15% increased Mana Cost of Skills | near: Final_Barrage +2, Casting_Cascade +2, Ancestral_Bond +5
+- Temporal_Mastery (18): 16% increased Cooldown Recovery Rate | near: Waning_Hindrances +4, Lasting_Boons +4, Elemental_Equilibrium +5
+- Stormwalker (18): Gain 15% of Damage as Extra Lightning Damage while on Shocked Ground; 5% reduced Movement Speed Penalty from using Lightning Skills while moving; 40% reduced effect of Shock on you | near: Frostwalker +6, Flamewalker +6, Whispers_of_Doom +7
+- Lightning_Quick (18): 14% increased Lightning Damage; 6% increased Attack and Cast Speed with Lightning Skills | near: Ritual_Cadence +7, Drenched +7, Branching_Bolts +7
+- Lingering_Whispers (18): 40% increased Curse Duration; 10% increased Curse Magnitudes | near: Invocated_Echoes +3, Whispers_of_Doom +5, Withering_Disintegration +6
+- Grit (18): 20% chance when you gain an Endurance Charge to gain an additional Endurance Charge | near: Tasalios_Torrent +6, Thornhide +7, Enveloping_Presence +7
+- Glazed_Flesh (18): 4% of Damage Taken Recouped as Life, Mana and Energy Shield | near: Elemental_Equilibrium +5, Enhanced_Barrier +6, Eldritch_Will +6
+- Immortal_Infamy (18): 6% increased Life Recovery rate; Recover 2% of maximum Life on Kill; +10 to Intelligence | near: Immortal_Thirst +4, Hollow_Palm_Technique +5, Eternal_Youth +5
+- Invocated_Echoes (18): Invocated Spells have 40% chance to consume half as much Energy | near: Lingering_Whispers +3, Ritual_Cadence +6
+- Waning_Hindrances (18): Debuffs on you expire 25% faster | near: Lasting_Boons +2, Temporal_Mastery +4, Glazed_Flesh +6
+- Resurging_Archon (18): Archon recovery period expires 25% faster | near: Necromantic_Talisman +4, Enduring_Archon +6, Elemental_Equilibrium +6
+- Warding_Fetish (18): 30% increased Damage per Curse on you; 30% reduced effect of Curses on you; 60% increased Energy Shield from Equipped Focus | near: Ancestral_Bond +5, Casting_Cascade +6, Overzealous +6
+- Turn_the_Clock_Back (18): 15% increased Spell Damage; 10% reduced Projectile Speed for Spell Skills | near: Turn_the_Clock_Forward +4, Chaos_Inoculation +6, Withering_Disintegration +6
+- Heart_Tissue (18): Regenerate 0.5% of maximum Life per second if you have been Hit Recently; 10% of Damage taken Recouped as Life | near: Left_Ventricle +2, Lust_for_Power +7, Saqawals_Guidance +7
+- Thirst_for_Power (18): 25% chance when you gain a Power Charge to gain an additional Power Charge | near: Zealots_Oath +5, Thirst_for_Endurance +6, Investing_Energies +7
+- Stormcharged (18): Damage Penetrates 8% of Enemy Elemental Resistances; 5% increased Attack and Cast Speed with Elemental Skills | near: All_Natural +4, Ancestral_Bond +4, Breaking_Point +4
+- Taste_for_Blood (18): Gain 20 Life per enemy killed; 2% chance to Recover all Life when you Kill an Enemy | near: Step_Like_Mist +5, Pin_and_Run +6, Siphon +6
+- Saqawals_Guidance (18): 20% increased Elemental Damage with Attacks; 15% increased Accuracy Rating; +10 to Dexterity | near: Lust_for_Power +6, Wildsurge_Incantation +6, Mind_Eraser +7
+- Tasalios_Torrent (18): 50% reduced duration of Chill inflicted on you while you have a Totem; Gain 10% of Damage as Extra Cold Damage while you have a Totem | near: Thornhide +6, Enveloping_Presence +6, Sigil_of_Lightning +6
+- Casting_Cascade (18): 15% reduced Spell Damage; 6% increased Cast Speed for each different Spell you've Cast in the last eight seconds | near: Overzealous +2, Final_Barrage +4, Ancestral_Bond +5
+- Enhanced_Barrier (18): 25% increased maximum Energy Shield; 5% of Maximum Life Converted to Energy Shield | near: Elemental_Equilibrium +5, Glazed_Flesh +6, Lasting_Boons +6
+- Expendable_Army (18): Temporary Minion Skills have +2 to Limit of Minions summoned; 20% increased Minion Duration | near: Ancestral_Bond +4, Casting_Cascade +6, Overzealous +6
+- Forcewave (18): 20% increased Stun Buildup; 20% increased Knockback Distance; 20% increased Physical Damage | near: Hollow_Palm_Technique +5, Killer_Instinct +6, Tenfold_Attacks +6
+- Frostwalker (18): Gain 15% of Damage as Extra Cold Damage while on Chilled Ground; 40% reduced Effect of Chill on you; 5% reduced Movement Speed Penalty from using Cold Skills while moving | near: Stormwalker +6, Flamewalker +6, Whispers_of_Doom +7
+- Immortal_Thirst (18): 15% increased maximum Energy Shield; 25% increased amount of Mana Leeched | near: Immortal_Infamy +4, Eternal_Youth +5, Hollow_Palm_Technique +5
+- Event_Horizon (18): 53% increased Chaos Damage; Lose 3% of maximum Life and Energy Shield when you use a Chaos Skill | near: Spaghettification +3, Resonance +6, Oath_of_the_Brotherhood +7
+- Agile_Succession (18): 6% increased Attack Speed; 30% increased Evasion Rating if you have Hit an Enemy Recently | near: Arcane_Archery +6, Imbibed_Power +7, Distilled_Power +7
+- Enduring_Archon (18): 30% increased Archon Buff duration | near: Elemental_Equilibrium +4, Resurging_Archon +6, Necromantic_Talisman +6
+- Thirst_for_Endurance (18): 25% chance when you gain an Endurance Charge to gain an additional Endurance Charge | near: Zealots_Oath +5, Thirst_for_Power +6, Investing_Energies +7
+- Against_the_Elements (18): 30% increased Elemental Ailment Threshold; 15% reduced Slowing Potency of Debuffs on You | near: Zealots_Oath +7, Scarred_Faith +7, Cremating_Cries +7
+- Stylebender (18): Hits Break 30% increased Armour on targets with Ailments; +10 to Strength; 25% increased Physical Damage | near: Seeing_Stars +4, Resonance +5, Eternal_Youth +5
+- Patient_Barrier (18): 50% increased maximum Energy Shield; 20% slower start of Energy Shield Recharge | near: Ingenuity +3, Withering_Disintegration +4, Whispers_of_Doom +5
+- Living_Death (18): Minions have +22% to all Elemental Resistances; Minions have +3% to all Maximum Elemental Resistances | near: Withering_Disintegration +4, Whispers_of_Doom +5, Ingenuity +5
+- Flamewalker (18): Gain 15% of Damage as Extra Fire Damage while on Ignited Ground; 40% reduced Magnitude of Ignite on you; 5% reduced Movement Speed Penalty from using Fire Skills while moving | near: Frostwalker +6, Stormwalker +6, Whispers_of_Doom +7
+
+## Keystones
+
+- Conduit (11): If you would gain a Charge, Allies in your Presence gain that Charge instead | near: Restless_Dead +4, Crystalline_Flesh +4, Heavy_Buffer +4
+- Indomitable_Will (13): Modifiers which add a percentage of maximum Energy Shield to your Stun or Ailment Threshold add a percentage of maximum Mana to your Stun or Ailment Threshold instead | near: Mind_Over_Matter +4, Conduit +4, Dependable_Ward +4
+- Blackflame_Covenant (13): Fire Spells Convert 100% of Fire Damage to Chaos Damage; Chaos Damage from Fire Spells Contributes to Flammability and Ignite Magnitudes; Ignite inflicted with Fire Spells deals Chaos Damage instead of Fire Damage | near: Illuminated_Crown +4, Vile_Mending +4, Void +5
+- Mind_Over_Matter (13): All Damage is taken from Mana before Life; 50% less Mana Recovery Rate | near: Indomitable_Will +4, Conduit +4, Dependable_Ward +4
+- Scarred_Faith (13): 5% of Physical Damage prevented Recouped as Energy Shield per monster Power; Energy Shield does not Recharge; You cannot Recover Energy Shield from Regeneration; You cannot Recover Energy Shield to above Armour | near: Sling_Shots +4, Wasting_Casts +5, Lasting_Incantations +5
+- Ritual_Cadence (14): Invocation Skills instead Trigger Spells every 2 seconds; Invocation Skills cannot gain Energy while Triggering Spells; Invoked Spells consume 50% less Energy | near: Infusion_of_Power +4, Shattered_Crystal +4, Ice_Walls +4
+- Wildsurge_Incantation (14): Storm and Plant Spells:; deal 50% more damage; cost 50% less; have 75% less duration | near: Crystalline_Flesh +4, Growing_Swarm +4, Mind_Over_Matter +5
+- Eldritch_Battery (14): Convert 100% of maximum Energy Shield to maximum Mana; Mana Costs are Doubled | near: Dreamcatcher +4, Raw_Mana +4, Arcane_Intensity +4
+- Whispers_of_Doom (15): You can apply an additional Curse; Double Activation Delay of Curses | near: Withering_Disintegration +3, Ingenuity +4, Necrotic_Touch +4
+- Resonance (16): Gain Power Charges instead of Frenzy Charges; Gain Frenzy Charges instead of Endurance Charges; Gain Endurance Charges instead of Power Charges | near: Spell_Haste +5, Spellblade +5, Stylebender +5
+- Necromantic_Talisman (16): All bonuses from Equipped Amulet apply to your Minions instead of you | near: Eldritch_Will +4, Resurging_Archon +4, Illuminated_Crown +5
+- Elemental_Equilibrium (16): Create Lightning Infusion Remnants instead of Fire; Create Cold Infusion Remnants instead of Lightning; Create Fire Infusion Remnants instead of Cold | near: Enduring_Archon +4, Infused_Limits +5, Infusing_Power +5
+- Chaos_Inoculation (16): Maximum Life is 1; Immune to Chaos Damage and Bleeding | near: Abasement +4, Shimmering_Mirage +4, Thin_Ice +5
+- Withering_Disintegration (16): Withered you inflict also increases Chaos Hit Damage Taken; You deal no Damage over Time | near: Whispers_of_Doom +3, Ingenuity +3, Raw_Mana +4
+- Zealots_Oath (17): Excess Life Recovery from Regeneration is applied to Energy Shield; Energy Shield does not Recharge | near: Emboldening_Casts +4, Enhancing_Attacks +4, Lord_of_the_Wilds +4
+- Eternal_Youth (17): Life Recharges instead of Energy Shield; 50% less Life Recovery from Flasks | near: Embrace_the_Night +3, Chakra_of_Life +4, Resolute_Reach +4
+- Ancestral_Bond (17): Your Totem Limit is doubled; No Charge requirement for placing Totems; Totems reserve 75 Spirit each | near: Pain_Attunement +4, Ikiahos_Teachings +4, All_Natural +4
+- Hollow_Palm_Technique (17): Can Attack as though using a Quarterstaff while both of your hand slots are empty; Unarmed Attacks that would use an Equipped Quarterstaff's damage have:; Base Unarmed Physical damage replaced with damage based on their Skill Level; 1% more Attack Speed per 75 Item Evasion on Equipped Armour Items; +0.1% to Critical Hit Chance per 10 Item Energy Shield on Equipped Armour Items | near: Altered_Brain_Chemistry +4, Warding_Potions +4, General_Electric +4
+- Embrace_the_Night (18): You have no Spirit; Base Maximum Nightguard is 100; +10 to Maximum Nightguard per Level; If you would lose Energy Shield or Life from taking Damage, Reserve that much Nightguard instead if able; Nightguard Reservation lasts for 5 seconds | near: Eternal_Youth +3, Endless_Circuit +4, Shattering_Daze +5
+- Arcane_Archery (18): You can equip a Wand while wielding a Bow; 50% less bonuses gained from Equipped Wand | near: Conjurers_Catalyst +4, Harness_the_Elements +4, Subterfuge_Mask +5
+- Pain_Attunement (19): Deal 20% more Damage for 8 seconds when you are Hit by an Enemy when on Low Life; Hits against you have 50% more Critical Damage Bonus | near: Ancestral_Bond +4, Lord_of_the_Wilds +4, Zealots_Oath +4
+- Lord_of_the_Wilds (19): You can equip a non-Unique Sceptre while wielding a Talisman; 50% less Spirit; Non-Minion Skills have 50% less Reservation Efficiency | near: Cirel_of_Tarths_Light +4, Primal_Hunger +4, Pain_Attunement +4
+- Primal_Hunger (21): 100% more Maximum Rage; Regenerate 1 Rage per second per 4 Rage spent Recently; No Rage effect | near: Lord_of_the_Wilds +4, Ancestral_Boon +4, Fleshcrafting +5
+- Blood_Magic (21): You have no Mana; Skill Mana Costs Converted to Life Costs | near: Prism_Guard +5, Splitting_Ground +5, Primal_Hunger +5
+- Unwavering_Stance (23): Cannot be Light Stunned; Hits taken while Sprinting only cause 35% Heavy Stun buildup; Movement Speed bonus from Sprinting is halved | near: Beef +4, Hefty_Unit +4, Resolute_Technique +4
+- Heartstopper (23): Take 50% less Damage over Time if you've started taking Damage over Time in the past second; Take 50% more Damage over Time if you haven't started taking Damage over Time in the past second | near: Trusted_Kinship +4, The_Howling_Primate +4, Deep_Freeze +5
+- Resolute_Technique (23): Accuracy Rating is Doubled; Never deal Critical Hits | near: Guts +4, Unwavering_Stance +4, Spiked_Armour +5
+- Avatar_of_Fire (25): 75% of Damage Converted to Fire Damage; Deal no Non-Fire Damage | near: Inherited_Strength +4, Roaring_Cries +4, Overheating_Blow +4
+- Trusted_Kinship (25): You can have two Companions of different types; 30% more Reservation Efficiency of Companion Skills; 20% less Reservation Efficiency of non-Companion Skills | near: Coming_Calamity +4, Agonising_Calamity +4, Heartstopper +4
+- Crimson_Assault (27): Bleeding you inflict is Aggravated; Base Bleeding Duration is 1 second; 50% more Magnitude of Bleeding you inflict | near: Oasis +4, Glancing_Blows +4, Exposed_to_the_Inferno +4
+- Oasis (27): Cannot use Charms; 30% more Recovery from Flasks | near: Resolute_Reprisal +3, Feel_the_Earth +4, Fan_the_Flames +4
+- Bulwark (27): Dodge Roll cannot Avoid Damage; Take 30% less Damage from Hits while Dodge Rolling | near: Combat_Prowess +4, Tactical_Retreat +4, Cranial_Impact +4
+- Giants_Blood (28): You can wield Two-Handed Axes, Maces and Swords in one hand; Triple Attribute requirements of Martial Weapons; Inherent Life granted by Strength is halved | near: Steadfast_Resolve +5, Mighty_Tower +5, Shockproof +5
+- Glancing_Blows (29): Chance to Evade is Unlucky; Chance to Deflect is Lucky | near: Crimson_Assault +4, Mutewind_Agility +4, Brinerot_Ferocity +4
+- Vaal_Pact (31): 50% more amount of Life Leeched; Leech Life 67% less quickly; Cannot Recover Life other than from Leech; Life Leech effects are not removed when Unreserved Life is Filled | near: Natural_Immunity +4, Bannerman +4, Paranoia +5
+- Emergency_Aid (32): Your Companions use your Life Flasks when reaching Low Life | near: Brother_in_Arms +4, Sturdy_Ally +4, Swift_Flight +5
+- Trarthan_Ingenuity (32): You can use Grenade Skills with any Main Hand Martial Weapon; Grenade Skills require consuming 10 Mana Flask charges | near: Adrenaline_Rush +3, Momentum +4, Danger_Close +5
+- Iron_Reflexes (34): Converts all Evasion Rating to Armour | near: Last_Stand +3, Generals_Bindings +4, Leather_Bound_Gauntlets +4

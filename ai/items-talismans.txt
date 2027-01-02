@@ -1,0 +1,10 @@
+# Unique talismans
+
+Unique items. The name before the brackets is the one for the link.
+
+- Amor_Mandragora (Talisman, Changeling Talisman, level 1): Adds (16-20) to (23-27) Physical Damage; +(8-15) to Intelligence; (10-15)% increased Skill Effect Duration; Enemies in your Presence are Hindered; Gain 1 Druidic Prowess for every 20 total Rage spent
+- Fury_of_the_King (Talisman, Ashbark Talisman, level 72): Grants Skill: Level 17 Molten Crash; Adds (503-589) to (647-713) Fire Damage; Bear Skills Convert 80% of Physical Damage to Fire Damage; (20-15)% reduced Attack Speed; +(30-40) to Strength; Skills which require Glory generate (2-5) Glory every 2 seconds; Enemies in your Presence have Exposure [grants the skill Molten Crash]
+- Hyssegs_Claw (Talisman, Familial Talisman, level 16): Grants Skill: Level 5 Cackling Companions; Minions deal (30-50)% increased Damage; (70-100)% increased Physical Damage; 5% increased Movement Speed; +(8-15) to Strength; +(8-15) to Intelligence; (5-8)% increased Damage per Minion [grants the skill Cackling Companions]
+- Spiteful_Floret (Talisman, Nettle Talisman, level 5): Grants Skill: Level 2 Sanguine Revelry; (60-90)% increased Physical Damage; (6-10)% increased Attack Speed; +(7-14) to Strength; 50% chance to inflict Bleeding on Hit; Every 5 Rage also grants 5% of Damage taken Recouped as Life [grants the skill Sanguine Revelry]
+- Surge_of_the_Tide (Talisman, Lumbering Talisman, level 52): (250-300)% increased Physical Damage; (30-50)% increased Armour; (15-10)% reduced Attack Speed; +(20-30) to Strength; Every second Slam Skill you use while Shapeshifted is Ancestrally Boosted Every second Strike Skill you use while Shapeshifted is Ancestrally Boosted
+- The_Flesh_Poppet (Talisman, Vicious Talisman, level 40): (90-120)% increased Physical Damage; (7-13)% increased Attack Speed; +(7-13) to all Attributes; (40-30)% reduced Presence Area of Effect; Copy a random Modifier from each enemy in your Presence when you Shapeshift to an Animal form Modifiers gained this way are lost after 30 seconds or when you next Shapeshift

@@ -127,7 +127,7 @@ export function buildPlanner(language) {
   const { slug, tag } = languages[language];
   const path = slug + '/build/';
   const version = 'v' + read('src/build.js').match(/atlasVersion = '([^']+)'/)[1];
-  const values = { tag, language, version, loading: t.loading, retry: t.retry, noscript: t.noscript, title: t.title };
+  const values = { tag, language, version, loading: t.loading, retry: t.retry, noscript: t.noscript, title: t.title, aiGuide: t.aiGuide };
   const html = read('templates/app.html')
     .replace(
       '<!--head-->',
@@ -185,7 +185,7 @@ ${head({ language, ...page })}
 ${header(language, 'almanac')}
 <script src="src/header.js"></script>
 ${page.body}
-<footer>${esc(t.foot)} <a href="https://github.com/rabrunos/poe2-almanac#credits" rel="noopener">GitHub</a></footer>
+<footer>${esc(t.foot)} <a href="https://github.com/rabrunos/poe2-almanac#credits" rel="noopener">GitHub</a> · <a href="llms.txt">${esc(t.aiGuide)}</a></footer>
 </body>
 </html>
 `;
@@ -443,7 +443,8 @@ ${table}
 // Item and build links made before languages had their own address end in a hash.
 location.replace(uiSlug + (location.hash.length > 1 ? '/build/' : '/') + location.hash);
 </script>`,
-    body: `<p>${choices}</p>`,
+    body: `<p>${choices}</p>
+<p>AI assistants: to make a Path of Exile 2 build on this site, read <a href="/poe2-almanac/llms.txt">${site}llms.txt</a></p>`,
   });
   const missing = plainPage({
     title: '<title>404 • Path of Exile 2</title>\n<meta name="robots" content="noindex">',
@@ -494,4 +495,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const [path, html] of pages) write(path + 'index.html', html);
     console.log(slug, pages.size, 'pages');
   }
+  // The guide imports this file, so it can only start after this file ends. Do not wait for it here.
+  import('./build_guide.mjs').then(async ({ buildGuide }) => {
+    const { files } = await buildGuide();
+    rmSync(new URL('ai/', root), { recursive: true, force: true });
+    for (const [path, text] of files) write(path, text);
+    console.log('guide', files.size, 'files');
+  });
 }

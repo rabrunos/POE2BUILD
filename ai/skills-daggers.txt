@@ -1,0 +1,148 @@
+# Skills for daggers
+
+Skill gems. Open the address of a skill to see every support that fits it.
+
+## Ancestral Cry
+Link name: Ancestral_Cry
+Tags: Warcry, Attack, Buff, Trigger, Melee, Slam, Projectile, AoE, Fire, Duration, Nova, Conditional
+Weapons: Claw, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword, None
+Usual classes: Warrior
+Does: Perform a Warcry using Glory gained by Igniting enemies to turn you into an embodiment of Kaom. While embodying Kaom, you Trigger Volcanic Steps while travelling, Melee Strikes and Slams you use are Ancestrally Boosted, and your Melee Strikes Trigger Volcanic Eruption.
+Numbers from level 1 to 20: Cost: (29-44) Mana; Use Time: 0.80 sec; Projectile Speed: 4 metres per Second; Requires: Any Melee Martial Weapon or Unarmed; Volcanic Steps: Use Time: 1.00 sec; Volcanic Steps: Attack Damage: (149-245)% of base; Volcanic Steps: Projectile Speed: 4 metres per Second; Volcanic Eruption: Cooldown Time: 0.40 s; Volcanic Eruption: Use Time: 1.00 sec; Volcanic Eruption: Attack Damage: (165-211)% of base; Volcanic Eruption: Projectile Speed: 4 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ancestral-cry.txt
+
+## Blade of Night
+Link name: Blade_of_Night
+Tags: Attack, Trigger, Melee, Strike, AoE, Duration, Remnant
+Weapons: Dagger
+Usual classes: Shadow
+Does: Cleave with your dagger, Triggering Grasp of Darkness on enemies Hit. When Ambushing, dash to your target and Hit all enemies within a wide swathe.
+Numbers from level 1 to 20: Cost: (8-42) Mana; Attack Speed: 80% of base; Attack Damage: (67-172)% of base; Requires: Daggers; Grasp of Darkness: Attack Damage: (30-102)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/blade-of-night.txt
+
+## Blade Vortex
+Link name: Blade_Vortex
+Tags: Attack, AoE, Sustained, Physical, Duration, Channelling
+Weapons: Dagger
+Usual classes: Shadow
+Does: Channel to periodically Extract Impales from targets in a large radius around you, creating blades that are pulled into orbit around you. These blades disintegrate after Hitting enemies a fixed number of times, but continue orbiting if you stop Channelling. Your weapon also orbits you as a blade while Channelling, but returns to your hand when you stop.
+Numbers from level 1 to 20: Cost: (12.77-27.23) Mana per second; Attack Speed: 200% of base; Attack Damage: (15-21)% of base; Requires: Daggers
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/blade-vortex.txt
+
+## Cobra Lash
+Link name: Cobra_Lash
+Tags: Attack, Projectile, Chaos
+Weapons: Dagger
+Usual classes: Shadow
+Does: Throw a serpentine Projectile that Chains when used from Stealth and feeds on Poison. If the Projectile Hits a Poisoned target, it replaces their regular Poison with Necrotic Poison based off Cobra Lash's damage.
+Numbers from level 1 to 20: Cost: (10-42) Mana; Attack Damage: (93-203)% of base; Projectile Speed: 28 metres per Second; Requires: Daggers
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/cobra-lash.txt
+
+## Duplicity
+Link name: Duplicity
+Tags: Attack, Trigger, Melee, AoE, Duration, Channelling, Remnant
+Weapons: Dagger
+Usual classes: Shadow
+Does: Prepare yourself to bait an attack and take advantage. The next time a nearby enemy would Hit you, Engulf them and all nearby enemies in Darkness, and teleport behind them in Stealth, leaving a Shade in your position to take the Hit instead and retaliate. Avoiding damage in this way causes you to accumulate Heavy Stun buildup, and none of this Skill's other effects will occur if the Hit Heavy Stuns you.
+Numbers from level 1 to 20: Attack Damage: (125-265)% of base; Requires: Dagger & Parrying Shield, Dual Daggers; Grasp of Darkness: Attack Damage: (48-102)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/duplicity.txt
+
+## Eclipse
+Link name: Eclipse
+Tags: Spell, Buff, Conditional
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword, None
+Usual classes: Shadow
+Does: Build Glory by gaining Darkness. When you have maximum Glory, you may entreat Prospero for aid, binding your Shades to your will. While the Skill lasts, every Attack you make counts as being used from Stealth and your Shades cannot expire. However, your Darkness drains at an accelerating rate, and the Skill ends when you run out.
+Numbers from level 1 to 20: Cost: (65-116) Mana; Cast Time: 0.75 sec; Requires: Any Martial Weapon, Unarmed
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/eclipse.txt
+
+## Ethereal Knives
+Link name: Ethereal_Knives
+Tags: Attack, Projectile, Physical, Chaos
+Weapons: Dagger
+Usual classes: Shadow
+Does: Flip backwards and throw a fan of daggers, multiple of which can Hit the same target, damaging and Impaling them. Using this Skill from Stealth does not break Stealth or backflip, and throws spectral knives in a tighter spread. The spectral knives do not Hit targets or deal damage, but inflict powerful Spectral Impales.
+Numbers from level 1 to 20: Cost: (5-35) Mana; Attack Speed: 75% of base; Attack Damage: (30-79)% of base; Projectile Speed: 18.5 metres per Second; Requires: Daggers; Stealth: Attack Damage: (105-305)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ethereal-knives.txt
+
+## Nightmare
+Link name: Nightmare
+Tags: Attack, Melee, Strike, AoE, Duration, Conditional
+Weapons: Dagger
+Usual classes: Shadow
+Does: Build Glory by creating Shades. When you have maximum Glory, invoke unspeakable powers to create a new Shade, then transform all of your Shades into invulnerable creatures of nightmare. These demonic shades act on their own and no longer copy your Skills or deal your damage, but can move and Attack freely until the energy animating them expires.
+Numbers from level 1 to 20: Cost: (68-121) Mana; Attack Damage: (66-94)% of base; Requires: Daggers; Shade Whip: Attack Speed: 30% of base; Shade Whip: Attack Damage: (111-156)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/nightmare.txt
+
+## Pestilent Volley
+Link name: Pestilent_Volley
+Tags: Attack, Projectile, AoE, Chaos, Duration, Payoff
+Weapons: Dagger
+Usual classes: Shadow
+Does: Jump back and throw multiple knives, which stick into their target or terrain and explode after a short delay. Knives lodged in a Poisoned enemy create a Gas Cloud in the same area, Spreading the strongest Poison affecting the enemy the knife lodged in as Necrotic Poison. The cloud will explode if hit by a Detonator Skill, creating a fiery blast.
+Numbers from level 1 to 20: Cost: (13-68) Mana; Attack Speed: 75% of base; Attack Damage: (24-62)% of base; Projectile Speed: 20 metres per Second; Requires: Daggers; Gas Explosion: Attack Damage: (268-898)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/pestilent-volley.txt
+
+## Shadow Assault
+Link name: Shadow_Assault
+Tags: Attack, Melee, Strike, AoE, Duration
+Weapons: Dagger
+Usual classes: Shadow
+Does: Strike rapidly three times, with the Final Strike creating a Shade that dashes through enemies, and causing any other Shades you have to teleport to the target and repeat the dash. When Ambushing, dash to the target and immediately perform the Final Strike.
+Numbers from level 1 to 20: Cost: (7-31) Mana; Attack Speed: 110% of base; Attack Damage: (57-125)% of base; Requires: Daggers; Shade Dash: Attack Speed: 90% of base; Shade Dash: Attack Damage: (128-281)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shadow-assault.txt
+
+## Shadow Extraction
+Link name: Shadow_Extraction
+Tags: Attack, Melee, Strike, AoE, Duration
+Weapons: Dagger
+Usual classes: Shadow
+Does: Spin forward, Hitting targets around you twice. Hitting an enemy that is Engulfed in Darkness Consumes the Debuff, manifesting a Shade that backstabs the enemy.
+Numbers from level 1 to 20: Cost: (25-82) Mana; Attack Speed: 55% of base; Attack Damage: (98-187)% of base; Requires: Daggers; Backstab: Attack Damage: (197-374)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shadow-extraction.txt
+
+## Shockwave Totem
+Link name: Shockwave_Totem
+Tags: Attack, Totem, Melee, Slam, AoE, Duration, Nova
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword
+Usual classes: Druid, Warrior
+Does: Raise a Totem that Slams the ground around it, repeatedly damaging nearby enemies. Jagged Ground erupts when hit by this Slam, damaging enemies standing on it. The Totem cannot create Jagged Ground. This Skill can be used while Shapeshifted.
+Numbers from level 1 to 20: Cost: (6-30) Mana; Requires: Any Martial Weapon; Slam: Cost: (6-30) Mana; Slam: Attack Speed: 50% of base; Slam: Attack Damage: (30-66)% of base; Jagged Ground Eruption: Attack Damage: (108-237)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shockwave-totem.txt
+
+## Shroud
+Link name: Shroud
+Tags: Attack, Melee, AoE, Duration, Travel
+Weapons: Dagger
+Usual classes: Shadow
+Does: Cloak yourself in shadow, dash in the target direction and enter Stealth, creating a Shade at your previous location. Targets near the Shade take minor damage and are Blinded, and Unique monsters are Blinded in a much larger radius. This Skill can be used while using other Skills to interrupt them.
+Numbers from level 1 to 20: Cost: (12-81) Mana; Cooldown Time: 9.00 s; Attack Speed: 80% of base; Attack Damage: (30-94)% of base; Requires: Daggers
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shroud.txt
+
+## Viper Strike
+Link name: Viper_Strike
+Tags: Attack, Trigger, Melee, Strike, AoE, Chaos
+Weapons: Dagger
+Usual classes: Shadow
+Does: Perform a noxious stab that Poisons enemies. If the target is further away, dash to them and Trigger Virulent Burst in addition to the stab. Ambushing a target Empowers your next few Melee Attacks to also Trigger Virulent Burst the first time they Hit a target.
+Numbers from level 1 to 20: Cost: (5-40) Mana; Attack Speed: 85% of base; Attack Damage: (60-217)% of base; Requires: Daggers; Virulent Burst: Attack Damage: (18-73)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/viper-strike.txt
+
+## Viper's Bite
+Link name: Vipers_Bite
+Tags: Attack, Melee, Strike, AoE, Chaos
+Weapons: Dagger
+Usual classes: Shadow
+Does: Lunge forward and stab a target with a venom-coated blade. If the target is Poisoned, all regular Poison on the target is transformed into Necrotic Poison and its duration is refreshed. Targets that are heavily Poisoned are highlighted, and stabbing one of these targets will lure a massive serpent to attack them, inflicting even more Necrotic Poison. The serpent deals damage when it emerges and again when its jaws slam shut.
+Numbers from level 1 to 20: Cost: (24-63) Mana; Attack Speed: 70% of base; Attack Damage: (182-312)% of base; Requires: Daggers; Serpent: Attack Damage: (128-218)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/vipers-bite.txt
+
+## Whirling Blades
+Link name: Whirling_Blades
+Tags: Attack, Projectile, Physical
+Weapons: Dagger
+Usual classes: Shadow
+Does: Spin forward and throw a volley of knives in a spiral around you, Impaling targets Hit. Multiple knives can hit the same target. When Ambushing, throws additional knives based on the amount of Darkness expended.
+Numbers from level 1 to 20: Cost: (22-71) Mana; Added Attack Time: +0.6 s; Attack Damage: (49-87)% of base; Projectile Speed: 18.5 metres per Second; Requires: Daggers
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/whirling-blades.txt
+

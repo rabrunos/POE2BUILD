@@ -1,0 +1,50 @@
+# Spell Totem
+
+Link name: Spell_Totem
+Tags: Totem, Spell, Duration, Conditional, Meta
+Weapons: any
+Usual classes: Druid
+Does: Consume any combination of 3 Power and/or Endurance Charges to raise a Totem that uses socketed Spells. Cannot use Skills with Cooldowns.
+
+## Effects
+
+- Totem duration is 8 seconds
+- Limit (1-2) Totems
+- Totem has +(0-75)% to all Elemental Resistances
+- Totem has +(0-35)% to Chaos Resistance
+- Socketed Skills deal 20% more damage per Power Charge Consumed
+- 20% more Totem life per Endurance Charge Consumed
+- 20% more Totem duration per Endurance Charge Consumed
+- Socketed Skills have 25% less Cast Speed
+
+## Supports that fit (27)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Ataluis_Bloodletting [lineage, rare drop]: Supported Skills have Mana Costs Converted to Life Costs; Supported Skills Gain 2% of Damage as extra Physical Damage per 20 Life cost, up to 40% {Lifetap}
+- Cirels_Cultivation [lineage, rare drop]: Supported Skills can only have one active Totem; Totems created by Supported Skills have 5% increased area of effect per allied Totem in effect radius; Totems created by Supported Skills deal 10% more damage per allied Totem in effect radius; Totems created by supported Skills regenerate 1% of maximum Life per second per allied Totem in effect radius; Supported Totems can gain benefits for having up to 5 Totems in effect radius; Counts allied Totems in radius of 4 metres [cost 115%] {Totemic Control}
+- Compressed_Duration_II (weaker: I): Supported Skills have 35% less Skill Effect Duration
+- Delayed_Gratification: Supported Conditional Skills can be used an additional time within 10 seconds of using them after meeting their requirements; Conditional requirements of Supported Skills are 150% harder to meet
+- Deliberation: Supported Skills deal 20% more Damage; 30% more Movement Speed penalty while using Supported Skills
+- Efficiency_II (weaker: I): Supported Skills have 40% less Cost
+- Escalating_Totems: 30% increased Totem Duration; Totems created by Supported Skills have 5% increased Skill Speed per second they've existed, up to a maximum of 20%
+- Font_of_Anger: Totems created by Supported Skills create an Anger Font with a radius of 4 metres Allies in Anger Fonts Gain 15% of Damage as extra Fire Damage with Attacks {Font}
+- Font_of_Blood: Totems created by Supported Skills create a Blood Font with a radius of 4 metres Allies in Blood Fonts Leech Life equal to 12% of Physical Damage dealt by Supported Totem {Font}
+- Font_of_Mana: Totems created by Supported Skills create a Mana Font with a radius of 4 metres Allies in Mana Fonts Leech Mana equal to 12% of Physical Damage dealt by Supported Totem {Font}
+- Hardy_Totems_II (weaker: I): Totems created by Supported Skills have 50% more maximum Life [cost 110%]
+- Heightened_Charges: Benefits from consuming Charges for Supported Skill have 25% chance to be doubled [cost 115%]
+- Lifetap: Supported Skills have Mana Costs Converted to Life Costs
+- Mobility: 25% less Movement Speed penalty while using Supported Skills
+- Overabundance_III (weaker: I, II): A random Curse is inflicted on you when you use Supported Skills, ignoring Curse limit; Limits of Supported Skills are doubled
+- Perpetual_Charge: Supported Skills have 25% chance to not remove Charges but still count as consuming them [cost 130%]
+- Pervasive_Profanity: Supported Skills consume up to 10 Corpses within 5 metres on use, if possible; Supported Skills deal 5% more Chaos Damage for each Corpse consumed this way {Profanity}
+- Profanity: Supported Skills consume a Corpse within 5 metres on use, if possible; Supported Skills deal 30% more Chaos Damage if consuming a Corpse
+- Prolonged_Duration_II (weaker: I): Supported Skills have 35% more Skill Effect Duration [cost 120%]
+- Reinforced_Totems_II (weaker: I): Totems summoned by Supported Skills have +10% to all Maximum Elemental Resistances; Totems summoned by Supported Skills have +40% to all Elemental Resistances
+- Reprieve: Reprieve radius is 3.5 metres; Reprieve duration is 1 second; Reprieve Slows targets by 40%
+- Splinter_Totem_II (weaker: I): Supported Skills can only have one active Totem; Totems created by Supported Skills can splinter up to 2 times; Totems created by Supported Skills have 15% less area of effect for each time they have splintered; Totems created by Supported Skills deal 15% less damage for each time they have splintered; Totems created by Supported Skills splinter after performing 1 action [cost 120%] {Totemic Control}
+- Tawhoas_Tending [lineage, rare drop]: Totems created by Supported Skills have 25% more maximum Life; Totems created by Supported Skills trigger Tawhoa's Vengeance on death; Tawhoa's Vengeance: Explosion radius is 3 metres; Tawhoa's Vengeance: Explosion deals base Physical Damage equal to 20% of Totem's maximum Life [cost 110%] {Hardy Totems}
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}
+- Urgent_Totems_III (weaker: I, II): Spells Cast by Totems created by Supported Skills have 20% increased Cast Speed; Attacks used by Totems created by Supported Skills have 20% increased Attack Speed; Supported Skills have 100% increased Totem Placement speed

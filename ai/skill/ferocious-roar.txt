@@ -1,0 +1,55 @@
+# Ferocious Roar
+
+Link name: Ferocious_Roar
+Tags: Warcry, Shapeshift, Bear, AoE, Nova, Meta
+Weapons: Talisman
+Usual classes: Druid
+Does: Shapeshift into a Bear and roar in defiance, immediately gaining Rage if there are enemies nearby and Empowering subsequent Attacks to Break Armour. Alternatively, socketing a human-form Warcry into this Skill triggers that Warcry instead, and augments its damage and area. This Skill's cooldown can be bypassed by expending an Endurance Charge.
+Numbers from level 1 to 20: Cost: (36-85) Mana; Cooldown Time: 8.00 s; Use Time: 1.10 sec; Requires: Talismans; Socketed Warcry: Cost Multiplier: 200%
+
+## Effects
+
+- Empowers one Attack per 8 enemy Power in range, counting up to 64 Power
+- Warcry radius is 7 metres
+- Gain 2 Rage per enemy Power in range
+- Empowered Attacks Break (80-3996) Armour on Hit
+- Socketed Warcry: Triggers Socketed Warcry instead of Ferocious Roar's effects
+- Socketed Warcry: Socketed Skills have 50% increased Area of Effect
+- Socketed Warcry: Socketed Skills deal (48-87)% increased damage
+- Socketed Warcry: Attacks Empowered by Socketed Skills deal (48-87)% increased damage
+
+## Supports that fit (31)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Astral_Projection: Supported Skills Cast at the targeted location instead of around you
+- Ataluis_Bloodletting [lineage, rare drop]: Supported Skills have Mana Costs Converted to Life Costs; Supported Skills Gain 2% of Damage as extra Physical Damage per 20 Life cost, up to 40% {Lifetap}
+- Battershout: Supported Skills cannot Break Armour; Supported Skills Consume Fully Broken Armour on Enemies within range to Trigger Battershout; Deals (3-215) to (5-322) Physical Damage; +5% to Critical Hit Chance; 50% more damage against Unique enemies; Cannot Break Armour; Explosion radius is 2 metres; Deals Physical Damage equal to 40% Broken Armour of the target Triggered from Does not take into account Overbroken Armour [cost 130%]
+- Catharsis: Disabled, does nothing.
+- Concentrated_Area: Supported Skills deal 30% more Area Damage; Supported Skills have 50% less Area of Effect
+- Cooldown_Recovery_II (weaker: I): Supported Skills have 40% increased cooldown recovery rate [cost 130%]
+- Corrupting_Cry_II (weaker: I): Supported Skills Trigger Corrupted Cry for each enemy in range; Corrupted Cry: Inflicts more Corrupted Blood based on the targets Monster Power; Corrupted Cry: Inflicts (13-1458) Corrupted Blood; Corrupted Cry: Inflict 50% less Corrupted Blood on Unique enemies
+- Echoing_Cry: Supported Skills become usable after you have moved 10 metres Supported Skills become unusable again after use; Supported Skills have 50% less Area of Effect; Supported Skills deal 40% less Damage; Supported Skills count enemies as having 50% less Power; Supported Skills Echo 2 times, with a 1.3 second delay; Supported Skills have 100% more area of effect per time they have Echoed [cost 150%]
+- Efficiency_II (weaker: I): Supported Skills have 40% less Cost
+- Enraged_Warcry_II (weaker: I): Supported Warcries spend 15 Rage to bypass their Cooldown, instead of an Endurance Charge
+- Exposing_Cry: Supported Skills apply Exposure on Hit for 5 seconds [cost 130%]
+- Helbryms_Hide [lineage, rare drop]: Gain Helbrym's Composure for 2 seconds when Supported Skills cause you to Shapeshift [cost 130%]
+- Ice_Bite_II (weaker: I): Supported Skills grant Ice Bite Buff when Freezing a target Ice Bite grants 30% of Damage Gained as Extra Cold Damage; 50% more Ice Bite duration when Freezing a Unique target; Ice Bite duration is 6 seconds
+- Infernal_Empowerment: Melee Attacks Empowered by Supported Skills Trigger Combust on Killing Blow; Combust: Converts 100% of Physical damage to Fire damage; Combust: Deals 10% more Fire Damage per 1 Power of exploding Corpse; Combust: Explosion radius is 1.6 metres
+- Lifetap: Supported Skills have Mana Costs Converted to Life Costs
+- Magnified_Area_II (weaker: I): Supported Skills have 45% increased Area of Effect [cost 130%] {Increased Area of Effect}
+- Murderous_Intent: Skills Empowered by Supported Skills have Culling Strike [cost 120%]
+- Olroths_Conviction [lineage, rare drop]: Supported Skills Cost 500 Runic Ward; Support empowers x additional other skills: 2
+- Overpowering_Fury: Gain 25% of Damage as Physical Damage for 5 seconds on Heavy Stunning an enemy with Supported Skills; Supported Skills have 50% less Stun buildup
+- Paquates_Pact [lineage, rare drop]: Supported Skills Cost 10% of maximum Life for each time they have been used or Triggered Recently, up to a maximum of 30%; Supported Skills Trigger Twisted Pact for each enemy in range; Twisted Pact: Inflicts more Corrupted Blood based on the targets Monster Power; Twisted Pact: Inflicts (25-2372) Corrupted Blood; Twisted Pact: Inflict (1.05-2)% more Corrupted Blood per 10 Upfront Life Cost of Triggered Skill; Twisted Pact: Inflict 50% less Corrupted Blood on Unique enemies {Corrupting Cry}
+- Pervasive_Profanity: Supported Skills consume up to 10 Corpses within 5 metres on use, if possible; Supported Skills deal 5% more Chaos Damage for each Corpse consumed this way {Profanity}
+- Profanity: Supported Skills consume a Corpse within 5 metres on use, if possible; Supported Skills deal 30% more Chaos Damage if consuming a Corpse
+- Raging_Cry: Supported Skills grant 4 Rage per 5 Power of counted Enemies in range {Enraged Warcry}
+- Reprieve: Reprieve radius is 3.5 metres; Reprieve duration is 1 second; Reprieve Slows targets by 40%
+- Tireless: Supported Skills have 25% chance to not count Attacks they Empower [cost 120%]
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}
+- Uhtreds_Rite [lineage, rare drop]: Supported Skills grant Overflowing Chalice for 1 second per 1 second of their cooldown; Supported Skills deal 20% more damage if you've used a Life Flask in the past 8 seconds; Supported Skills have 20% increased Mana Cost Efficiency if you've used a Mana Flask in the past 8 seconds
+- Vruuns_Aftermath [lineage, rare drop]: Supported Warcries cause Ice Crystals to explode; Supported Warcries Detonate your Ice Fragments; Supported Warcries Empower 3 additional Attacks if they destroy at least 5 total Ice Crystals and Ice Fragments
+- Zerphis_Infamy [lineage, rare drop]: Supported Skills require 50 Glory to use; Supported Skills gain Glory equal to 5% of Life spent on other Skills; Supported Skills have 50% increased Area of Effect; Supported Skills deal 50% more Damage {Zerphi's Legacy}

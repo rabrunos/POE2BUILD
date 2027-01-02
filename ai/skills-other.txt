@@ -1,0 +1,211 @@
+# Warcries, marks, traps and other skills for any weapon
+
+Skill gems. Open the address of a skill to see every support that fits it.
+
+## Blood Rage
+Link name: Blood_Rage
+Tags: Buff, Conditional
+Weapons: any
+Usual classes: Huntress
+Does: Overcome the fury of battle to consume all your current Rage to gain Frenzy Charges.
+Numbers from level 1 to 20: Cost: (10-33) Life; Cooldown Time: (9.30-8.00) s
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/blood-rage.txt
+
+## Bloodhound's Mark
+Link name: Bloodhounds_Mark
+Tags: Mark, Attack, Trigger, AoE, Physical, Duration, Payoff
+Weapons: any
+Usual classes: Duelist, Huntress
+Does: Mark a target, making them suffer Heavy Stun build up from Blood Loss. The Mark will Activate, Consuming itself to Trigger Blood Explosion, when they are Heavy Stunned, or when they are killed if they suffered enough Blood Loss. The Mark's duration does not expire while the Marked target is suffering Blood Loss.
+Numbers from level 1 to 20: Cost: (39-79) Mana; Cooldown Time: 0.50 s; Blood Explosion: Critical Hit Chance: 5.00%; Blood Explosion: Attack Damage: (193-408)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/bloodhounds-mark.txt
+
+## Cluster Trap
+Link name: Cluster_Trap
+Tags: Attack, Trigger, Trap, Projectile, AoE, Physical, Hazard
+Weapons: any
+Usual classes: Shadow
+Does: Throw a Trap that fires a mass of small bomb Projectiles when Triggered. The bombs explode after a delay, or when Detonated. Both the Trap and the bombs Impale enemies with shrapnel when they explode.
+Numbers from level 1 to 20: Cost: (60-107) Mana; Cooldown Time: 8.00 s; Requires: Traps; Trap: Attack Damage: (117-181)% of base; Trap: Projectile Speed: 4.5 metres per Second; Projectiles: Attack Damage: (44-62)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/cluster-trap.txt
+
+## Concussive Trap
+Link name: Concussive_Trap
+Tags: Attack, Trigger, Trap, AoE, Duration, Payoff, Hazard, Wind
+Weapons: any
+Usual classes: Shadow
+Does: Throw a Trap that emits a forceful blast wave when Triggered, causing significant Heavy Stun buildup. Frozen targets Hit have their icy coating shattered into an explosion, Ignited targets release a cone of embers that Spread the Ignite as Ignited Ground, and any gas clouds in the area are expanded.
+Numbers from level 1 to 20: Cost: (11-57) Mana; Cooldown Time: 6.00 s (3 Times); Requires: Traps; Shockwave: Attack Damage: (85-254)% of base; Shockwave: Projectile Speed: 16 metres per Second; Icy Blast: Attack Damage: (303-1217)%; Projectiles: Attack Damage: (97-290)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/concussive-trap.txt
+
+## Contingency Plan
+Link name: Contingency_Plan
+Tags: Buff, Trap, Duration
+Weapons: any
+Usual classes: Shadow
+Does: Dip into your emergency reserves, gaining a temporary Buff that lets you throw more Traps. Each Trap thrown spends a Cooldown use.
+Numbers from level 1 to 20: Cost: (48-102) Mana; Cooldown Time: 50.00 s; Requires: Traps
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/contingency-plan.txt
+
+## Detonate
+Link name: Detonate
+Tags: Trap, Detonator
+Weapons: any
+Usual classes: Shadow
+Does: Trigger all of your placed Traps, causing them to detonate in the order in which you placed them. If you use this Skill from Stealth, all of the detonations count as Ambushing, and gain damage from your Darkness.
+Numbers from level 1 to 20: Cost: (9-19) Mana; Cast Time: 0.50 sec; Requires: Traps
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/detonate.txt
+
+## Electrocution Trap
+Link name: Electrocution_Trap
+Tags: Attack, Trigger, Trap, AoE, Lightning, Hazard
+Weapons: any
+Usual classes: Shadow
+Does: Throw a Trap that discharges a blast of electricity when Triggered, Electrocuting targets caught in the blast. Any Impale on targets Hit is Electrified, causing it to deal extra Lightning damage and also Electrocute when Extracted.
+Numbers from level 1 to 20: Cost: (25-64) Mana; Cooldown Time: 5.00 s (2 Times); Requires: Traps; Attack Damage: (121-235)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/electrocution-trap.txt
+
+## Fire Trap
+Link name: Fire_Trap
+Tags: Attack, Trigger, Trap, AoE, Fire, Detonator, Hazard
+Weapons: any
+Usual classes: Shadow
+Does: Throw a Trap that deals Fire damage when Triggered and is particularly effective at Igniting targets.
+Numbers from level 1 to 20: Cost: (13-51) Mana; Cooldown Time: 6.00 s (2 Times); Requires: Traps; Attack Damage: (160-449)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/fire-trap.txt
+
+## Fortifying Cry
+Link name: Fortifying_Cry
+Tags: Warcry, Attack, Trigger, Melee, AoE, Physical, Duration, Nova
+Weapons: any
+Usual classes: Warrior
+Does: Perform a Warcry that grants Guard and Triggers Shield Wave when subsequent Shield Attacks deal damage. This Skill's cooldown can be bypassed by expending an Endurance Charge.
+Numbers from level 1 to 20: Cost: (42-85) Mana; Cooldown Time: 8.00 s; Use Time: 0.80 sec; Requires: Armoured Shield; Shield Wave: Use Time: Instant; Shield Wave: Critical Hit Chance: 5.00%; Shield Wave: Attack Damage: (97-204)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/fortifying-cry.txt
+
+## Freezing Mark
+Link name: Freezing_Mark
+Tags: Mark, Buff, Cold, Duration
+Weapons: any
+Usual classes: Monk, Ranger
+Does: Mark a target, making them more susceptible to being Frozen. When the Marked target is Frozen, the Mark Activates, granting you a Buff which gives extra Cold damage and Consuming the Mark. Marking another target while you have the Buff will remove the Buff.
+Numbers from level 1 to 20: Cost: (33-79) Mana; Cooldown Time: 0.50 s
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/freezing-mark.txt
+
+## Freezing Trap
+Link name: Freezing_Trap
+Tags: Attack, Trigger, Trap, Projectile, AoE, Cold, Hazard, Fragment
+Weapons: any
+Usual classes: Shadow
+Does: Throw a Trap that emits an icy burst followed by a series of smaller explosions when Triggered, with very high potential to Freeze targets. Extracting Impale from a target Triggers Ice Fragments.
+Numbers from level 1 to 20: Cost: (7-47) Mana; Cooldown Time: 6.00 s (2 Times); Requires: Traps; Primary Explosion: Attack Damage: (50-181)% of base; Small Explosions: Attack Damage: (10-31)%; Ice Fragments: Attack Damage: (45-140)% of base; Ice Fragments: Projectile Speed: 3.2 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/freezing-trap.txt
+
+## Infernal Cry
+Link name: Infernal_Cry
+Tags: Attack, Warcry, Trigger, AoE, Fire, Duration, Nova
+Weapons: any
+Usual classes: Warrior
+Does: Perform a Warcry, Empowering subsequent Melee Attacks if there are enemies nearby. Enemies in the warcry's area are destabilised and will Combust on death. This Skill's cooldown can be bypassed by expending an Endurance Charge.
+Numbers from level 1 to 20: Cost: (24-85) Mana; Cooldown Time: 8.00 s; Use Time: 0.80 sec; Combust: Use Time: 1.00 sec; Combust: Attack Damage: (61-181)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/infernal-cry.txt
+
+## Intimidate
+Link name: Intimidate
+Tags: Warcry, Attack, Trigger, Melee, AoE, Nova
+Weapons: any
+Usual classes: Duelist
+Does: Perform a Warcry, Intimidating nearby enemies and Empowering subsequent Melee Attacks to Trigger a damaging shockwave on Hit. This Skill's cooldown can be bypassed by expending an Endurance Charge.
+Numbers from level 1 to 20: Cost: (24-85) Mana; Cooldown Time: 8.00 s; Use Time: 0.80 sec; Shockwave: Use Time: 1.00 sec; Shockwave: Attack Damage: (48-145)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/intimidate.txt
+
+## Null Trap
+Link name: Null_Trap
+Tags: Attack, Trigger, Trap, AoE, Chaos, Duration, Remnant, Hazard
+Weapons: any
+Usual classes: Shadow
+Does: Throws a Trap that rips a hole in space when Triggered, dealing chaos damage and Triggering Grasp of Darkness on each target Hit.
+Numbers from level 1 to 20: Cost: (25-53) Mana; Cooldown Time: 5.00 s; Requires: Traps; Attack Damage: (261-453)% of base; Grasp of Darkness: Attack Damage: (55-102)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/null-trap.txt
+
+## Poison Trap
+Link name: Poison_Trap
+Tags: Attack, Trigger, Trap, AoE, Fire, Chaos, Duration, Hazard
+Weapons: any
+Usual classes: Shadow
+Does: Throw a Trap that spews Poisonous gas when Triggered. The cloud will explode if hit by a Detonator Skill, creating a fiery blast.
+Numbers from level 1 to 20: Cost: (13-43) Mana; Cooldown Time: 3.00 s (3 Times); Requires: Traps; Gas Cloud: Attack Damage: (273-779)% of base; Explosion: Attack Damage: (291-634)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/poison-trap.txt
+
+## Resonating Shield
+Link name: Resonating_Shield
+Tags: Blocking, Attack, Melee, AoE, Sustained, Physical, Channelling
+Weapons: any
+Usual classes: Warrior
+Does: Repeatedly hammer your Shield with your weapon causing damaging shockwaves in an area around you. Enemies hit by the shockwave lose Armour for a duration. While Channelling Resonating Shield, your Shield is raised and you will Block all incoming Blockable hits.
+Numbers from level 1 to 20: Cost: (11.8-46.93) Mana per second; Attack Time: 0.80 sec; Critical Hit Chance: 5.00%; Attack Damage: (43-94)% of base; Requires: Armoured Shield
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/resonating-shield.txt
+
+## Seismic Cry
+Link name: Seismic_Cry
+Tags: Warcry, AoE, Physical, Nova
+Weapons: any
+Usual classes: Warrior
+Does: Perform a damaging Warcry, Knocking Back nearby enemies and Heavy Stunning enemies that are Primed for Stun. If an enemy is Heavy Stunned or a currently Heavy Stunned enemy is Hit, this Skill Empowers subsequent Slams to perform an additional Aftershock. This Skill's cooldown can be bypassed by expending an Endurance Charge.
+Numbers from level 1 to 20: Cost: (49-85) Mana; Cooldown Time: 8.00 s; Use Time: 0.80 sec
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/seismic-cry.txt
+
+## Shield Charge
+Link name: Shield_Charge
+Tags: Blocking, Attack, Melee, AoE, Physical, Channelling, Travel
+Weapons: any
+Usual classes: Warrior
+Does: Channel to charge in the target direction. You will crash into enemies on your path, stopping your charge and dealing damage to enemies in an area, and extra damage to the enemies you collided with. While charging, your Shield is raised and you will Block all incoming Blockable hits.
+Numbers from level 1 to 20: Cost: (9.55-48.68) Mana per second; Attack Time: 0.60 sec; Critical Hit Chance: 5.00%; Attack Damage: (36-94)% of base; Requires: Armoured Shield; Collision: Attack Damage: (85-254)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shield-charge.txt
+
+## Shield Wall
+Link name: Shield_Wall
+Tags: Attack, Melee, AoE, Physical, Duration
+Weapons: any
+Usual classes: Warrior
+Does: Ram your Shield into the ground, throwing up an Earthen wall. Enemies can attack your wall segments, and your Slams, Warcries, and Shield Charge will instantly shatter them all. The segments explode when shattered, damaging enemies in front of and around them.
+Numbers from level 1 to 20: Cost: (28-92) Mana; Attack Time: 1.00 sec; Critical Hit Chance: 5.00%; Attack Damage: (108-235)% of base; Requires: Armoured Shield
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shield-wall.txt
+
+## Sniper's Mark
+Link name: Snipers_Mark
+Tags: Mark, Duration
+Weapons: any
+Usual classes: Ranger
+Does: Mark a target. The next Critical Hit the target receives Activates the Mark, Consuming it to deal extra damage and grant you a Frenzy Charge, with higher Rarity monsters granting additional Charges.
+Numbers from level 1 to 20: Cost: (33-79) Mana; Cooldown Time: 6.00 s
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/snipers-mark.txt
+
+## Voltaic Mark
+Link name: Voltaic_Mark
+Tags: Mark, Buff, Lightning, Duration
+Weapons: any
+Usual classes: Ranger
+Does: Mark a target, making them more susceptible to being Electrocuted. When the Marked target is Electrocuted, the Mark Activates, granting a Buff which gives extra Lightning damage and Consuming the Mark. Marking another target while you have the Buff will remove the Buff.
+Numbers from level 1 to 20: Cost: (33-79) Mana; Cooldown Time: 0.50 s
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/voltaic-mark.txt
+
+## Weaver's Trap
+Link name: Weavers_Trap
+Tags: Attack, Trap, Hazard, Meta
+Weapons: any
+Usual classes: Shadow
+Does: Throws all Socketed Traps at once, expending their cooldowns. Traps that Trigger immediately on arming do so in the order they are Socketed, from left to right. If a Socketed Skill has no Cooldowns available or this Skill throws more Traps than the number of Socketed Skills, the next Trap in order is thrown.
+Numbers from level 1 to 20: Cost: 0 Mana; Attack Speed: 70% of base; Requires: Traps
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/weavers-trap.txt
+
+## Whispers of the Damned
+Link name: Whispers_of_the_Damned
+Tags: Warcry, AoE, Chaos, Duration, Nova
+Weapons: any
+Usual classes: Shadow
+Does: Whisper a malediction that condemns all who hear it to a shared fate. Chaos damage dealt to one linked target causes every other linked targets to Lose Life equal to a portion the Chaos damage dealt. Also Empowers subsequent Attacks you use or Trigger to deal extra Chaos damage. Does not break Stealth.
+Numbers from level 1 to 20: Cost: (30-85) Mana; Cooldown Time: 6.00 s; Use Time: 0.80 sec
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/whispers-of-the-damned.txt
+

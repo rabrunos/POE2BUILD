@@ -8,6 +8,8 @@ const namedSlots = {
   ...{ charm1: 'charm1', charm2: 'charm2', charm3: 'charm3', jewel1: 'jewel1', jewel2: 'jewel2', jewel3: 'jewel3' },
 };
 const treeLimits = { points: 123, set: 24, asc: 8 };
+// What the campaign gives in 1.0: 30 in act 1, 30 in act 3 and 40 in act 5.
+const campaignSpirit = 100;
 const mainAttribute = {
   ...{ Warrior: 'str', Duelist: 'str', Mercenary: 'str', Druid: 'str', Ranger: 'dex', Huntress: 'dex' },
   ...{ Monk: 'dex', Shadow: 'dex', Witch: 'int', Sorceress: 'int' },
@@ -21,17 +23,19 @@ function nameFinder(entries, namesOf) {
       const key = plainName(name || '');
       if (key) names.set(key, [...(names.get(key) || []), entry]);
     }
-  // A name that is one or two letters away, or has its level missing, still counts when only one fits.
+  // Without its number, a support means the highest grade.
+  const graded = (key) =>
+    ['v', 'iv', 'iii', 'ii', 'i'].map((grade) => key + grade).find((k) => names.has(k));
+  // A name that is one or two letters away still counts when only one fits.
   const near = (key) => {
     if (key.length < 5) return;
-    const longer = [...names.keys()].filter((k) => k.startsWith(key) && /^[iv\d]*$/.test(k.slice(key.length)));
-    if (longer.length) return longer.sort((a, b) => b.length - a.length)[0];
     const close = [...names.keys()].filter((k) => Math.abs(k.length - key.length) < 3 && typing(k, key) < 3);
     return close.length === 1 ? close[0] : undefined;
   };
   return (text) => {
-    const key = plainName(text);
-    if (names.has(key)) return { found: names.get(key) };
+    const key = plainName(text),
+      exact = names.get(key) || names.get(graded(key));
+    if (exact) return { found: exact };
     const other = near(key);
     return other ? { found: names.get(other), guessed: true } : { found: [] };
   };
@@ -123,6 +127,7 @@ async function readNamedBuild(text) {
   const byName = (kind) => nameFinder(catalog.filter((x) => x.kind === kind), (x) => [x.e, x.n, x.u]);
   const plan = { name: first('name') || first('class') || localeText('Nova build'), notes: first('notes') };
   Object.assign(plan, { gear: {}, gems: [], supports: {}, skillOrder: [] });
+  plan.profile = { spirit: bound(first('spirit') || campaignSpirit, 0, 1000) };
   const sets = { active: 1, other: {}, skills: {} };
 
   const item = byName('I');
@@ -307,6 +312,7 @@ function namedBuild(plan) {
     parts.push(['class', word(passives.cls)]);
     if (passives.asc) parts.push(['ascendancy', word(passives.asc)]);
   }
+  if (plan.profile?.spirit) parts.push(['spirit', plan.profile.spirit]);
   const places = { main: 'weapon', off: 'offhand', helm: 'helmet', neck: 'amulet', life: 'lifeflask', mana: 'manaflask' };
   for (const n of [1, 2])
     for (const [slot, id] of Object.entries(handsFor(plan, n)))

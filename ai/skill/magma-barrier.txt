@@ -1,0 +1,58 @@
+# Magma Barrier
+
+Link name: Magma_Barrier
+Tags: Buff, Attack, Persistent, Trigger, Melee, AoE, Fire
+Weapons: any
+Usual classes: Warrior
+Does: While active, increases your Block Chance passively and imbues your Shield with lava over time. When fully imbued, your next Block with your Shield raised will expend the lava to Trigger the Magma Spray skill and grant you an Endurance Charge.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Requires: Any Shield; Magma Spray: Critical Hit Chance: 5.00%; Magma Spray: Attack Damage: (227-694)% of base
+
+## Effects
+
+- Buff: Fully imbues Shield in 4 seconds
+- Buff: Modifiers to Cooldown Recovery Rate also apply to Imbuement rate
+- Buff: Grants 25% increased Block chance
+- Magma Spray: 5 to 7 Added Fire damage per 15 Armour on Shield
+- Magma Spray: 5 to 7 Added Fire damage per 15 Evasion on Shield
+- Magma Spray: (13-103) to (20-155) Base Off Hand Fire Damage
+- Magma Spray: Magma Spray radius is 2.8 metres
+
+## Supports that fit (35)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Arbiters_Reach [lineage, rare drop]: Allies in your Presence gain Guard equal to 10% of your maximum Life for 6 seconds, every 6 seconds while a Supported Skill is active
+- Atmospheric_Mana: Insufficient Mana doesn't prevent casting or Triggering Spells if you reached Low Mana Recently while a Supported Skill is active
+- Atziris_Communion [lineage, rare drop]: Supported Skills Reserve a percentage of your maximum Life equal to 66% of base Spirit Reservation
+- Break_Endurance: 10% Surpassing Chance to gain an Endurance Charge per Power of enemies Fully Armour Broken by Supported Skills
+- Break_Posture: Supported Skills apply Daze when fully Breaking Armour; Daze lasts for 8 seconds
+- Cannibalism_II (weaker: I): 3% of maximum Life recovered on kill while a Supported Skill is active
+- Charge_Profusion_II (weaker: I): Supported Skills have 30% chance to grant an additional Charge; Supported Skills have 15% chance to grant an additional random Charge [cost 120%]
+- Charged_Sparks: Generate a Power Charge with Supported Skills provides a Buff that causes your next 3 Spell casts to Trigger Spark; Base: Deals (1-8) to (7-144) Lightning Damage; Base: Fires (4-9) Projectiles; Base: Projectile duration is 2 seconds; Base: Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds
+- Clarity_II (weaker: I): 50% Increased Mana Regeneration Rate while a Supported Skill is active
+- Cool_Headed: 50% less Ignite duration on you while a Supported Skill is active
+- Cooldown_Recovery_II (weaker: I): Supported Skills have 40% increased cooldown recovery rate [cost 130%]
+- Direstrike_II (weaker: I): Deal 70% increased Attack Damage while on Low Life while a Supported Skill is active
+- Fire_Mastery: +1 to Level of Supported Fire Skills {Mastery}
+- Greatwolfs_Bane [lineage, rare drop]: Provides a Buff that causes your next 1 Attacks to trigger Bloodmoon Beams when you generate an Endurance Charge with Supported Skills; Base: Inflicts Corrupted Blood on Hit equal to 100% of Damage Dealt; Base: Impact radius is 1.6 metres; Base: Calls down a Bloodmoon Beam on a target and up to (4-5) other targets, all within 6 metres of you [cost 120%] {Lunar Bombardment}
+- Healing_Runes: Lose up to 10% of your maximum Runic Ward every 5 seconds to heal nearby allies for a total of 200% of the amount of Ward lost
+- Her_Declaration [lineage, rare drop]: Enemies entering your Presence while a Supported Skill is active are Intimidated for 4 seconds
+- Herbalism_II (weaker: I): 50% Increased Recovery from Life Flasks while a Supported Skill is active
+- Lunar_Bombardment: Provides a Buff that causes your next 1 Attacks to trigger Moonbeams when you generate a Frenzy Charge with Supported Skills; Base: Converts 100% of Physical damage to Cold damage; Base: Impact radius is 1.6 metres; Base: Calls down a Moonbeam on a target and up to (4-5) other targets, all within 6 metres of you
+- Morrigans_Insight [lineage, rare drop]: Supported Skills trigger Nature's Exchange when Consuming Freeze; Supported Skills cannot cause Freeze buildup; Supported Skills Consume Freeze on enemies to deal 50% more Damage; Nature's Exchange: Buff duration is 8 seconds; Nature's Exchange: Grants (16-531) Guard; Nature's Exchange: Grants (3-106) to (5-159) Cold Thorns damage {Biting Frost}
+- Mysticism_II (weaker: I): 35% increased effect of Mysticism while a Supported Skill is active; You have Mysticism while on full Energy Shield while a Supported Skill is active
+- Oisins_Oath [lineage, rare drop]: Mana Leech from Supported Skills recovers based on Elemental Damage Types instead of Physical Damage {Mana Leech}
+- Polar_Sparks: Generate a Power Charge with Supported Skills provides a Buff that causes your next 3 Spell casts to Trigger Spark; Base: Deals (2-61) to (4-91) Cold Damage; Base: Fires (4-9) Projectiles; Base: Projectile duration is 2 seconds; Base: Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds {Charged Sparks}
+- Precision_II (weaker: I): 50% Increased Accuracy Rating while a Supported Skill is active
+- Puppet_Master_II (weaker: I): 50% Surpassing Chance to gain a Puppet Master stack when one of your Minions is Revived while a Supported Skill is active
+- Second_Wind_III (weaker: I, II): Supported Skills have 40% less Cooldown Recovery Rate; When a Supported Skill is used and goes on cooldown, recover 1% of maximum Life per second of cooldown; Supported Skills have twice as many Cooldown Uses [cost 150%]
+- Seraphs_Heart [lineage, rare drop]: Enemy Hits have 20% chance to treat all your Resistances as being 90% while a Supported Skill is active
+- Strong_Hearted: 50% less Shock duration on you while a Supported Skill is active
+- Thornskin_II (weaker: I): Deal 70% increased Thorns Damage while a Supported Skill is active
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Constellation [lineage, rare drop]: Supported Non-Instant Skills have +2 Cooldown uses; Supported Skills have 50% less Cooldown Recovery Rate; Supported Skills deal 8% more Damage for each different Skill with a Cooldown you have used in the past 8 seconds [cost 150%] {Second Wind}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}
+- Upwelling_II (weaker: I): Your Minions deal 50% increased Damage while you are not on full Mana while a Supported Skill is active {Upwellling}
+- Vitality_II (weaker: I): Regenerate 2% of maximum Life per second while a Supported Skill is active
+- Warm_Blooded: 50% less Freeze duration on you while a Supported Skill is active

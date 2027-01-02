@@ -1,0 +1,175 @@
+# Skills for maces
+
+Skill gems. Open the address of a skill to see every support that fits it.
+
+## Ancestral Cry
+Link name: Ancestral_Cry
+Tags: Warcry, Attack, Buff, Trigger, Melee, Slam, Projectile, AoE, Fire, Duration, Nova, Conditional
+Weapons: Claw, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword, None
+Usual classes: Warrior
+Does: Perform a Warcry using Glory gained by Igniting enemies to turn you into an embodiment of Kaom. While embodying Kaom, you Trigger Volcanic Steps while travelling, Melee Strikes and Slams you use are Ancestrally Boosted, and your Melee Strikes Trigger Volcanic Eruption.
+Numbers from level 1 to 20: Cost: (29-44) Mana; Use Time: 0.80 sec; Projectile Speed: 4 metres per Second; Requires: Any Melee Martial Weapon or Unarmed; Volcanic Steps: Use Time: 1.00 sec; Volcanic Steps: Attack Damage: (149-245)% of base; Volcanic Steps: Projectile Speed: 4 metres per Second; Volcanic Eruption: Cooldown Time: 0.40 s; Volcanic Eruption: Use Time: 1.00 sec; Volcanic Eruption: Attack Damage: (165-211)% of base; Volcanic Eruption: Projectile Speed: 4 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ancestral-cry.txt
+
+## Ancestral Warrior Totem
+Link name: Ancestral_Warrior_Totem
+Tags: Totem, Attack, Melee, AoE, Duration, Conditional, Meta
+Weapons: One Hand Mace, Two Hand Mace
+Usual classes: Warrior
+Does: Consume 3 Endurance Charges to Raise a Totem that conjures spirit warriors. Each warrior uses a socketed Mace Skill once, then disappears. Cannot use Channelling Skills or Skills with Cooldowns.
+Numbers from level 1 to 20: Requires: One Hand Maces, Two Hand Maces
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ancestral-warrior-totem.txt
+
+## Armour Breaker
+Link name: Armour_Breaker
+Tags: Attack, Melee, Strike, AoE, Physical
+Weapons: One Hand Mace, Two Hand Mace
+Usual classes: Warrior
+Does: Strike with a forceful blow, knocking enemies back and weakening their Armour.
+Numbers from level 1 to 20: Cost: (7-38) Mana; Added Attack Time: +0.15 s; Attack Damage: (61-181)% of base; Requires: One Hand Maces, Two Hand Maces
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/armour-breaker.txt
+
+## Boneshatter
+Link name: Boneshatter
+Tags: Attack, Melee, Strike, AoE
+Weapons: One Hand Mace, Two Hand Mace
+Usual classes: Warrior
+Does: Attack enemies with a melee Strike. The Strike will cause a Heavy Stun on enemies that are Primed for Stun. Heavy Stunning enemies creates a Shockwave, dealing a large amount of damage in an area and granting an Endurance Charge, with higher Rarity monsters granting additional Charges.
+Numbers from level 1 to 20: Cost: (9-60) Mana; Added Attack Time: +0.45 s; Attack Damage: (100-312)% of base; Requires: One Hand Maces, Two Hand Maces; Shockwave: Attack Damage: (200-724)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/boneshatter.txt
+
+## Earthquake
+Link name: Earthquake
+Tags: Attack, Melee, Slam, AoE
+Weapons: One Hand Mace, Two Hand Mace
+Usual classes: Warrior
+Does: Smash the ground, dealing damage in an area and leaving behind Jagged Ground that slows enemies. The Jagged Ground erupts in a powerful Aftershock after its Detonation Time. Cannot create Jagged Ground if you already have the maximum number of active patches.
+Numbers from level 1 to 20: Cost: (8-56) Mana; Added Attack Time: +0.2 s; Attack Damage: (40-125)% of base; Requires: One Hand Maces, Two Hand Maces; Aftershock: Attack Damage: (184-666)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/earthquake.txt
+
+## Earthshatter
+Link name: Earthshatter
+Tags: Attack, Melee, Slam, AoE, Duration
+Weapons: One Hand Mace, Two Hand Mace
+Usual classes: Warrior
+Does: Slam the ground, sending out a fissure that deals area damage to enemies it passes under and thrusts an Earthen pillar from the ground when it ends. Warcries performed near the Earthen pillar will cause it to shatter, damaging surrounding enemies.
+Numbers from level 1 to 20: Cost: (16-51) Mana; Added Attack Time: +0.1 s; Attack Damage: (74-140)% of base; Requires: One Hand Maces, Two Hand Maces; Explosion: Attack Damage: (232-507)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/earthshatter.txt
+
+## Eclipse
+Link name: Eclipse
+Tags: Spell, Buff, Conditional
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword, None
+Usual classes: Shadow
+Does: Build Glory by gaining Darkness. When you have maximum Glory, you may entreat Prospero for aid, binding your Shades to your will. While the Skill lasts, every Attack you make counts as being used from Stealth and your Shades cannot expire. However, your Darkness drains at an accelerating rate, and the Skill ends when you run out.
+Numbers from level 1 to 20: Cost: (65-116) Mana; Cast Time: 0.75 sec; Requires: Any Martial Weapon, Unarmed
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/eclipse.txt
+
+## Forge Hammer
+Link name: Forge_Hammer
+Tags: Attack, Melee, Slam, AoE, Fire, Duration
+Weapons: One Hand Mace, Two Hand Mace
+Usual classes: Warrior
+Does: Hurl a fiery hammer that Slams into the ground and lodges there. While the hammer is lodged in the ground, reusing this Skill recalls the hammer and resets the Skill's cooldown. Alternatively, using a Warcry near the lodged hammer causes it to shatter, releasing a number of Molten Fissures in a spiral.
+Numbers from level 1 to 20: Cost: (23-60) Mana; Cooldown Time: 8.00 s; Added Attack Time: +0.3 s; Attack Damage: (337-577)% of base; Requires: One Hand Maces, Two Hand Maces; Fissures: Attack Damage: (132-198)%; Hidden: Attack Damage: (154-327)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/forge-hammer.txt
+
+## Hammer of the Gods
+Link name: Hammer_of_the_Gods
+Tags: Attack, Melee, Slam, AoE, Duration, Conditional
+Weapons: One Hand Mace, Two Hand Mace
+Usual classes: Warrior
+Does: Build Glory by Heavy Stunning enemies. When you have maximum Glory you may entreat the Ancestors to crush your enemies, manifesting a massive hammer that falls from the sky onto your target, Slamming into the ground after a short delay and dealing immense damage based on your weapon.
+Numbers from level 1 to 20: Cost: (41-73) Mana; Attack Speed: 50% of base; Attack Damage: (1196-1529)% of base; Requires: One Hand Maces, Two Hand Maces
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/hammer-of-the-gods.txt
+
+## Leap Slam
+Link name: Leap_Slam
+Tags: Attack, Melee, Slam, AoE, Travel, Payoff
+Weapons: One Hand Mace, Two Hand Mace
+Usual classes: Warrior
+Does: Jump into the air, damaging and Knocking Back enemies with your mace where you land. Enemies you would land on are pushed out of the way.
+Numbers from level 1 to 20: Cost: (30-97) Mana; Added Attack Time: +0.65 s; Attack Damage: (187-449)% of base; Requires: One Hand Maces, Two Hand Maces
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/leap-slam.txt
+
+## Molten Blast
+Link name: Molten_Blast
+Tags: Attack, Projectile, AoE, Fire
+Weapons: One Hand Mace, Two Hand Mace
+Usual classes: Warrior
+Does: Gouge molten rock from the ground and fling it at the target. The Projectile explodes on collision, damaging enemies and scattering shrapnel in a cone behind it.
+Numbers from level 1 to 20: Cost: (10-40) Mana; Added Attack Time: +0.2 s; Attack Damage: (94-265)% of base; Projectile Speed: 16 metres per Second; Requires: One Hand Maces, Two Hand Maces; Shrapnel: Attack Damage: (94-265)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/molten-blast.txt
+
+## Molten Forge
+Link name: Molten_Forge
+Tags: Attack, Trigger, Melee, Slam, AoE, Sustained, Fire, Duration
+Weapons: One Hand Mace, Two Hand Mace
+Usual classes: Warrior
+Does: Call down an Anvil from the sky, Slamming into the ground after a delay. Striking the Anvil creates a damaging shockwave, and builds up Forged in Flame on your Weapon, causing your Slam Skills to deal bonus Fire damage. When Ignited, the shockwaves deal extra Fire Damage.
+Numbers from level 1 to 20: Cost: (14-98) Mana; Cooldown Time: 6.00 s; Attack Speed: 70% of base; Attack Damage: (90-367)% of base; Requires: One Hand Maces, Two Hand Maces; Shockwave: Attack Damage: (55-160)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/molten-forge.txt
+
+## Perfect Strike
+Link name: Perfect_Strike
+Tags: Attack, Melee, Strike, AoE, Fire, Channelling
+Weapons: One Hand Mace, Two Hand Mace
+Usual classes: Warrior
+Does: Channel to charge up your weapon with Fire. Releasing with Perfect Timing will create a damaging wave of intense Fire.
+Numbers from level 1 to 20: Cost: (10.53-41.92) Mana per second; Attack Speed: 30% of base; Attack Damage: (157-343)% of base; Requires: One Hand Maces, Two Hand Maces; Attack Damage: (517-1132)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/perfect-strike.txt
+
+## Rolling Slam
+Link name: Rolling_Slam
+Tags: Attack, Melee, Slam, AoE
+Weapons: One Hand Mace, Two Hand Mace
+Usual classes: Warrior
+Does: Slam the ground to Stun enemies and knock them away, then continue forward and perform a devastating second Slam.
+Numbers from level 1 to 20: Cost: (14-96) Mana; Added Attack Time: +1 s; Requires: One Hand Maces, Two Hand Maces; First Slam: Attack Damage: (75-272)%; Second Slam: Attack Damage: (150-543)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/rolling-slam.txt
+
+## Shockwave Totem
+Link name: Shockwave_Totem
+Tags: Attack, Totem, Melee, Slam, AoE, Duration, Nova
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword
+Usual classes: Druid, Warrior
+Does: Raise a Totem that Slams the ground around it, repeatedly damaging nearby enemies. Jagged Ground erupts when hit by this Slam, damaging enemies standing on it. The Totem cannot create Jagged Ground. This Skill can be used while Shapeshifted.
+Numbers from level 1 to 20: Cost: (6-30) Mana; Requires: Any Martial Weapon; Slam: Cost: (6-30) Mana; Slam: Attack Speed: 50% of base; Slam: Attack Damage: (30-66)% of base; Jagged Ground Eruption: Attack Damage: (108-237)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shockwave-totem.txt
+
+## Stampede
+Link name: Stampede
+Tags: Attack, Melee, Slam, AoE, Duration, Travel
+Weapons: One Hand Mace, Two Hand Mace
+Usual classes: Warrior
+Does: Charge forward, cracking the earth and leaving a patch of Jagged Ground with every footstep. At the end of your charge, a massive leaping Slam damages enemies and causes all nearby patches of Jagged Ground to explode, damaging enemies standing on them. The speed of this Skill is affected by movement speed instead of Attack speed.
+Numbers from level 1 to 20: Cost: (30-65) Mana; Attack Damage: (80-125)% of base; Requires: One Hand Maces, Two Hand Maces; Slam: Attack Damage: (241-374)%; Explosion: Attack Damage: (40-40)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/stampede.txt
+
+## Sunder
+Link name: Sunder
+Tags: Attack, Melee, Slam, AoE, Duration, Payoff
+Weapons: One Hand Mace, Two Hand Mace
+Usual classes: Warrior
+Does: Slam the ground, creating a roiling fissure that damages enemies in a sequence of areas in front of you. A number of enemies hit by the wave will release a shockwave, damaging other enemies. Hitting an enemy with Fully Broken Armour applies Sundered Armour, making it take additional increased Physical damage.
+Numbers from level 1 to 20: Cost: (41-106) Mana; Added Attack Time: +0.7 s; Attack Damage: (309-653)% of base; Requires: One Hand Maces, Two Hand Maces; Shockwave: Attack Damage: (125-265)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/sunder.txt
+
+## Supercharged Slam
+Link name: Supercharged_Slam
+Tags: Attack, Melee, Slam, AoE, Channelling, Staged
+Weapons: Two Hand Mace
+Usual classes: Warrior
+Does: Channel to charge up a heavy swing, drawing earth from the ground to enlarge your mace. Release to Slam the ground, dealing damage in an area around the impact, followed by Aftershocks dealing damage in a larger area. This Skill has its own Attack time, which is not affected by your weapon's attack speed and cannot be modified.
+Numbers from level 1 to 20: Cost: (25.05-53.38) Mana per second; Attack Time: 0.85 sec; Attack Damage: (146-254)% of base; Requires: Two Hand Maces
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/supercharged-slam.txt
+
+## Volcanic Fissure
+Link name: Volcanic_Fissure
+Tags: Attack, Melee, Slam, AoE, Sustained, Fire, Duration
+Weapons: One Hand Mace, Two Hand Mace
+Usual classes: Warrior
+Does: Slam the ground, creating a branching Molten Fissure that deals damage as it travels and remains for a duration. Using a different Slam on a Molten Fissure creates a spreading Aftershock.
+Numbers from level 1 to 20: Cost: (13-41) Mana; Added Attack Time: +0.15 s; Attack Damage: (101-166)% of base; Projectile Speed: 6 metres per Second; Requires: One Hand Maces, Two Hand Maces
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/volcanic-fissure.txt
+

@@ -23,6 +23,12 @@ The grid starts with **← Benefits from** in mint, followed by **→ Helps** in
 
 To add a mechanic, define complementary predicates in `src/synergies.js` and supply labels for both directions in Portuguese, English, Spanish, French and German. Restrict ambiguous matches with a pair predicate. Add a positive case and a counterexample in `tests/discovery.test.mjs`. Run `node --test tests/*.mjs`. Existing rules apply to future data automatically. Unknown named resources can match when descriptions use creation and consumption verbs. New mechanics or ambiguous wording may still require manual rules.
 
+## Builds made by an AI
+
+[llms.txt](https://rabrunos.github.io/poe2-almanac/llms.txt) tells an AI assistant how to plan a build here, and `ai/` has the plain text lists it needs: skills by weapon, the supports that fit each skill, unique items by place, and the passive tree with the cost of each notable from each class. **Build with AI** in **My build** copies a request with the address of the guide.
+
+The assistant answers with a link that only has names, such as `#plan&class=Warrior&weapon1=Brynhands_Mark&skill=Boneshatter:Brutality&tree=Brutal,Smash`. The site finds the names, works out the cheapest path to the chosen notables and lists what it could not use. `src/named-build.js` reads and writes these links. `scripts/build_guide.mjs` writes the guide and runs with `build_pages.mjs`, so it always matches the catalog.
+
 ## The almanac pages
 
 The [almanac](https://rabrunos.github.io/poe2-almanac/en/) lists every unique item, skill and support with its own page. It shares one header with the planner, so moving between them keeps the page in place. **Equip in build** on an item page opens the planner and adds the item.

@@ -1,0 +1,39 @@
+# Blood Rage
+
+Link name: Blood_Rage
+Tags: Buff, Conditional
+Weapons: any
+Usual classes: Huntress
+Does: Overcome the fury of battle to consume all your current Rage to gain Frenzy Charges.
+Numbers from level 1 to 20: Cost: (10-33) Life; Cooldown Time: (9.30-8.00) s
+
+## Effects
+
+- Consumes all Rage on use 5% Surpassing Chance to gain a Frenzy Charge per Rage Consumed
+
+## Supports that fit (22)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Ataluis_Bloodletting [lineage, rare drop]: Supported Skills have Mana Costs Converted to Life Costs; Supported Skills Gain 2% of Damage as extra Physical Damage per 20 Life cost, up to 40% {Lifetap}
+- Atziris_Impatience [lineage, rare drop]: Lose 25% of maximum Life, Mana, and Energy Shield when you use Supported Skills; Supported Skills have 100% increased cooldown recovery rate {Cooldown Recovery}
+- Charge_Profusion_II (weaker: I): Supported Skills have 30% chance to grant an additional Charge; Supported Skills have 15% chance to grant an additional random Charge [cost 120%]
+- Charged_Sparks: Generate a Power Charge with Supported Skills provides a Buff that causes your next 3 Spell casts to Trigger Spark; Base: Deals (1-8) to (7-144) Lightning Damage; Base: Fires (4-9) Projectiles; Base: Projectile duration is 2 seconds; Base: Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds
+- Cooldown_Recovery_II (weaker: I): Supported Skills have 40% increased cooldown recovery rate [cost 130%]
+- Delayed_Gratification: Supported Conditional Skills can be used an additional time within 10 seconds of using them after meeting their requirements; Conditional requirements of Supported Skills are 150% harder to meet
+- Deliberation: Supported Skills deal 20% more Damage; 30% more Movement Speed penalty while using Supported Skills
+- Efficiency_II (weaker: I): Supported Skills have 40% less Cost
+- Greatwolfs_Bane [lineage, rare drop]: Provides a Buff that causes your next 1 Attacks to trigger Bloodmoon Beams when you generate an Endurance Charge with Supported Skills; Base: Inflicts Corrupted Blood on Hit equal to 100% of Damage Dealt; Base: Impact radius is 1.6 metres; Base: Calls down a Bloodmoon Beam on a target and up to (4-5) other targets, all within 6 metres of you [cost 120%] {Lunar Bombardment}
+- Lifetap: Supported Skills have Mana Costs Converted to Life Costs
+- Lunar_Bombardment: Provides a Buff that causes your next 1 Attacks to trigger Moonbeams when you generate a Frenzy Charge with Supported Skills; Base: Converts 100% of Physical damage to Cold damage; Base: Impact radius is 1.6 metres; Base: Calls down a Moonbeam on a target and up to (4-5) other targets, all within 6 metres of you
+- Mobility: 25% less Movement Speed penalty while using Supported Skills
+- Pervasive_Profanity: Supported Skills consume up to 10 Corpses within 5 metres on use, if possible; Supported Skills deal 5% more Chaos Damage for each Corpse consumed this way {Profanity}
+- Polar_Sparks: Generate a Power Charge with Supported Skills provides a Buff that causes your next 3 Spell casts to Trigger Spark; Base: Deals (2-61) to (4-91) Cold Damage; Base: Fires (4-9) Projectiles; Base: Projectile duration is 2 seconds; Base: Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds {Charged Sparks}
+- Profanity: Supported Skills consume a Corpse within 5 metres on use, if possible; Supported Skills deal 30% more Chaos Damage if consuming a Corpse
+- Reprieve: Reprieve radius is 3.5 metres; Reprieve duration is 1 second; Reprieve Slows targets by 40%
+- Second_Wind_III (weaker: I, II): Supported Skills have 40% less Cooldown Recovery Rate; When a Supported Skill is used and goes on cooldown, recover 1% of maximum Life per second of cooldown; Supported Skills have twice as many Cooldown Uses [cost 150%]
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Constellation [lineage, rare drop]: Supported Non-Instant Skills have +2 Cooldown uses; Supported Skills have 50% less Cooldown Recovery Rate; Supported Skills deal 8% more Damage for each different Skill with a Cooldown you have used in the past 8 seconds [cost 150%] {Second Wind}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}
+- Uhtreds_Rite [lineage, rare drop]: Supported Skills grant Overflowing Chalice for 1 second per 1 second of their cooldown; Supported Skills deal 20% more damage if you've used a Life Flask in the past 8 seconds; Supported Skills have 20% increased Mana Cost Efficiency if you've used a Mana Flask in the past 8 seconds

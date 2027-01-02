@@ -1,0 +1,20 @@
+# Unique jewels
+
+Unique items. The name before the brackets is the one for the link.
+
+- Against_the_Darkness (Jewel, Time-Lost Diamond): [2 Random Jewel Modifiers]
+- Controlled_Metamorphosis (Jewel, Diamond): Only affects Passives in Medium-Large Ring; Passives in Radius can be Allocated without being connected to your tree; (-20--5)% to all Elemental Resistances
+- Flesh_Crucible (Jewel, Diamond): (20-10)% less [random stat]; Corrupted
+- From_Nothing (Jewel, Diamond): Passives in Radius of Passive Skill can be Allocated without being connected to your tree; Corrupted
+- Grand_Spectrum (Jewel, Ruby): 2% increased Maximum Life per socketed Grand Spectrum
+- Grand_Spectrum (Jewel, Emerald): 2% increased Spirit per socketed Grand Spectrum
+- Grand_Spectrum (Jewel, Sapphire): +6% to all Elemental Resistances per socketed Grand Spectrum
+- Heart_of_the_Well (Jewel, Diamond): [Custom Desecrated prefix]; [Custom Desecrated prefix]; [Custom Desecrated suffix]; [Custom Desecrated suffix]
+- Heroic_Tragedy (Jewel, Timeless Jewel): Remembrancing (100-8000) songworthy deeds by the line of Vorana Passives in radius are Conquered by the Kalguur; Historic
+- Megalomaniac (Jewel, Diamond): Allocates Passive Skill; Allocates Passive Skill; Allocates Passive Skill; Corrupted
+- Pale_Sovereigns_Demand (Jewel, Diamond): Grants a random Lesser Affinity; Grants a random Moderate Affinity; Grants (0-1) random Greater Affinity
+- Prism_of_Belief (Jewel, Diamond): +(1-3) to Level of all Skills; Corrupted
+- Split_Personality (Jewel, Ruby): Can Allocate Passive Skills from the Sorceress's starting point; Corrupted
+- The_Adorned (Jewel, Diamond): (13-127)% increased Effect of Jewel Socket Passive Skills containing Corrupted Magic Jewels; Corrupted
+- Undying_Hate (Jewel, Timeless Jewel): Glorifying the defilement of (79-30977) souls in tribute to Amanamu Passives in radius are Conquered by the Abyssals Desecration makes this item unstable; Historic
+- Voices (Jewel, Sapphire): Allocates 2 Sinister Jewel sockets; Corrupted

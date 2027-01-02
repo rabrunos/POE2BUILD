@@ -1,0 +1,381 @@
+# Spells and curses for any weapon
+
+Skill gems. Open the address of a skill to see every support that fits it.
+
+## Arc
+Link name: Arc
+Tags: Spell, Projectile, Lightning, Chaining, Repeatable
+Weapons: any
+Usual classes: Sorceress
+Does: An arc of Lightning stretches from the caster to a targeted enemy and Chains on to other nearby enemies. Consumes a Lightning Infusion if possible to deal more damage and Chain further.
+Numbers from level 1 to 20: Cost: (14-81) Mana; Cast Time: 1.10 sec; Critical Hit Chance: 9.00%; Projectile Speed: 42.5 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/arc.txt
+
+## Ball Lightning
+Link name: Ball_Lightning
+Tags: Spell, Projectile, AoE, Sustained, Lightning, Duration, Chaining, Repeatable
+Weapons: any
+Usual classes: Sorceress
+Does: Fire a slow-moving Projectile that moves through enemies. The Projectile itself does not Hit enemies, but repeatedly discharges bolts of Lightning at nearby enemies. Consumes a Fire Infusion if possible to slow down over time, create Ignited Ground as it travels, and explode dealing Fire damage in an Area after it dissipates.
+Numbers from level 1 to 20: Cost: (37-96) Mana; Cast Time: 1.00 sec; Critical Hit Chance: 9.00%; Projectile Speed: 4 metres per Second; Fire-Infused: Critical Hit Chance: 7.00%; Ignited Ground: Critical Hit Chance: 7.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ball-lightning.txt
+
+## Bone Cage
+Link name: Bone_Cage
+Tags: Spell, AoE, Physical, Duration, Nova, Repeatable, Bone
+Weapons: any
+Usual classes: Witch
+Does: Raise a ring of bone spikes around you. The spikes are destroyed when enemies touch them, damaging and Pinning those enemies. Raising a new ring of spikes destroys the previous one.
+Numbers from level 1 to 20: Cost: (10-80) Mana; Cast Time: 1.00 sec; Critical Hit Chance: 15.00%; Duration: 4
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/bone-cage.txt
+
+## Bonestorm
+Link name: Bonestorm
+Tags: Spell, Projectile, AoE, Physical, Channelling, Bone
+Weapons: any
+Usual classes: Witch
+Does: Channel to conjure a swarm of bone spikes in the air, then release to fire them at enemies and explode. Shrapnel Impales enemies Hit, causing subsequent Attack Hits against those targets to deal extra damage. Consumes your Power Charges to cause much larger explosions.
+Numbers from level 1 to 20: Cost: (10.97-60.57) Mana per second; Cast Time: 0.12 sec; Critical Hit Chance: 15.00%; Projectile Speed: 27 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/bonestorm.txt
+
+## Comet
+Link name: Comet
+Tags: Spell, AoE, Cold, Repeatable
+Weapons: any
+Usual classes: Sorceress
+Does: Call down a mass of ice from the sky, dealing high damage at the targeted location. Targeting close to you will cause you to jump back as you cast. Consumes a Fire Infusion if possible to cause a devastating blast of ice and fire.
+Numbers from level 1 to 20: Cost: (67-173) Mana; Cast Time: 2.40 sec; Critical Hit Chance: 13.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/comet.txt
+
+## Contagion
+Link name: Contagion
+Tags: Spell, AoE, Chaos, Duration, Repeatable
+Weapons: any
+Usual classes: Witch
+Does: Afflict a single enemy with a Debuff that deals Chaos damage over time. If the enemy dies while affected by Contagion, it spreads itself, Curses, and other Chaos damage over time Debuffs on the target to nearby enemies. Each Poison Spread this way is spread to one target in range, other spread Debuffs are spread to all targets. Reanimating or detonating a corpse affected by Contagion will cause the Minion or explosion to spread Contagion on hit.
+Numbers from level 1 to 20: Cost: (8-83) Mana; Cast Time: 1.00 sec
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/contagion.txt
+
+## Dark Effigy
+Link name: Dark_Effigy
+Tags: Totem, Spell, Projectile, AoE, Chaos, Duration
+Weapons: any
+Usual classes: Witch
+Does: Raise a Totem that bombards enemies afflicted by Chaos damage over time Debuffs.
+Numbers from level 1 to 20: Cost: (12-40) Mana; Vile Effusion: Cost: (12-40) Mana; Vile Effusion: Cast Time: 1.00 sec; Vile Effusion: Critical Hit Chance: 7.00%; Vile Effusion: Projectile Speed: 12 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/dark-effigy.txt
+
+## Despair
+Link name: Despair
+Tags: Spell, AoE, Chaos, Duration, Curse, Repeatable
+Weapons: any
+Usual classes: Witch
+Does: Curse all targets in an area after a short delay, lowering their Chaos Resistance.
+Numbers from level 1 to 20: Cost: (89-178) Mana; Cast Time: 0.70 sec
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/despair.txt
+
+## Detonate Dead
+Link name: Detonate_Dead
+Tags: Spell, AoE, Physical, Fire, Detonator, Repeatable
+Weapons: any
+Usual classes: Witch
+Does: Cause a Corpse to violently explode, damaging surrounding enemies.
+Numbers from level 1 to 20: Cost: (23-99) Mana; Cast Time: 0.80 sec; Critical Hit Chance: 8.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/detonate-dead.txt
+
+## Elemental Weakness
+Link name: Elemental_Weakness
+Tags: Spell, AoE, Lightning, Cold, Fire, Duration, Curse, Repeatable
+Weapons: any
+Usual classes: Sorceress
+Does: Curse all targets in an area after a short delay, lowering their Elemental Resistances.
+Numbers from level 1 to 20: Cost: (76-178) Mana; Cast Time: 0.70 sec
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/elemental-weakness.txt
+
+## Ember Fusillade
+Link name: Ember_Fusillade
+Tags: Spell, Projectile, AoE, Fire, Duration, Repeatable
+Weapons: any
+Usual classes: Sorceress
+Does: Conjure a blazing Ember that hovers above you. After a short duration, the Ember launches at an enemy, dealing Fire damage in an area on impact and prioritising the last enemy targeted. Recasting this spell resets the duration for all active Embers. Multiple Embers fired in the same Fusillade will attempt to target different enemies. Consumes a Lightning Infusion if possible to cause the entire Fusillade to create beams that Chain to enemies.
+Numbers from level 1 to 20: Cost: (6-37) Mana; Cast Time: 0.40 sec; Critical Hit Chance: 7.00%; Projectile Speed: 30 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ember-fusillade.txt
+
+## Enfeeble
+Link name: Enfeeble
+Tags: Spell, AoE, Duration, Curse, Repeatable
+Weapons: any
+Usual classes: Witch
+Does: Curse all targets in an area after a short delay, making them deal less damage.
+Numbers from level 1 to 20: Cost: (52-178) Mana; Cast Time: 0.70 sec
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/enfeeble.txt
+
+## Entangle
+Link name: Entangle
+Tags: Spell, AoE, Sustained, Physical, Duration, Repeatable, Plant
+Weapons: any
+Usual classes: Druid
+Does: Conjures a rootbound fissure that crawls forward, damaging enemies in its path. While the fissure persists, vines lash out from it and attach to nearby enemies, damaging and Slowing them.
+Numbers from level 1 to 20: Cost: (9-95) Mana; Cast Time: 0.90 sec; Critical Hit Chance: 10.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/entangle.txt
+
+## Essence Drain
+Link name: Essence_Drain
+Tags: Spell, Projectile, Chaos, Duration, Repeatable
+Weapons: any
+Usual classes: Witch
+Does: Fire a Projectile that applies a powerful Chaos damage over time debuff to enemies it hits.
+Numbers from level 1 to 20: Cost: (7-57) Mana; Cast Time: 0.80 sec; Critical Hit Chance: 7.00%; Projectile Speed: 11.25 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/essence-drain.txt
+
+## Eye of Winter
+Link name: Eye_of_Winter
+Tags: Spell, Projectile, Cold
+Weapons: any
+Usual classes: Sorceress
+Does: Fire a single Eye Projectile which does not Hit enemies. The Eye constantly releases damaging shard Projectiles in a spiral as it flies. If the Eye passes over an Elemental Ground Surface or Orb, it will take on that surface's effect causing shards to deal more damage of the corresponding Type.
+Numbers from level 1 to 20: Cost: (94-195) Mana; Cast Time: 2.00 sec; Critical Hit Chance: 12.00%; Projectile Speed: 2.25 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/eye-of-winter.txt
+
+## Fireball
+Link name: Fireball
+Tags: Spell, Projectile, AoE, Fire, Repeatable
+Weapons: any
+Usual classes: Sorceress
+Does: Launch a large ball of Fire which explodes on impact. The explosion Consumes a Fire Infusion if possible to launch a ring of smaller firebolts.
+Numbers from level 1 to 20: Cost: (14-104) Mana; Cast Time: 1.20 sec; Critical Hit Chance: 7.00%; Projectile Speed: 10.4 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/fireball.txt
+
+## Firestorm
+Link name: Firestorm
+Tags: Spell, AoE, Sustained, Fire, Duration, Repeatable, Storm
+Weapons: any
+Usual classes: Sorceress
+Does: Rain a storm of flaming bolts over the targeted area. Can Consume all three types of Elemental Infusion, creating a much larger storm when Fire-Infused, causing lightning bolts when Lightning-Infused, and raining ice bolts when Cold-Infused.
+Numbers from level 1 to 20: Cost: (57-147) Mana; Cast Time: 1.40 sec; Critical Hit Chance: 7.00%; Ice Bolts: Critical Hit Chance: 12.00%; Lightning Bolts: Critical Hit Chance: 9.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/firestorm.txt
+
+## Flame Wall
+Link name: Flame_Wall
+Tags: Spell, AoE, Fire, Duration, Repeatable
+Weapons: any
+Usual classes: Sorceress
+Does: Create a wall of Fire in front of you, which Ignites everything within its area. Any Projectiles fired through the wall by you and Allies deal added Fire damage. Consumes a Lightning Infusion if possible to also add Lightning damage to the Projectiles.
+Numbers from level 1 to 20: Cost: (10-111) Mana; Cast Time: 1.00 sec; Critical Hit Chance: 5.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/flame-wall.txt
+
+## Flameblast
+Link name: Flameblast
+Tags: Spell, AoE, Fire, Channelling, Nova, Staged
+Weapons: any
+Usual classes: Sorceress
+Does: Channel to build destructive energy around you. Releasing the energy causes a devastating explosion that is larger and more intense the longer you Channel for.
+Numbers from level 1 to 20: Cost: (27.78-57.5) Mana per second; Cast Time: 0.25 sec; Critical Hit Chance: 8.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/flameblast.txt
+
+## Frost Bomb
+Link name: Frost_Bomb
+Tags: Spell, AoE, Cold, Duration, Orb, Remnant
+Weapons: any
+Usual classes: Sorceress
+Does: Create a pulsing Orb of frost. Each pulse inflicts Elemental Exposure on nearby enemies. When the Orb's duration ends, it Detonates, dealing Cold damage to surrounding enemies and leaving behind a Cold Infusion.
+Numbers from level 1 to 20: Cost: (9-99) Mana; Cooldown Time: 6.00 s; Cast Time: 0.80 sec; Critical Hit Chance: 13.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/frost-bomb.txt
+
+## Frost Darts
+Link name: Frost_Darts
+Tags: Spell, Projectile, AoE, Cold, Payoff, Repeatable
+Weapons: any
+Usual classes: Sorceress
+Does: Conjures a number of icy Projectiles that launch towards the target. Projectiles that Hit a Chilled or Frozen target create chunks of ice that deal additional damage on impacting the ground. Consumes a Cold Infusion if possible to cause each Projectile to lodge into the enemy then explode.
+Numbers from level 1 to 20: Cost: (8-59) Mana; Cast Time: 0.80 sec; Critical Hit Chance: 13.00%; Projectile Speed: 20 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/frost-darts.txt
+
+## Frost Wall
+Link name: Frost_Wall
+Tags: Spell, AoE, Cold, Duration
+Weapons: any
+Usual classes: Sorceress
+Does: Create a wall of Ice Crystals which holds back enemies. The Crystals explode if sufficiently damaged, or if pushed hard enough, damaging nearby enemies. Consumes a Lightning Infusion if possible to add another Lightning explosion if destroyed.
+Numbers from level 1 to 20: Cost: (24-79) Mana; Cooldown Time: 3.00 s; Cast Time: 0.80 sec; Critical Hit Chance: 11.00%; Lightning-Infused: Critical Hit Chance: 9.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/frost-wall.txt
+
+## Frostbolt
+Link name: Frostbolt
+Tags: Spell, Projectile, AoE, Cold, Repeatable
+Weapons: any
+Usual classes: Sorceress
+Does: Fire a slow-moving Piercing Projectile that is effective at Chilling enemies and explodes on colliding with terrain.
+Numbers from level 1 to 20: Cost: (10-59) Mana; Cast Time: 0.80 sec; Critical Hit Chance: 12.00%; Projectile Speed: 2.8 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/frostbolt.txt
+
+## Hexblast
+Link name: Hexblast
+Tags: Spell, AoE, Chaos, Payoff, Repeatable
+Weapons: any
+Usual classes: Witch
+Does: Detonate a Curse on every enemy in an area, causing explosions of Chaos damage but removing the Curse. The explosions are larger and more damaging from Curses for which at least half of the duration has expired.
+Numbers from level 1 to 20: Cost: (49-127) Mana; Cast Time: 1.00 sec; Critical Hit Chance: 7.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/hexblast.txt
+
+## Ice Nova
+Link name: Ice_Nova
+Tags: Spell, AoE, Cold, Duration, Nova, Repeatable
+Weapons: any
+Usual classes: Sorceress
+Does: Conjure a wave of ice in all directions, Knocking Back enemies based on how close they are to you. Casting Ice Nova targeting near a Frostbolt Projectile will cause it to originate from the Frostbolt instead of you. Consumes a Cold Infusion if possible to leave a patch of Chilled Ground.
+Numbers from level 1 to 20: Cost: (7-74) Mana; Cast Time: 1.00 sec; Critical Hit Chance: 12.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ice-nova.txt
+
+## Incinerate
+Link name: Incinerate
+Tags: Spell, AoE, Sustained, Fire, Duration, Channelling
+Weapons: any
+Usual classes: Sorceress
+Does: Gain fuel by spending Mana on any Skill, then use the accumulated fuel to conjure a torrent of Fire from your hand, Igniting enemies in front of you. The flames grow stronger the longer you Channel. Consumes a Fire Infusion if possible to also create Ignited Ground. Cannot gain fuel while using this skill.
+Numbers from level 1 to 20: Cast Time: 0.25 sec; Critical Hit Chance: 6.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/incinerate.txt
+
+## Lightning Conduit
+Link name: Lightning_Conduit
+Tags: Spell, AoE, Lightning, Payoff
+Weapons: any
+Usual classes: Sorceress
+Does: Call down Lightning to hit all enemies in a cone in front of you, dealing significantly more damage to Shocked enemies. If there is a Shocked enemy in the target area, additional lightning bolts are distributed among the targets hit. Targeting close to you will cause you to jump back as you cast.
+Numbers from level 1 to 20: Cost: (94-195) Mana; Cast Time: 2.40 sec; Critical Hit Chance: 10.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/lightning-conduit.txt
+
+## Lightning Warp
+Link name: Lightning_Warp
+Tags: Spell, AoE, Lightning, Duration, Remnant, Repeatable
+Weapons: any
+Usual classes: Sorceress
+Does: Target an enemy to either teleport inside the target's body if they are under the Cull threshold, causing it to violently explode, or to apply a Debuff to them, which will cause the same effect if that enemy falls under the Cull threshold during its duration. Can also be used on Ball Lightning Projectiles. On teleport, the target is destroyed, and the explosion deals Lightning damage to surrounding enemies. If targeting an enemy, the explosion also creates Shocked Ground. Creates a Lightning Infusion on successful use. Highlights enemies that can be Culled.
+Numbers from level 1 to 20: Cost: (25-83) Mana; Cast Time: 0.50 sec; Critical Hit Chance: 11.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/lightning-warp.txt
+
+## Living Bomb
+Link name: Living_Bomb
+Tags: Spell, AoE, Fire, Duration, Remnant
+Weapons: any
+Usual classes: Sorceress
+Does: Plant a seed of Fire inside an enemy. Dealing enough damage to the enemy, or killing it outright, causes the seed to explode, dealing damage in an area and leaving behind a Fire Infusion Remnant.
+Numbers from level 1 to 20: Cost: (11-85) Mana; Cast Time: 0.60 sec; Critical Hit Chance: 7.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/living-bomb.txt
+
+## Mana Tempest
+Link name: Mana_Tempest
+Tags: Spell, Buff, Lightning, Storm
+Weapons: any
+Usual classes: Sorceress
+Does: Create a storm of arcane energies that Empowers your Mana-costing Spells while you remain inside it. Maintaining the storm constantly drains your Mana, and spending more causes it to drain faster. The storm will dissipate when you exit it or run out of Mana.
+Numbers from level 1 to 20: Cost: 1% Mana per second; Cooldown Time: 1.00 s; Cast Time: 0.60 sec
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/mana-tempest.txt
+
+## Orb of Storms
+Link name: Orb_of_Storms
+Tags: Spell, AoE, Sustained, Lightning, Duration, Chaining, Orb, Remnant, Repeatable
+Weapons: any
+Usual classes: Sorceress
+Does: Create an Orb of electricity that fires Chaining Lightning bolts at nearby enemies. The Orb leaves behind a Lightning Infusion Remnant when it expires.
+Numbers from level 1 to 20: Cost: (23-129) Mana; Cast Time: 0.80 sec; Critical Hit Chance: 10.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/orb-of-storms.txt
+
+## Profane Ritual
+Link name: Profane_Ritual
+Tags: Spell, AoE, Chaos, Duration, Repeatable
+Weapons: any
+Usual classes: Witch
+Does: Mark a Corpse with a profane rune, dealing Chaos damage over time to nearby enemies. When the ritual is complete the Corpse is consumed and you gain a Power Charge.
+Numbers from level 1 to 20: Cost: (15-65) Mana; Cast Time: 1.00 sec
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/profane-ritual.txt
+
+## Snap
+Link name: Snap
+Tags: Spell, AoE, Lightning, Cold, Fire, Payoff, Remnant, Repeatable
+Weapons: any
+Usual classes: Sorceress
+Does: Consume the elemental energy from a Frozen, Shocked or Ignited enemy, creating an elemental blast that leaves behind an Infusion Remnant. The blast will spread to other enemies affected by the same Ailment, but those blasts cannot spread further. Can also be cast on a Frostbolt to create a larger cold blast.
+Numbers from level 1 to 20: Cost: (12-89) Mana; Cast Time: 0.75 sec; Critical Hit Chance: 13.00%; Lightning: Critical Hit Chance: 11.00%; Fire: Critical Hit Chance: 8.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/snap.txt
+
+## Soul Extraction
+Link name: Soul_Extraction
+Tags: Spell, AoE, Sustained, Chaos, Duration, Channelling
+Weapons: any
+Usual classes: Witch
+Does: Reach forward and Channel to tear the souls of enemies in front of you, dealing Chaos Damage. Removes Decay on the enemy to do massively increased Damage.
+Numbers from level 1 to 20: Cost: (40.23-85.75) Mana per second; Cast Time: 0.50 sec
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/soul-extraction.txt
+
+## Spark
+Link name: Spark
+Tags: Spell, Projectile, Lightning, Duration, Repeatable
+Weapons: any
+Usual classes: Sorceress
+Does: Launch a spray of sparking Projectiles that travel erratically along the ground until they hit an enemy or expire. Consumes a Cold Infusion if possible to fire many sparks in a circle.
+Numbers from level 1 to 20: Cost: (5-56) Mana; Cast Time: 0.70 sec; Critical Hit Chance: 9.00%; Projectile Speed: 10 metres per Second; Cold-Infused: Critical Hit Chance: 11.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/spark.txt
+
+## Spell Totem
+Link name: Spell_Totem
+Tags: Totem, Spell, Duration, Conditional, Meta
+Weapons: any
+Usual classes: Druid
+Does: Consume any combination of 3 Power and/or Endurance Charges to raise a Totem that uses socketed Spells. Cannot use Skills with Cooldowns.
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/spell-totem.txt
+
+## Temporal Chains
+Link name: Temporal_Chains
+Tags: Spell, AoE, Duration, Curse, Repeatable
+Weapons: any
+Usual classes: Sorceress
+Does: Curse all enemies in an area, Slowing them and making other effects on them expire more slowly.
+Numbers from level 1 to 20: Cost: (76-178) Mana; Cast Time: 0.70 sec
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/temporal-chains.txt
+
+## Thrashing Vines
+Link name: Thrashing_Vines
+Tags: Spell, AoE, Sustained, Physical, Duration, Plant
+Weapons: any
+Usual classes: Druid
+Does: Spur the growth of huge vines, which emerge randomly within the target area. The vines crash to the ground then retreat, targeting nearby enemies if possible.
+Numbers from level 1 to 20: Cost: (46-152) Mana; Cast Time: 1.00 sec; Critical Hit Chance: 10.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/thrashing-vines.txt
+
+## Thunderstorm
+Link name: Thunderstorm
+Tags: Spell, AoE, Sustained, Lightning, Duration, Storm
+Weapons: any
+Usual classes: Druid
+Does: Conjure a thunderstorm which causes lightning strikes and torrential rain in an area. Enemies in the area are Drenched, causing them to become Shocked or Frozen more easily. Plants in the area become Overgrown.
+Numbers from level 1 to 20: Cost: (23-129) Mana; Cast Time: 0.90 sec; Critical Hit Chance: 9.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/thunderstorm.txt
+
+## Tornado
+Link name: Tornado
+Tags: Spell, AoE, Physical, Lightning, Cold, Fire, Duration, Wind, Storm
+Weapons: any
+Usual classes: Druid
+Does: Create a storm that sucks in enemies and deals Physical damage over time. A Tornado that overlaps an Elemental Ground Surface absorbs that surface's Debuff, applying it to enemies inside the Tornado and causing the Tornado to deal extra damage of that element.
+Numbers from level 1 to 20: Cost: (42-110) Mana; Cast Time: 0.75 sec
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/tornado.txt
+
+## Volcano
+Link name: Volcano
+Tags: Spell, Projectile, AoE, Sustained, Fire, Duration, Channelling
+Weapons: any
+Usual classes: Druid
+Does: Uplift a volcano from the earth, damaging enemies standing on it and releasing a spray of molten Projectiles. While the volcano persists, Slamming it will cause another Projectile spray. Channelling this Skill for longer makes the initial eruption more violent, but does not affect subsequent Projectile sprays.
+Numbers from level 1 to 20: Cost: (7-73) Mana (6-61.33) Mana per second; Cast Time: 0.80 sec; Critical Hit Chance: 8.00%; Projectile Speed: 5 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/volcano.txt
+
+## Vulnerability
+Link name: Vulnerability
+Tags: Spell, AoE, Physical, Duration, Curse, Repeatable
+Weapons: any
+Usual classes: Witch
+Does: Curse all targets in an area after a short delay, making Hits against them ignore a portion of their Armour.
+Numbers from level 1 to 20: Cost: (76-178) Mana; Cast Time: 0.70 sec
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/vulnerability.txt
+

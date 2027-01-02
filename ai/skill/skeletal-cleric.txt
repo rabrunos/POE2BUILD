@@ -1,0 +1,46 @@
+# Skeletal Cleric
+
+Link name: Skeletal_Cleric
+Tags: Minion, Persistent, Undead
+Weapons: any
+Usual classes: Witch
+Does: Activate to summon Reviving Skeletal Clerics that heal other minions and revive fallen Skeletons.
+Numbers from level 1 to 20: Reservation: (21-20) Spirit; Revive Skeleton: Cooldown Time: 5.00 s; Revive Skeleton: Cast Time: 1.20 sec; Heal: Cast Time: 1.00 sec
+
+## Effects
+
+
+
+## Supports that fit (29)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Atziris_Call [lineage, rare drop]: [DNT-UNUSED] Supports Spells you use yourself which Hit targets. On Critical Hit with Supported Spells, Trigger Atziri's Storm at the location of the nearest target.
+- Brutus_Brain [lineage, rare drop]: Minions from Supported Skills cannot be Damaged; Minions from Supported Skills deal no Damage {Meat Shield}
+- Catharsis: Disabled, does nothing.
+- Concentrated_Area: Supported Skills deal 30% more Area Damage; Supported Skills have 50% less Area of Effect
+- Crazed_Minions: Supported Minions deal 40% more Damage if they have Revived Recently
+- Deathmarch: Minions from Supported Skills heal Allied Minions within 3 metres for 25% of Supported Minions' life on death, as well as removing all Ailments from those Minions
+- Elemental_Army: Minions from Supported Skills have +30% to all Elemental Resistances
+- Essence_Harvest: Recoup 8% of your maximum Mana when a Persistent Reviving Minion created by Supported Skill dies
+- Feeding_Frenzy_II (weaker: I): Minions from Supported Skills deal 35% more Damage; Minions from Supported Skills take 30% more Damage
+- From_the_Icy_Brink: Supported Minions cause 200% more Freeze Buildup if they have Revived Recently; Supported Minions Convert 100% of Physical Damage to Cold Damage if they have Revived Recently; Supported Minions Gain 40% of Damage as Extra Cold Damage if they have Revived Recently {Crazed Minions}
+- Hulking_Minions: Minions from Supported Skills are Gigantic
+- Infernal_Legion_III (weaker: I, II): Minions from Supported Skills take 20% of their maximum Life as Fire Damage per second; Minions from Supported Skills Ignite Enemies within a radius of 2 metres as though dealing Base Fire Damage equal to 15% of Minion's Maximum Life
+- Last_Gasp: Minions from Supported Skills die 4 seconds after their Life is reduced to 0
+- Magnified_Area_II (weaker: I): Supported Skills have 45% increased Area of Effect [cost 130%] {Increased Area of Effect}
+- Meat_Shield_II (weaker: I): Minions from Supported Skills deal 40% less Damage; Minions from Supported Skills take 40% less Damage
+- Minion_Instability: Minions from Supported Skills explode when reduced to Low Life, dealing 15% of their maximum Life as Fire Damage to surrounding Enemies
+- Minion_Mastery: +1 to Level of Supported Minion Skills {Mastery}
+- Muster: Supported Undead Minions deal 7% more damage for each different type of Reviving Undead Minion you have summoned
+- Potent_Exposure: Exposure applied by Supported Skills has 30% increased effect
+- Rapid_Casting_II (weaker: I): Supported Skills have 20% increased Cast Speed
+- Sacrificial_Lamb_II (weaker: I): Minions created by Supported Skills are always considered to be Detonatable; Your Skills target Minions from Supported Skills within 6 metres if possible
+- Shifting_Rapid_Casting: Supported Skills have 10% increased Cast Speed for each different Spell you've Cast in the last eight seconds {Rapid Casting}
+- Slow_Potency: Debuffs inflicted with Supported Skills have 15% increased Slow Magnitude
+- Tecrods_Revenge [lineage, rare drop]: Minions from Supported Skills die 20 seconds after their Life is reduced to 0; Minions from Supported Skills gain Soul Eater when their Life is reduced to 0; Minions from Supported Skills gain 40% increased Attack and Cast Speed when their Life is reduced to 0 {Last Gasp}
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Constellation [lineage, rare drop]: Supported Non-Instant Skills have +2 Cooldown uses; Supported Skills have 50% less Cooldown Recovery Rate; Supported Skills deal 8% more Damage for each different Skill with a Cooldown you have used in the past 8 seconds [cost 150%] {Second Wind}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}
+- Uhtreds_Rite [lineage, rare drop]: Supported Skills grant Overflowing Chalice for 1 second per 1 second of their cooldown; Supported Skills deal 20% more damage if you've used a Life Flask in the past 8 seconds; Supported Skills have 20% increased Mana Cost Efficiency if you've used a Mana Flask in the past 8 seconds

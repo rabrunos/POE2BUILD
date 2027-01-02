@@ -58,7 +58,8 @@
   "none": "Nada encontrado. Tente menos palavras ou busque por efeito no montador.",
   "missing": "Não achamos esta página",
   "foot": "Projeto de fã, não oficial. Path of Exile 2 e as ilustrações pertencem à Grinding Gear Games. Dados via PoE2DB e Path of Building Community.",
-  "tree": "Árvore"
+  "tree": "Árvore",
+  "aiGuide": "Guia para IA montar builds"
  },
  "en": {
   "locale": "en_US",
@@ -119,7 +120,8 @@
   "none": "Nothing found. Try fewer words, or search by effect in the planner.",
   "missing": "We could not find this page",
   "foot": "Unofficial fan project. Path of Exile 2 and its artwork belong to Grinding Gear Games. Data via PoE2DB and Path of Building Community.",
-  "tree": "Tree"
+  "tree": "Tree",
+  "aiGuide": "Guide for AI to make builds"
  },
  "es": {
   "locale": "es_ES",
@@ -180,7 +182,8 @@
   "none": "Sin resultados. Prueba con menos palabras o busca por efecto en el creador.",
   "missing": "No encontramos esta página",
   "foot": "Proyecto de fans, no oficial. Path of Exile 2 y sus ilustraciones pertenecen a Grinding Gear Games. Datos de PoE2DB y Path of Building Community.",
-  "tree": "Árbol"
+  "tree": "Árbol",
+  "aiGuide": "Guía para que una IA cree builds"
  },
  "fr": {
   "locale": "fr_FR",
@@ -241,7 +244,8 @@
   "none": "Aucun résultat. Essayez moins de mots ou cherchez par effet dans le créateur.",
   "missing": "Page introuvable",
   "foot": "Projet de fan non officiel. Path of Exile 2 et ses illustrations appartiennent à Grinding Gear Games. Données de PoE2DB et Path of Building Community.",
-  "tree": "Arbre"
+  "tree": "Arbre",
+  "aiGuide": "Guide pour créer un build avec une IA"
  },
  "de": {
   "locale": "de_DE",
@@ -302,7 +306,8 @@
   "none": "Nichts gefunden. Versuche weniger Wörter oder suche im Planer nach Effekten.",
   "missing": "Seite nicht gefunden",
   "foot": "Inoffizielles Fanprojekt. Path of Exile 2 und die Illustrationen gehören Grinding Gear Games. Daten von PoE2DB und Path of Building Community.",
-  "tree": "Baum"
+  "tree": "Baum",
+  "aiGuide": "Anleitung für KI zum Erstellen von Builds"
  },
  "ru": {
   "locale": "ru_RU",
@@ -363,7 +368,8 @@
   "none": "Ничего не найдено. Сократите запрос или ищите по эффекту в планировщике.",
   "missing": "Страница не найдена",
   "foot": "Неофициальный фанатский проект. Path of Exile 2 и его изображения принадлежат Grinding Gear Games. Данные: PoE2DB, Path of Building Community и RePoE.",
-  "tree": "Дерево"
+  "tree": "Дерево",
+  "aiGuide": "Руководство для ИИ по созданию билдов"
  },
  "ja": {
   "locale": "ja_JP",
@@ -424,7 +430,8 @@
   "none": "見つかりませんでした。語を減らすか、プランナーで効果から検索してください。",
   "missing": "ページが見つかりません",
   "foot": "非公式のファンプロジェクトです。Path of Exile 2とその画像はGrinding Gear Gamesに帰属します。データ：PoE2DB、Path of Building Community、RePoE。",
-  "tree": "ツリー"
+  "tree": "ツリー",
+  "aiGuide": "AI向けビルド作成ガイド"
  },
  "ko": {
   "locale": "ko_KR",
@@ -485,7 +492,8 @@
   "none": "결과가 없습니다. 단어를 줄이거나 플래너에서 효과로 검색하세요.",
   "missing": "페이지를 찾을 수 없습니다",
   "foot": "비공식 팬 프로젝트입니다. Path of Exile 2와 관련 이미지는 Grinding Gear Games의 자산입니다. 데이터: PoE2DB, Path of Building Community, RePoE.",
-  "tree": "트리"
+  "tree": "트리",
+  "aiGuide": "AI용 빌드 제작 안내"
  },
  "th": {
   "locale": "th_TH",
@@ -546,7 +554,8 @@
   "none": "ไม่พบผลลัพธ์ ลองใช้คำน้อยลง หรือค้นหาตามผลในหน้าจัดบิลด์",
   "missing": "ไม่พบหน้านี้",
   "foot": "โครงการแฟนเมดที่ไม่เป็นทางการ Path of Exile 2 และภาพประกอบเป็นของ Grinding Gear Games ข้อมูลจาก PoE2DB, Path of Building Community และ RePoE",
-  "tree": "ต้นไม้"
+  "tree": "ต้นไม้",
+  "aiGuide": "คู่มือสำหรับ AI ในการสร้างบิลด์"
  },
  "tw": {
   "locale": "zh_TW",
@@ -607,7 +616,8 @@
   "none": "沒有結果。請減少關鍵字，或在規劃中依效果搜尋。",
   "missing": "找不到此頁面",
   "foot": "非官方玩家專案。Path of Exile 2 及其圖像屬於 Grinding Gear Games。資料來自 PoE2DB、Path of Building Community 與 RePoE。",
-  "tree": "天賦樹"
+  "tree": "天賦樹",
+  "aiGuide": "AI 規劃流派指南"
  },
  "cn": {
   "locale": "zh_CN",
@@ -668,6 +678,7 @@
   "none": "没有结果。请减少关键字，或在规划中依效果搜索。",
   "missing": "找不到此页面",
   "foot": "非官方玩家项目。Path of Exile 2 及其图像属于 Grinding Gear Games。数据来自 PoE2DB、Path of Building Community 与 RePoE。游戏文本由繁体中文版转换，名称可能与国服不同。",
-  "tree": "天赋树"
+  "tree": "天赋树",
+  "aiGuide": "AI 规划流派指南"
  }
 }

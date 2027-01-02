@@ -1,0 +1,229 @@
+# Skills for spears
+
+Skill gems. Open the address of a skill to see every support that fits it.
+
+## Ancestral Cry
+Link name: Ancestral_Cry
+Tags: Warcry, Attack, Buff, Trigger, Melee, Slam, Projectile, AoE, Fire, Duration, Nova, Conditional
+Weapons: Claw, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword, None
+Usual classes: Warrior
+Does: Perform a Warcry using Glory gained by Igniting enemies to turn you into an embodiment of Kaom. While embodying Kaom, you Trigger Volcanic Steps while travelling, Melee Strikes and Slams you use are Ancestrally Boosted, and your Melee Strikes Trigger Volcanic Eruption.
+Numbers from level 1 to 20: Cost: (29-44) Mana; Use Time: 0.80 sec; Projectile Speed: 4 metres per Second; Requires: Any Melee Martial Weapon or Unarmed; Volcanic Steps: Use Time: 1.00 sec; Volcanic Steps: Attack Damage: (149-245)% of base; Volcanic Steps: Projectile Speed: 4 metres per Second; Volcanic Eruption: Cooldown Time: 0.40 s; Volcanic Eruption: Use Time: 1.00 sec; Volcanic Eruption: Attack Damage: (165-211)% of base; Volcanic Eruption: Projectile Speed: 4 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ancestral-cry.txt
+
+## Barrage
+Link name: Barrage
+Tags: Spell, Buff
+Weapons: Bow, Spear
+Usual classes: Huntress, Ranger
+Does: Ready a volley of arrows or spears, Empowering your next Repeatable Bow or Projectile Spear Attack to Repeat multiple times. Consumes your Frenzy Charges on use to add additional repeats.
+Numbers from level 1 to 20: Cost: (18-51) Mana; Cooldown Time: 2.00 s; Cast Time: 0.70 sec; Requires: Bows, Spears
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/barrage.txt
+
+## Blood Hunt
+Link name: Blood_Hunt
+Tags: Attack, Melee, Strike, AoE, Physical, Payoff
+Weapons: Spear
+Usual classes: Huntress
+Does: Lunge at a target and skewer them. Hitting an enemy that has suffered Blood Loss will cause a blood explosion and also Consume Bleeding. This skill cannot be Ancestrally Boosted.
+Numbers from level 1 to 20: Cost: (11-36) Mana; Added Attack Time: +0.15 s; Attack Damage: (85-243)% of base; Requires: Spears; Explosion: Attack Damage: (170-487)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/blood-hunt.txt
+
+## Cull The Weak
+Link name: Cull_The_Weak
+Tags: Attack, Melee, Strike, AoE
+Weapons: Spear
+Usual classes: Huntress
+Does: Dash to an enemy and run them through, Culling enemies if their life is low enough and performing additional dashing Strikes to other Cullable targets in range if your target was Culled. Each enemy killed by this strike grants a Frenzy Charge, with higher Rarity monsters granting additional Charges. Enemies around you that can be Culled will be highlighted.
+Numbers from level 1 to 20: Cost: (8-42) Mana; Attack Speed: 75% of base; Attack Damage: (109-281)% of base; Requires: Spears
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/cull-the-weak.txt
+
+## Disengage
+Link name: Disengage
+Tags: Attack, Melee, Strike, AoE, Travel
+Weapons: Spear
+Usual classes: Huntress
+Does: Jump back as you rupture the earth in front of you with spearpoints, damaging enemies. Consumes the Parried Debuff on Hitting enemies to release a shockwave and grant you a Frenzy Charge. This skill can be used while using other skills, and causes Strikes and Projectiles to miss you while jumping. This skill cannot be Ancestrally Boosted.
+Numbers from level 1 to 20: Cost: (5-36) Mana; Cooldown Time: 1.50 s; Added Attack Time: +0.2 s; Attack Damage: (85-308)% of base; Requires: Spears; Shockwave: Attack Damage: (120-490)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/disengage.txt
+
+## Eclipse
+Link name: Eclipse
+Tags: Spell, Buff, Conditional
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword, None
+Usual classes: Shadow
+Does: Build Glory by gaining Darkness. When you have maximum Glory, you may entreat Prospero for aid, binding your Shades to your will. While the Skill lasts, every Attack you make counts as being used from Stealth and your Shades cannot expire. However, your Darkness drains at an accelerating rate, and the Skill ends when you run out.
+Numbers from level 1 to 20: Cost: (65-116) Mana; Cast Time: 0.75 sec; Requires: Any Martial Weapon, Unarmed
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/eclipse.txt
+
+## Elemental Sundering
+Link name: Elemental_Sundering
+Tags: Attack, Melee, AoE, Lightning, Cold, Fire, Nova, Payoff
+Weapons: Spear
+Usual classes: Huntress
+Does: Plunge your Spear into the ground to emit a pulse that Consumes Freeze, Shock and Ignite on a number of nearby enemies, Allies and Corpses. The pulse itself deals no damage, but each Ailment Consumed causes an explosion of the corresponding elemental damage type.
+Numbers from level 1 to 20: Cost: (23-50) Mana; Attack Speed: 80% of base; Requires: Spears; Cold: Attack Damage: (765-1429)%; Fire: Attack Damage: (273-510)%; Lightning: Attack Damage: (306-572)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/elemental-sundering.txt
+
+## Explosive Spear
+Link name: Explosive_Spear
+Tags: Attack, Projectile, AoE, Fire, Duration, Detonator, Repeatable
+Weapons: Spear
+Usual classes: Huntress
+Does: Hurl a single payload Spear that pierces through enemies and lodges in terrain where it lands. The Spear will explode at the end of its Detonation Time or if Detonated. Consumes a Frenzy Charge if you have one to explode immediately, dealing more damage in a cross-shaped area and creating Ignited Ground.
+Numbers from level 1 to 20: Cost: (5-34) Mana; Attack Speed: 80% of base; Attack Damage: (50-156)% of base; Projectile Speed: 30 metres per Second; Requires: Spears; Explosion: Attack Damage: (135-489)%; Frenzy-Charged: Attack Damage: (200-817)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/explosive-spear.txt
+
+## Fangs of Frost
+Link name: Fangs_of_Frost
+Tags: Attack, Melee, Strike, AoE, Cold, Duration
+Weapons: Spear
+Usual classes: Huntress
+Does: Perform an icy stab that exploits enemies who are already off balance. Hitting a Parried target Consumes the Debuff to cause an explosion of frost and leave Chilled Ground.
+Numbers from level 1 to 20: Cost: (6-32) Mana; Attack Speed: 85% of base; Attack Damage: (115-296)% of base; Requires: Spears; Explosion: Attack Damage: (134-449)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/fangs-of-frost.txt
+
+## Glacial Lance
+Link name: Glacial_Lance
+Tags: Attack, Projectile, AoE, Cold, Duration, Repeatable
+Weapons: Spear
+Usual classes: Huntress
+Does: Throw a single Piercing lance that leaves icy fragments in its wake. The fragments Chill nearby enemies. Consumes a Frenzy Charge if possible to cause the glacial fragments created by the first Projectile to explode outwards after a short duration, peppering enemies with shrapnel.
+Numbers from level 1 to 20: Cost: (17-55) Mana; Attack Speed: 60% of base; Attack Damage: (213-405)% of base; Projectile Speed: 32.5 metres per Second; Requires: Spears; Explosion: Attack Damage: (314-755)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/glacial-lance.txt
+
+## Ice-Tipped Arrows
+Link name: Ice_Tipped_Arrows
+Tags: Spell, Attack, Buff, Trigger, Projectile, AoE, Cold, Duration, Fragment
+Weapons: Bow, Spear
+Usual classes: Ranger
+Does: Ready your active Bow or Spear, Empowering your next Repeatable Bow or Projectile Spear Attacks to Convert Physical Damage to Cold Damage and Trigger Ice Fragments on Hit at most once per enemy per Skill use. This Skill's cooldown can be bypassed by expending a Frenzy Charge. Cannot Empower Sustained Skills.
+Numbers from level 1 to 20: Cost: (31-63) Mana; Cooldown Time: 12.00 s; Cast Time: 0.70 sec; Requires: Bows, Spears; Ice Fragments: Cooldown Time: 0.15 s; Ice Fragments: Cast Time: 1.00 sec; Ice Fragments: Attack Damage: (109-187)% of base; Ice Fragments: Projectile Speed: 3.2 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ice-tipped-arrows.txt
+
+## Lightning Spear
+Link name: Lightning_Spear
+Tags: Attack, Projectile, AoE, Lightning, Repeatable
+Weapons: Spear
+Usual classes: Huntress
+Does: Throw a single copy of your spear. When it hits an enemy it bursts, firing secondary lightning bolt Projectiles at multiple other enemies within a large area around it. Consumes a Frenzy Charge if possible to cause the main spear to split into multiple copies on impact, each of which then bursts.
+Numbers from level 1 to 20: Cost: (9-46) Mana; Attack Speed: 60% of base; Attack Damage: (133-343)% of base; Projectile Speed: 30 metres per Second; Requires: Spears; Lightning Bolts: Attack Damage: (91-234)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/lightning-spear.txt
+
+## Primal Strikes
+Link name: Primal_Strikes
+Tags: Attack, Melee, Strike, AoE, Lightning, Payoff
+Weapons: Spear
+Usual classes: Huntress
+Does: Perform a Lightning-charged stab that can be chained into a combination of up to three attacks. The first two attacks conjure a charging Wildwood spirit if they Hit a Shocked enemy and refresh Shock duration. The third attack is a large swipe that inflicts Elemental Exposure, and can Consume Shock to conjure a stampede of spirits.
+Numbers from level 1 to 20: Cost: (15-38) Mana; Attack Speed: 80% of base; Attack Damage: (146-250)% of base; Requires: Spears; Final Strike: Attack Damage: (182-312)%; Spirits: Attack Damage: (224-435)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/primal-strikes.txt
+
+## Rake
+Link name: Rake
+Tags: Attack, Melee, Strike, AoE, Physical
+Weapons: Spear
+Usual classes: Huntress
+Does: Dash towards an enemy and perform a lacerating slash, inflicting Bleeding on all enemies struck.
+Numbers from level 1 to 20: Cost: (7-40) Mana; Added Attack Time: +0.4 s; Attack Damage: (61-181)% of base; Requires: Spears
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/rake.txt
+
+## Rapid Assault
+Link name: Rapid_Assault
+Tags: Attack, Melee, Strike, AoE, Physical, Duration
+Weapons: Spear
+Usual classes: Huntress
+Does: Perform a series of six rapid stabs. The final stab inflicts Bleeding and leaves a spearhead stuck in the target, Maiming them for a duration. Detonator Skills will cause the stuck spearheads to explode, dealing further damage to the target and other nearby enemies.
+Numbers from level 1 to 20: Cost: (17-69) Mana; Attack Speed: 40% of base; Attack Damage: (36-78)% of base; Requires: Spears; Final Strike: Attack Damage: (142-312)%; Explosion: Attack Damage: (249-546)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/rapid-assault.txt
+
+## Shockwave Totem
+Link name: Shockwave_Totem
+Tags: Attack, Totem, Melee, Slam, AoE, Duration, Nova
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword
+Usual classes: Druid, Warrior
+Does: Raise a Totem that Slams the ground around it, repeatedly damaging nearby enemies. Jagged Ground erupts when hit by this Slam, damaging enemies standing on it. The Totem cannot create Jagged Ground. This Skill can be used while Shapeshifted.
+Numbers from level 1 to 20: Cost: (6-30) Mana; Requires: Any Martial Weapon; Slam: Cost: (6-30) Mana; Slam: Attack Speed: 50% of base; Slam: Attack Damage: (30-66)% of base; Jagged Ground Eruption: Attack Damage: (108-237)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shockwave-totem.txt
+
+## Spear of Solaris
+Link name: Spear_of_Solaris
+Tags: Attack, Projectile, AoE, Sustained, Fire, Conditional
+Weapons: Spear
+Usual classes: Huntress
+Does: Build Glory by inflicting Freeze, Shock or Ignite on enemies. When you have maximum Glory you may call forth the Azmeri goddess Solaris, jumping backwards and throwing your Spear in the air. On landing the spear deals heavy damage in an area, then calls a divine skybeam that pulses periodically and creates expanding Ignited Ground. Modifiers to number of Projectiles fired do not apply to this skill.
+Numbers from level 1 to 20: Cost: (51-91) Mana; Added Attack Time: +1.4 s; Attack Damage: (374-612)% of base; Requires: Spears; Pulse: Attack Damage: (75-122)%; Ignited Ground: Attack Damage: (872-1429)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/spear-of-solaris.txt
+
+## Spearfield
+Link name: Spearfield
+Tags: Attack, Melee, AoE, Sustained, Duration, Hazard
+Weapons: Spear
+Usual classes: Huntress
+Does: Stab the ground causing multiple spears to burst out of the ground in front of you in a large area. The spears remain for a duration, or explode when enemies touch them, damaging and Maiming them.
+Numbers from level 1 to 20: Cost: (9-39) Mana; Attack Speed: 70% of base; Requires: Spears; Explosion: Attack Damage: (73-204)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/spearfield.txt
+
+## Storm Lance
+Link name: Storm_Lance
+Tags: Attack, Projectile, AoE, Sustained, Lightning, Duration, Repeatable
+Weapons: Spear
+Usual classes: Huntress
+Does: Throw an electrified Spear that lodges in the ground and periodically zaps nearby enemies with Lightning bolts. If the Spear is Detonated by another Skill, it immediately unleashes a volley of bolts and expires. Consumes a Frenzy Charge if possible to fire bolts more frequently for a shorter duration, automatically Detonate at the end of its duration, and create Shocked Ground on Detonation.
+Numbers from level 1 to 20: Cost: (11-46) Mana; Attack Speed: 60% of base; Attack Damage: (85-187)% of base; Projectile Speed: 30 metres per Second; Requires: Spears; Frenzy-Charged: Attack Damage: (36-102)%; Lodged Spear: Attack Damage: (36-91)%; Detonation: Attack Damage: (189-531)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/storm-lance.txt
+
+## Thunderous Leap
+Link name: Thunderous_Leap
+Tags: Attack, Melee, Slam, AoE, Lightning, Detonator, Travel
+Weapons: Spear
+Usual classes: Huntress
+Does: Leap into the air and plunge your Spear into the ground at the target location, emitting a Lightning-charged shockwave.
+Numbers from level 1 to 20: Cost: (29-76) Mana; Added Attack Time: +1.1 s; Attack Damage: (212-449)% of base; Requires: Spears
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/thunderous-leap.txt
+
+## Toxic Domain
+Link name: Toxic_Domain
+Tags: Buff, Attack, AoE, Physical, Chaos, Duration, Plant
+Weapons: Bow, Crossbow, Spear
+Usual classes: Ranger
+Does: Create an area of Toxic Bloom on the ground around you. While in the Bloom, you have increased Skill costs, Regenerate Life, and your Projectile Attacks Trigger Toxic Pustule on Hit.
+Numbers from level 1 to 20: Cost: (70-106) Mana; Cooldown Time: 11.00 s; Attack Damage: (222-312)% of base; Requires: Bows, Spears, Crossbows; Toxic Pustule: Attack Damage: (89-138)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/toxic-domain.txt
+
+## Twister
+Link name: Twister
+Tags: Attack, Projectile, AoE, Duration, Repeatable, Wind
+Weapons: Spear
+Usual classes: Huntress
+Does: Whip up a twister with a flick of your Spear. The twister moves forward erratically, Blinding and repeatedly Hitting enemies within. If a twister touches a Whirlwind from your other skills, it Consumes the Whirlwind to create additional twisters that deal more damage. Passing over Elemental Ground Surfaces or Consuming an elemental Whirlwind will grant twisters extra damage of that element.
+Numbers from level 1 to 20: Cost: (4-32) Mana; Attack Speed: 80% of base; Attack Damage: (65-171)% of base; Projectile Speed: 7.5 metres per Second; Requires: Spears
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/twister.txt
+
+## Whirling Slash
+Link name: Whirling_Slash
+Tags: Attack, Melee, Strike, AoE, Staged, Wind
+Weapons: Spear
+Usual classes: Huntress
+Does: Perform a circular slash that kicks up a Whirlwind around you, Slowing enemies and Blinding them in its area of effect. Leaving the area collapses the storm, dealing damage and causing Knockback.
+Numbers from level 1 to 20: Cost: (5-39) Mana; Attack Speed: 70% of base; Attack Damage: (70-218)% of base; Requires: Spears; Whirlwind: Attack Damage: (60-217)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/whirling-slash.txt
+
+## Whirlwind Lance
+Link name: Whirlwind_Lance
+Tags: Attack, Projectile, AoE, Duration, Repeatable, Wind
+Weapons: Spear
+Usual classes: Huntress
+Does: Throw a Spear with enough force to kick up a Whirlwind where it lands, Slowing enemies and Blinding them in its area of effect. Entering the Whirlwind collapses it, dealing damage and causing Knockback. Consumes a Frenzy Charge if possible to create the Whirlwind with one more than its normal maximum number of stages.
+Numbers from level 1 to 20: Cost: (21-46) Mana; Attack Speed: 60% of base; Attack Damage: (221-343)% of base; Projectile Speed: 30 metres per Second; Requires: Spears; Whirlwind: Attack Damage: (125-217)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/whirlwind-lance.txt
+
+## Wind Serpent's Fury
+Link name: Wind_Serpents_Fury
+Tags: Attack, Melee, AoE, Sustained, Conditional, Wind
+Weapons: Spear
+Usual classes: Huntress
+Does: Consume all Frenzy Charges to perform a gigantic spear thrust that Knocks Back enemies. For each Frenzy Charge consumed, a Wind Serpent follows in the spear's wake. Each Serpent also damages and Knocks Back enemies.
+Numbers from level 1 to 20: Cost: (38-69) Mana; Attack Speed: 40% of base; Attack Damage: (388-598)% of base; Requires: Spears; Serpent: Attack Damage: (258-398)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/wind-serpents-fury.txt
+

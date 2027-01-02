@@ -1,0 +1,49 @@
+# Sniper's Mark
+
+Link name: Snipers_Mark
+Tags: Mark, Duration
+Weapons: any
+Usual classes: Ranger
+Does: Mark a target. The next Critical Hit the target receives Activates the Mark, Consuming it to deal extra damage and grant you a Frenzy Charge, with higher Rarity monsters granting additional Charges.
+Numbers from level 1 to 20: Cost: (33-79) Mana; Cooldown Time: 6.00 s
+
+## Effects
+
+- Limit 1 Marked targets
+- Maximum Mark duration is 8 seconds
+- Next Critical Hit against Marked Enemy has (38-77)% increased Critical Damage Bonus
+- Normal and Magic monsters grant 1 Frenzy Charge Rare monsters grant 2 Frenzy Charges Unique monsters grant 3 Frenzy Charges
+
+## Supports that fit (29)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Ataluis_Bloodletting [lineage, rare drop]: Supported Skills have Mana Costs Converted to Life Costs; Supported Skills Gain 2% of Damage as extra Physical Damage per 20 Life cost, up to 40% {Lifetap}
+- Atziris_Impatience [lineage, rare drop]: Lose 25% of maximum Life, Mana, and Energy Shield when you use Supported Skills; Supported Skills have 100% increased cooldown recovery rate {Cooldown Recovery}
+- Catharsis: Disabled, does nothing.
+- Charge_Profusion_II (weaker: I): Supported Skills have 30% chance to grant an additional Charge; Supported Skills have 15% chance to grant an additional random Charge [cost 120%]
+- Charged_Mark: Supported Mark Skills Trigger Charged Mark when they are Activated; Shocked Ground radius is (1.4-2.3) metres; Creates Shocked Ground with a 6 second duration
+- Charged_Sparks: Generate a Power Charge with Supported Skills provides a Buff that causes your next 3 Spell casts to Trigger Spark; Base: Deals (1-8) to (7-144) Lightning Damage; Base: Fires (4-9) Projectiles; Base: Projectile duration is 2 seconds; Base: Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds
+- Compressed_Duration_II (weaker: I): Supported Skills have 35% less Skill Effect Duration
+- Cooldown_Recovery_II (weaker: I): Supported Skills have 40% increased cooldown recovery rate [cost 130%]
+- Deliberation: Supported Skills deal 20% more Damage; 30% more Movement Speed penalty while using Supported Skills
+- Efficiency_II (weaker: I): Supported Skills have 40% less Cost
+- Eternal_Mark: Marks from Supported Skills are not Consumed the first time they Activate [cost 110%]
+- Greatwolfs_Bane [lineage, rare drop]: Provides a Buff that causes your next 1 Attacks to trigger Bloodmoon Beams when you generate an Endurance Charge with Supported Skills; Base: Inflicts Corrupted Blood on Hit equal to 100% of Damage Dealt; Base: Impact radius is 1.6 metres; Base: Calls down a Bloodmoon Beam on a target and up to (4-5) other targets, all within 6 metres of you [cost 120%] {Lunar Bombardment}
+- Lifetap: Supported Skills have Mana Costs Converted to Life Costs
+- Lunar_Bombardment: Provides a Buff that causes your next 1 Attacks to trigger Moonbeams when you generate a Frenzy Charge with Supported Skills; Base: Converts 100% of Physical damage to Cold damage; Base: Impact radius is 1.6 metres; Base: Calls down a Moonbeam on a target and up to (4-5) other targets, all within 6 metres of you
+- Mark_for_Death_II (weaker: I): Targets Marked by Supported Skills take 40% increased Armour Break [cost 120%]
+- Mark_of_Siphoning_II (weaker: I): Enemies Marked by Supported Skills cause you to Leech Mana equal to 8% of Physical Attack Damage they take from your Hits; Enemies Marked by Supported Skills cause you to Leech Life equal to 8% of Physical Attack Damage they take from your Hits [cost 140%]
+- Mobility: 25% less Movement Speed penalty while using Supported Skills
+- Overabundance_III (weaker: I, II): A random Curse is inflicted on you when you use Supported Skills, ignoring Curse limit; Limits of Supported Skills are doubled
+- Pervasive_Profanity: Supported Skills consume up to 10 Corpses within 5 metres on use, if possible; Supported Skills deal 5% more Chaos Damage for each Corpse consumed this way {Profanity}
+- Polar_Sparks: Generate a Power Charge with Supported Skills provides a Buff that causes your next 3 Spell casts to Trigger Spark; Base: Deals (2-61) to (4-91) Cold Damage; Base: Fires (4-9) Projectiles; Base: Projectile duration is 2 seconds; Base: Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds {Charged Sparks}
+- Profanity: Supported Skills consume a Corpse within 5 metres on use, if possible; Supported Skills deal 30% more Chaos Damage if consuming a Corpse
+- Prolonged_Duration_II (weaker: I): Supported Skills have 35% more Skill Effect Duration [cost 120%]
+- Reprieve: Reprieve radius is 3.5 metres; Reprieve duration is 1 second; Reprieve Slows targets by 40%
+- Second_Wind_III (weaker: I, II): Supported Skills have 40% less Cooldown Recovery Rate; When a Supported Skill is used and goes on cooldown, recover 1% of maximum Life per second of cooldown; Supported Skills have twice as many Cooldown Uses [cost 150%]
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Constellation [lineage, rare drop]: Supported Non-Instant Skills have +2 Cooldown uses; Supported Skills have 50% less Cooldown Recovery Rate; Supported Skills deal 8% more Damage for each different Skill with a Cooldown you have used in the past 8 seconds [cost 150%] {Second Wind}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}
+- Uhtreds_Rite [lineage, rare drop]: Supported Skills grant Overflowing Chalice for 1 second per 1 second of their cooldown; Supported Skills deal 20% more damage if you've used a Life Flask in the past 8 seconds; Supported Skills have 20% increased Mana Cost Efficiency if you've used a Mana Flask in the past 8 seconds

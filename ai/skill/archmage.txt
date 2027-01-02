@@ -1,0 +1,41 @@
+# Archmage
+
+Link name: Archmage
+Tags: Buff, Persistent, Lightning
+Weapons: any
+Usual classes: Sorceress
+Does: While active, causes your Non-Channelling Spells to cost additional mana and deal extra Lightning damage, both based on your maximum Mana.
+Numbers from level 1 to 20: Reservation: 100 Spirit
+
+## Effects
+
+- Non-Channelling Spells Gain 4% of Damage as extra Lightning damage for each 100 maximum Mana you have
+- Non-Channelling Spells cost an additional (6.7-6.1)% of your maximum Mana
+
+## Supports that fit (23)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Arbiters_Reach [lineage, rare drop]: Allies in your Presence gain Guard equal to 10% of your maximum Life for 6 seconds, every 6 seconds while a Supported Skill is active
+- Atmospheric_Mana: Insufficient Mana doesn't prevent casting or Triggering Spells if you reached Low Mana Recently while a Supported Skill is active
+- Atziris_Communion [lineage, rare drop]: Supported Skills Reserve a percentage of your maximum Life equal to 66% of base Spirit Reservation
+- Cannibalism_II (weaker: I): 3% of maximum Life recovered on kill while a Supported Skill is active
+- Clarity_II (weaker: I): 50% Increased Mana Regeneration Rate while a Supported Skill is active
+- Cool_Headed: 50% less Ignite duration on you while a Supported Skill is active
+- Direstrike_II (weaker: I): Deal 70% increased Attack Damage while on Low Life while a Supported Skill is active
+- Healing_Runes: Lose up to 10% of your maximum Runic Ward every 5 seconds to heal nearby allies for a total of 200% of the amount of Ward lost
+- Her_Declaration [lineage, rare drop]: Enemies entering your Presence while a Supported Skill is active are Intimidated for 4 seconds
+- Herbalism_II (weaker: I): 50% Increased Recovery from Life Flasks while a Supported Skill is active
+- Lightning_Mastery: +1 to Level of Supported Lightning Skills {Mastery}
+- Mysticism_II (weaker: I): 35% increased effect of Mysticism while a Supported Skill is active; You have Mysticism while on full Energy Shield while a Supported Skill is active
+- Precision_II (weaker: I): 50% Increased Accuracy Rating while a Supported Skill is active
+- Puppet_Master_II (weaker: I): 50% Surpassing Chance to gain a Puppet Master stack when one of your Minions is Revived while a Supported Skill is active
+- Seraphs_Heart [lineage, rare drop]: Enemy Hits have 20% chance to treat all your Resistances as being 90% while a Supported Skill is active
+- Strong_Hearted: 50% less Shock duration on you while a Supported Skill is active
+- Thornskin_II (weaker: I): Deal 70% increased Thorns Damage while a Supported Skill is active
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}
+- Upwelling_II (weaker: I): Your Minions deal 50% increased Damage while you are not on full Mana while a Supported Skill is active {Upwellling}
+- Vitality_II (weaker: I): Regenerate 2% of maximum Life per second while a Supported Skill is active
+- Warm_Blooded: 50% less Freeze duration on you while a Supported Skill is active

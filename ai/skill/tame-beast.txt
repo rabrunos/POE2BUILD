@@ -1,0 +1,37 @@
+# Tame Beast
+
+Link name: Tame_Beast
+Tags: Minion, Companion, Persistent, Duration
+Weapons: any
+Usual classes: Huntress
+Does: Conjure Azmeri wisps to engulf a Rare Beast for a duration, Hindering them. If you defeat the Beast while it is engulfed in wisps, it will be captured by this gem, transforming the gem to instead allow you to summon the Beast as a Reviving Companion.
+Numbers from level 1 to 20: Cost: (42-99) Mana
+
+## Effects
+
+- While this Gem is Socketed you can view Monster Categories on Enemies
+- Wisp duration is (9.2-11.8) seconds
+- Tamed Beast retains up to four monster modifiers when summoned
+
+## Supports that fit (18)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Ataluis_Bloodletting [lineage, rare drop]: Supported Skills have Mana Costs Converted to Life Costs; Supported Skills Gain 2% of Damage as extra Physical Damage per 20 Life cost, up to 40% {Lifetap}
+- Cathas_Brilliance [lineage, rare drop]: Minions from Supported Skills Blind Enemies within a 2 metre radius; Minions from Supported Skills Ignite Enemies within a radius of 2 metres as though dealing Base Fire Damage equal to 10% of Minion's Maximum Life {Infernal Legion}
+- Catharsis: Disabled, does nothing.
+- Compressed_Duration_II (weaker: I): Supported Skills have 35% less Skill Effect Duration
+- Efficiency_II (weaker: I): Supported Skills have 40% less Cost
+- Lifetap: Supported Skills have Mana Costs Converted to Life Costs
+- Loyalty: 10% of Damage you take from Hits is taken from Supported Companions' Life before you; Minions from Supported Skills have 30% less maximum Life
+- Minion_Mastery: +1 to Level of Supported Minion Skills {Mastery}
+- Pervasive_Profanity: Supported Skills consume up to 10 Corpses within 5 metres on use, if possible; Supported Skills deal 5% more Chaos Damage for each Corpse consumed this way {Profanity}
+- Profanity: Supported Skills consume a Corpse within 5 metres on use, if possible; Supported Skills deal 30% more Chaos Damage if consuming a Corpse
+- Prolonged_Duration_II (weaker: I): Supported Skills have 35% more Skill Effect Duration [cost 120%]
+- Reprieve: Reprieve radius is 3.5 metres; Reprieve duration is 1 second; Reprieve Slows targets by 40%
+- Romiras_Requital [lineage, rare drop]: 10% of Damage you take from Hits is taken from Supported Companions' Life before you; You Recoup 200% of Damage taken from Supported Minions' Life this way as Life; Minions from Supported Skills have 30% less maximum Life {Loyalty}
+- Tangmazus_Thurible [lineage, rare drop]: Companions from Supported Skills are Gigantic; Companions from Supported Skills have +4 to Evasion Rating per 10 Evasion Rating you have; Companions from Supported Skills have +4 to Deflection Rating per 10 Deflection Rating you have {Hulking Minions}
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}
+- Viridis_Lead [lineage, rare drop]: Companions from Supported Skills have 10% increased Critical Hit Chance for each time you've Critically Struck Recently with an Attack, up to 100%; Companions from Supported Skills have 5% increased Critical Bonus for each time you've Critically Struck Recently with an Attack, up to 50%

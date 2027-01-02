@@ -1,0 +1,624 @@
+# Persistent skills: auras, heralds, banners, triggers and other buffs that reserve Spirit
+
+Skill gems. Open the address of a skill to see every support that fits it.
+
+## Alchemist's Boon
+Link name: Alchemists_Boon
+Tags: Buff, Persistent, Aura
+Weapons: any
+Usual classes: Huntress, Ranger
+Does: While active, grants you Flask charges passively and causes Life and Mana recovery from your Flasks to also apply to Allies in your Presence.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/alchemists-boon.txt
+
+## Arcane Parry
+Link name: Arcane_Parry
+Tags: Buff, Attack, Persistent, Trigger, Melee, AoE, Physical, Duration
+Weapons: any
+Usual classes: Duelist
+Does: While active, imbues your Parry with Arcane Force over time. When fully imbued, your next successful Parry will Trigger Arcane Wave, applying the Parried Debuff to all enemies Hit and enhancing your weapons with Mana Leech for a short duration.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Arcane Wave: Critical Hit Chance: 5.00%; Arcane Wave: Attack Damage: (145-398)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/arcane-parry.txt
+
+## Archmage
+Link name: Archmage
+Tags: Buff, Persistent, Lightning
+Weapons: any
+Usual classes: Sorceress
+Does: While active, causes your Non-Channelling Spells to cost additional mana and deal extra Lightning damage, both based on your maximum Mana.
+Numbers from level 1 to 20: Reservation: 100 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/archmage.txt
+
+## Arctic Armour
+Link name: Arctic_Armour
+Tags: Buff, Spell, Persistent, Sustained, Cold, Staged
+Weapons: any
+Usual classes: Sorceress
+Does: While active, conjures an icy barrier that gains stages over time. While the barrier has stages, Melee Attacks that hit you will remove a stage to cause a burst of ice that deals Cold Spell damage to the attacker.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Cooldown Time: 0.25 s; Cast Time: Instant; Critical Hit Chance: 11.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/arctic-armour.txt
+
+## Attrition
+Link name: Attrition
+Tags: Buff, Persistent
+Weapons: any
+Usual classes: Mercenary
+Does: While active, causes you to deal more Hit damage to Rare and Unique enemies the longer you've been fighting them, and gain Culling Strike against them once you've been fighting them for long enough.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/attrition.txt
+
+## Barkskin
+Link name: Barkskin
+Tags: Buff, Persistent, Duration
+Weapons: any
+Usual classes: Druid
+Does: While active, taking Hit damage from enemies to your Energy Shield causes you to gain Armour for a short duration. Armour gained from multiple Hits can stack. The total Armour gained from this Skill cannot exceed the Item Armour on your Equipped Armour Items.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/barkskin.txt
+
+## Barrier Invocation
+Link name: Barrier_Invocation
+Tags: Buff, Persistent, Trigger, Invocation, Meta
+Weapons: any
+Usual classes: Monk, Sorceress, Witch
+Does: While active, gains Energy when your Energy Shield is damaged by Enemy Hits. Using the Invocation once sufficient Energy is gathered will consume the Energy to trigger socketed Spells, and can trigger them multiple times if it has enough Energy.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Cooldown Time: 0.20 s
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/barrier-invocation.txt
+
+## Berserk
+Link name: Berserk
+Tags: Buff, Persistent
+Weapons: any
+Usual classes: Duelist, Warrior
+Does: While active, strengthens your Rage, but causes you to lose Life while not losing Rage.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/berserk.txt
+
+## Bind Spectre
+Link name: Bind_Spectre
+Tags: Minion, Persistent
+Weapons: any
+Usual classes: Witch
+Does: Capture the spirit of a defeated monster, transforming this gem to instead allow you to summon the monster's ghost as a Reviving Minion.
+Numbers from level 1 to 20: Cost: (42-99) Mana
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/bind-spectre.txt
+
+## Blasphemy
+Link name: Blasphemy
+Tags: Buff, Persistent, AoE, Aura, Meta
+Weapons: any
+Usual classes: Witch
+Does: Turn socketed Curse skills into vile Auras, applying their effects to all nearby enemies.
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/blasphemy.txt
+
+## Blink
+Link name: Blink
+Tags: Buff, Spell, Persistent, Travel
+Weapons: any
+Usual classes: Sorceress
+Does: While active, replaces your dodge roll with a short-cooldown Spell that allows you to tunnel through space, instantly reappearing a medium distance away.
+Numbers from level 1 to 20: Reservation: 60 Spirit; Cost: 0 Mana; Cooldown Time: (4.10-3.50) s; Cast Time: 0.70 sec
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/blink.txt
+
+## Briarpatch
+Link name: Briarpatch
+Tags: Buff, Spell, Persistent, AoE, Sustained, Physical, Duration, Plant
+Weapons: any
+Usual classes: Druid
+Does: While active, a portion of the Physical Attack damage you deal is stored. Casting a Spell uses the stored damage to create a patch of Thorny Ground that deals Spell damage to moving enemies.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Cast Time: Instant; Critical Hit Chance: 10.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/briarpatch.txt
+
+## Cast on Critical
+Link name: Cast_on_Critical
+Tags: Buff, Persistent, Trigger, Meta
+Weapons: any
+Usual classes: Witch
+Does: While active, gains Energy when you Critically Hit enemies and triggers socketed Spells on reaching maximum Energy.
+Numbers from level 1 to 20: Reservation: 100 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/cast-on-critical.txt
+
+## Cast on Dodge
+Link name: Cast_on_Dodge
+Tags: Buff, Persistent, Trigger, Meta
+Weapons: any
+Usual classes: Monk
+Does: While active, gains Energy when you dodge roll and triggers socketed spells on reaching maximum Energy.
+Numbers from level 1 to 20: Reservation: 100 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/cast-on-dodge.txt
+
+## Cast on Elemental Ailment
+Link name: Cast_on_Elemental_Ailment
+Tags: Buff, Persistent, Trigger, Lightning, Cold, Fire, Meta
+Weapons: any
+Usual classes: Sorceress
+Does: While active, gains Energy when you Freeze, Shock, or Ignite enemies, and triggers socketed spells on reaching maximum Energy.
+Numbers from level 1 to 20: Reservation: 100 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/cast-on-elemental-ailment.txt
+
+## Cast on Minion Death
+Link name: Cast_on_Minion_Death
+Tags: Buff, Minion, Persistent, Trigger, Meta
+Weapons: any
+Usual classes: Witch
+Does: While active, gains Energy when one of your Persistent Minions is Killed, and triggers socketed Spells upon reaching maximum Energy. Very underlevelled Minions will incur an Energy generation penalty. Cannot socket Spells which create Minions.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/cast-on-minion-death.txt
+
+## Charge Regulation
+Link name: Charge_Regulation
+Tags: Buff, Persistent
+Weapons: any
+Usual classes: Mercenary, Monk
+Does: While active, you gain powerful Buffs based on your active Charges. However, maintaining the Buff Consumes Charges every few seconds.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/charge-regulation.txt
+
+## Cloak of Darkness
+Link name: Cloak_of_Darkness
+Tags: Buff, Persistent
+Weapons: any
+Usual classes: Shadow
+Does: Coalesce the shadows around you to protect you from harm. While active, any Darkness that you consume will be converted into Guard.
+Numbers from level 1 to 20: Reservation: 60 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/cloak-of-darkness.txt
+
+## Combat Frenzy
+Link name: Combat_Frenzy
+Tags: Buff, Persistent
+Weapons: any
+Usual classes: Duelist, Huntress, Ranger
+Does: While active, grants you a Frenzy Charge when you Freeze, Electrocute or Pin an enemy. This can only occur once every few seconds.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/combat-frenzy.txt
+
+## Convalescence
+Link name: Convalescence
+Tags: Spell, Buff, Persistent, Duration
+Weapons: any
+Usual classes: Sorceress
+Does: While active, grants a skill that you can use to instantly begin Recharging Energy Shield and gain a Buff for a duration that prevents that Recharge being interrupted. The Buff is removed at maximum Energy Shield and the skill cannot be used while Energy Shield is full.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Cost: 20 Mana; Cooldown Time: 30.00 s; Cast Time: 0.50 sec
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/convalescence.txt
+
+## Defiance Banner
+Link name: Defiance_Banner
+Tags: Banner, Buff, Persistent, AoE, Aura, Duration, Conditional
+Weapons: any
+Usual classes: Duelist, Mercenary
+Does: While active, Attacking enemies builds Glory. When you have maximum Glory, you can place an inspiring Banner for a duration with an Aura that grants you and nearby Allies Armour, Evasion and movement speed.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/defiance-banner.txt
+
+## Dread Banner
+Link name: Dread_Banner
+Tags: Banner, Buff, Persistent, AoE, Aura, Duration, Conditional
+Weapons: any
+Usual classes: Duelist, Mercenary, Warrior
+Does: While active, Attacking enemies builds Glory. When you have maximum Glory, you can place an inspiring Banner for a duration with an Aura that grants you and nearby Allies Elemental Ailment Threshold, Maximum Elemental Resistances and Flask charges.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/dread-banner.txt
+
+## Elemental Conflux
+Link name: Elemental_Conflux
+Tags: Buff, Persistent, Lightning, Cold, Fire, Duration
+Weapons: any
+Usual classes: Sorceress
+Does: Tap into a current of raw and unpredictable Elemental power, causing you to deal greatly more damage of a randomly chosen Element. The Element affected changes frequently, though the same Element can be affected multiple times in succession.
+Numbers from level 1 to 20: Reservation: 60 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/elemental-conflux.txt
+
+## Elemental Invocation
+Link name: Elemental_Invocation
+Tags: Buff, Persistent, Trigger, Lightning, Cold, Fire, Invocation, Meta
+Weapons: any
+Usual classes: Monk, Sorceress
+Does: While active, gains Energy when you Freeze, Shock or Ignite an enemy. Using the Invocation once sufficient Energy is gathered will consume the Energy to trigger socketed Spells, and can trigger them multiple times if it has enough Energy.
+Numbers from level 1 to 20: Reservation: 60 Spirit; Cooldown Time: 0.20 s
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/elemental-invocation.txt
+
+## Eternal Rage
+Link name: Eternal_Rage
+Tags: Buff, Persistent
+Weapons: any
+Usual classes: Druid
+Does: While active, you constantly regenerate Rage.
+Numbers from level 1 to 20: Reservation: 100 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/eternal-rage.txt
+
+## Feral Invocation
+Link name: Feral_Invocation
+Tags: Buff, Persistent, Invocation, Meta
+Weapons: Talisman
+Usual classes: Druid
+Does: While active, gains Energy when you spend Mana. Using the Invocation once sufficient Energy is gathered will consume the Energy to create visages which attack once with a socketed Shapeshifting Attack, creating multiple visages if it has enough Energy.
+Numbers from level 1 to 20: Reservation: 60 Spirit; Cooldown Time: 0.20 s; Requires: Talismans
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/feral-invocation.txt
+
+## Ghost Dance
+Link name: Ghost_Dance
+Tags: Buff, Persistent
+Weapons: any
+Usual classes: Monk, Shadow
+Does: While active, causes you to periodically gain Ghost Shrouds. If you are Hit while you have a Ghost Shroud, it is immediately consumed to recover Energy Shield based on your Evasion.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ghost-dance.txt
+
+## Grim Bargain
+Link name: Grim_Bargain
+Tags: Buff, Persistent
+Weapons: any
+Usual classes: Shadow
+Does: You've made a dark deal with Prospero. While active, you gain Darkness regeneration when you Critically Hit and your Darkness is more powerful.
+Numbers from level 1 to 20: Reservation: 60 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/grim-bargain.txt
+
+## Grim Feast
+Link name: Grim_Feast
+Tags: Buff, Spell, Minion, Persistent, Remnant
+Weapons: any
+Usual classes: Witch
+Does: While active, your Reviving Minions store a percentage of their maximum Life in a collectible Grim Remnant on death. Using Grim Resurrection Consumes the Life you've collected to Revive up to that much total Life of dead Minions.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Grim Resurrection: Cooldown Time: 1.00 s; Grim Resurrection: Cast Time: 0.40 sec
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/grim-feast.txt
+
+## Herald of Ash
+Link name: Herald_of_Ash
+Tags: Attack, Buff, Persistent, AoE, Fire, Herald
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword
+Usual classes: Druid, Warrior
+Does: While active, enemies you sufficiently Overkill with non-Herald Attacks will cause an explosion that Ignites nearby enemies based on the Overkill damage dealt.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Requires: Any Martial Weapon
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/herald-of-ash.txt
+
+## Herald of Blood
+Link name: Herald_of_Blood
+Tags: Buff, Attack, Persistent, AoE, Physical, Herald, Payoff
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword
+Usual classes: Duelist, Huntress
+Does: While active, Bleeding deals increased damage and killing an enemy with Blood Loss will cause a bloody explosion that deals Physical Attack damage to surrounding enemies. This damage is not based on your Weapon, but is partially based on their accumulated Blood Loss.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Requires: Any Martial Weapon
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/herald-of-blood.txt
+
+## Herald of Ice
+Link name: Herald_of_Ice
+Tags: Buff, Attack, Persistent, AoE, Cold, Herald, Payoff
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword
+Usual classes: Druid, Monk, Ranger
+Does: While active, Shattering an enemy with a non-Herald Attack Hit will cause an icy explosion that deals Attack damage to surrounding enemies.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Requires: Any Martial Weapon; Explosion: Attack Damage: (93-286)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/herald-of-ice.txt
+
+## Herald of Plague
+Link name: Herald_of_Plague
+Tags: Buff, Persistent, Chaos, Herald
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword
+Usual classes: Ranger, Shadow
+Does: While active, killing a Poisoned enemy spreads its Poison to other nearby enemies, and has a chance to also Hinder them.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Requires: Any Martial Weapon
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/herald-of-plague.txt
+
+## Herald of Thunder
+Link name: Herald_of_Thunder
+Tags: Buff, Attack, Persistent, AoE, Lightning, Herald, Payoff
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword
+Usual classes: Huntress, Mercenary, Monk, Ranger
+Does: While active, killing Shocked enemies with a non-Herald Attack Hit will cause subsequent Attack Hits to release lightning bolts which deal Attack damage to all surrounding enemies.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Requires: Any Martial Weapon; Bolt: Attack Damage: (40-122)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/herald-of-thunder.txt
+
+## Iron Ward
+Link name: Iron_Ward
+Tags: Buff, Persistent, AoE, Physical, Nova
+Weapons: any
+Usual classes: Warrior
+Does: While active, stores a percentage of the Physical damage that is prevented by your Armour or other sources of damage reduction. Using this Skill releases the stored damage as a nova of spikes.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/iron-ward.txt
+
+## Jagged Edge
+Link name: Jagged_Edge
+Tags: Buff, Persistent, Duration
+Weapons: Claw, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword
+Usual classes: Shadow
+Does: While active, extracting Impales coats your Melee Weapons in shards. Each shard grants base Physical damage to your Melee Hits.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Requires: Any Melee Martial Weapon
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/jagged-edge.txt
+
+## Lingering Illusion
+Link name: Lingering_Illusion
+Tags: Buff, Persistent, Duration, Remnant
+Weapons: any
+Usual classes: Monk
+Does: While active, creates a short-lived illusory copy of yourself whenever you dodge roll. The copy can be damaged by enemies, and copies that are destroyed by an enemy will drop a Remnant that grants you a Power Charge on pickup.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Illusion: Cost: 10 Mana
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/lingering-illusion.txt
+
+## Magma Barrier
+Link name: Magma_Barrier
+Tags: Buff, Attack, Persistent, Trigger, Melee, AoE, Fire
+Weapons: any
+Usual classes: Warrior
+Does: While active, increases your Block Chance passively and imbues your Shield with lava over time. When fully imbued, your next Block with your Shield raised will expend the lava to Trigger the Magma Spray skill and grant you an Endurance Charge.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Requires: Any Shield; Magma Spray: Critical Hit Chance: 5.00%; Magma Spray: Attack Damage: (227-694)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/magma-barrier.txt
+
+## Mana Remnants
+Link name: Mana_Remnants
+Tags: Buff, Persistent, Remnant
+Weapons: any
+Usual classes: Sorceress
+Does: Conjure surging arcane energy to restore your Mana. While active, enemies you kill affected by Elemental Ailments have a chance to spawn a Mana Remnant, and Critically Hitting a target with Elemental Ailments spawns a Mana Remnant every few seconds. Picking up a Mana Remnant grants you Mana which can Overflow maximum Mana.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/mana-remnants.txt
+
+## Overwhelming Presence
+Link name: Overwhelming_Presence
+Tags: Buff, Persistent, Aura
+Weapons: any
+Usual classes: Druid, Duelist, Mercenary, Warrior
+Does: While active, emits an Aura that makes enemies in your Presence easier to Stun and inflict Elemental Ailments upon.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/overwhelming-presence.txt
+
+## Plague Bearer
+Link name: Plague_Bearer
+Tags: Buff, Persistent, AoE, Physical, Chaos, Nova
+Weapons: any
+Usual classes: Ranger, Shadow
+Does: While active, stores a portion of the Damage your Poisons are applying to targets. Using this Skill unleashes the stored Poison to damage and apply Necrotic Poison to enemies around you.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/plague-bearer.txt
+
+## Projected Mirage
+Link name: Projected_Mirage
+Tags: Buff, Persistent, Trigger, Duration, Meta
+Weapons: Bow, Crossbow, Spear
+Usual classes: Huntress, Ranger
+Does: While active, dodge rolling will Trigger a Mirage that uses Socketed Projectile Attacks for a short duration, then vanishes.
+Numbers from level 1 to 20: Reservation: 60 Spirit; Requires: Bows, Spears, Crossbows; Mirage: Cooldown Time: 10.00 s
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/projected-mirage.txt
+
+## Raging Spirits
+Link name: Raging_Spirits
+Tags: Buff, Minion, Persistent, Fire, Duration, Undead
+Weapons: any
+Usual classes: Witch
+Does: While active, Fire Spells you or your Meta Minions use will also summon Raging Spirits, which are short-lived flaming skulls that rush at nearby enemies and rapidly Attack them, ignoring commands. Enemies will not directly engage these Minions, and can pass through them.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/raging-spirits.txt
+
+## Ravenous Swarm
+Link name: Ravenous_Swarm
+Tags: Buff, Minion, Persistent, Physical, Chaos, Duration
+Weapons: any
+Usual classes: Witch
+Does: While active and enemies are present, swarms of insects emerge from your body to pursue nearby enemies. The swarms are untargetable Minions that Attack enemies poisoning them and Breaking their Armour.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/ravenous-swarm.txt
+
+## Reaper's Invocation
+Link name: Reapers_Invocation
+Tags: Buff, Persistent, Trigger, Invocation, Meta
+Weapons: any
+Usual classes: Monk
+Does: While active, gains Energy when you kill an enemy with a Melee Attack. Using the Invocation once sufficient Energy is gathered will consume the Energy to trigger socketed Spells, and can trigger them multiple times if it has enough Energy.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Cooldown Time: 0.20 s
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/reapers-invocation.txt
+
+## Rhoa Mount
+Link name: Rhoa_Mount
+Tags: Minion, Buff, Companion, Persistent
+Weapons: any
+Usual classes: Huntress, Ranger
+Does: Harnesses a Companion Rhoa you can mount while you're wielding a Bow or Spear. While mounted you can use Bow, thrown Spear, and Mark Skills, and are much less slowed while using Skills, but being Hit will cause Heavy Stun buildup. While you aren't mounted, the Rhoa will attack your enemies alongside you with its beak, but can be damaged.
+Numbers from level 1 to 20: Reservation: 100 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/rhoa-mount.txt
+
+## Sacrifice
+Link name: Sacrifice
+Tags: Buff, Minion, Persistent
+Weapons: any
+Usual classes: Witch
+Does: While active, your Undead Reviving Minions can be used in place of Corpses by your skills, but your Minions Revive more slowly.
+Numbers from level 1 to 20: Reservation: 60 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/sacrifice.txt
+
+## Savage Fury
+Link name: Savage_Fury
+Tags: Buff, Persistent, Duration
+Weapons: any
+Usual classes: Druid
+Does: While active, your Fury builds from Attacking enemies. Using this Skill releases your Fury to send you into a bestial frenzy, gaining damage and Onslaught but constantly losing life and forcing you into animal form. The frenzy ends immediately if you return to human form. You cannot gain Fury while in a frenzy.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/savage-fury.txt
+
+## Scavenged Plating
+Link name: Scavenged_Plating
+Tags: Buff, Persistent, Physical, Duration
+Weapons: any
+Usual classes: Warrior
+Does: While active, uses fragments of armour scavenged from enemies to bolster your own. Fully Breaking an enemy's Armour grants you stacks of Scavenged Plating for a duration based on the enemy's Rarity, and you gain Armour and Thorns per stack. Normal enemies grant 1 stack, Magic enemies grant 2 stacks, Rare enemies grant 5 stacks and Unique enemies grant 10 stacks.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/scavenged-plating.txt
+
+## Scrap Collector
+Link name: Scrap_Collector
+Tags: Buff, Persistent, Remnant
+Weapons: any
+Usual classes: Shadow
+Does: Scavenge the battlefield for scrap parts to use as explosives. While active, your Traps and Grenades leave behind Scrap Remnants when they detonate. Collecting Scraps will let you gain Ordnance which allow extra uses of your Trap and Grenade cooldowns.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/scrap-collector.txt
+
+## Seething Metal
+Link name: Seething_Metal
+Tags: Attack, Buff, Sword, Persistent, Trigger, Projectile, AoE, Duration
+Weapons: One Hand Sword, Two Hand Sword
+Usual classes: Duelist
+Does: While active, Buried Blades in your Presence liquefy and reform as floating swords that travel with you. Using a Skill from Ready Stance fires the accumulated swords at targets in front of you.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Projectile Speed: 26 metres per Second; Requires: One Hand Swords, Two Hand Swords; Projectile: Attack Damage: (107-327)% of base; Projectile: Projectile Speed: 26 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/seething-metal.txt
+
+## Shard Scavenger
+Link name: Shard_Scavenger
+Tags: Buff, Persistent, Physical, Lightning, Cold, Fire, Duration
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: While active, Consuming Freeze, Shock, Ignite, or Fully Broken Armour on an enemy Reloads your Crossbow, restores one cooldown use for your Grenades and grants a Buff causing Crossbow Attacks to not consume bolts for a duration. This can only occur once every few seconds.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Requires: Crossbows
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/shard-scavenger.txt
+
+## Siphon Elements
+Link name: Siphon_Elements
+Tags: Buff, Persistent, Lightning, Cold, Fire, Remnant
+Weapons: any
+Usual classes: Sorceress
+Does: While active, has a chance to create an Infusion Remnant when you Freeze, Shock or Ignite a target.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/siphon-elements.txt
+
+## Skeletal Arsonist
+Link name: Skeletal_Arsonist
+Tags: Minion, Persistent, Fire, Detonator, Undead
+Weapons: any
+Usual classes: Witch
+Does: Activate to summon bomb-throwing, Reviving Skeletal Arsonists that can detonate other Minions on Command.
+Numbers from level 1 to 20: Reservation: (50-39) Spirit; Command: Cost: (12-93) Mana; Explosive Demise: Cooldown Time: 3.00 s; Explosive Demise: Attack Damage: 300% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/skeletal-arsonist.txt
+
+## Skeletal Brute
+Link name: Skeletal_Brute
+Tags: Minion, Warcry, Persistent, Physical, Payoff, Undead
+Weapons: any
+Usual classes: Witch
+Does: Activate to summon hard-hitting, Reviving Skeletal Brutes that can Stun Primed enemies and Warcry on Command. This Warcry Intimidates nearby enemies and Consumes Freeze on enemies and allies to deal damage in an Area around them.
+Numbers from level 1 to 20: Reservation: (51-48) Spirit; Command: Cost: (40-83) Mana; Initial Strike: Cooldown Time: 4.00 s; Initial Strike: Attack Speed: 120% of base; Initial Strike: Attack Damage: 180% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/skeletal-brute.txt
+
+## Skeletal Cleric
+Link name: Skeletal_Cleric
+Tags: Minion, Persistent, Undead
+Weapons: any
+Usual classes: Witch
+Does: Activate to summon Reviving Skeletal Clerics that heal other minions and revive fallen Skeletons.
+Numbers from level 1 to 20: Reservation: (21-20) Spirit; Revive Skeleton: Cooldown Time: 5.00 s; Revive Skeleton: Cast Time: 1.20 sec; Heal: Cast Time: 1.00 sec
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/skeletal-cleric.txt
+
+## Skeletal Frost Mage
+Link name: Skeletal_Frost_Mage
+Tags: Minion, Persistent, Cold, Undead
+Weapons: any
+Usual classes: Witch
+Does: Activate to summon Reviving Skeletal Frost Mages that can envelop your Minions in an icy shield on Command.
+Numbers from level 1 to 20: Reservation: (49-39) Spirit; Command: Cost: (31-173) Mana; Ice Bomb: Cooldown Time: 8.00 s; Ice Bomb: Cast Time: 1.25 sec; Ice Bomb: Critical Hit Chance: 12.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/skeletal-frost-mage.txt
+
+## Skeletal Reaver
+Link name: Skeletal_Reaver
+Tags: Minion, Persistent, Physical, Undead
+Weapons: any
+Usual classes: Witch
+Does: Activate to summon aggressive, Reviving Skeletal Reavers that can enrage on Command. Skeletal Reavers do more Attack Damage and gain increased Attack speed based on their Rage
+Numbers from level 1 to 20: Reservation: (35-30) Spirit; Command: Cost: (25-83) Mana; Enrage: Cooldown Time: 4.00 s
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/skeletal-reaver.txt
+
+## Skeletal Sniper
+Link name: Skeletal_Sniper
+Tags: Minion, Persistent, Physical, Fire, Chaos, Undead
+Weapons: any
+Usual classes: Witch
+Does: Activate to summon long-ranged, Reviving Skeletal Snipers that can fire a gas arrow on Command.
+Numbers from level 1 to 20: Reservation: (90-30) Spirit; Command: Cost: (8-85) Mana; Impact: Cooldown Time: 4.00 s; Impact: Attack Speed: 120% of base; Impact: Attack Damage: 80% of base; Impact: Projectile Speed: 7.5 metres per Second; Gas Cloud: Attack Damage: (220-100)%; Explosion: Attack Damage: (630-100)%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/skeletal-sniper.txt
+
+## Skeletal Storm Mage
+Link name: Skeletal_Storm_Mage
+Tags: Minion, Persistent, Lightning, Undead
+Weapons: any
+Usual classes: Witch
+Does: Activate to summon Reviving Skeletal Storm Mages that can call down a lightning strike on dead Skeletons on Command.
+Numbers from level 1 to 20: Reservation: (42-39) Spirit; Command: Cost: (59-155) Mana; Death Storm: Cooldown Time: 5.00 s; Death Storm: Cast Time: 2.00 sec; Death Storm: Critical Hit Chance: 10.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/skeletal-storm-mage.txt
+
+## Spirits of Solerai
+Link name: Spirits_of_Solerai
+Tags: Spell, Buff, Persistent, AoE, Fire, Duration
+Weapons: any
+Usual classes: Sorceress
+Does: While active, Fire Spells you or your Meta Minions use will also manifest a Spirit of Solerai for a short time. These invulnerable Spirits seek out enemies and cast your Spiritfire Spell.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Cast Time: 1.00 sec; Spiritfire: Cast Time: 1.00 sec; Spiritfire: Critical Hit Chance: 7.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/spirits-of-solerai.txt
+
+## Tame Beast
+Link name: Tame_Beast
+Tags: Minion, Companion, Persistent, Duration
+Weapons: any
+Usual classes: Huntress
+Does: Conjure Azmeri wisps to engulf a Rare Beast for a duration, Hindering them. If you defeat the Beast while it is engulfed in wisps, it will be captured by this gem, transforming the gem to instead allow you to summon the Beast as a Reviving Companion.
+Numbers from level 1 to 20: Cost: (42-99) Mana
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/tame-beast.txt
+
+## Time of Need
+Link name: Time_of_Need
+Tags: Buff, Persistent
+Weapons: any
+Usual classes: Druid, Warrior
+Does: While active, periodically invokes divine blessings to heal you and remove Curses and Elemental Ailments from you.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/time-of-need.txt
+
+## Trail of Caltrops
+Link name: Trail_of_Caltrops
+Tags: Attack, Buff, Persistent, Trigger, Projectile, AoE, Physical, Duration, Hazard
+Weapons: any
+Usual classes: Huntress, Shadow
+Does: While active, scatters caltrops in your wake when you dodge or use a Travel Skill.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Caltrops: Critical Hit Chance: 5.00%; Caltrops: Attack Damage: (64-143)% of base; Caltrops: Projectile Speed: 4 metres per Second
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/trail-of-caltrops.txt
+
+## Trinity
+Link name: Trinity
+Tags: Buff, Persistent, Lightning, Cold, Fire
+Weapons: any
+Usual classes: Druid, Huntress, Ranger
+Does: Become attuned to all Elements building up Fire, Cold and Lightning Affinity based off the highest Elemental Damage type dealt by your Hits. Your Elemental Damage is enhanced the more Affinity of any type you have.
+Numbers from level 1 to 20: Reservation: 100 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/trinity.txt
+
+## War Banner
+Link name: War_Banner
+Tags: Banner, Buff, Persistent, AoE, Aura, Duration, Conditional
+Weapons: any
+Usual classes: Duelist, Mercenary
+Does: While active, Attacking enemies builds Glory. When you have maximum Glory, you can place an inspiring Banner for a duration with an Aura that grants you and nearby Allies Attack damage, Attack speed and Accuracy.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/war-banner.txt
+
+## Wind Dancer
+Link name: Wind_Dancer
+Tags: Buff, Attack, Persistent, Trigger, AoE, Staged
+Weapons: Bow, Claw, Crossbow, Dagger, Flail, One Hand Axe, One Hand Mace, One Hand Sword, Staff, Spear, Talisman, Two Hand Axe, Two Hand Mace, Two Hand Sword
+Usual classes: Huntress, Ranger
+Does: While active, periodically grants stages of a buff that gives you more Evasion per stage. Being Hit by an Enemy while you have this buff consumes all stages to Trigger Gale Force, damaging and Knocking Back enemies around you.
+Numbers from level 1 to 20: Reservation: 30 Spirit; Requires: Any Martial Weapon; Gale Force: Cooldown Time: 0.25 s; Gale Force: Attack Damage: (27-82)% of base
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/wind-dancer.txt
+
+## Withering Presence
+Link name: Withering_Presence
+Tags: Buff, Persistent, Aura, Chaos, Duration
+Weapons: any
+Usual classes: Witch
+Does: While active, emits an Aura that periodically Withers enemies in your Presence.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/withering-presence.txt
+
+## Wolf Pack
+Link name: Wolf_Pack
+Tags: Minion, Companion, Persistent, Physical, Pack
+Weapons: any
+Usual classes: Druid
+Does: Activate to summon a Pack of Wolf Companions.
+Numbers from level 1 to 20: Reservation: 60 Spirit
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/wolf-pack.txt
+

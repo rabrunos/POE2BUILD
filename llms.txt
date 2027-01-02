@@ -1,0 +1,137 @@
+# Path of Exile 2 build planner: guide for AI assistants
+
+> https://rabrunos.github.io/poe2-almanac/ is a static site that plans Path of Exile 2 builds: unique items, skill gems, supports, two weapon sets and the passive tree. You make a build by writing a link. The site opens it, finds the names and works out the path in the passive tree. Nothing needs an account, a server or an API.
+
+Game data: Path of Building 0.27.0, passive tree 1.0. Names, numbers and effects in the files below come from that data. Prefer them over what you remember, because the game changes a lot between patches.
+
+## How to make a build
+
+1. Read the request. Fix the class, the ascendancy, the weapons of each set and the main skill. Ask only if something essential is missing. Otherwise choose and say what you chose.
+2. Open the skill list of the weapon, then the page of each main skill. That page lists the supports that fit it.
+3. Open the unique items of the weapon and of the other places you want to fill.
+4. Open the tree file of the class. Pick an ascendancy, then notables that help the main skill and keep the character alive.
+5. Write the link and give it to the person with a short explanation: how it plays, what each weapon set does, the order of the main upgrades and which rare items go in the empty places.
+
+If you cannot open a file, say so. Do not invent names.
+
+## The link
+
+```
+https://rabrunos.github.io/poe2-almanac/en/build/#plan&name=...&class=...&ascendancy=...&weapon1=...&skill=...&tree=...
+```
+
+Use the folder of the person's language instead of `en`: `pt-br`, `es`, `fr`, `de`, `ru`, `ja`, `ko`, `th`, `zh-tw` or `zh-cn`. The names in the link stay in English and the site shows them in the person's language.
+
+Write names as in the files: letters and numbers, with `_` for spaces and without apostrophes, such as `Brynhands_Mark`. Never put a space, a quote or a bracket in the link. Separate the names of a list with commas.
+
+| Parameter | Meaning |
+|---|---|
+| `name` | Name of the build |
+| `class`, `ascendancy` | For example `Warrior` and `Titan` |
+| `weapon1`, `offhand1` | Main and off hand of weapon set I |
+| `weapon2`, `offhand2` | Main and off hand of weapon set II |
+| `helmet`, `body`, `gloves`, `boots`, `belt`, `amulet`, `ring1`, `ring2` | One unique item each |
+| `lifeflask`, `manaflask`, `charm1` to `charm3`, `jewel1` to `jewel3` | One unique item each |
+| `skill` | A skill used with both weapon sets, `Skill:Support,Support`. Repeat the parameter for each skill |
+| `skill1`, `skill2` | The same, for a skill used only with set I or only with set II |
+| `tree` | Notables and keystones for both sets, including the ones of the ascendancy, most important first |
+| `tree1`, `tree2` | Notables that only count with set I or with set II |
+| `attributes` | `str`, `dex` or `int` for the attribute points on the way. Without it, the class decides |
+| `points` | Passive points to spend, up to 123. Use the level of the character minus 1, plus up to 24 from quests |
+| `spirit` | Spirit from the campaign. Without it the site uses 100, which is the total of the whole campaign |
+| `notes` | Text for the person, such as the rare items to look for. `%0A` starts a new line |
+
+Only `class` is required for the tree. Leave out what you do not want to fill.
+
+## Rules
+
+- **Gear**: the planner only holds unique items. Leave a place empty when a rare item is better, and describe that rare item in `notes` and in your answer.
+- **Hands**: two one-handed weapons go in `weapon1` and `offhand1`, which is dual wielding. A two-handed weapon leaves the off hand empty. A quiver needs a bow. Shields, bucklers and foci only go in the off hand.
+- **Skills**: a skill needs one of its listed weapons in the set that uses it. Up to 9 skill gems, without counting the ones granted by items. To support a skill granted by an item, use its name in `skill`.
+- **Supports**: up to 5 per skill, chosen from the page of that skill, and only one from each `{category}`.
+- **Spirit**: persistent skills reserve Spirit. Add up their reservations. The campaign gives 100 in total (30 in act 1, 30 in act 3 and 40 in act 5), and some items and passives add more. The skills used with one weapon set only count while that set is active.
+- **Passive points**: 123 in total at level 100, plus 8 for the ascendancy. Up to 24 points can differ between weapon sets. A point of set I and a point of set II count once together. Keystones and jewel sockets never belong to a single set.
+- **Cost of the tree**: list only the notables you want. The site allocates the cheapest way to all of them. Add the first number in brackets to the "+" distances between neighbours to estimate the total. As a guide, 25 to 35 notables that are close to each other use 123 points. When the points run out, the site drops the last names of the list and tells the person.
+
+## Example
+
+The person asked for a Warrior with a one-handed mace in each hand in both weapon sets and no shield. This link uses 84 points, a character around level 61:
+
+```
+https://rabrunos.github.io/poe2-almanac/en/build/#plan&name=Titan_with_two_maces&class=Warrior&ascendancy=Titan&weapon1=Brynhands_Mark&offhand1=Sculpted_Suffering&weapon2=Sadists_Mercy&offhand2=Serles_Grit&body=The_Brass_Dome&gloves=Caged_Mammoth&belt=Goregirdle&amulet=Defiance_of_Destiny&skill1=Rolling_Slam:Stun,Enduring_Impact,Aftershock,Close_Combat,Armour_Demolisher&skill1=Armour_Breaker:Stun,Close_Combat,Armour_Demolisher&skill2=Boneshatter:Brutality,Close_Combat,Exploit_Weakness,Concentrated_Area,Heft&skill2=Sunder:Brutality,Fist_of_War,Magnified_Area,Heft&skill2=Hammer_of_the_Gods:Brutality,Concentrated_Area,Heft&skill=Seismic_Cry&skill=Leap_Slam&skill=Overwhelming_Presence&skill=Scavenged_Plating&tree=Crushing_Impacts,Ancestral_Empowerment,Brutal,Smash,Reverberating_Impact,Sturdy_Metal,Relentless,Titans_Determination,Resolute_Technique,Impact_Force,Impact_Area,Behemoth,Unbending,Beef,Hefty_Unit,Impair,Reaving,Relentless_Vindicator,Grounded_in_the_Earth,Devoted_Protector,Unwavering_Stance,Perfect_Opportunity,Prism_Guard,Battle_Fever,Chillproof&tree1=Breaking_Blows,Cranial_Impact&tree2=Pile_On,Nimble_Strength&attributes=str&notes=Rare_boots_with_movement_speed_and_life.%0ARare_rings_and_helmet_with_resistances.
+```
+
+## Before you answer
+
+- Every name in the link appears in a file you opened.
+- Each skill has its weapon in the set that uses it.
+- No support repeats a category in the same skill.
+- The answer has the whole link, in one piece and clickable.
+
+If the site shows a list of warnings when it opens the link, ask the person to paste it, fix those names and send the link again. A link that starts with `#plan` is a build in this same format, so you can also read and improve one that the person sends.
+
+## Files
+
+### Skills
+
+- [Skills for axes](https://rabrunos.github.io/poe2-almanac/ai/skills-axes.txt): 3 entries
+- [Skills for bows](https://rabrunos.github.io/poe2-almanac/ai/skills-bows.txt): 23 entries
+- [Skills for claws](https://rabrunos.github.io/poe2-almanac/ai/skills-claws.txt): 3 entries
+- [Skills for crossbows](https://rabrunos.github.io/poe2-almanac/ai/skills-crossbows.txt): 28 entries
+- [Skills for daggers](https://rabrunos.github.io/poe2-almanac/ai/skills-daggers.txt): 16 entries
+- [Skills for flails](https://rabrunos.github.io/poe2-almanac/ai/skills-flails.txt): 3 entries
+- [Skills for maces](https://rabrunos.github.io/poe2-almanac/ai/skills-maces.txt): 19 entries
+- [Skills for quarterstaves](https://rabrunos.github.io/poe2-almanac/ai/skills-quarterstaves.txt): 23 entries
+- [Skills for spears](https://rabrunos.github.io/poe2-almanac/ai/skills-spears.txt): 25 entries
+- [Skills for swords](https://rabrunos.github.io/poe2-almanac/ai/skills-swords.txt): 23 entries
+- [Skills for talismans](https://rabrunos.github.io/poe2-almanac/ai/skills-talismans.txt): 18 entries
+- [Minion skills](https://rabrunos.github.io/poe2-almanac/ai/skills-minions.txt): 5 entries
+- [Warcries, marks, traps and other skills for any weapon](https://rabrunos.github.io/poe2-almanac/ai/skills-other.txt): 23 entries
+- [Persistent skills: auras, heralds, banners, triggers and other buffs that reserve Spirit](https://rabrunos.github.io/poe2-almanac/ai/skills-persistent.txt): 69 entries
+- [Spells and curses for any weapon](https://rabrunos.github.io/poe2-almanac/ai/skills-spells.txt): 42 entries
+
+### Unique items
+
+- [Unique amulets](https://rabrunos.github.io/poe2-almanac/ai/items-amulets.txt): 33 entries
+- [Unique belts](https://rabrunos.github.io/poe2-almanac/ai/items-belts.txt): 24 entries
+- [Unique body armours](https://rabrunos.github.io/poe2-almanac/ai/items-body-armours.txt): 77 entries
+- [Unique boots](https://rabrunos.github.io/poe2-almanac/ai/items-boots.txt): 30 entries
+- [Unique bows](https://rabrunos.github.io/poe2-almanac/ai/items-bows.txt): 13 entries
+- [Unique caster weapons](https://rabrunos.github.io/poe2-almanac/ai/items-caster-weapons.txt): 35 entries
+- [Unique crossbows](https://rabrunos.github.io/poe2-almanac/ai/items-crossbows.txt): 7 entries
+- [Unique daggers](https://rabrunos.github.io/poe2-almanac/ai/items-daggers.txt): 4 entries
+- [Unique flasks charms](https://rabrunos.github.io/poe2-almanac/ai/items-flasks-charms.txt): 19 entries
+- [Unique gloves](https://rabrunos.github.io/poe2-almanac/ai/items-gloves.txt): 41 entries
+- [Unique helmets](https://rabrunos.github.io/poe2-almanac/ai/items-helmets.txt): 58 entries
+- [Unique jewels](https://rabrunos.github.io/poe2-almanac/ai/items-jewels.txt): 16 entries
+- [Unique maces](https://rabrunos.github.io/poe2-almanac/ai/items-maces.txt): 24 entries
+- [Unique quarterstaves](https://rabrunos.github.io/poe2-almanac/ai/items-quarterstaves.txt): 8 entries
+- [Unique quivers](https://rabrunos.github.io/poe2-almanac/ai/items-quivers.txt): 10 entries
+- [Unique rings](https://rabrunos.github.io/poe2-almanac/ai/items-rings.txt): 39 entries
+- [Unique shields foci](https://rabrunos.github.io/poe2-almanac/ai/items-shields-foci.txt): 40 entries
+- [Unique spears](https://rabrunos.github.io/poe2-almanac/ai/items-spears.txt): 11 entries
+- [Unique swords](https://rabrunos.github.io/poe2-almanac/ai/items-swords.txt): 13 entries
+- [Unique talismans](https://rabrunos.github.io/poe2-almanac/ai/items-talismans.txt): 6 entries
+
+### Passive tree
+
+- [Passive tree for the Ranger](https://rabrunos.github.io/poe2-almanac/ai/tree-ranger.txt): 2 ascendancies, notables up to 18 points away, keystones
+- [Passive tree for the Ranger, 19 to 28 points away](https://rabrunos.github.io/poe2-almanac/ai/tree-ranger-far.txt): notables 19 to 28 points away
+- [Passive tree for the Huntress](https://rabrunos.github.io/poe2-almanac/ai/tree-huntress.txt): 3 ascendancies, notables up to 18 points away, keystones
+- [Passive tree for the Huntress, 19 to 28 points away](https://rabrunos.github.io/poe2-almanac/ai/tree-huntress-far.txt): notables 19 to 28 points away
+- [Passive tree for the Warrior](https://rabrunos.github.io/poe2-almanac/ai/tree-warrior.txt): 3 ascendancies, notables up to 18 points away, keystones
+- [Passive tree for the Warrior, 19 to 28 points away](https://rabrunos.github.io/poe2-almanac/ai/tree-warrior-far.txt): notables 19 to 28 points away
+- [Passive tree for the Duelist](https://rabrunos.github.io/poe2-almanac/ai/tree-duelist.txt): 2 ascendancies, notables up to 18 points away, keystones
+- [Passive tree for the Duelist, 19 to 28 points away](https://rabrunos.github.io/poe2-almanac/ai/tree-duelist-far.txt): notables 19 to 28 points away
+- [Passive tree for the Mercenary](https://rabrunos.github.io/poe2-almanac/ai/tree-mercenary.txt): 3 ascendancies, notables up to 18 points away, keystones
+- [Passive tree for the Mercenary, 19 to 28 points away](https://rabrunos.github.io/poe2-almanac/ai/tree-mercenary-far.txt): notables 19 to 28 points away
+- [Passive tree for the Druid](https://rabrunos.github.io/poe2-almanac/ai/tree-druid.txt): 2 ascendancies, notables up to 18 points away, keystones
+- [Passive tree for the Druid, 19 to 28 points away](https://rabrunos.github.io/poe2-almanac/ai/tree-druid-far.txt): notables 19 to 28 points away
+- [Passive tree for the Witch](https://rabrunos.github.io/poe2-almanac/ai/tree-witch.txt): 4 ascendancies, notables up to 18 points away, keystones
+- [Passive tree for the Witch, 19 to 28 points away](https://rabrunos.github.io/poe2-almanac/ai/tree-witch-far.txt): notables 19 to 28 points away
+- [Passive tree for the Sorceress](https://rabrunos.github.io/poe2-almanac/ai/tree-sorceress.txt): 3 ascendancies, notables up to 18 points away, keystones
+- [Passive tree for the Sorceress, 19 to 28 points away](https://rabrunos.github.io/poe2-almanac/ai/tree-sorceress-far.txt): notables 19 to 28 points away
+- [Passive tree for the Shadow](https://rabrunos.github.io/poe2-almanac/ai/tree-shadow.txt): 2 ascendancies, notables up to 18 points away, keystones
+- [Passive tree for the Shadow, 19 to 28 points away](https://rabrunos.github.io/poe2-almanac/ai/tree-shadow-far.txt): notables 19 to 28 points away
+- [Passive tree for the Monk](https://rabrunos.github.io/poe2-almanac/ai/tree-monk.txt): 3 ascendancies, notables up to 18 points away, keystones
+- [Passive tree for the Monk, 19 to 28 points away](https://rabrunos.github.io/poe2-almanac/ai/tree-monk-far.txt): notables 19 to 28 points away

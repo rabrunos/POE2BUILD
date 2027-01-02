@@ -1,0 +1,54 @@
+# Mana Tempest
+
+Link name: Mana_Tempest
+Tags: Spell, Buff, Lightning, Storm
+Weapons: any
+Usual classes: Sorceress
+Does: Create a storm of arcane energies that Empowers your Mana-costing Spells while you remain inside it. Maintaining the storm constantly drains your Mana, and spending more causes it to drain faster. The storm will dissipate when you exit it or run out of Mana.
+Numbers from level 1 to 20: Cost: 1% Mana per second; Cooldown Time: 1.00 s; Cast Time: 0.60 sec
+
+## Effects
+
+- Cooldown does not recover during Buff effect
+- Effects of Mana Tempest linger for 2 seconds after leaving the Tempest
+- Empowered Spells Gain (52-78)% of damage as Lightning Damage
+- Empowered Spells Split to (1-3) additional targets
+- 30% of Mana and Life spent while in the storm is added to this Skill's Mana Cost per Second
+
+## Supports that fit (33)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Advancing_Storm: Supported Skills originate from the player and move towards the target location
+- Arcane_Surge: Gain Arcane Surge after Spending a total of 40% of your Maximum Mana on Supported Skills
+- Ataluis_Bloodletting [lineage, rare drop]: Supported Skills have Mana Costs Converted to Life Costs; Supported Skills Gain 2% of Damage as extra Physical Damage per 20 Life cost, up to 40% {Lifetap}
+- Atziris_Call [lineage, rare drop]: [DNT-UNUSED] Supports Spells you use yourself which Hit targets. On Critical Hit with Supported Spells, Trigger Atziri's Storm at the location of the nearest target.
+- Atziris_Impatience [lineage, rare drop]: Lose 25% of maximum Life, Mana, and Energy Shield when you use Supported Skills; Supported Skills have 100% increased cooldown recovery rate {Cooldown Recovery}
+- Catharsis: Disabled, does nothing.
+- Charge_Inhibitor: Supported Skills cannot consume Charges; Supported Skills deal 15% more damage if you have a Charge
+- Considered_Casting: Supported Spell Skills have 15% less Cast Speed; Supported Spells deal 35% more Damage [cost 115%]
+- Cooldown_Recovery_II (weaker: I): Supported Skills have 40% increased cooldown recovery rate [cost 130%]
+- Deliberation: Supported Skills deal 20% more Damage; 30% more Movement Speed penalty while using Supported Skills
+- Derange: Supported Skills Gain 100% of Mana Cost as Extra Energy Shield Cost; Supported Skills deal 30% more non-Ailment Damage over time
+- Efficiency_II (weaker: I): Supported Skills have 40% less Cost
+- Infernal_Empowerment: Melee Attacks Empowered by Supported Skills Trigger Combust on Killing Blow; Combust: Converts 100% of Physical damage to Fire damage; Combust: Deals 10% more Fire Damage per 1 Power of exploding Corpse; Combust: Explosion radius is 1.6 metres
+- Lifetap: Supported Skills have Mana Costs Converted to Life Costs
+- Lightning_Mastery: +1 to Level of Supported Lightning Skills {Mastery}
+- Lundaras_Gale: Supported Storm Skills Trigger Gale every 2.5 seconds; Modifiers to Cooldown Recovery Rate of Supported Skills also apply to Gale Trigger frequency; Gale: Deals (7-180) to (10-271) Physical Damage; Gale: Fires 5 Projectiles; Gale: Pierces all Targets; Gale: Twister radius is 0.5 metres; Gale: Twister duration is 2 seconds; Gale: Elemental twisters Gain 50% of damage as damage of the corresponding Type; Gale: Twisters fired from the same Trigger can Hit the same target no more than once every 0.66 seconds; Gale: Fires Twisters over 2.2 seconds [cost 140%]
+- Mobility: 25% less Movement Speed penalty while using Supported Skills
+- Morganas_Tempest [lineage, rare drop]: Supported Storm Skills have +1 to Limit; Supported Skills have 25% less area of effect; Supported Skills have 60% more Storm travel speed; Supported Skills originate from the player and move towards the target location {Advancing Storm, Overabundance}
+- Murderous_Intent: Skills Empowered by Supported Skills have Culling Strike [cost 120%]
+- Pervasive_Profanity: Supported Skills consume up to 10 Corpses within 5 metres on use, if possible; Supported Skills deal 5% more Chaos Damage for each Corpse consumed this way {Profanity}
+- Potent_Exposure: Exposure applied by Supported Skills has 30% increased effect
+- Profanity: Supported Skills consume a Corpse within 5 metres on use, if possible; Supported Skills deal 30% more Chaos Damage if consuming a Corpse
+- Rapid_Casting_II (weaker: I): Supported Skills have 20% increased Cast Speed
+- Reprieve: Reprieve radius is 3.5 metres; Reprieve duration is 1 second; Reprieve Slows targets by 40%
+- Second_Wind_III (weaker: I, II): Supported Skills have 40% less Cooldown Recovery Rate; When a Supported Skill is used and goes on cooldown, recover 1% of maximum Life per second of cooldown; Supported Skills have twice as many Cooldown Uses [cost 150%]
+- Shifting_Rapid_Casting: Supported Skills have 10% increased Cast Speed for each different Spell you've Cast in the last eight seconds {Rapid Casting}
+- Slow_Potency: Debuffs inflicted with Supported Skills have 15% increased Slow Magnitude
+- Tricksters_Shard [lineage, rare drop]: Supported Spells Trigger Fragment Self; Supported Spells deal 50% less Damage when cast by Fractured Mimics; Fragment Self: Fractured Mimics are created within 1.5 metres; Fragment Self: Fractured Mimic duration is 5 seconds; Fragment Self: Limit 4 Fractured Mimics {Spell Echo}
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Constellation [lineage, rare drop]: Supported Non-Instant Skills have +2 Cooldown uses; Supported Skills have 50% less Cooldown Recovery Rate; Supported Skills deal 8% more Damage for each different Skill with a Cooldown you have used in the past 8 seconds [cost 150%] {Second Wind}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}
+- Uhtreds_Rite [lineage, rare drop]: Supported Skills grant Overflowing Chalice for 1 second per 1 second of their cooldown; Supported Skills deal 20% more damage if you've used a Life Flask in the past 8 seconds; Supported Skills have 20% increased Mana Cost Efficiency if you've used a Mana Flask in the past 8 seconds

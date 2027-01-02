@@ -1,0 +1,379 @@
+# Passive tree for the Huntress
+
+Points for the link parameter tree. The number in brackets is how many points the node costs alone, from the start of the Huntress. "near" lists the closest notables and the extra points to go from one to the other, so chosen nodes that are near each other share the way.
+
+## Ascendancy Amazon
+
+- Mystic_Harvest (2): Life Leech recovers based on your Elemental damage as well as Physical damage
+- Elemental_Surge (2): When you Consume a Charge, Trigger Elemental Surge to gain 1 Fire Surge; When you Consume a Charge, Trigger Elemental Surge to gain 1 Cold Surge; When you Consume a Charge, Trigger Elemental Surge to gain 1 Lightning Surge; Grants Skill: Elemental Surge
+- Critical_Strike (2): Chance to Hit with Attacks can exceed 100%; Gain additional Critical Hit Chance equal to 25% of excess chance to Hit with Attacks
+- Azmeri_Brew (2): Life Flasks also recover Mana; Mana Flasks also recover Life
+- Predatory_Instinct (2): Reveal Weaknesses against Rare and Unique enemies; 25% more damage against enemies with an Open Weakness
+- Stalking_Panther (2): Evasion Rating from Equipped Helmet, Gloves and Boots is doubled; Evasion Rating from Equipped Body Armour is halved
+- In_for_the_Kill (4): 20% increased Movement Speed while an enemy with an Open Weakness is in your Presence; 40% increased Skill Speed while an enemy with an Open Weakness is in your Presence
+- Penetrate (4): Attacks using your Weapons have Added Physical Damage equal; to 25% of the Accuracy Rating on the Weapon
+- Surging_Avatar (4): When you Consume a Charge, Trigger Elemental Surge to gain 1 Fire Surge; When you Consume a Charge, Trigger Elemental Surge to gain 1 Cold Surge; When you Consume a Charge, Trigger Elemental Surge to gain 1 Lightning Surge
+
+## Ascendancy Spirit_Walker
+
+- The_Natural_Order (2): Tame Beast can capture Unique Beasts; Can have up to one Unique Tamed Beast summoned; Unique Tamed Beasts have 30% increased movement speed; Unique Tamed Beasts are Possessed by random Azmeri Spirits, changing every 20 seconds
+- Vivid_Stampede (2): Gain a Vivid Wisp for every 10 metres you move, up to a maximum of 3; Expend all Vivid Wisps to trigger Vivid Stampede when you Attack; Grants Skill: Vivid Stampede
+- Primal_Bounty (2): Gain a Primal Owl Feather every 4 seconds, up to a maximum of 3; Expend an Owl Feather when you Dodge to trigger Primal Bounty; Grants Skill: Primal Bounty
+- Idolatry (2): Companions deal 10% increased damage per Idol in your Equipment; 2% increased Reservation Efficiency of Skills per Idol in your Equipment; -4% to all Elemental Resistances per non-Idol Augment in your Equipment
+- Wild_Protector (2): Grants Skill: Wild Protector
+- The_Morrigans_Balance (4): Companions gain added Attack damage equal to 60% of your main hand Weapon's damage
+- The_Mhachas_Gift (4): Dodging can expend up to 2 Owl Feathers, granting Primal Bounty 100% more; Empowerment effect per additional Feather expended; Gain Owl Feathers 50% faster
+- The_Cathas_Guidance (4): Gain a Vivid Wisp when Vivid Stampede ends; Stags deal 20% more damage per leap; Stags have 20% more Shock Magnitude per leap
+
+## Ascendancy Ritualist
+
+- Intricate_Sigils (2): +1 Charm Slot; 20% more Charm Charges gained
+- As_the_Whispers_Demand (2): Grants Skill: Ritual Sacrifice
+- Unfurled_Finger (2): +1 Ring Slot
+- Corrupted_Lifeforce (2): 15% more Damage against Enemies affected by Blood Boils; Grants Skill: Blood Boil
+- Wildwood_Persistence (2): Elemental Damage also Contributes to Bleeding Magnitude; Immune to Corrupted Blood; 10% increased Life Recovery rate per 5% missing Unreserved Life
+- Mystic_Attunement (4): 25% increased bonuses gained from Equipped Rings and Amulets
+- Mind_Phylacteries (4): Can instead consume 20% of maximum Mana to trigger Charms with insufficient charges
+- Devotion_to_the_King (4): Grants Skill: Queen's Procession
+
+## Notables up to 18 points away
+
+- Primal_Instinct (5): 8% increased Attack Speed; 6% increased Area of Effect; +10 to Dexterity | near: Eagle_Eye +2, Stalk_and_Leap +2, Reflex_Action +2
+- Blur (5): 4% increased Movement Speed; 20% increased Evasion Rating; +10 to Dexterity | near: Reflex_Action +2, Catlike_Agility +2, Combat_Alchemy +2
+- Combat_Alchemy (7): 10% chance for Flasks you use to not consume Charges; 30% increased Life and Mana Recovery from Flasks | near: Blur +2, Primal_Instinct +2, Reflex_Action +4
+- Reflex_Action (7): 30% increased Parry Damage; 30% increased Evasion Rating while Parrying | near: Blur +2, Primal_Instinct +2, Catlike_Agility +4
+- Catlike_Agility (7): 25% increased Evasion Rating; 40% increased Evasion Rating if you've Dodge Rolled Recently; 3% reduced Movement Speed Penalty from using Skills while moving | near: Blur +2, Reflex_Action +4, Combat_Alchemy +4
+- Eagle_Eye (7): +30 to Accuracy Rating; 10% increased Accuracy Rating | near: Primal_Instinct +2, Stalk_and_Leap +4, Reflex_Action +4
+- Staunching (7): Life Flasks gain 0.25 charges per Second; +10 to Strength | near: Primal_Instinct +4, Eagle_Eye +5, Disorientation +5
+- Stalk_and_Leap (7): 30% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds; 30% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds | near: Primal_Instinct +2, Eagle_Eye +4, Reflex_Action +4
+- Attuned_with_Nature (7): 25% increased Stun Threshold while on Full Life; 25% increased Elemental Ailment Threshold | near: Blur +2, Reflex_Action +4, Catlike_Agility +4
+- Heavy_Ammunition (8): 5% reduced Attack Speed; 40% increased Projectile Damage; 40% increased Projectile Stun Buildup | near: Careful_Aim +5, Blur +5, Arcane_Alchemy +6
+- Siphon (8): Recover 2% of maximum Mana on Kill; 25% increased amount of Mana Leeched | near: Pin_and_Run +4, Mystic_Stance +5, Essence_of_the_Mountain +5
+- Arcane_Alchemy (8): Mana Flasks gain 0.25 charges per Second; +10 to Intelligence | near: Shedding_Skin +5, Non_Lethal +5, Staggering_Wounds +5
+- Pin_and_Run (8): 30% increased Pin Buildup; 5% increased Movement Speed if you've Pinned an Enemy Recently | near: Siphon +4, Mystic_Stance +5, Essence_of_the_Mountain +5
+- Savagery (8): 20% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge | near: Blur +5, Shedding_Skin +5, Attuned_with_Nature +6
+- Consistent_Intake (9): 15% increased Parried Debuff Magnitude; Cannot be Critically Hit while Parrying | near: Flashy_Parrying +2, Eagle_Eye +5, Primal_Instinct +6
+- Shedding_Skin (9): 40% increased Elemental Ailment Threshold; 10% reduced duration of Ailments on you | near: Arcane_Alchemy +5, Attuned_with_Nature +5, Savagery +5
+- Unerring_Impact (9): 20% increased Accuracy Rating with Melee Weapons; +0.3 metres to Melee Strike Range | near: Remorseless +4, Arcane_Alchemy +5, Heavy_Weaponry +5
+- Remorseless (9): 15% increased Projectile Damage; 30% increased Stun Buildup against enemies within 2 metres; +5 to Strength and Dexterity | near: Feel_no_Pain +2, Volatile_Catalyst +2, Ricochet +3
+- Step_Like_Mist (9): 4% increased Movement Speed; 15% increased Mana Regeneration Rate; +5 to Dexterity and Intelligence | near: Mindful_Awareness +2, Life_from_Death +2, Mystic_Stance +2
+- Careful_Aim (9): 15% increased Accuracy Rating; 20% increased Projectile Damage | near: Heavy_Ammunition +5, Blur +6, Arcane_Alchemy +7
+- Flashy_Parrying (9): 12% increased Block chance; 20% increased Parried Debuff Duration | near: Consistent_Intake +2, Eagle_Eye +5, Primal_Instinct +6
+- Adaptable_Assault (10): +0.4 metres to Melee Strike Range if you've dealt a Projectile Attack Hit in the past eight seconds; Projectiles have 25% chance to Fork if you've dealt a Melee Hit in the past eight seconds | near: Counterstancing +4, Shedding_Skin +5, Arcane_Alchemy +6
+- Counterstancing (10): Successfully Parrying a Melee Hit grants 40% increased damage to your next Projectile Attack; Successfully Parrying a Projectile Hit grants 40% increased Damage to your next Melee Attack | near: Adaptable_Assault +4, Shedding_Skin +5, Attuned_with_Nature +6
+- Disorientation (10): 25% increased Blind Effect; 25% increased Damage with Hits against Blinded Enemies | near: Staunching +5, Eagle_Eye +6, Crippling_Toxins +7
+- Taste_for_Blood (10): Gain 20 Life per enemy killed; 2% chance to Recover all Life when you Kill an Enemy | near: Step_Like_Mist +5, Pin_and_Run +6, Siphon +6
+- Distilled_Power (11): 25% increased Mana Cost Efficiency of Attacks if you've; used a Mana Flask in the past 8 seconds; +10 to Intelligence | near: Imbibed_Power +6, Staunching +6, Arcane_Archery +7
+- Life_from_Death (11): Recover 3% of maximum Life on Kill | near: Flow_Like_Water +2, Step_Like_Mist +2, Crashing_Wave +4
+- Volatile_Catalyst (11): 8% increased Area of Effect; 10% increased Cooldown Recovery Rate | near: Remorseless +2, Feel_no_Pain +4, Ricochet +4
+- Harness_the_Elements (11): 20% increased Damage for each type of Elemental Ailment on Enemy | near: Arcane_Archery +4, Freedom_of_Movement +6, Escape_Velocity +6
+- Escape_Velocity (11): 3% increased Movement Speed; 30% increased Evasion Rating | near: Freedom_of_Movement +4, Lasting_Toxins +5, Bond_of_the_Cat +5
+- Prolonged_Assault (11): 16% increased Attack Damage; 16% increased Skill Effect Duration; Buffs on you expire 10% slower | near: Arcane_Alchemy +6, Dispatch_Foes +7, Back_in_Action +7
+- Master_Fletching (11): 20% increased bonuses gained from Equipped Quiver | near: Intense_Dose +6, Shedding_Skin +6, Freedom_of_Movement +6
+- Essence_of_the_Mountain (11): Gain 5% of Damage as Extra Cold Damage; 20% increased Freeze Buildup | near: Step_Like_Mist +2, Mystic_Stance +4, Mindful_Awareness +4
+- Non_Lethal (11): 10% chance for Attacks to Maim on Hit against Bleeding Enemies; 20% increased Bleeding Duration | near: Staggering_Wounds +2, Intense_Dose +5, Arcane_Alchemy +5
+- Crippling_Toxins (11): 25% chance for Attacks to Maim on Hit against Poisoned Enemies; 25% increased Magnitude of Poison you inflict | near: Staunching +6, Eagle_Eye +7, Disorientation +7
+- Feel_no_Pain (11): 20% increased Stun Threshold; 20% increased Armour and Evasion Rating | near: Remorseless +2, Battle_hardened +2, Volatile_Catalyst +4
+- Intense_Dose (11): 20% increased chance to inflict Ailments; 15% increased Duration of Damaging Ailments on Enemies | near: Staggering_Wounds +3, Wasting +3, Non_Lethal +5
+- Imbibed_Power (11): 6% increased Attack Speed if you've used a Flask in the past 8 seconds; 25% increased Damage if you've used a Life Flask in the past 8 seconds | near: Distilled_Power +6, Staunching +6, Arcane_Archery +7
+- Freedom_of_Movement (11): 20% increased Evasion Rating; 10% reduced Slowing Potency of Debuffs on You; 5% reduced Movement Speed Penalty from using Skills while moving | near: Escape_Velocity +4, Lasting_Toxins +5, Oasis +5
+- Agile_Succession (11): 6% increased Attack Speed; 30% increased Evasion Rating if you have Hit an Enemy Recently | near: Arcane_Archery +6, Imbibed_Power +7, Distilled_Power +7
+- Staggering_Wounds (11): 15% increased Magnitude of Bleeding you inflict; 50% chance to Knock Back Bleeding Enemies with Hits | near: Non_Lethal +2, Intense_Dose +3, Wasting +4
+- Mindful_Awareness (11): 24% increased Evasion Rating; 24% increased maximum Energy Shield | near: Flow_Like_Water +2, Step_Like_Mist +2, Crashing_Wave +4
+- Mystic_Stance (11): 12% faster start of Energy Shield Recharge; 30% increased Stun Threshold while on Full Life | near: Step_Like_Mist +2, Essence_of_the_Mountain +4, Mindful_Awareness +4
+- Necromantic_Ward (12): 20% increased Life Regeneration rate; 30% reduced effect of Curses on you; 30% increased damage against Undead enemies | near: Dispatch_Foes +6, Back_in_Action +6, Arcane_Alchemy +7
+- Precision_Salvo (12): 8% increased Projectile Speed; 6% increased Attack Speed; 12% increased Accuracy Rating | near: Intense_Dose +7, Shedding_Skin +7, Freedom_of_Movement +7
+- Sweeping_Flame (12): Damage Penetrates 15% Fire Resistance; +10 to Strength | near: Harness_the_Elements +7, Staunching +7
+- Blinding_Strike (12): 10% increased Stun Buildup; 20% increased Attack Damage; 10% increased Blind Effect | near: Pin_and_Run +6, Siphon +6, Arcane_Archery +7
+- Preemptive_Strike (12): Opening Blows have 45% increased Critical Damage Bonus | near: Arcane_Archery +5, Subterfuge_Mask +6, Frenetic +6
+- Mental_Toughness (12): 18% increased Mana Regeneration Rate; 25% increased Mana Cost Efficiency while on Low Mana | near: Storm_Swell +4, First_Approach +5, Storm_Surge +5
+- General_Electric (12): 40% increased chance to Shock; 5% increased Attack and Cast Speed with Lightning Skills | near: Harmonic_Generator +3, Hollow_Palm_Technique +4, Arcane_Archery +5
+- High_Alert (12): 25% increased Stun Threshold while on Full Life; 50% increased Evasion Rating when on Full Life | near: Arcane_Archery +5, Subterfuge_Mask +6, Frenetic +6
+- Back_in_Action (12): 80% increased Stun Recovery | near: Dispatch_Foes +6, Necromantic_Ward +6, Arcane_Alchemy +7
+- Frenetic (12): 35% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds | near: Arcane_Archery +5, Subterfuge_Mask +6, Mental_Toughness +6
+- Ricochet (12): 15% increased Projectile Damage; Projectiles have 10% chance to Chain an additional time from terrain | near: Remorseless +3, Volatile_Catalyst +4, Full_Counter +5
+- Heavy_Weaponry (12): 15% increased Melee Damage; 15% increased Stun Buildup with Melee Damage; +15 to Strength | near: Unerring_Impact +5, Volatile_Catalyst +6, Ricochet +6
+- Subterfuge_Mask (12): +1 to Evasion Rating per 1 Item Energy Shield on Equipped Helmet | near: Arcane_Archery +5, Frenetic +6, Mental_Toughness +6
+- Dispatch_Foes (12): 50% increased Critical Damage Bonus against Enemies that are on Low Life | near: Back_in_Action +6, Necromantic_Ward +6, Arcane_Alchemy +7
+- Lasting_Toxins (12): 10% increased Skill Effect Duration; 40% increased Poison Duration | near: Stacking_Toxins +3, Freedom_of_Movement +5, Escape_Velocity +5
+- Bond_of_the_Cat (13): Companions have 20% increased Movement Speed; 5% reduced Movement Speed Penalty from using Skills while moving | near: Catalysis +4, Stand_and_Deliver +5, Death_from_Afar +5
+- Pin_their_Motivation (13): 20% increased Pin Duration; Enemies Pinned by you cannot deal Critical Hits | near: Lockdown +2, Sitting_Duck +2, Crimson_Assault +5
+- Splinters (13): 30% increased Stun Buildup; Hits Break 50% increased Armour on targets with Ailments | near: Primal_Sundering +6
+- Spreading_Shocks (13): Shocking Hits have a 50% chance to also Shock enemies in a 1.5 metre radius | near: Thunderstruck +4
+- Vale_Shelter (13): Charms gain 0.2 charges per Second | near: Crimson_Assault +7
+- Sitting_Duck (13): 40% increased Attack Damage against Maimed Enemies; Enemies are Maimed for 4 seconds after becoming Unpinned | near: Pin_their_Motivation +2, Lockdown +2, Crimson_Assault +5
+- Specialised_Shots (13): 15% increased Bolt Speed; 20% increased Damage with Crossbows | near: Full_Counter +4, Volatile_Catalyst +5, Ricochet +5
+- Grandstanding (13): 20% increased effect of Intimidate; Warcry Skills have 20% increased Area of Effect | near: Heavy_Weaponry +6, Volatile_Catalyst +6, Ricochet +6
+- Unleash_Fire (13): Projectiles deal 75% increased Damage against Heavy Stunned Enemies | near: Press_the_Advantage +2, Natural_Immunity +6, Adrenaline_Rush +6
+- Full_Counter (13): 20% increased Parry Hit Area of Effect; 30% increased Parried Debuff Duration | near: Specialised_Shots +4, Natural_Immunity +5, Adrenaline_Rush +5
+- Fearful_Paralysis (13): Enemies are Intimidated for 4 seconds when you Immobilise them | near: Crimson_Assault +7
+- Weary_Traveller (13): 25% increased Life Recovery from Flasks; 20% increased Deflection Rating if you've used a Life Flask in the past 8 seconds; Life Flasks gain 0.25 charges per Second | near: Hale_Traveller +2, Altered_Brain_Chemistry +3, Warding_Potions +4
+- Catalysis (13): 20% increased Elemental Damage with Attacks; 5% of Physical Damage from Hits taken as Damage of a Random Element | near: Oasis +4, Resolute_Reprisal +4, Feel_the_Earth +4
+- Conjurers_Catalyst (13): 30% increased Spell Damage while wielding a Martial Weapon; +10 to Intelligence | near: Arcane_Archery +4, Harness_the_Elements +6, Subterfuge_Mask +7
+- Saqawals_Hide (13): +5% to Lightning Resistance; 25% increased Armour and Evasion Rating | near: Saqawals_Talon +2, Heavy_Weaponry +6, Volatile_Catalyst +6
+- Low_Tolerance (13): 60% increased Magnitude of Poison you inflict on targets that are not Poisoned | near: Mental_Toughness +5, Thicket_Warding +6, Weary_Traveller +6
+- Eye_for_Trouble (13): 30% increased Damage against High Alert Enemies; 30% increased Flask Charges gained on kill from High Alert Enemies | near: Mystic_Stance +5, Essence_of_the_Mountain +5, Step_Like_Mist +6
+- Press_the_Advantage (13): 20% increased Area of Effect if you've Stunned an Enemy with a Two Handed Melee Weapon Recently | near: Unleash_Fire +2, Natural_Immunity +6, Adrenaline_Rush +6
+- Flow_Like_Water (13): 8% increased Skill Speed; +5 to Dexterity and Intelligence | near: Crashing_Wave +2, Flow_State +2, Mindful_Awareness +2
+- Primal_Sundering (13): Damage Penetrates 12% Elemental Resistances; 8% increased Area of Effect for Attacks | near: Splinters +6
+- Hale_Traveller (13): 20% increased Evasion Rating if you've used a Life Flask in the past 8 seconds; Life Flasks gain 0.25 charges per Second; 25% increased Life Flask Charges gained | near: Weary_Traveller +2, Altered_Brain_Chemistry +3, Warding_Potions +4
+- Shimmering (13): 10% faster start of Energy Shield Recharge; 20% increased Evasion Rating if you haven't been Hit Recently; 3% increased Movement Speed while you have Energy Shield | near: Immaterial +4, Conservative_Casting +5, Finesse +5
+- Thicket_Warding (13): 20% chance for Charms you use to not consume Charges; Recover 5% of maximum Mana when a Charm is used | near: Mental_Toughness +5, Low_Tolerance +6, Weary_Traveller +6
+- Battle_hardened (13): Hits against you have 20% reduced Critical Damage Bonus; 20% increased Armour and Evasion Rating; +5 to Strength and Dexterity | near: Hard_to_Kill +2, Feel_no_Pain +2, Exposed_Wounds +3
+- Locked_On (13): 15% increased Accuracy Rating; 25% increased Damage with Hits against Rare and Unique Enemies | near: Crimson_Assault +7
+- Saqawals_Talon (13): +5% to Cold Resistance; 25% increased Armour and Evasion Rating | near: Saqawals_Hide +2, Heavy_Weaponry +6, Volatile_Catalyst +6
+- Lasting_Anguish (13): 20% reduced Life Regeneration Rate of targets per Impale you have Extracted from them in the past 8 seconds; 25% Surpassing chance to extract an additional Impale | near: Pin_and_Run +5, Siphon +5, Mystic_Stance +6
+- Thunderstruck (13): 50% increased Electrocute Buildup against Shocked Enemies; 50% increased Shock Chance against Electrocuted Enemies | near: Spreading_Shocks +4
+- Stacking_Toxins (13): Targets can be affected by +1 of your Poisons at the same time; 20% reduced Magnitude of Poison you inflict | near: Lasting_Toxins +3, Freedom_of_Movement +6, Escape_Velocity +6
+- Storm_Swell (14): Damage Penetrates 15% Cold Resistance; Damage Penetrates 8% Lightning Resistance | near: Storm_Surge +2, Unbound_Forces +2, Mental_Toughness +4
+- Escape_Strategy (14): 100% increased Evasion Rating if you have been Hit Recently; 30% reduced Evasion Rating if you haven't been Hit Recently | near: Crimson_Assault +4, Careful_Consideration +4, Oasis +6
+- Stand_and_Deliver (14): Projectiles have 25% increased Critical Damage Bonus against Enemies within 2m; Projectiles deal 25% increased Damage with Hits against Enemies within 2m | near: Bond_of_the_Cat +5, Catalysis +5, Death_from_Afar +6
+- Death_from_Afar (14): Projectiles have 25% increased Critical Damage Bonus against Enemies further than 6m; Projectiles deal 25% increased Damage with Hits against Enemies further than 6m | near: Bond_of_the_Cat +5, Catalysis +5, Stand_and_Deliver +6
+- Piercing_Ice (14): Damage Penetrates 15% Cold Resistance; +10 to Intelligence | near: Arcane_Archery +5, Conjurers_Catalyst +7, Harness_the_Elements +7
+- Catapult (14): 15% increased Projectile Speed; 12% increased Area of Effect for Attacks
+- Exposed_to_the_Inferno (14): Damage Penetrates 18% Fire Resistance; 15% increased duration of Ailments against enemies with Exposure | near: Crimson_Assault +4, Oasis +6, Glancing_Blows +6
+- Careful_Consideration (14): 30% reduced Evasion Rating if you have been Hit Recently; 100% increased Evasion Rating if you haven't been Hit Recently | near: Crimson_Assault +4, Escape_Strategy +4, Oasis +6
+- Strike_True (14): 10% increased Area of Effect for Attacks; 25% increased Magnitude of Bleeding you inflict if you have consumed Bleeding Recently | near: Strike_Fast +6, Freedom_of_Movement +7, Escape_Velocity +7
+- Reverberating_Parry (14): 15% increased Parried Debuff Magnitude; 20% increased Parry Hit Area of Effect | near: Crimson_Assault +6, Sitting_Duck +7, Pin_their_Motivation +7
+- Crashing_Wave (14): 35% increased Damage if you've dealt a Critical Hit in the past 8 seconds | near: Flow_Like_Water +2, Flow_State +4, Mindful_Awareness +4
+- Flow_State (14): 5% increased Skill Speed; 15% increased Mana Regeneration Rate | near: Flow_Like_Water +2, Crashing_Wave +4, Mindful_Awareness +4
+- Essence_of_the_Storm (14): Gain 5% of Damage as Extra Lightning Damage; 30% increased chance to Shock | near: Flow_Like_Water +2, Flow_State +4, Crashing_Wave +4
+- Surging_Currents (14): Damage Penetrates 15% Lightning Resistance; +10 to Dexterity | near: Harness_the_Elements +7, Freedom_of_Movement +7, Escape_Velocity +7
+- Electrotherapy (14): 30% increased Electrocute Buildup; 20% increased Electrocution Duration | near: Storm_Swell +6, Mental_Toughness +6, Proficiency +6
+- Exposed_Wounds (14): Hits Break 30% increased Armour on targets with Ailments; 15% increased chance to inflict Ailments | near: Battle_hardened +3, Hard_to_Kill +4, Feel_no_Pain +5
+- Hail (14): Empowered Attacks Gain 16% of Damage as Extra Cold Damage | near: Storm_Swell +6, Mental_Toughness +6, Proficiency +6
+- Hard_to_Kill (14): 40% increased Flask Life Recovery rate; Regenerate 0.75% of maximum Life per second | near: Battle_hardened +2, Feel_no_Pain +4, Exposed_Wounds +4
+- Wasting (14): 15% increased Duration of Damaging Ailments on Enemies; 30% increased Damage with Hits against Enemies affected by Ailments | near: Intense_Dose +3, Staggering_Wounds +4, Fast_Acting_Toxins +6
+- Swift_Blocking (14): 12% increased Block chance; 1% increased Movement Speed for each time you've Blocked in the past 10 seconds | near: Crimson_Assault +6, Sitting_Duck +7, Pin_their_Motivation +7
+- Proficiency (14): +25 to Dexterity | near: Pocket_Sand +3, Unsight +3, Enhanced_Reflexes +3
+- Strike_Fast (14): 3% increased Attack Speed; 5% increased Magnitude of Bleeding for each time you have Hit an Enemy Recently, up to 50% | near: Strike_True +6, Freedom_of_Movement +7, Escape_Velocity +7
+- Natural_Immunity (15): +2 to Stun Threshold per Strength; +2 to Ailment Threshold per Dexterity | near: Vaal_Pact +4, Adrenaline_Rush +4, Bannerman +5
+- Blade_Flurry (15): 8% increased Attack Speed while Dual Wielding | near: Cross_Strike +4, Volatile_Catalyst +7, Ricochet +7
+- Near_Sighted (15): Projectiles have 50% increased Critical Damage Bonus against Enemies within 2m; 30% increased penalty to Accuracy Rating at range | near: Far_Sighted +4, Proficiency +5, Wrapped_Quiver +6
+- Multitasking (15): 15% increased Skill Effect Duration; 12% increased Cooldown Recovery Rate | near: Crimson_Assault +5, Oasis +7, Glancing_Blows +7
+- Agile_Sprinter (15): 100% increased Evasion Rating while Sprinting | near: Marathon_Runner +6, Storm_Swell +7, Mental_Toughness +7
+- Feel_the_Earth (15): 40% increased Elemental Ailment Threshold; 25% reduced Shock duration on you | near: Fan_the_Flames +2, Warm_the_Heart +2, Oasis +4
+- Adrenaline_Rush (15): 4% increased Movement Speed if you've Killed Recently; 8% increased Attack Speed if you've killed Recently | near: Trarthan_Ingenuity +3, Natural_Immunity +4, Full_Counter +5
+- Moment_of_Truth (15): 40% increased Critical Damage Bonus if you haven't dealt a Critical Hit Recently | near: Essence_of_the_Storm +5, Flow_State +5, Crashing_Wave +5
+- First_Approach (15): Cannot be Blinded while on Full Life; Opening Blows deal 60% increased Damage | near: Storm_Swell +5, Mental_Toughness +5, Storm_Surge +6
+- Wrapped_Quiver (15): 20% increased bonuses gained from Equipped Quiver | near: Proficiency +5, Far_Sighted +6, Near_Sighted +6
+- Primal_Protection (15): 40% increased Charm Effect Duration; 40% increased Charm Charges gained | near: Bond_of_the_Cat +6, Catalysis +6, Maiming_Strike +6
+- Lockdown (15): 60% increased Damage against Immobilised Enemies | near: Pin_their_Motivation +2, Sitting_Duck +2, Crimson_Assault +7
+- Long_Distance_Relationship (15): 30% increased Presence Area of Effect; Minions have 15% increased Area of Effect | near: Unspoken_Bond +4, Nurturing_Guardian +4, Bond_of_the_Cat +6
+- Unspoken_Bond (15): Companions have +30% to Chaos Resistance; Companions have +30% to all Elemental Resistances | near: Long_Distance_Relationship +4, Nurturing_Guardian +4, Bond_of_the_Cat +6
+- Conservative_Casting (15): 20% increased Mana Regeneration Rate; 15% increased Mana Cost Efficiency | near: Shimmering +5, Finesse +6, Spell_Haste +7
+- The_Frenzied_Bear (15): 25% increased Damage if you've consumed a Frenzy Charge in the past 8 seconds; 5% increased Skill Speed if you've consumed a Frenzy Charge in the past 8 seconds; +10 to Strength | near: Oasis +4, Resolute_Reprisal +5, Crimson_Assault +5
+- Far_Sighted (15): 30% reduced penalty to Accuracy Rating at range | near: Near_Sighted +4, Proficiency +5, Wrapped_Quiver +6
+- Concussive_Attack (15): 15% increased Stun Buildup; 25% increased Attack Damage | near: Shimmering +6, Mystic_Stance +7, Essence_of_the_Mountain +7
+- Nourishing_Ally (15): Companions have 20% increased maximum Life; 20% increased Life Recovery Rate while your Companion is in your Presence | near: Sic_Em +2, Crimson_Assault +5, Oasis +7
+- Shuriken (15): You can apply +2 Maximum Impales on targets; 25% Surpassing chance to extract an additional Impale | near: Infused_Edge +2, Honed_Blade +3, Substitution +6
+- Biting_Frost (15): 20% reduced Freeze Duration on Enemies; Enemies Frozen by you take 20% increased Cold Damage | near: Proficiency +5, Far_Sighted +6, Near_Sighted +6
+- Crystal_Elixir (15): 50% increased Elemental Damage with Attack Skills if you've used a Flask in the past 8 seconds | near: Forces_of_Nature +4, Emboldened_Avatar +4, Glancing_Blows +5
+- Finesse (15): 10% increased Accuracy Rating; Gain Accuracy Rating equal to your Intelligence | near: Shimmering +5, Conservative_Casting +6, Spell_Haste +7
+- Harmonic_Generator (15): 40% increased Power Charge Duration; 40% increased Magnitude of Shock you inflict with Critical Hits | near: General_Electric +3, Hollow_Palm_Technique +7
+- Maiming_Strike (15): 25% increased Attack Damage; Attacks have 25% chance to Maim on Hit | near: Bond_of_the_Cat +6, Catalysis +6, Long_Distance_Relationship +6
+- Emboldened_Avatar (15): 50% increased Flammability Magnitude; 25% increased Freeze Buildup; 25% increased chance to Shock; 25% increased Electrocute Buildup | near: Flash_Storm +4, Forces_of_Nature +4, Crystal_Elixir +4
+- Substitution (15): You Recoup 10% of damage taken by your Shades as Life; Shades have 25% increased maximum Life | near: Pocket_Sand +6, Shuriken +6, Honed_Blade +6
+- The_Raging_Ox (15): Hits against you have 30% reduced Critical Damage Bonus; 25% reduced duration of Ailments on you; +10 to Strength | near: Freedom_of_Movement +7
+- Cross_Strike (15): 20% increased Accuracy Rating while Dual Wielding; 3% increased Movement Speed while Dual Wielding | near: Blade_Flurry +4, Volatile_Catalyst +7, Ricochet +7
+- Short_Shot (15): 10% reduced Projectile Speed; 20% increased Projectile Damage | near: Close_Confines +3, Glancing_Blows +5, Crimson_Assault +5
+- Sic_Em (15): Companions deal 60% increased damage against Immobilised enemies | near: Nourishing_Ally +2, Crimson_Assault +5, Oasis +7
+- Perfectly_Placed_Knife (15): 30% increased Attack Damage against Bleeding Enemies; 30% increased Magnitude of Bleeding you inflict with Critical Hits | near: Crimson_Assault +5, Oasis +7, Glancing_Blows +7
+- Bond_of_the_Owl (15): Gain 6% of Damage as Extra Cold Damage; Companions gain 12% Damage as Extra Cold Damage; +10 to Intelligence | near: Escape_Velocity +7
+- Honed_Blade (15): 15% increased Accuracy Rating; 50% increased Damage with Hits against Rare and Unique Enemies | near: Infused_Edge +2, Shuriken +3, Substitution +6
+- Backup_Plan (15): 20% increased Armour and Evasion Rating; 40% increased Evasion Rating if you have been Hit Recently; 40% increased Armour if you haven't been Hit Recently | near: Fortifying_Blood +5, Desperate_Times +5, Hard_to_Kill +5
+- Resolute_Reprisal (15): 30% increased Parry Range; Your Heavy Stun buildup empties 50% faster if you've successfully Parried Recently | near: Oasis +3, Feel_the_Earth +4, Fan_the_Flames +4
+- Pocket_Sand (15): 50% increased Blind Effect | near: Proficiency +3, Substitution +6, Shuriken +6
+- Fan_the_Flames (15): 40% increased Elemental Ailment Threshold; 25% reduced Ignite Duration on you | near: Feel_the_Earth +2, Warm_the_Heart +2, Oasis +4
+- Nurturing_Guardian (15): Life Recovery from your Flasks also applies to your Companions | near: Long_Distance_Relationship +4, Unspoken_Bond +4, Bond_of_the_Cat +6
+- Storm_Surge (15): Damage Penetrates 8% Cold Resistance; Damage Penetrates 15% Lightning Resistance | near: Storm_Swell +2, Unbound_Forces +2, Mental_Toughness +5
+- Marathon_Runner (15): 12% increased Movement Speed while Sprinting | near: Agile_Sprinter +6, Storm_Swell +7, Mental_Toughness +7
+- Wary_Dodging (15): Cannot be Light Stunned if you haven't been Hit Recently | near: Crimson_Assault +5, Oasis +5, Resolute_Reprisal +6
+- Fast_Acting_Toxins (16): Damaging Ailments deal damage 12% faster | near: Wasting +6, Crimson_Assault +6, Oasis +6
+- Toxic_Sludge (16): 40% increased Duration of Poisons you inflict against Slowed Enemies | near: Dread_Engineers_Concoction +2, Wellspring +6, Trusted_Kinship +6
+- Spring_Forest (16): Mana Flasks gain 0.25 charges per Second; Overgrow allied Plants in your Presence when you use a Flask | near: Autumn_Forest +4, Bond_of_the_Cat +6, Escape_Velocity +7
+- Wellspring (16): 40% increased Mana Recovery from Flasks; 30% of Mana Recovery from Flasks also applies to Life | near: Dread_Engineers_Concoction +6, Toxic_Sludge +6, Trusted_Kinship +6
+- Forces_of_Nature (16): Attack Damage Penetrates 15% of Enemy Elemental Resistances | near: Emboldened_Avatar +4, Flash_Storm +4, Crystal_Elixir +4
+- Deep_Chalice (16): +8% to Cold Resistance; 15% increased Mana Flask Charges gained; Remove Chill on you when you use a Mana Flask | near: Grounded_Chalice +3, Tempered_Chalice +3, Oasis +4
+- Stimulants (16): 10% increased Attack Speed if you've used a Flask in the past 8 seconds | near: Freedom_of_Movement +6, Oasis +7, Resolute_Reprisal +7
+- Brinerot_Ferocity (16): 4% increased Attack Speed; +8% to Lightning Resistance; +30% of Armour also applies to Lightning Damage | near: Redblade_Discipline +4, Mutewind_Agility +4, Glancing_Blows +4
+- Short_Temper (16): Gain 5 Rage on Melee Hit if you've spent a Frenzy Charge Recently | near: Glancing_Blows +6, Crimson_Assault +6, Short_Shot +7
+- Warm_the_Heart (16): 60% increased Freeze Threshold; 25% reduced Freeze Duration on you | near: Feel_the_Earth +2, Fan_the_Flames +2, Oasis +5
+- Spell_Haste (16): 15% increased Evasion Rating; 8% increased Cast Speed | near: Spellblade +4, Resonance +5, Stylebender +6
+- Decisive_Retreat (16): 35% increased Critical Damage Bonus against Enemies that have exited your Presence Recently | near: Bond_of_the_Cat +5, Escape_Velocity +6, Swift_Interruption +6
+- Immaterial (16): 50% increased Evasion Rating if Energy Shield Recharge has started in the past 2 seconds; 30% increased Evasion Rating while you have Energy Shield | near: Shimmering +4, Conservative_Casting +7, Finesse +7
+- Emergency_Cork (16): Remove Corrupted Blood from you when you use a Life Flask; 40% of Life Flask Recovery applied Instantly when on Low Life; Remove Bleeding on you when you use a Life Flask | near: Reinvigoration +4, Freedom_of_Movement +6, Oasis +7
+- Spray_and_Pray (16): 20% reduced Accuracy Rating while moving; 50% increased Attack Damage while moving; 5% reduced Movement Speed Penalty from using Skills while moving | near: Run_and_Gun +6, Crimson_Assault +6, Multitasking +7
+- Tenfold_Attacks (16): 4% increased Attack Speed; 6% increased Attack Speed if you've been Hit Recently; +10 to Strength | near: Killer_Instinct +4, Hollow_Palm_Technique +5, Shimmering +6
+- The_Power_Within (16): 40% increased Critical Damage Bonus if you've gained a Power Charge Recently | near: Essence_of_the_Storm +6, Flow_State +6, Crashing_Wave +6
+- Material_Solidification (16): Gain 8% of Damage as Extra Physical Damage; 15% increased effect of Fully Broken Armour | near: Substitution +7, Pocket_Sand +7, Shuriken +7
+- Autumn_Forest (16): Life Flasks gain 0.25 charges per Second; 20% increased Skill Effect Duration for Plant Skills; 20% increased Physical Damage | near: Spring_Forest +4, Bond_of_the_Cat +6, Escape_Velocity +7
+- Cluster_Bombs (16): 50% increased Grenade Detonation Time; Grenade Skills Fire an additional Projectile | near: Grenadier +3, Natural_Immunity +5, Adrenaline_Rush +5
+- Falcon_Technique (16): 1% increased Attack Speed per 20 Dexterity, up to a maximum of 12% | near: Proficiency +6, Far_Sighted +7, Near_Sighted +7
+- Frazzled (16): 15% increased Mana Regeneration Rate; 30% increased Magnitude of Shock you inflict | near: Rattled +5, Bond_of_the_Cat +7, Catalysis +7
+- Defiance (16): 20% increased Armour and Evasion Rating; 80% increased Armour and Evasion Rating when on Low Life | near: Impenetrable_Shell +5, Paranoia +5, Afterimage +5
+- Dread_Engineers_Concoction (16): 35% increased Magnitude of Ignite against Poisoned enemies | near: Toxic_Sludge +2, Wellspring +6, Trusted_Kinship +6
+- Staunch_Deflection (16): Gain Deflection Rating equal to 8% of Evasion Rating; Deflected Hits cannot inflict Maim on you; Deflected Hits cannot inflict Bleeding on you | near: Bond_of_the_Cat +7, Catalysis +7, Maiming_Strike +7
+- Reinvigoration (16): 5% increased Skill Speed; 20% increased Flask Effect Duration; Regenerate 1% of maximum Life per Second if you've used a Life Flask in the past 10 seconds | near: Emergency_Cork +4, Freedom_of_Movement +6, Oasis +7
+- Fortifying_Blood (16): 15% increased amount of Life Leeched; 40% increased Armour and Evasion Rating while Leeching | near: Backup_Plan +5, Desperate_Times +6, Hard_to_Kill +6
+- Infused_Edge (16): 15% increased Poison Duration; Recover 2% of maximum Mana on kill against enemies affected by Necrotic Poison | near: Honed_Blade +2, Shuriken +2, Substitution +7
+- Spiked_Shield (16): 2% increased Attack Damage per 75 Item Armour and Evasion on Equipped Shield; 50% increased Armour, Evasion and Energy Shield from Equipped Shield | near: Shield_Expertise +2, Crystal_Elixir +6, Forces_of_Nature +6
+- Shield_Expertise (16): 12% increased Block chance; 40% increased Block Recovery | near: Spiked_Shield +2, Crystal_Elixir +6, Forces_of_Nature +6
+- Stupefy (16): 40% increased Damage against Dazed Enemies | near: Dizzying_Hits +4, Heartstopper +6, Delayed_Danger +7
+- Close_Confines (16): 50% chance for Projectiles to Pierce Enemies within 3m distance of you | near: Short_Shot +3, Glancing_Blows +6, Crimson_Assault +6
+- Exploit (16): 25% increased Damage with Hits against Enemies affected by Elemental Ailments; 15% increased Duration of Ignite, Shock and Chill on Enemies | near: Oasis +4, Resolute_Reprisal +5, Feel_the_Earth +6
+- Dizzying_Hits (16): 35% increased Daze Duration; 35% increased Magnitude of Daze | near: Stupefy +4, Heartstopper +6, Delayed_Danger +7
+- Headshot (16): 30% increased Accuracy Rating; Projectiles have 50% increased Critical Damage Bonus against Enemies further than 6m | near: Crimson_Assault +6, Multitasking +7, Spiked_Shield +7
+- Altered_Brain_Chemistry (16): 40% increased Mana Recovery from Flasks; 10% increased Mana Recovery Rate if you've used a Mana Flask in the past 8 seconds | near: Warding_Potions +1, Weary_Traveller +3, Hale_Traveller +3
+- Spellblade (16): 40% increased Spell Damage while wielding a Martial Weapon; +10 to Dexterity | near: Spell_Haste +4, Resonance +5, Stylebender +6
+- Mutewind_Agility (16): 3% increased Movement Speed; +8% to Cold Resistance; +30% of Armour also applies to Cold Damage | near: Glancing_Blows +4, Brinerot_Ferocity +4, Crimson_Assault +6
+- Spring_Well (16): 30% increased Life Recovery from Flasks; 10% of Life Recovery from Flasks also applies to Mana | near: Dread_Engineers_Concoction +6, Toxic_Sludge +6, Wellspring +6
+- Run_and_Gun (16): 5% reduced Movement Speed Penalty from using Skills while moving; Projectile Attacks have a 12% chance to fire two additional Projectiles while moving | near: Spray_and_Pray +6, Crimson_Assault +6, Multitasking +7
+- Lunaris_Despair (16): Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Cold Damage | near: Emergency_Aid +5, Bond_of_the_Wolf +5, Hunters_Talisman +5
+- Briny_Carapace (16): 100% increased Stun Threshold for each time you've been Stunned Recently | near: The_Power_Within +6, Essence_of_the_Storm +6, Flow_State +6
+- Killer_Instinct (16): 40% increased Attack Damage while on Full Life; 60% increased Attack Damage while on Low Life | near: Tenfold_Attacks +4, Hollow_Palm_Technique +5, Immortal_Thirst +6
+- Desperate_Times (16): Regenerate 1.5% of maximum Life per second while on Low Life; 40% increased Life Recovery from Flasks used when on Low Life | near: Backup_Plan +5, Fortifying_Blood +6, Hard_to_Kill +6
+- Unbound_Forces (16): 40% increased Chill Duration on Enemies; 40% increased Shock Duration; 25% increased Magnitude of Chill you inflict; 25% increased Magnitude of Shock you inflict | near: Storm_Swell +2, Storm_Surge +2, Mental_Toughness +6
+- Swift_Interruption (16): 12% increased Attack Speed if you've successfully Parried Recently; 6% increased Movement Speed if you've successfully Parried Recently | near: Bond_of_the_Cat +5, Escape_Velocity +6, Decisive_Retreat +6
+- Dizzying_Sweep (17): 20% increased Attack Area Damage; 10% increased Area of Effect for Attacks | near: Shimmering +7, Spell_Haste +7, Spellblade +7
+- The_Noble_Wolf (17): 25% increased Magnitude of Ailments you inflict against Marked Enemies; 5% increased Spirit Reservation Efficiency; +10 to Dexterity | near: Conductive_Embrace +2, Bond_of_the_Cat +6, Trusted_Kinship +7
+- Versatile_Arms (17): 6% increased Attack Speed with One Handed Melee Weapons; 15% increased Accuracy Rating with One Handed Melee Weapons; +10 to Strength and Dexterity | near: Spiked_Shield +7, Shield_Expertise +7, Crystal_Elixir +7
+- Piercing_Shot (17): +50% Surpassing chance to Pierce a target | near: Split_Shot +2, Multi_Shot +3, Trick_Shot +4
+- Afterimage (17): 60% increased Evasion Rating if you have Hit an Enemy Recently; 5% reduced Movement Speed Penalty from using Skills while moving | near: Defiance +5, Natural_Immunity +6, Adrenaline_Rush +6
+- Bond_of_the_Wolf (17): 6% increased Attack Speed; Companions have 50% chance to gain Onslaught on Kill | near: Lunaris_Despair +5, Emergency_Aid +6, Hunters_Talisman +6
+- Forager (17): 50% increased Accuracy Rating if you've used a Life Flask in the past 8 seconds; Life Flasks gain 0.25 charges per Second; Mana Flasks gain 0.25 charges per Second | near: Heartstopper +7, Stupefy +7, Dizzying_Hits +7
+- Rapid_Strike (17): +30 to Accuracy Rating; 8% increased Melee Attack Speed | near: Reaching_Strike +2, Proficiency +7, Bond_of_the_Cat +7
+- The_Fabled_Stag (17): 40% increased Endurance, Frenzy and Power Charge Duration; +10 to Dexterity; Skills have 10% chance to not remove Charges but still count as consuming them | near: Heartstopper +7, Stupefy +7, Dizzying_Hits +7
+- Sniper (17): Arrows gain Critical Damage Bonus as they travel farther, up to; 50% increased Critical Damage Bonus after 7 metres | near: Feathered_Fletching +2, Pierce_the_Heart +3, Trusted_Kinship +5
+- Flash_Storm (17): 30% increased chance to Shock; Damage Penetrates 15% Lightning Resistance | near: Emboldened_Avatar +4, Forces_of_Nature +4, Lightning_Rod +5
+- Curved_Weapon (17): 15% increased Accuracy Rating; +10 to Dexterity | near: Colossal_Weapon +2, Overwhelm +3, Hard_to_Kill +7
+- Reaching_Strike (17): 25% increased Melee Damage; +0.2 metres to Melee Strike Range | near: Rapid_Strike +2, Proficiency +7, Bond_of_the_Cat +7
+- Grounded_Chalice (17): +8% to Lightning Resistance; 15% increased Mana Flask Charges gained; Remove Shock on you when you use a Mana Flask | near: Deep_Chalice +3, Tempered_Chalice +4, Oasis +5
+- Reprisal (17): 25% increased Parried Debuff Magnitude | near: Off_Balancing_Retort +3, Dread_Engineers_Concoction +7, Toxic_Sludge +7
+- The_Quick_Fox (17): 3% increased Movement Speed; 20% increased Deflection Rating while moving | near: Spiked_Shield +7, Shield_Expertise +7, Crystal_Elixir +7
+- The_Wild_Cat (17): Gain Deflection Rating equal to 12% of Evasion Rating; 40% increased Evasion Rating while moving; +10 to Dexterity | near: Acceleration +6, Dread_Engineers_Concoction +7, Toxic_Sludge +7
+- Trick_Shot (17): Projectiles have 15% chance to Chain an additional time from terrain | near: Split_Shot +2, Multi_Shot +3, Piercing_Shot +4
+- Time_Manipulation (17): Debuffs you inflict have 10% increased Slow Magnitude; Debuffs on you expire 20% faster | near: Enduring_Deflection +3, Avoiding_Deflection +3, Oasis +5
+- Frantic_Swings (17): 20% increased Blind Effect; Enemies Blinded by you have 30% reduced Critical Hit Chance | near: Distracted_Target +2, Shimmering +7, Spell_Haste +7
+- Strong_Brew (17): 30% increased Life Recovery from Flasks; 20% increased Damage if you've used a Life Flask in the past 8 seconds | near: Bond_of_the_Cat +6, Escape_Velocity +7, Swift_Interruption +7
+- Solaris_Wrath (17): Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Fire Damage | near: Hunters_Talisman +4, Viridis_Will +5, Lunaris_Despair +5
+- Hunting_Companion (17): 20% increased Culling Strike Threshold; Culling Strike against Beasts while your Companion is in your Presence | near: Bond_of_the_Cat +6, Escape_Velocity +7, Swift_Interruption +7
+- Chakra_of_Breathing (17): 20% faster start of Energy Shield Recharge when not on Full Life; 20% increased Evasion Rating while you have Energy Shield | near: The_Power_Within +7, Essence_of_the_Storm +7, Flow_State +7
+- Distracted_Target (17): 20% increased Damage with Hits against Blinded Enemies; 20% increased Damage with Ambushing Skills | near: Frantic_Swings +2, Shimmering +7, Spell_Haste +7
+- Hunters_Talisman (17): +1 Charm Slot | near: Lucky_Rabbit_Foot +3, Woodland_Aspect +3, Solaris_Wrath +4
+- Energising_Deflection (17): 12% faster start of Energy Shield Recharge; 6% increased Deflection Rating | near: Storm_Surge +6, Storm_Swell +7, Mental_Toughness +7
+- Presence_Present (17): Allies in your Presence have +100 to Accuracy Rating; 35% increased Attack Damage while you have an Ally in your Presence | near: Unexpected_Finesse +4, Trarthan_Ingenuity +5, Adrenaline_Rush +6
+- Off_Balancing_Retort (17): 30% increased Parried Debuff Duration | near: Reprisal +3, Dread_Engineers_Concoction +7, Toxic_Sludge +7
+- Split_Shot (17): Projectiles have 75% chance for an additional Projectile when Forking | near: Trick_Shot +2, Piercing_Shot +2, Multi_Shot +3
+- Cruel_Methods (17): Break 40% increased Armour; 15% increased Physical Damage | near: Blistering_Sandstorm +2, Backup_Plan +6, Bloodletting +6
+- Acceleration (17): 3% increased Movement Speed; 6% increased Skill Speed | near: The_Wild_Cat +6, Dread_Engineers_Concoction +7, Toxic_Sludge +7
+- Coated_Arms (17): 25% increased Damage with One Handed Weapons; Attacks with One-Handed Weapons have 20% increased Chance to inflict Ailments | near: Natural_Immunity +6, Adrenaline_Rush +6, Trarthan_Ingenuity +7
+- Delayed_Danger (17): 30% increased Hazard Duration | near: Hindering_Obstacles +2, Pefected_Priming +4, Heartstopper +5
+- Efficient_Alchemy (17): 20% increased Flask and Charm Charges gained; 60% increased Life and Mana Recovery from Flasks while you have an active Charm | near: Waters_of_Life +6, Oasis +6, Resolute_Reprisal +6
+- Colossal_Weapon (17): 12% increased Area of Effect for Attacks; +10 to Strength | near: Curved_Weapon +2, Overwhelm +3, Hard_to_Kill +7
+- Warding_Potions (17): 10% reduced Flask Charges used from Mana Flasks; Remove a Curse on you when you use a Mana Flask | near: Altered_Brain_Chemistry +1, Hollow_Palm_Technique +4, Weary_Traveller +4
+- Waters_of_Life (17): Recover 3% of maximum Life when you use a Mana Flask; Mana Flasks gain 0.25 charges per Second | near: Efficient_Alchemy +6, Oasis +6, Resolute_Reprisal +6
+- Unsight (17): Enemies near Enemies you Mark are Blinded; Enemies you Mark cannot deal Critical Hits | near: Proficiency +3, Pocket_Sand +6, Enhanced_Reflexes +6
+- Enhanced_Reflexes (17): 20% increased Evasion Rating; Gain Deflection Rating equal to 5% of Evasion Rating; 8% increased Dexterity | near: Proficiency +3, Beastial_Skin +3, Heartstopper +5
+- Blistering_Sandstorm (17): 5% increased Physical Damage per Blinded Enemy in your Presence | near: Cruel_Methods +2, Backup_Plan +6, Bloodletting +6
+- Natures_Bite (17): 20% increased Elemental Damage; 15% increased chance to inflict Ailments | near: Heartstopper +5, Delayed_Danger +6, Pefected_Priming +6
+- Smoke_Inhalation (17): Ignites you inflict deal Damage 12% faster; 15% increased Duration of Damaging Ailments on Enemies | near: Incendiary +2, Momentum +5, Alchemical_Oil +5
+- Bloodletting (17): 20% increased Attack Damage against Bleeding Enemies; Bleeding you inflict deals damage 10% faster | near: Backup_Plan +6, Cruel_Methods +6, Blistering_Sandstorm +6
+- Tempered_Chalice (17): +8% to Fire Resistance; 15% increased Mana Flask Charges gained; Remove Ignite on you when you use a Mana Flask | near: Deep_Chalice +3, Grounded_Chalice +4, Oasis +5
+- Glancing_Deflection (17): 10% increased Deflection Rating | near: Oasis +5, Resolute_Reprisal +6, Emergency_Cork +7
+- Doomsayer (17): Herald Skills have 25% increased Area of Effect; Herald Skills deal 30% increased Damage | near: Glancing_Blows +5, Crimson_Assault +7, Mutewind_Agility +7
+- Trained_Turrets (17): 20% increased Totem Duration; 30% increased Ballista Critical Damage Bonus | near: Glancing_Blows +5, Trarthan_Ingenuity +6, Insulated_Treads +7
+- First_Teachings_of_the_Keeper (17): +5% to Fire Resistance; +5% to Chaos Resistance; Gain Deflection Rating equal to 8% of Evasion Rating; 10% faster start of Energy Shield Recharge | near: First_Principle_of_the_Hollow +5, Hollow_Palm_Technique +5, Storm_Surge +6
+- Beastial_Skin (17): 100% increased Evasion Rating from Equipped Body Armour | near: Proficiency +3, Enhanced_Reflexes +3, Heartstopper +5
+- Feathered_Fletching (17): Increases and Reductions to Projectile Speed also apply to Damage with Bows | near: Sniper +2, Pierce_the_Heart +3, Trusted_Kinship +5
+- Rattled (17): +20 to maximum Mana; 50% increased Shock Duration | near: Frazzled +5
+- Pefected_Priming (17): Hazards gain 25% Critical Damage Bonus per second while armed, up to 100% | near: Hindering_Obstacles +2, Delayed_Danger +4, Heartstopper +5
+- Bond_of_the_Ape (18): 12% increased Area of Effect; Companions have 30% increased Area of Effect | near: Barbed_Head +6, Acceleration +7, The_Wild_Cat +7
+- Seeing_Stars (18): 20% increased Stun Buildup; 20% increased Daze Duration; 20% increased Magnitude of Daze | near: Stylebender +4, Resonance +5, Eternal_Youth +5
+- Echoing_Frost (18): 30% increased Elemental Damage if you've Chilled an Enemy Recently | near: Echoing_Thunder +2, Echoing_Flames +2, Psychic_Fragmentation +6
+- Insulated_Treads (18): Gain Ailment Threshold equal to the lowest of Evasion and Armour on your Boots; 25% increased Armour and Evasion Rating | near: Tolerant_Equipment +2, Strong_Chin +3, Trarthan_Ingenuity +5
+- Strong_Chin (18): Gain Stun Threshold equal to the lowest of Evasion and Armour on your Helmet; 25% increased Armour and Evasion Rating | near: Tolerant_Equipment +2, Insulated_Treads +3, Trarthan_Ingenuity +5
+- Hale_Heart (18): 15% increased Life Recovery rate | near: Paranoia +6, Finality +6, Backup_Plan +7
+- Volatile_Grenades (18): 25% reduced Grenade Detonation Time | near: Trarthan_Ingenuity +5, Insulated_Treads +6, Strong_Chin +6
+- Deceptive_Coin (18): +1 to Shade Limit; 25% chance for Damage of Enemies Hitting you to be Unlucky | near: Hollow_Palm_Technique +6, Storm_Surge +7, First_Teachings_of_the_Keeper +7
+- Oath_of_the_Brotherhood (18): Collect all Remnants in your Presence when Stealth breaks; Remnants you create have 20% increased effect | near: Silent_Steps +3, Finish_the_Job +4, Resonance +5
+- Barbed_Head (18): Bleeding you inflict deals damage 12% faster | near: Practised_Hunter +2, Bond_of_the_Ape +6, Hunters_Talisman +6
+- Immortal_Infamy (18): 6% increased Life Recovery rate; Recover 2% of maximum Life on Kill; +10 to Intelligence | near: Immortal_Thirst +4, Hollow_Palm_Technique +5, Eternal_Youth +5
+- Paranoia (18): 50% increased Surrounded Area of Effect | near: In_the_Thick_of_It +3, Thrill_of_Battle +3, Defiance +5
+- Overwhelm (18): 15% increased Stun Buildup; 25% increased Damage with Two Handed Weapons | near: Colossal_Weapon +3, Curved_Weapon +3
+- Coming_Calamity (18): 40% increased Cold Damage while affected by Herald of Ice; 40% increased Fire Damage while affected by Herald of Ash; 40% increased Lightning Damage while affected by Herald of Thunder | near: Agonising_Calamity +2, Trusted_Kinship +4, Heartstopper +6
+- Succour (18): 40% increased Life Regeneration rate if you've used a Life Flask in the past 8 seconds | near: Refills +3, Emergency_Aid +5, Blurred_Motion +5
+- Efficient_Contraptions (18): Hazards have 15% Surpassing Chance to Rearm | near: Escalating_Mayhem +3, Trusted_Kinship +6, Feathered_Fletching +7
+- Staggering_Palm (18): 25% increased Knockback Distance; 25% increased Magnitude of Daze; 25% increased Physical Damage | near: Shatter_Palm +2, Hollow_Palm_Technique +6, Storm_Surge +7
+- Shatter_Palm (18): 30% increased Critical Damage Bonus; 30% increased Stun Buildup | near: Staggering_Palm +2, Hollow_Palm_Technique +6, Storm_Surge +7
+- Escalating_Mayhem (18): 10% increased Damage for each Hazard triggered in the last 8 seconds, up to 50% | near: Efficient_Contraptions +3, Trusted_Kinship +6, Feathered_Fletching +7
+- Agonising_Calamity (18): 40% increased Chaos Damage while affected by Herald of Plague; 40% increased Physical Damage while affected by Herald of Blood | near: Coming_Calamity +2, Trusted_Kinship +4, Heartstopper +6
+- Disciplined_Training (18): 10% increased Skill Effect Duration; 10% increased Area of Effect for Attacks; Skills lose Combo 20% slower | near: Hollow_Palm_Technique +6, Storm_Surge +7, First_Teachings_of_the_Keeper +7
+- Momentum (18): Ignore all Movement Penalties from Armour; 5% reduced Slowing Potency of Debuffs on You | near: Trarthan_Ingenuity +4, Smoke_Inhalation +5, Adrenaline_Rush +5
+- Refills (18): Life Flasks gain 0.33 charges per Second | near: Succour +3, Blurred_Motion +4, Emergency_Aid +5
+- Multi_Shot (18): +24% Surpassing chance to fire an additional Projectile | near: Piercing_Shot +3, Split_Shot +3, Trick_Shot +3
+- Bond_of_the_Mamba (18): Gain 4% of Physical Damage as extra Chaos Damage; Companions gain 12% Damage as Extra Chaos Damage | near: Bond_of_the_Viper +2, Trusted_Kinship +6, Feathered_Fletching +7
+- Forcewave (18): 20% increased Stun Buildup; 20% increased Knockback Distance; 20% increased Physical Damage | near: Hollow_Palm_Technique +5, Killer_Instinct +6, Tenfold_Attacks +6
+- Hunter (18): 50% increased damage against Demons; 50% increased duration of Ailments on Beasts; 50% increased damage against Undead enemies; 50% increased Immobilisation buildup against Constructs | near: Hunters_Talisman +5, Solaris_Wrath +5, Lunaris_Despair +6
+- Shattering (18): 30% increased Freeze Buildup; 20% increased Chill Duration on Enemies; 20% increased Magnitude of Chill you inflict
+- The_Howling_Primate (18): 15% increased Presence Area of Effect; Aura Skills have 10% increased Magnitudes; +10 to Intelligence | near: Heartstopper +4, Trusted_Kinship +6, Deep_Freeze +7
+- First_Principle_of_the_Hollow (18): 20% increased Evasion Rating; 20% increased maximum Energy Shield; +5% to Cold Resistance; +5% to Lightning Resistance | near: First_Teachings_of_the_Keeper +5, Hollow_Palm_Technique +6, Endless_Circuit +6
+- Avoiding_Deflection (18): -5% to amount of Damage Prevented by Deflection; 20% increased Deflection Rating | near: Enduring_Deflection +2, Time_Manipulation +3, Hunters_Talisman +5
+- Finality (18): 60% increased Damage with Hits against Enemies that are on Low Life | near: Hale_Heart +6, Paranoia +6, Backup_Plan +7
+- Immortal_Thirst (18): 15% increased maximum Energy Shield; 25% increased amount of Mana Leeched | near: Immortal_Infamy +4, Eternal_Youth +5, Hollow_Palm_Technique +5
+- Ready_to_Strike (18): 25% reduced Movement Speed Penalty while Readied | near: Smoke_Inhalation +5, Natural_Immunity +5, Vaal_Pact +5
+- The_Great_Boar (18): +1 to Stun Threshold per Dexterity; +1 Life per 4 Dexterity; +5 to Strength | near: Trusted_Kinship +6, Feathered_Fletching +7, Sniper +7
+- Alchemical_Oil (18): 40% increased Exposure Effect | near: Smoke_Inhalation +5, Momentum +6, Ready_to_Strike +6
+- Grenadier (18): Grenade Skills have +1 Cooldown Use | near: Cluster_Bombs +3, Natural_Immunity +7, Adrenaline_Rush +7
+- Lucky_Rabbit_Foot (18): 30% increased Damage while you have an active Charm; 6% increased Movement Speed while you have an active Charm | near: Hunters_Talisman +3, Woodland_Aspect +4, Solaris_Wrath +5
+- Stylebender (18): Hits Break 30% increased Armour on targets with Ailments; +10 to Strength; 25% increased Physical Damage | near: Seeing_Stars +4, Resonance +5, Eternal_Youth +5
+- Echoing_Flames (18): 30% increased Elemental Damage if you've Ignited an Enemy Recently | near: Echoing_Frost +2, Echoing_Thunder +2, Alternating_Current +7
+- Sanguine_Rite (18): Gain 1 Satiated each second while standing on Blood Ground | near: Vampiric_Embrace +4, Lunaris_Despair +6, Emergency_Aid +7
+- Redblade_Discipline (18): +8% to Fire Resistance; 20% increased Stun Threshold; +30% of Armour also applies to Fire Damage | near: Brinerot_Ferocity +4, Trarthan_Ingenuity +5, Mutewind_Agility +6
+- Finish_the_Job (18): 25% increased Critical Damage Bonus against High Alert Enemies; 25% increased Critical Damage Bonus against Enemies that are on Low Life | near: Oath_of_the_Brotherhood +4, Resonance +5, Spell_Haste +6
+- Incendiary (18): 60% increased Flammability Magnitude; 30% increased Damage with Hits against Burning Enemies | near: Smoke_Inhalation +2, Momentum +6, Alchemical_Oil +6
+- Bannerman (18): Banner Buffs linger on you for 2 seconds after you leave the Area | near: Reinforced_Rallying +3, Vaal_Pact +4, Natural_Immunity +5
+- Woodland_Aspect (18): Charms applied to you have 25% increased Effect | near: Hunters_Talisman +3, Lucky_Rabbit_Foot +4, Solaris_Wrath +5
+- Leeching_Toxins (18): 30% increased Magnitude of Poison you inflict; Recover 3% of maximum Life on Killing a Poisoned Enemy | near: Hollow_Palm_Technique +6, Storm_Surge +7, First_Teachings_of_the_Keeper +7
+- Rapid_Reload (18): 40% increased Crossbow Reload speed | near: Trarthan_Ingenuity +5, Insulated_Treads +6, Strong_Chin +6
+
+## Keystones
+
+- Arcane_Archery (11): You can equip a Wand while wielding a Bow; 50% less bonuses gained from Equipped Wand | near: Conjurers_Catalyst +4, Harness_the_Elements +4, Subterfuge_Mask +5
+- Crimson_Assault (12): Bleeding you inflict is Aggravated; Base Bleeding Duration is 1 second; 50% more Magnitude of Bleeding you inflict | near: Oasis +4, Glancing_Blows +4, Exposed_to_the_Inferno +4
+- Glancing_Blows (14): Chance to Evade is Unlucky; Chance to Deflect is Lucky | near: Crimson_Assault +4, Mutewind_Agility +4, Brinerot_Ferocity +4
+- Oasis (14): Cannot use Charms; 30% more Recovery from Flasks | near: Resolute_Reprisal +3, Feel_the_Earth +4, Fan_the_Flames +4
+- Trarthan_Ingenuity (16): You can use Grenade Skills with any Main Hand Martial Weapon; Grenade Skills require consuming 10 Mana Flask charges | near: Adrenaline_Rush +3, Momentum +4, Danger_Close +5
+- Heartstopper (16): Take 50% less Damage over Time if you've started taking Damage over Time in the past second; Take 50% more Damage over Time if you haven't started taking Damage over Time in the past second | near: Trusted_Kinship +4, The_Howling_Primate +4, Deep_Freeze +5
+- Trusted_Kinship (16): You can have two Companions of different types; 30% more Reservation Efficiency of Companion Skills; 20% less Reservation Efficiency of non-Companion Skills | near: Coming_Calamity +4, Agonising_Calamity +4, Heartstopper +4
+- Hollow_Palm_Technique (16): Can Attack as though using a Quarterstaff while both of your hand slots are empty; Unarmed Attacks that would use an Equipped Quarterstaff's damage have:; Base Unarmed Physical damage replaced with damage based on their Skill Level; 1% more Attack Speed per 75 Item Evasion on Equipped Armour Items; +0.1% to Critical Hit Chance per 10 Item Energy Shield on Equipped Armour Items | near: Altered_Brain_Chemistry +4, Warding_Potions +4, General_Electric +4
+- Resonance (17): Gain Power Charges instead of Frenzy Charges; Gain Frenzy Charges instead of Endurance Charges; Gain Endurance Charges instead of Power Charges | near: Spell_Haste +5, Spellblade +5, Stylebender +5
+- Emergency_Aid (17): Your Companions use your Life Flasks when reaching Low Life | near: Brother_in_Arms +4, Sturdy_Ally +4, Swift_Flight +5
+- Vaal_Pact (17): 50% more amount of Life Leeched; Leech Life 67% less quickly; Cannot Recover Life other than from Leech; Life Leech effects are not removed when Unreserved Life is Filled | near: Natural_Immunity +4, Bannerman +4, Paranoia +5
+- Eternal_Youth (17): Life Recharges instead of Energy Shield; 50% less Life Recovery from Flasks | near: Embrace_the_Night +3, Chakra_of_Life +4, Resolute_Reach +4
+- Embrace_the_Night (18): You have no Spirit; Base Maximum Nightguard is 100; +10 to Maximum Nightguard per Level; If you would lose Energy Shield or Life from taking Damage, Reserve that much Nightguard instead if able; Nightguard Reservation lasts for 5 seconds | near: Eternal_Youth +3, Endless_Circuit +4, Shattering_Daze +5
+- Iron_Reflexes (19): Converts all Evasion Rating to Armour | near: Last_Stand +3, Generals_Bindings +4, Leather_Bound_Gauntlets +4
+- Bulwark (19): Dodge Roll cannot Avoid Damage; Take 30% less Damage from Hits while Dodge Rolling | near: Combat_Prowess +4, Tactical_Retreat +4, Cranial_Impact +4
+- Eldritch_Battery (21): Convert 100% of maximum Energy Shield to maximum Mana; Mana Costs are Doubled | near: Dreamcatcher +4, Raw_Mana +4, Arcane_Intensity +4
+- Ritual_Cadence (22): Invocation Skills instead Trigger Spells every 2 seconds; Invocation Skills cannot gain Energy while Triggering Spells; Invoked Spells consume 50% less Energy | near: Infusion_of_Power +4, Shattered_Crystal +4, Ice_Walls +4
+- Chaos_Inoculation (22): Maximum Life is 1; Immune to Chaos Damage and Bleeding | near: Abasement +4, Shimmering_Mirage +4, Thin_Ice +5
+- Unwavering_Stance (23): Cannot be Light Stunned; Hits taken while Sprinting only cause 35% Heavy Stun buildup; Movement Speed bonus from Sprinting is halved | near: Beef +4, Hefty_Unit +4, Resolute_Technique +4
+- Giants_Blood (25): You can wield Two-Handed Axes, Maces and Swords in one hand; Triple Attribute requirements of Martial Weapons; Inherent Life granted by Strength is halved | near: Steadfast_Resolve +5, Mighty_Tower +5, Shockproof +5
+- Blackflame_Covenant (25): Fire Spells Convert 100% of Fire Damage to Chaos Damage; Chaos Damage from Fire Spells Contributes to Flammability and Ignite Magnitudes; Ignite inflicted with Fire Spells deals Chaos Damage instead of Fire Damage | near: Illuminated_Crown +4, Vile_Mending +4, Void +5
+- Resolute_Technique (25): Accuracy Rating is Doubled; Never deal Critical Hits | near: Guts +4, Unwavering_Stance +4, Spiked_Armour +5
+- Withering_Disintegration (25): Withered you inflict also increases Chaos Hit Damage Taken; You deal no Damage over Time | near: Whispers_of_Doom +3, Ingenuity +3, Raw_Mana +4
+- Conduit (26): If you would gain a Charge, Allies in your Presence gain that Charge instead | near: Restless_Dead +4, Crystalline_Flesh +4, Heavy_Buffer +4
+- Whispers_of_Doom (26): You can apply an additional Curse; Double Activation Delay of Curses | near: Withering_Disintegration +3, Ingenuity +4, Necrotic_Touch +4
+- Indomitable_Will (28): Modifiers which add a percentage of maximum Energy Shield to your Stun or Ailment Threshold add a percentage of maximum Mana to your Stun or Ailment Threshold instead | near: Mind_Over_Matter +4, Conduit +4, Dependable_Ward +4
+- Avatar_of_Fire (28): 75% of Damage Converted to Fire Damage; Deal no Non-Fire Damage | near: Inherited_Strength +4, Roaring_Cries +4, Overheating_Blow +4
+- Necromantic_Talisman (28): All bonuses from Equipped Amulet apply to your Minions instead of you | near: Eldritch_Will +4, Resurging_Archon +4, Illuminated_Crown +5
+- Mind_Over_Matter (28): All Damage is taken from Mana before Life; 50% less Mana Recovery Rate | near: Indomitable_Will +4, Conduit +4, Dependable_Ward +4
+- Wildsurge_Incantation (29): Storm and Plant Spells:; deal 50% more damage; cost 50% less; have 75% less duration | near: Crystalline_Flesh +4, Growing_Swarm +4, Mind_Over_Matter +5
+- Scarred_Faith (29): 5% of Physical Damage prevented Recouped as Energy Shield per monster Power; Energy Shield does not Recharge; You cannot Recover Energy Shield from Regeneration; You cannot Recover Energy Shield to above Armour | near: Sling_Shots +4, Wasting_Casts +5, Lasting_Incantations +5
+- Blood_Magic (29): You have no Mana; Skill Mana Costs Converted to Life Costs | near: Prism_Guard +5, Splitting_Ground +5, Primal_Hunger +5
+- Elemental_Equilibrium (30): Create Lightning Infusion Remnants instead of Fire; Create Cold Infusion Remnants instead of Lightning; Create Fire Infusion Remnants instead of Cold | near: Enduring_Archon +4, Infused_Limits +5, Infusing_Power +5
+- Primal_Hunger (32): 100% more Maximum Rage; Regenerate 1 Rage per second per 4 Rage spent Recently; No Rage effect | near: Lord_of_the_Wilds +4, Ancestral_Boon +4, Fleshcrafting +5
+- Ancestral_Bond (32): Your Totem Limit is doubled; No Charge requirement for placing Totems; Totems reserve 75 Spirit each | near: Pain_Attunement +4, Ikiahos_Teachings +4, All_Natural +4
+- Zealots_Oath (33): Excess Life Recovery from Regeneration is applied to Energy Shield; Energy Shield does not Recharge | near: Emboldening_Casts +4, Enhancing_Attacks +4, Lord_of_the_Wilds +4
+- Pain_Attunement (34): Deal 20% more Damage for 8 seconds when you are Hit by an Enemy when on Low Life; Hits against you have 50% more Critical Damage Bonus | near: Ancestral_Bond +4, Lord_of_the_Wilds +4, Zealots_Oath +4
+- Lord_of_the_Wilds (34): You can equip a non-Unique Sceptre while wielding a Talisman; 50% less Spirit; Non-Minion Skills have 50% less Reservation Efficiency | near: Cirel_of_Tarths_Light +4, Primal_Hunger +4, Pain_Attunement +4

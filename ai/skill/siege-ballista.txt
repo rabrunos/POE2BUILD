@@ -1,0 +1,55 @@
+# Siege Ballista
+
+Link name: Siege_Ballista
+Tags: Attack, Totem, Projectile, AoE, Sustained, Fire, Duration, Repeatable
+Weapons: Crossbow
+Usual classes: Mercenary
+Does: Deploy a Ballista Totem that fires bolts skyward, to explode a short time after landing.
+Numbers from level 1 to 20: Cost: (47-121) Mana; Requires: Crossbows; Artillery: Attack Speed: 25% of base; Artillery: Attack Damage: (54-87)% of base; Artillery: Projectile Speed: 20 metres per Second; Explosion: Attack Damage: (108-174)%
+
+## Effects
+
+- Ballista: Totem duration is 12 seconds
+- Ballista: Limit 1 Totems
+- Ballista: Totem has +(0-75)% to all Elemental Resistances
+- Ballista: Totem has +(0-35)% to Chaos Resistance
+- Artillery: Converts 60% of Physical damage to Fire damage
+- Artillery: Fires 3 Projectiles
+- Artillery: Bolt explosion radius is 0.5 metres
+- Explosion: Converts 100% of Physical damage to Fire damage
+- Explosion: Fires 3 Projectiles
+- Explosion: Bolt explosion radius is 1.4 metres
+
+## Supports that fit (29)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Ataluis_Bloodletting [lineage, rare drop]: Supported Skills have Mana Costs Converted to Life Costs; Supported Skills Gain 2% of Damage as extra Physical Damage per 20 Life cost, up to 40% {Lifetap}
+- Break_Endurance: 10% Surpassing Chance to gain an Endurance Charge per Power of enemies Fully Armour Broken by Supported Skills
+- Break_Posture: Supported Skills apply Daze when fully Breaking Armour; Daze lasts for 8 seconds
+- Catharsis: Disabled, does nothing.
+- Cirels_Cultivation [lineage, rare drop]: Supported Skills can only have one active Totem; Totems created by Supported Skills have 5% increased area of effect per allied Totem in effect radius; Totems created by Supported Skills deal 10% more damage per allied Totem in effect radius; Totems created by supported Skills regenerate 1% of maximum Life per second per allied Totem in effect radius; Supported Totems can gain benefits for having up to 5 Totems in effect radius; Counts allied Totems in radius of 4 metres [cost 115%] {Totemic Control}
+- Compressed_Duration_II (weaker: I): Supported Skills have 35% less Skill Effect Duration
+- Deliberation: Supported Skills deal 20% more Damage; 30% more Movement Speed penalty while using Supported Skills
+- Efficiency_II (weaker: I): Supported Skills have 40% less Cost
+- Escalating_Totems: 30% increased Totem Duration; Totems created by Supported Skills have 5% increased Skill Speed per second they've existed, up to a maximum of 20%
+- Font_of_Anger: Totems created by Supported Skills create an Anger Font with a radius of 4 metres Allies in Anger Fonts Gain 15% of Damage as extra Fire Damage with Attacks {Font}
+- Font_of_Blood: Totems created by Supported Skills create a Blood Font with a radius of 4 metres Allies in Blood Fonts Leech Life equal to 12% of Physical Damage dealt by Supported Totem {Font}
+- Font_of_Mana: Totems created by Supported Skills create a Mana Font with a radius of 4 metres Allies in Mana Fonts Leech Mana equal to 12% of Physical Damage dealt by Supported Totem {Font}
+- Hardy_Totems_II (weaker: I): Totems created by Supported Skills have 50% more maximum Life [cost 110%]
+- Lifetap: Supported Skills have Mana Costs Converted to Life Costs
+- Mobility: 25% less Movement Speed penalty while using Supported Skills
+- Morrigans_Insight [lineage, rare drop]: Supported Skills trigger Nature's Exchange when Consuming Freeze; Supported Skills cannot cause Freeze buildup; Supported Skills Consume Freeze on enemies to deal 50% more Damage; Nature's Exchange: Buff duration is 8 seconds; Nature's Exchange: Grants (16-531) Guard; Nature's Exchange: Grants (3-106) to (5-159) Cold Thorns damage {Biting Frost}
+- Oisins_Oath [lineage, rare drop]: Mana Leech from Supported Skills recovers based on Elemental Damage Types instead of Physical Damage {Mana Leech}
+- Overabundance_III (weaker: I, II): A random Curse is inflicted on you when you use Supported Skills, ignoring Curse limit; Limits of Supported Skills are doubled
+- Pervasive_Profanity: Supported Skills consume up to 10 Corpses within 5 metres on use, if possible; Supported Skills deal 5% more Chaos Damage for each Corpse consumed this way {Profanity}
+- Profanity: Supported Skills consume a Corpse within 5 metres on use, if possible; Supported Skills deal 30% more Chaos Damage if consuming a Corpse
+- Prolonged_Duration_II (weaker: I): Supported Skills have 35% more Skill Effect Duration [cost 120%]
+- Reinforced_Totems_II (weaker: I): Totems summoned by Supported Skills have +10% to all Maximum Elemental Resistances; Totems summoned by Supported Skills have +40% to all Elemental Resistances
+- Reprieve: Reprieve radius is 3.5 metres; Reprieve duration is 1 second; Reprieve Slows targets by 40%
+- Splinter_Totem_II (weaker: I): Supported Skills can only have one active Totem; Totems created by Supported Skills can splinter up to 2 times; Totems created by Supported Skills have 15% less area of effect for each time they have splintered; Totems created by Supported Skills deal 15% less damage for each time they have splintered; Totems created by Supported Skills splinter after performing 1 action [cost 120%] {Totemic Control}
+- Tawhoas_Tending [lineage, rare drop]: Totems created by Supported Skills have 25% more maximum Life; Totems created by Supported Skills trigger Tawhoa's Vengeance on death; Tawhoa's Vengeance: Explosion radius is 3 metres; Tawhoa's Vengeance: Explosion deals base Physical Damage equal to 20% of Totem's maximum Life [cost 110%] {Hardy Totems}
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}
+- Urgent_Totems_III (weaker: I, II): Spells Cast by Totems created by Supported Skills have 20% increased Cast Speed; Attacks used by Totems created by Supported Skills have 20% increased Attack Speed; Supported Skills have 100% increased Totem Placement speed

@@ -1,0 +1,49 @@
+# Charged Staff
+
+Link name: Charged_Staff
+Tags: Spell, Attack, Buff, AoE, Lightning, Duration, Conditional
+Weapons: Staff
+Usual classes: Monk
+Does: Consume all Power Charges to charge your Quarterstaff with electricity, adding Lightning damage and a Lightning shockwave to your Quarterstaff Attacks. Reusing this skill while the Buff is active adds to the Buff's duration and damage.
+Numbers from level 1 to 20: Cost: (32-65) Mana; Cast Time: 0.75 sec; Requires: Quarterstaves; Shockwave: Cast Time: 0.75 sec; Shockwave: Attack Damage: (44-66)% of base
+
+## Effects
+
+- Buff: Buff grants 1 to (6-22) Added Quarterstaff Attack Lightning damage per Power Charge Consumed, up to your maximum Power Charges
+- Buff: Buff duration is 6 seconds per Power Charge Consumed
+- Shockwave: Converts 80% of Physical damage to Lightning damage
+- Shockwave: Wave length is 5 metres
+
+## Supports that fit (29)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Arcane_Surge: Gain Arcane Surge after Spending a total of 40% of your Maximum Mana on Supported Skills
+- Ataluis_Bloodletting [lineage, rare drop]: Supported Skills have Mana Costs Converted to Life Costs; Supported Skills Gain 2% of Damage as extra Physical Damage per 20 Life cost, up to 40% {Lifetap}
+- Atziris_Call [lineage, rare drop]: [DNT-UNUSED] Supports Spells you use yourself which Hit targets. On Critical Hit with Supported Spells, Trigger Atziri's Storm at the location of the nearest target.
+- Break_Endurance: 10% Surpassing Chance to gain an Endurance Charge per Power of enemies Fully Armour Broken by Supported Skills
+- Break_Posture: Supported Skills apply Daze when fully Breaking Armour; Daze lasts for 8 seconds
+- Catharsis: Disabled, does nothing.
+- Compressed_Duration_II (weaker: I): Supported Skills have 35% less Skill Effect Duration
+- Considered_Casting: Supported Spell Skills have 15% less Cast Speed; Supported Spells deal 35% more Damage [cost 115%]
+- Delayed_Gratification: Supported Conditional Skills can be used an additional time within 10 seconds of using them after meeting their requirements; Conditional requirements of Supported Skills are 150% harder to meet
+- Derange: Supported Skills Gain 100% of Mana Cost as Extra Energy Shield Cost; Supported Skills deal 30% more non-Ailment Damage over time
+- Efficiency_II (weaker: I): Supported Skills have 40% less Cost
+- Heightened_Charges: Benefits from consuming Charges for Supported Skill have 25% chance to be doubled [cost 115%]
+- Lifetap: Supported Skills have Mana Costs Converted to Life Costs
+- Lightning_Mastery: +1 to Level of Supported Lightning Skills {Mastery}
+- Morrigans_Insight [lineage, rare drop]: Supported Skills trigger Nature's Exchange when Consuming Freeze; Supported Skills cannot cause Freeze buildup; Supported Skills Consume Freeze on enemies to deal 50% more Damage; Nature's Exchange: Buff duration is 8 seconds; Nature's Exchange: Grants (16-531) Guard; Nature's Exchange: Grants (3-106) to (5-159) Cold Thorns damage {Biting Frost}
+- Oisins_Oath [lineage, rare drop]: Mana Leech from Supported Skills recovers based on Elemental Damage Types instead of Physical Damage {Mana Leech}
+- Perpetual_Charge: Supported Skills have 25% chance to not remove Charges but still count as consuming them [cost 130%]
+- Pervasive_Profanity: Supported Skills consume up to 10 Corpses within 5 metres on use, if possible; Supported Skills deal 5% more Chaos Damage for each Corpse consumed this way {Profanity}
+- Potent_Exposure: Exposure applied by Supported Skills has 30% increased effect
+- Profanity: Supported Skills consume a Corpse within 5 metres on use, if possible; Supported Skills deal 30% more Chaos Damage if consuming a Corpse
+- Prolonged_Duration_II (weaker: I): Supported Skills have 35% more Skill Effect Duration [cost 120%]
+- Rapid_Casting_II (weaker: I): Supported Skills have 20% increased Cast Speed
+- Reprieve: Reprieve radius is 3.5 metres; Reprieve duration is 1 second; Reprieve Slows targets by 40%
+- Shifting_Rapid_Casting: Supported Skills have 10% increased Cast Speed for each different Spell you've Cast in the last eight seconds {Rapid Casting}
+- Slow_Potency: Debuffs inflicted with Supported Skills have 15% increased Slow Magnitude
+- Tricksters_Shard [lineage, rare drop]: Supported Spells Trigger Fragment Self; Supported Spells deal 50% less Damage when cast by Fractured Mimics; Fragment Self: Fractured Mimics are created within 1.5 metres; Fragment Self: Fractured Mimic duration is 5 seconds; Fragment Self: Limit 4 Fractured Mimics {Spell Echo}
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}

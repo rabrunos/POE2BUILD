@@ -1,0 +1,44 @@
+# Combat Frenzy
+
+Link name: Combat_Frenzy
+Tags: Buff, Persistent
+Weapons: any
+Usual classes: Duelist, Huntress, Ranger
+Does: While active, grants you a Frenzy Charge when you Freeze, Electrocute or Pin an enemy. This can only occur once every few seconds.
+Numbers from level 1 to 20: Reservation: 30 Spirit
+
+## Effects
+
+- Gain a Frenzy Charge when you Freeze, Electrocute or Pin an enemy, no more than once every (7.3-6.1) seconds
+
+## Supports that fit (27)
+
+Use up to 5, and only one from each {category}. Without a number in the name, the link uses the highest grade.
+
+- Arbiters_Reach [lineage, rare drop]: Allies in your Presence gain Guard equal to 10% of your maximum Life for 6 seconds, every 6 seconds while a Supported Skill is active
+- Atmospheric_Mana: Insufficient Mana doesn't prevent casting or Triggering Spells if you reached Low Mana Recently while a Supported Skill is active
+- Atziris_Communion [lineage, rare drop]: Supported Skills Reserve a percentage of your maximum Life equal to 66% of base Spirit Reservation
+- Cannibalism_II (weaker: I): 3% of maximum Life recovered on kill while a Supported Skill is active
+- Charge_Profusion_II (weaker: I): Supported Skills have 30% chance to grant an additional Charge; Supported Skills have 15% chance to grant an additional random Charge [cost 120%]
+- Charged_Sparks: Generate a Power Charge with Supported Skills provides a Buff that causes your next 3 Spell casts to Trigger Spark; Base: Deals (1-8) to (7-144) Lightning Damage; Base: Fires (4-9) Projectiles; Base: Projectile duration is 2 seconds; Base: Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds
+- Clarity_II (weaker: I): 50% Increased Mana Regeneration Rate while a Supported Skill is active
+- Cool_Headed: 50% less Ignite duration on you while a Supported Skill is active
+- Direstrike_II (weaker: I): Deal 70% increased Attack Damage while on Low Life while a Supported Skill is active
+- Greatwolfs_Bane [lineage, rare drop]: Provides a Buff that causes your next 1 Attacks to trigger Bloodmoon Beams when you generate an Endurance Charge with Supported Skills; Base: Inflicts Corrupted Blood on Hit equal to 100% of Damage Dealt; Base: Impact radius is 1.6 metres; Base: Calls down a Bloodmoon Beam on a target and up to (4-5) other targets, all within 6 metres of you [cost 120%] {Lunar Bombardment}
+- Healing_Runes: Lose up to 10% of your maximum Runic Ward every 5 seconds to heal nearby allies for a total of 200% of the amount of Ward lost
+- Her_Declaration [lineage, rare drop]: Enemies entering your Presence while a Supported Skill is active are Intimidated for 4 seconds
+- Herbalism_II (weaker: I): 50% Increased Recovery from Life Flasks while a Supported Skill is active
+- Lunar_Bombardment: Provides a Buff that causes your next 1 Attacks to trigger Moonbeams when you generate a Frenzy Charge with Supported Skills; Base: Converts 100% of Physical damage to Cold damage; Base: Impact radius is 1.6 metres; Base: Calls down a Moonbeam on a target and up to (4-5) other targets, all within 6 metres of you
+- Mysticism_II (weaker: I): 35% increased effect of Mysticism while a Supported Skill is active; You have Mysticism while on full Energy Shield while a Supported Skill is active
+- Polar_Sparks: Generate a Power Charge with Supported Skills provides a Buff that causes your next 3 Spell casts to Trigger Spark; Base: Deals (2-61) to (4-91) Cold Damage; Base: Fires (4-9) Projectiles; Base: Projectile duration is 2 seconds; Base: Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds {Charged Sparks}
+- Precision_II (weaker: I): 50% Increased Accuracy Rating while a Supported Skill is active
+- Puppet_Master_II (weaker: I): 50% Surpassing Chance to gain a Puppet Master stack when one of your Minions is Revived while a Supported Skill is active
+- Seraphs_Heart [lineage, rare drop]: Enemy Hits have 20% chance to treat all your Resistances as being 90% while a Supported Skill is active
+- Strong_Hearted: 50% less Shock duration on you while a Supported Skill is active
+- Thornskin_II (weaker: I): Deal 70% increased Thorns Damage while a Supported Skill is active
+- Uhtreds_Augury [lineage, rare drop]: +2 to level of Supported Skills if exactly two other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Exodus [lineage, rare drop]: +3 to level of Supported Skills if no other Supports are modifying them {Uhtred of Kalguur}
+- Uhtreds_Omen [lineage, rare drop]: +2 to level of Supported Skills if exactly one other Support is modifying them {Uhtred of Kalguur}
+- Upwelling_II (weaker: I): Your Minions deal 50% increased Damage while you are not on full Mana while a Supported Skill is active {Upwellling}
+- Vitality_II (weaker: I): Regenerate 2% of maximum Life per second while a Supported Skill is active
+- Warm_Blooded: 50% less Freeze duration on you while a Supported Skill is active

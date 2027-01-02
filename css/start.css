@@ -25,3 +25,8 @@ body[aria-busy='true'] > :not(#loading, .site) {
 img[data-picture]:not([src]) {
   opacity: 0;
 }
+.aiGuide {
+  margin-top: 26px;
+  font-size: 12px;
+  color: #6f757c;
+}

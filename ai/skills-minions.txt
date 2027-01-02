@@ -1,0 +1,49 @@
+# Minion skills
+
+Skill gems. Open the address of a skill to see every support that fits it.
+
+## Bone Offering
+Link name: Bone_Offering
+Tags: Minion, Buff, AoE, Physical, Duration, Bone
+Weapons: any
+Usual classes: Witch
+Does: Impale a Skeleton on a bone spike to shield your Minions while the spike remains, reducing the amount of damage taken from Hits. Taking a Hit that deals damage above a certain threshold will cause that Minion's shield to absorb all damage from that Hit, then explode. The bone spike is itself a Minion, and shields itself. If it dies, shields on your other Minions disappear.
+Numbers from level 1 to 20: Cost: (64-110) Mana
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/bone-offering.txt
+
+## Pain Offering
+Link name: Pain_Offering
+Tags: Minion, Buff, AoE, Duration
+Weapons: any
+Usual classes: Witch
+Does: Skewer a Skeleton on a bone spike to send nearby Minions into a frenzy as long as the spike remains, making their skills faster and harder hitting. The bone spike is itself a Minion. If it dies, the effect ends immediately.
+Numbers from level 1 to 20: Cost: (39-110) Mana
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/pain-offering.txt
+
+## Raise Zombie
+Link name: Raise_Zombie
+Tags: Minion, Physical, Duration, Undead
+Weapons: any
+Usual classes: Witch
+Does: Consume a Corpse or Power Charge to create a short-lived Zombie. Zombies created from Power Charges are Empowered and also create two additional non-empowered Zombies.
+Numbers from level 1 to 20: Cost: (18-102) Mana
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/raise-zombie.txt
+
+## Soul Offering
+Link name: Soul_Offering
+Tags: Minion, Buff, Duration
+Weapons: any
+Usual classes: Witch
+Does: Skewer a Skeleton on a bone spike, granting you a powerful Spell damage Buff as long as the spike remains. Does not affect your Minions. The bone spike is itself a Minion. If it dies, the effect ends immediately.
+Numbers from level 1 to 20: Cost: (94-141) Mana
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/soul-offering.txt
+
+## Unearth
+Link name: Unearth
+Tags: Spell, Minion, AoE, Physical, Duration, Repeatable, Undead, Bone
+Weapons: any
+Usual classes: Witch
+Does: Raise spikes of bone from the earth in front of you, damaging enemies. The bones of Corpses and dead Reviving Minions in the area are ripped out and reassembled into short-lived Bone Construct Undead Minions that fight for you. Larger Corpses create more than one Bone Construct.
+Numbers from level 1 to 20: Cost: (7-76) Mana; Cast Time: 0.95 sec; Critical Hit Chance: 15.00%
+Supports that fit: https://rabrunos.github.io/poe2-almanac/ai/skill/unearth.txt
+
