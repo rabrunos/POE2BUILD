@@ -1029,5 +1029,8 @@
  "Weapon sets swapped": "Наборы поменялись местами",
  "No weapons": "Нет оружия",
  "None belongs to a single set": "Ни одно не привязано к одному набору",
- "Click to change": "Нажмите, чтобы изменить"
+ "Click to change": "Нажмите, чтобы изменить",
+ "Redo": "Повторить",
+ "Keep": "Оставить",
+ "The passives in red depend on this one and are removed with it.": "Красные пассивные умения зависят от этого и будут убраны вместе с ним."
 }

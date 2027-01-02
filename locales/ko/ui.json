@@ -1029,5 +1029,8 @@
  "Weapon sets swapped": "무기 세트를 교체했습니다",
  "No weapons": "무기 없음",
  "None belongs to a single set": "한 세트 전용이 없습니다",
- "Click to change": "클릭하여 변경"
+ "Click to change": "클릭하여 변경",
+ "Redo": "다시 실행",
+ "Keep": "유지",
+ "The passives in red depend on this one and are removed with it.": "빨간색 패시브는 이 노드에 연결되어 있어 함께 제거됩니다."
 }

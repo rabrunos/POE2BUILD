@@ -24,6 +24,16 @@ const treePhrases = {
   title: ['Árvore de passivas', 'Passive tree', 'Árbol de pasivas', 'Arbre des passifs', 'Passivbaum'],
   reset: ['Limpar pontos', 'Clear points', 'Borrar puntos', 'Effacer les points', 'Punkte löschen'],
   undo: ['Desfazer', 'Undo', 'Deshacer', 'Annuler la modification', 'Rückgängig'],
+  redo: ['Refazer', 'Redo', 'Rehacer', 'Rétablir', 'Wiederholen'],
+  take: ['Retirar', 'Remove', 'Quitar', 'Retirer', 'Entfernen'],
+  keep: ['Manter', 'Keep', 'Mantener', 'Garder', 'Behalten'],
+  follow: [
+    'As passivas em vermelho dependem desta e saem junto.',
+    'The passives in red depend on this one and are removed with it.',
+    'Las pasivas en rojo dependen de esta y se quitan con ella.',
+    'Les passifs en rouge dépendent de celui-ci et partent avec lui.',
+    'Die roten passiven Fertigkeiten hängen von dieser ab und werden mit entfernt.',
+  ],
   root: ['Início da classe', 'Class start', 'Inicio de clase', 'Départ de classe', 'Klassenstart'],
   map: ['Ver árvore inteira', 'Fit tree', 'Ver todo', 'Vue générale', 'Übersicht'],
   search: [
@@ -128,12 +138,31 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
   let active = false,
     brush = 0,
     attribute = 'str';
+  // Nodes that leave with the chosen one. They are red on the map until the removal is confirmed.
+  let leaving = new Set();
   const histories = new WeakMap();
-  const past = () => {
-    if (!histories.has(build)) histories.set(build, []);
+  const timeline = () => {
+    if (!histories.has(build)) histories.set(build, { past: [], future: [] });
     return histories.get(build);
   };
+  // Call before any change. A new change ends what could be redone.
+  function record() {
+    const { past, future } = timeline();
+    past.push(state);
+    if (past.length > 100) past.shift();
+    future.length = 0;
+  }
   const ink = ['#efc487', '#77c8ff', '#ff9382'];
+  // A chosen attribute node looks like the nodes that only ever give that attribute.
+  const attrInk = { str: '#e0402c', dex: '#2fb344', int: '#4a5cff' };
+  function attrArt(k) {
+    const line = '+25 to ' + { str: 'Strength', dex: 'Dexterity', int: 'Intelligence' }[k];
+    passiveData.attrArt ??= {};
+    return (passiveData.attrArt[k] ??=
+      passiveData.art[passiveData.labels.find(([, stats]) => stats.length === 1 && stats[0] === line)?.[2]]);
+  }
+  const attrOf = (n, plan = state) =>
+    n.kind === 'attr' && plan.ids.includes(n.id) ? plan.attributes[n.id] || 'str' : '';
   const groupOf = (id) => state.sets?.[id] || 0;
   const root = $('passives'),
     $t = (id) => document.getElementById('pt' + id);
@@ -151,7 +180,11 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
   const isRoot = (n) => n.kind === 'start' || n.kind === 'asc';
   const points = (count) => count + ' ' + tt(count === 1 ? 'cost1' : 'cost');
   const nameOf = (n) =>
-    isRoot(n) ? (n.classesStart ? classLabel(state.cls) : ascLabel(state.asc)) : passiveText(n, state).name;
+    isRoot(n)
+      ? n.classesStart
+        ? classLabel(state.cls)
+        : ascLabel(state.asc)
+      : passiveText(n, state).name + (attrOf(n) ? ' · ' + attrLabel(attrOf(n)) : '');
   function trace(n) {
     const out = [];
     for (let id = n?.id; id && paths.has(id) && !selection.has(id) && paths.get(id) != null; id = paths.get(id))
@@ -162,6 +195,7 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
   // The chosen node stays chosen until another one is tapped. Moving the map or the mouse never changes it.
   function choose(n) {
     picked = n || null;
+    leaving = new Set();
     describe();
     paint();
   }
@@ -214,7 +248,8 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
     bg.addColorStop(1, '#090d11');
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
-    const mint = '#76e6c5';
+    const mint = '#76e6c5',
+      alarm = '#ff5148';
     const connected = (n) => selection.has(n.id) || n.kind === 'start' || n.kind === 'asc';
     const hot = (n) => connected(n) || trail.has(n.id);
     for (const [a, b] of edges) {
@@ -223,6 +258,7 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
         u = px(b),
         v = py(b);
       if (Math.min(x, u) > w || Math.max(x, u) < 0 || Math.min(y, v) > h || Math.max(y, v) < 0) continue;
+      const gone = (leaving.has(a.id) && connected(b)) || (leaving.has(b.id) && connected(a));
       const both =
           connected(a) &&
           connected(b) &&
@@ -232,7 +268,7 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
       ctx.moveTo(x, y);
       ctx.lineTo(u, v);
       ctx.lineWidth = both ? 3 : guide ? 2 : Math.max(0.7, scale * 6);
-      ctx.strokeStyle = both ? ink[groupOf(a.id) || groupOf(b.id)] : guide ? mint : '#485457';
+      ctx.strokeStyle = gone ? alarm : both ? ink[groupOf(a.id) || groupOf(b.id)] : guide ? mint : '#485457';
       ctx.stroke();
     }
     const marks = [];
@@ -243,13 +279,15 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
       const root = isRoot(n),
         big = n.kind === 'notable' || n.kind === 'key',
         on = connected(n),
+        attribute = attrOf(n),
         match = filter?.has(n.id),
         highlight = match || n === picked || n === hover || trail.has(n.id);
       const r = Math.max(
-        match ? 4 : 1.2,
+        match ? 4 : attribute ? 3 : 1.2,
         Math.min(46, scale * (root ? 92 : n.kind === 'key' ? 71 : big ? 56 : n.kind === 'jewel' ? 42 : 35)),
       );
-      const label = passiveText(n, state);
+      const label = passiveText(n, state),
+        picture = (attribute && attrArt(attribute)) || label.art;
       ctx.globalAlpha = filter && !highlight && !on ? 0.36 : 1;
       const circle = (rad, color, width = 0) => {
         ctx.beginPath();
@@ -263,15 +301,17 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
           ctx.fill();
         }
       };
-      if (highlight || on) circle(r + Math.max(3, r * 0.27), on ? ink[groupOf(n.id)] + '44' : '#43f7c331');
+      const gone = leaving.has(n.id),
+        tint = gone ? alarm : ink[groupOf(n.id)];
+      if (highlight || on) circle(r + Math.max(3, r * 0.27), on ? tint + (gone ? '66' : '44') : '#43f7c331');
       if (r > 4) circle(r + 2, '#0b1012');
-      circle(r, on ? '#764722' : big ? '#493b2a' : '#263b40');
-      if (r >= 6 && !root && label.art && art?.naturalWidth) {
+      circle(r, attribute ? attrInk[attribute] : on ? '#764722' : big ? '#493b2a' : '#263b40');
+      if (r >= 6 && !root && picture && art?.naturalWidth) {
         ctx.save();
         ctx.beginPath();
         ctx.arc(x, y, r - 1, 0, Math.PI * 2);
         ctx.clip();
-        ctx.drawImage(art, ...label.art, x - r, y - r, 2 * r, 2 * r);
+        ctx.drawImage(art, ...picture, x - r, y - r, 2 * r, 2 * r);
         ctx.restore();
       } else if (r >= 5) {
         ctx.fillStyle = on ? '#ffe0a0' : '#b1d6d9';
@@ -282,8 +322,8 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
       }
       circle(
         r,
-        on ? ink[groupOf(n.id)] : highlight ? mint : big ? '#be9963' : '#78969b',
-        highlight || on ? 2.5 : big ? 1.7 : 1,
+        on ? tint : highlight ? mint : big ? '#be9963' : '#78969b',
+        attribute && r < 6 ? 1 : highlight || on ? 2.5 : big ? 1.7 : 1,
       );
       if (n === picked || (match && r > 5)) circle(r + 4, mint, n === picked ? 2.6 : 1.3);
       if ((root && r > 10) || n === picked || (big && scale > 0.47 && (!filter || match)))
@@ -370,7 +410,7 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
     const main = isRoot(n)
       ? ''
       : chosen
-        ? `<button class="secondary" data-set-node="${n.id}">${icon('minus')}${tt('remove')}</button>`
+        ? `<button class="secondary" data-set-node="${n.id}">${icon('minus')}${tt('remove')}${follows(n).length > 1 ? ' · ' + points(follows(n).length) : ''}</button>`
         : path.length
           ? `<button class="primary" data-set-node="${n.id}">${icon('plus')}${tt('pick')} · ${points(path.length)}</button>`
           : `<p class="ptMissing">${tt('locked')}</p>`;
@@ -381,13 +421,14 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
           ? `<div class="ptChoice" role="group" aria-label="${tt('choose')}"><small>${tt('choose')}</small>${['str', 'dex', 'int']
               .map(
                 (k) =>
-                  `<button data-attr-choice="${k}" aria-pressed="${k === choice}">${esc(attrLabel(k))}</button>`,
+                  `<button data-attr-choice="${k}" style="--attr-ink:${attrInk[k]}" aria-pressed="${k === choice}">${esc(attrLabel(k))}</button>`,
               )
               .join('')}</div>`
           : ''
       }
       ${through.length ? `<p class="ptThrough">${tt('through')} ${through.map((p) => esc(nameOf(p))).join(', ')}</p>` : ''}
-      <div class="ptActions">${main}${
+      ${leaving.size ? confirmRemoval(n) : ''}
+      <div class="ptActions"${leaving.size ? ' hidden' : ''}>${main}${
         chosen && !n.ascendancyName && groupOf(n.id) !== brush
           ? `<button class="secondary" data-move-node="${n.id}">${wsText('move')} ${wsLabel(brush)}</button>`
           : ''
@@ -400,6 +441,12 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
             }</details>`
       }`;
     box.scrollTop = 0;
+  }
+  function confirmRemoval(n) {
+    const named = [...leaving].map(node).filter((p) => p !== n && ['notable', 'key', 'jewel'].includes(p.kind));
+    return `<div class="ptLeaving" role="alert"><p>${tt('follow')}</p>${
+      named.length ? `<p class="ptThrough">${named.map((p) => esc(nameOf(p))).join(', ')}</p>` : ''
+    }<div class="ptActions"><button class="primary" data-remove-all>${icon('minus')}${tt('take')} · ${points(leaving.size)}</button><button class="secondary" data-keep>${tt('keep')}</button></div></div>`;
   }
   function tip(n, x, y) {
     const box = $t('Tip');
@@ -525,7 +572,8 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
         .join('') +
       exchangeButton('passives') +
       `<span><i data-short="${tt('asc').slice(0, 3)}.">${tt('asc')}</i> <b>${asc}</b></span>`;
-    $t('Undo').disabled = !past().length;
+    $t('Undo').disabled = !timeline().past.length;
+    $t('Redo').disabled = !timeline().future.length;
     $t('Clear').disabled = !state.ids.length;
     $t('Class').innerHTML = options(
       Object.keys(passiveData.classes)
@@ -554,6 +602,7 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
   // Every change is stored at once. Undo goes back step by step.
   function store(next) {
     state = next;
+    leaving = new Set();
     build.passives = state;
     clearPassiveMemo();
     if (!saveLocal(storageKey, saved))
@@ -562,18 +611,27 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
     refresh();
   }
   function change(next) {
-    const steps = past();
-    steps.push(state);
-    if (steps.length > 100) steps.shift();
+    record();
     store(checkedPassives(next));
   }
+  // The node and every allocated one that only connects through it.
+  function follows(n) {
+    const kept = new Set(checkedPassives({ ...state, ids: state.ids.filter((id) => id !== n.id) }).ids);
+    return state.ids.filter((id) => !kept.has(id));
+  }
+  const removeAll = () => change({ ...state, ids: state.ids.filter((id) => !leaving.has(id)) });
   function allocate(n) {
     if (!n || isRoot(n)) return;
     if (selection.has(n.id)) {
-      const ids = state.ids.filter((id) => id !== n.id);
-      if (checkedPassives({ ...state, ids }).ids.length !== ids.length)
-        return ($t('Notice').textContent = tt('blocked'));
-      return change({ ...state, ids });
+      picked = n;
+      const first = !leaving.size;
+      leaving = new Set(follows(n));
+      if (leaving.size === 1) return removeAll();
+      // Others depend on it. Show them in red and ask.
+      describe();
+      if (first) $t('Info').querySelector('[data-remove-all]').focus({ preventScroll: true });
+      clearCard(n);
+      return paint();
     }
     const path = trace(n);
     if (!path.length) return;
@@ -589,12 +647,15 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
       return ($t('Notice').textContent = tt('blocked'));
     change(next);
   }
-  async function undo() {
-    const previous = past().pop();
-    if (!previous) return;
-    if (previous.tree !== state.tree) await useTree(previous.tree);
-    store(checkedPassives(previous));
+  async function travel(from, to) {
+    const next = from.pop();
+    if (!next) return;
+    to.push(state);
+    if (next.tree !== state.tree) await useTree(next.tree);
+    store(checkedPassives(next));
   }
+  const undo = () => travel(timeline().past, timeline().future);
+  const redo = () => travel(timeline().future, timeline().past);
   async function useTree(version) {
     picked = hover = null;
     await loadPassives(version);
@@ -609,7 +670,7 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
       to = await fetchTree(version);
     if (!state.ids.length) {
       const cls = Object.hasOwn(to.classes, state.cls) ? state.cls : Object.keys(to.classes)[0];
-      past().push(state);
+      record();
       await useTree(version);
       store(checkedPassives({ cls, asc: state.asc, ids: [], tree: version }));
       return home();
@@ -641,7 +702,7 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
       if (copy) {
         build = { ...structuredClone(build), name: (build.name + ' · ' + version).slice(0, 80) };
         saved.index = saved.list.push(build) - 1;
-      } else past().push(state);
+      } else record();
       $('general').close();
       await useTree(version);
       store(plan);
@@ -704,6 +765,7 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
     $t('Query').oninput = () => search();
     $t('Filter').onchange = () => search();
     $t('Undo').onclick = () => undo().catch(failed);
+    $t('Redo').onclick = () => redo().catch(failed);
     $t('Clear').onclick = () => change({ ...state, ids: [], attributes: {}, sets: {} });
     $t('Home').onclick = home;
     $t('Fit').onclick = () => frameNodes(visible);
@@ -736,6 +798,8 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
       if ('unpick' in data) choose(null);
       else if ('center' in data) center(picked, Math.max(scale, 0.34));
       else if (data.setNode) allocate(node(+data.setNode));
+      else if ('removeAll' in data) removeAll();
+      else if ('keep' in data) choose(picked);
       else if (data.attrChoice) {
         attribute = data.attrChoice;
         if (selection.has(picked.id))
@@ -825,7 +889,7 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
       unhover();
       if (!n) return choose(null);
       // A second click allocates. Touch always uses the button, so reading never spends a point.
-      if (n === picked && !touch) return allocate(n);
+      if (n === picked && !touch) return leaving.size ? choose(n) : allocate(n);
       choose(n);
       if (scale < 0.11) center(n, 0.3);
       else clearCard(n);
@@ -834,7 +898,7 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
       if (e.key === '+' || e.key === '=') zoom(1.4);
       else if (e.key === '-') zoom(1 / 1.4);
       else if (e.key === 'Enter') allocate(picked);
-      else if (e.key === 'Escape') choose(null);
+      else if (e.key === 'Escape') choose(leaving.size ? picked : null);
       else if (e.key.startsWith('Arrow')) {
         e.preventDefault();
         cx += ({ ArrowLeft: -80, ArrowRight: 80 }[e.key] || 0) / scale;
@@ -869,7 +933,7 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
     root.innerHTML = `<div class="treeBar">
       <div class="treePick"><select id="ptClass" aria-label="${attr(localeText('Classe'))}"></select><select id="ptAsc" aria-label="${tt('asc')}"></select><select id="ptVersion" aria-label="${tt('version')}" title="${tt('version')}"></select></div>
       <div id="ptPoints" role="group" aria-label="${tt('edit')}"></div>
-      <div class="treeActions">${combatButton()}<button id="ptUndo" title="${tt('undo')}">${icon('arrow-back')}<span>${tt('undo')}</span></button><button id="ptClear" title="${tt('reset')}">${icon('trash')}<span>${tt('reset')}</span></button></div>
+      <div class="treeActions">${combatButton()}<button id="ptUndo" title="${tt('undo')} · Ctrl+Z" aria-label="${tt('undo')}">${icon('arrow-back')}<span>${tt('undo')}</span></button><button id="ptRedo" title="${tt('redo')} · Ctrl+Y" aria-label="${tt('redo')}">${icon('arrow-back')}<span>${tt('redo')}</span></button><button id="ptClear" title="${tt('reset')}">${icon('trash')}<span>${tt('reset')}</span></button></div>
     </div>
     <div id="ptOld" hidden></div>
     <div class="treeBody">
@@ -904,10 +968,18 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
     showBuild();
     if (renew) offerVersion(newestTree()).catch(failed);
   };
+  document.addEventListener('keydown', (e) => {
+    if (!active || !(e.ctrlKey || e.metaKey) || e.altKey || document.querySelector('dialog[open]')) return;
+    if (e.target.closest('input, textarea, select')) return;
+    const key = e.key.toLowerCase();
+    if (key !== 'z' && key !== 'y') return;
+    e.preventDefault();
+    (key === 'y' || e.shiftKey ? redo : undo)().catch(failed);
+  });
   // The plan changed outside the map, such as by swapping the sets.
   redrawTree = () => {
     if (!active) return;
-    past().push(state);
+    record();
     store(checkedPassives(build.passives));
   };
   closeTree = () => {
@@ -991,7 +1063,7 @@ let openTree, closeTree, treeCard, drawTreeCard, redrawTree;
         if (lit(n) !== bright) continue;
         const r = ({ key: 5.5, notable: 4.2, start: 7 }[n.kind] || 2.3) * (bright ? 1 : 0.7);
         pen.beginPath();
-        pen.fillStyle = bright ? ink[plan.sets?.[n.id] || 0] : '#3f4a4f';
+        pen.fillStyle = !bright ? '#3f4a4f' : attrInk[attrOf(n, plan)] || ink[plan.sets?.[n.id] || 0];
         pen.arc(n.x, n.y, r / zoomed, 0, 7);
         pen.fill();
       }

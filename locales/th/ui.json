@@ -1029,5 +1029,8 @@
  "Weapon sets swapped": "สลับชุดอาวุธแล้ว",
  "No weapons": "ไม่มีอาวุธ",
  "None belongs to a single set": "ไม่มีสกิลที่ใช้เฉพาะชุดเดียว",
- "Click to change": "คลิกเพื่อเปลี่ยน"
+ "Click to change": "คลิกเพื่อเปลี่ยน",
+ "Redo": "ทำซ้ำ",
+ "Keep": "เก็บไว้",
+ "The passives in red depend on this one and are removed with it.": "พาสซีฟสีแดงต้องพึ่งจุดนี้และจะถูกเอาออกไปด้วย"
 }

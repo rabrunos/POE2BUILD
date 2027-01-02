@@ -1029,5 +1029,8 @@
  "Weapon sets swapped": "武器セットを入れ替えました",
  "No weapons": "武器なし",
  "None belongs to a single set": "片方のセット専用はありません",
- "Click to change": "クリックで変更"
+ "Click to change": "クリックで変更",
+ "Redo": "やり直す",
+ "Keep": "残す",
+ "The passives in red depend on this one and are removed with it.": "赤いパッシブはこのノードに依存しており、一緒に外れます。"
 }

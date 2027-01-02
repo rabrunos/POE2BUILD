@@ -1029,5 +1029,8 @@
  "Weapon sets swapped": "已交換武器套裝",
  "No weapons": "沒有武器",
  "None belongs to a single set": "沒有單一套裝專用的技能",
- "Click to change": "點擊即可變更"
+ "Click to change": "點擊即可變更",
+ "Redo": "重做",
+ "Keep": "保留",
+ "The passives in red depend on this one and are removed with it.": "紅色的天賦依賴此節點，會一併移除。"
 }

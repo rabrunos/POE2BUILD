@@ -125,3 +125,15 @@ test('Moving to the same version changes nothing', async () => {
   assert.deepEqual([...next.ids].sort(), [...plan.ids].sort());
   assert.equal(report.lost.length + report.joined.length + report.changed.length, 0);
 });
+
+test('Every tree has the red, green and blue pictures for chosen attribute nodes', async () => {
+  for (const version of versions) {
+    const { labels, art } = await atlas.fetchTree(version);
+    const pictures = ['Strength', 'Dexterity', 'Intelligence', 'any Attribute'].map((name) => {
+      const label = labels.find(([, stats]) => stats.length === 1 && stats[0] === (name[0] === 'a' ? '+5' : '+25') + ' to ' + name);
+      assert.equal(art[label?.[2]]?.length, 4, version + ' ' + name);
+      return art[label[2]].join();
+    });
+    assert.equal(new Set(pictures).size, 4, version);
+  }
+});
