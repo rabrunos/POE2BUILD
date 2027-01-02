@@ -1,6 +1,6 @@
 'use strict';
 // The app release and the Path of Building data release have independent versions.
-const atlasVersion = '2.6.0';
+const atlasVersion = '2.7.0';
 const buildLabels = [
   'Criado por|Created by|Creado por|Créé par|Erstellt von',
   'Arquivo de origem|Source file|Archivo de origen|Fichier source|Quelldatei',
@@ -36,7 +36,7 @@ function originLabel(origin) {
         ? newer
         : currentVersion;
   const dateLabel = date && new Date(date).toLocaleDateString(uiTag);
-  return [source, v && 'Atlas v' + v, status, dateLabel].filter(Boolean).join(' · ');
+  return [source, v && 'v' + v, status, dateLabel].filter(Boolean).join(' · ');
 }
 const storageKey = 'poe2-montador-2';
 const emptyPlan = (name = localeText('Minha build')) => ({

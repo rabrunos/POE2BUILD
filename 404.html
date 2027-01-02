@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <title>404 • Path of Exile 2</title>
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/svg+xml" href="/POE2BUILD/assets/atlas.svg">
+<link rel="icon" type="image/svg+xml" href="/poe2-almanac/assets/icon.svg">
 <script>
 'use strict';
 // One table for every language. slug is the address, db is the PoE2DB address.
@@ -63,7 +63,7 @@ function switchLanguage(value) {
 }
 
 const missing = {"pt":"Não achamos esta página","en":"We could not find this page","es":"No encontramos esta página","fr":"Page introuvable","de":"Seite nicht gefunden","ru":"Страница не найдена","ja":"ページが見つかりません","ko":"페이지를 찾을 수 없습니다","th":"ไม่พบหน้านี้","tw":"找不到此頁面","cn":"找不到此页面"};
-const base = location.pathname.match(/^.*?\/POE2BUILD\//i)?.[0] || '/';
+const base = location.pathname.match(/^\/[^/]+\//)?.[0] || '/';
 const path = location.pathname.slice(base.length);
 const old = path.replace(/^wiki\//, '').replace(/^pt\//, 'pt-br/');
 // Addresses such as item/headhunter/ have no language. Use the visitor's.
@@ -76,7 +76,7 @@ if (target !== path && !location.search.includes(once))
 </head>
 <body>
 <h1 id="text">404</h1>
-<p><a href="/POE2BUILD/pt-br/" lang="pt-BR">Almanaque do Exilado</a> <a href="/POE2BUILD/en/" lang="en">Exile's Almanac</a> <a href="/POE2BUILD/es/" lang="es">Almanaque del Exiliado</a> <a href="/POE2BUILD/fr/" lang="fr">Almanach de l'Exilé</a> <a href="/POE2BUILD/de/" lang="de">Almanach des Verbannten</a> <a href="/POE2BUILD/ru/" lang="ru">Альманах изгнанника</a> <a href="/POE2BUILD/ja/" lang="ja">エグザイル図鑑</a> <a href="/POE2BUILD/ko/" lang="ko">추방자 도감</a> <a href="/POE2BUILD/th/" lang="th">ปูมผู้ถูกเนรเทศ</a> <a href="/POE2BUILD/zh-tw/" lang="zh-Hant">流亡者圖鑑</a> <a href="/POE2BUILD/zh-cn/" lang="zh-Hans">流亡者图鉴</a></p>
+<p><a href="/poe2-almanac/pt-br/" lang="pt-BR">Almanaque do Exilado</a> <a href="/poe2-almanac/en/" lang="en">Exile's Almanac</a> <a href="/poe2-almanac/es/" lang="es">Almanaque del Exiliado</a> <a href="/poe2-almanac/fr/" lang="fr">Almanach de l'Exilé</a> <a href="/poe2-almanac/de/" lang="de">Almanach des Verbannten</a> <a href="/poe2-almanac/ru/" lang="ru">Альманах изгнанника</a> <a href="/poe2-almanac/ja/" lang="ja">エグザイル図鑑</a> <a href="/poe2-almanac/ko/" lang="ko">추방자 도감</a> <a href="/poe2-almanac/th/" lang="th">ปูมผู้ถูกเนรเทศ</a> <a href="/poe2-almanac/zh-tw/" lang="zh-Hant">流亡者圖鑑</a> <a href="/poe2-almanac/zh-cn/" lang="zh-Hans">流亡者图鉴</a></p>
 <script>document.getElementById('text').textContent = missing[uiLanguage];</script>
 </body>
 </html>

@@ -741,7 +741,7 @@ function pobXML(lvl) {
     );
   }
   const { buildVersion, exportedAt } = exportMetadata();
-  const stamp = 'Build Atlas v' + buildVersion + ' · ' + exportedAt;
+  const stamp = "Exile's Almanac v" + buildVersion + ' · ' + exportedAt;
   const s =
     '<?xml version="1.0" encoding="UTF-8"?>\n<PathOfBuilding2>\n<Build targetVersion="0_1" viewMode="SKILLS" level="' +
     bound(Math.round(lvl), 1, 100) +
@@ -763,7 +763,7 @@ function pobPrompt() {
     '<p>Exporte as peças ajustadas, as gemas, os vínculos reconhecidos e as anotações. No Path of Building Community para PoE 2, use a tela de importação de builds para colar o código.</p>' +
       field('id="pobLevel"', 'Nível do personagem', 90, 1, 100) +
       ('<p class="fine">' + wsText('xml') + '</p>') +
-      '<p class="fine">Exportação experimental. Confira classe, árvore, joias, habilidades de itens, tipos de arma e condições dentro do PoB. Ajustes manuais de atributos e reserva do Atlas ficam apenas no JSON.</p>' +
+      '<p class="fine">Exportação experimental. Confira classe, árvore, joias, habilidades de itens, tipos de arma e condições dentro do PoB. Ajustes manuais de atributos e reserva ficam apenas no JSON.</p>' +
       (w.length
         ? '<p class="warn">Sem correspondência para exportar · ' +
           w.map((xmlName) => esc(xmlName)).join(', ') +

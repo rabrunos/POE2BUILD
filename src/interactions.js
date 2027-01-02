@@ -75,10 +75,12 @@ const weaponLabel = (k) => localeText(weaponNames[k] || k);
 const classLabel = (k) => localeText(classNames[k] || k);
 const classMark = (k) =>
   classNames[k] ? `<i class="classMark" data-class="${k}" style="--n:${classList.indexOf(k)}"></i>` : '';
+const classHint =
+  'A classe indica o grupo de gemas recomendado. Outras classes também podem usá-las.';
 function classPicker() {
   const everything = !classFilter();
   const html =
-    `<div class="classTop"><span class="label">${esc(localeText('Classe'))}</span><button type="button" class="everyClass" data-pick-class="" aria-pressed="${everything}" title="${attr(localeText('Todas as classes'))}">${esc(localeText('Todas'))}</button></div>` +
+    `<div class="classTop"><span class="label">${esc(localeText('Classe'))}<button type="button" class="hintMark" data-class-hint title="${attr(localeText(classHint))}" aria-label="${attr(localeText(classHint))}">?</button></span><button type="button" class="everyClass" data-pick-class="" aria-pressed="${everything}" title="${attr(localeText('Todas as classes'))}">${esc(localeText('Todas'))}</button></div>` +
     classList
       .map((k) => {
         const name = attr(classLabel(k));
@@ -546,6 +548,8 @@ $('linkFilter').onclick = () => {
   refineSkills();
 };
 document.addEventListener('click', (e) => {
+  // A touch screen has no tooltip.
+  if (e.target.closest('[data-class-hint]')) return say(localeText(classHint));
   const picked = e.target.closest('[data-pick-class]');
   if (picked) return pickClass(picked.dataset.pickClass);
   const btn = e.target.closest('[data-arm],[data-track],[data-related]');

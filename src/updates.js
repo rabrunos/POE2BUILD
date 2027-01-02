@@ -177,7 +177,7 @@ function updates() {
       '<label class="toggle"><input type="checkbox" id="checkauto" ' +
       (automatic ? 'checked' : '') +
       '><span></span>Verificar ao abrir, no máximo uma vez por dia</label>' +
-      '<p>O Atlas consulta versões públicas do Path of Building no GitHub. Só baixa os dados quando há uma edição mais nova. Não envia sua build ou seus favoritos.</p><p>Se apenas um valor mudar e a linha for reconhecida, o português é mantido. Linhas novas ficam em inglês. Alterações ambíguas são sinalizadas. Os dados sincronizados ficam no navegador, sem alterar a base publicada.</p><p>O PoB tem cobertura parcial e pode demorar para incluir novidades. Imagens, tabelas por nível e compatibilidade de suportes pertencem à base inicial do PoE2DB.</p><button class="secondary" id="onlychanges">Ver alterações da última base</button> <a href="' +
+      '<p>O site consulta versões públicas do Path of Building no GitHub. Só baixa os dados quando há uma edição mais nova. Não envia sua build ou seus favoritos.</p><p>Se apenas um valor mudar e a linha for reconhecida, o português é mantido. Linhas novas ficam em inglês. Alterações ambíguas são sinalizadas. Os dados sincronizados ficam no navegador, sem alterar a base publicada.</p><p>O PoB tem cobertura parcial e pode demorar para incluir novidades. Imagens, tabelas por nível e compatibilidade de suportes pertencem à base inicial do PoE2DB.</p><button class="secondary" id="onlychanges">Ver alterações da última base</button> <a href="' +
       repoURL +
       '/releases" target="_blank" rel="noopener noreferrer">Versões ↗</a>',
   );

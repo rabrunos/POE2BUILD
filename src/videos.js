@@ -197,7 +197,7 @@ async function setupTutorials() {
 async function refreshTutorials() {
   try {
     const raw = await remoteText(
-      'https://raw.githubusercontent.com/rabrunos/POE2BUILD/main/data/videos.json',
+      'https://raw.githubusercontent.com/rabrunos/poe2-almanac/main/data/videos.json',
     );
     const files = JSON.parse(raw);
     if (!files || Array.isArray(files) || Object.keys(files).length < 100) return;

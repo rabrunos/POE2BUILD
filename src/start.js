@@ -133,7 +133,7 @@ async function startAtlas() {
     console.error(error);
     const feedback = document.getElementById('loadState');
     if (!feedback) return;
-    feedback.textContent = 'Não foi possível carregar o Atlas. Confira a conexão e tente de novo.';
+    feedback.textContent = 'Não foi possível carregar o catálogo. Confira a conexão e tente de novo.';
     document.getElementById('progress').hidden = true;
     const retry = document.getElementById('retry');
     retry.hidden = false;

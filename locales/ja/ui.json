@@ -1,5 +1,4 @@
 {
- "Build Atlas": "Build Atlas",
  "Explore": "カタログ",
  "Favorites": "お気に入り",
  "My build": "マイビルド",
@@ -394,7 +393,7 @@
  "PoB versions 0.5.0, 0.8.0, 0.12.2, 0.15.0, 0.23.1 and 0.27.0 were compared. Selected game changes from 0.3.0 through 1.0.0 are shown separately. History is incomplete.": "PoB 0.5.0、0.8.0、0.12.2、0.15.0、0.23.1、0.27.0を比較しました。0.3.0から1.0.0までの主なゲーム変更は別に表示します。履歴は完全ではありません。",
  "Online updates": "オンライン更新",
  "Updates use the public PoB releases on GitHub. Recognized new text is available in English. Level tables, images, item bases, support compatibility and the trade list are from the initial snapshot.": "更新にはGitHubで公開されているPoBのリリースを使います。新しい文章は英語で表示されます。レベル表、画像、アイテムベース、サポートの対応、トレード一覧は初期スナップショットのものです。",
- "Atlas checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device.": "AtlasはGitHubのPath of Buildingの公開リリースを確認し、新しいものがあればデータを取得します。ビルドとお気に入りはこの端末に残ります。",
+ "This site checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device.": "このサイトはGitHubのPath of Buildingの公開リリースを確認し、新しいものがあればデータを取得します。ビルドとお気に入りはこの端末に残ります。",
  "Numeric changes can retain Portuguese wording. New text is shown in English. Ambiguous changes are flagged. Updates are stored locally.": "数値だけの変更では元の文章が残ることがあります。新しい文章は英語で表示されます。あいまいな変更には印が付きます。更新は端末に保存されます。",
  "PoB may take time to include new content. Artwork, level tables and support lists use the initial PoE2DB snapshot.": "PoBへの新要素の反映には時間がかかることがあります。画像、レベル表、サポート一覧はPoE2DBの初期スナップショットのものです。",
  "Enter baseline values from level, campaign and passives. Leave them at zero to measure only the build contributions.": "レベル、キャンペーン、パッシブによる基本値を入力してください。ビルドの分だけを見るには0のままにします。",
@@ -407,7 +406,7 @@
  "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats and settings.": "パッシブ、戦闘条件、ジェムの品質、敵の効果、DPSは完全には再現していません。「ステータスと設定」で装備を確認してください。",
  "Equip an item to adjust its rolls here.": "アイテムを装備すると、ここで数値を調整できます。",
  "No calculated values for this combination. Check the skill card and effects below.": "この組み合わせの計算値はありません。スキルのカードと下の効果を確認してください。",
- "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only available in the Atlas JSON file.": "試験的なエクスポートです。クラス、パッシブツリー、ジュエル、付与スキル、武器、条件をPoBで確認してください。手動の値はAtlasのJSONファイルにのみ保存されます。",
+ "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only kept in the JSON file.": "試験的なエクスポートです。クラス、パッシブツリー、ジュエル、付与スキル、武器、条件をPoBで確認してください。手動の値はJSONファイルにのみ保存されます。",
  "With video": "動画あり",
  "Preview": "プレビュー",
  "Open video": "動画を開く",
@@ -1032,5 +1031,7 @@
  "Click to change": "クリックで変更",
  "Redo": "やり直す",
  "Keep": "残す",
- "The passives in red depend on this one and are removed with it.": "赤いパッシブはこのノードに依存しており、一緒に外れます。"
+ "The passives in red depend on this one and are removed with it.": "赤いパッシブはこのノードに依存しており、一緒に外れます。",
+ "No active filters": "有効なフィルターなし",
+ "Show all filters": "すべてのフィルターを表示"
 }

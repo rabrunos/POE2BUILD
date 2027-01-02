@@ -1,5 +1,4 @@
 {
- "Build Atlas": "Build Atlas",
  "Explore": "目录",
  "Favorites": "收藏",
  "My build": "我的构筑",
@@ -394,7 +393,7 @@
  "PoB versions 0.5.0, 0.8.0, 0.12.2, 0.15.0, 0.23.1 and 0.27.0 were compared. Selected game changes from 0.3.0 through 1.0.0 are shown separately. History is incomplete.": "比较了 PoB 0.5.0、0.8.0、0.12.2、0.15.0、0.23.1 与 0.27.0。0.3.0 至 1.0.0 的部分游戏变更另外显示。纪录并不完整。",
  "Online updates": "在线更新",
  "Updates use the public PoB releases on GitHub. Recognized new text is available in English. Level tables, images, item bases, support compatibility and the trade list are from the initial snapshot.": "更新使用 GitHub 上公开的 PoB 版本。新文本以英文提供。等级表、图片、物品基底、辅助兼容性与交易清单来自初始快照。",
- "Atlas checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device.": "Atlas 会检查 GitHub 上公开的 Path of Building 版本，有新版本时便下载数据。你的构筑与收藏会留在此设备。",
+ "This site checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device.": "本站会检查 GitHub 上公开的 Path of Building 版本，有新版本时便下载数据。你的构筑与收藏会留在此设备。",
  "Numeric changes can retain Portuguese wording. New text is shown in English. Ambiguous changes are flagged. Updates are stored locally.": "仅数值变更时可能保留原本的文本。新文本以英文显示。不明确的变更会标示出来。更新保存在本机。",
  "PoB may take time to include new content. Artwork, level tables and support lists use the initial PoE2DB snapshot.": "PoB 可能需要一段时间才会加入新内容。图片、等级表与辅助清单来自 PoE2DB 的初始快照。",
  "Enter baseline values from level, campaign and passives. Leave them at zero to measure only the build contributions.": "请输入来自等级、剧情与天赋的基础数值。若只想看构筑的贡献，请保留为零。",
@@ -407,7 +406,7 @@
  "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats and settings.": "并未完整仿真天赋、战斗条件、宝石品质、敌人效果或 DPS。请在「数值与设置」检查装备。",
  "Equip an item to adjust its rolls here.": "装备物品后即可在此调整数值。",
  "No calculated values for this combination. Check the skill card and effects below.": "此组合没有计算后的数值。请查看技能卡片与下方效果。",
- "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only available in the Atlas JSON file.": "实验性导出。请在 PoB 中检查职业、天赋树、珠宝、赋予技能、武器与条件。手动数值仅保存在 Atlas 的 JSON 文件中。",
+ "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only kept in the JSON file.": "实验性导出。请在 PoB 中检查职业、天赋树、珠宝、赋予技能、武器与条件。手动数值仅保存在 JSON 文件中。",
  "With video": "有视频",
  "Preview": "预览",
  "Open video": "打开视频",
@@ -1032,5 +1031,7 @@
  "Click to change": "点击即可变更",
  "Redo": "重做",
  "Keep": "保留",
- "The passives in red depend on this one and are removed with it.": "红色的天赋依赖此节点，会一并移除。"
+ "The passives in red depend on this one and are removed with it.": "红色的天赋依赖此节点，会一并移除。",
+ "No active filters": "没有启用的筛选",
+ "Show all filters": "显示全部筛选"
 }

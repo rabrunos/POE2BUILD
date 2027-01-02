@@ -369,6 +369,43 @@ function matching(sk = chosen, mode = all, kind = scope, effectSet = activeEffec
       (matchingCharge ? matchingCharge.ids.has(x.id) : contains(x.full, q)),
   );
 }
+// The bar of active filters always has the same height, so the list never moves. What does not fit
+// in one line opens over the list.
+const noFilters = 'Nenhum filtro ativo|No active filters|Sin filtros activos|Aucun filtre actif|Keine aktiven Filter';
+const allFilters = 'Ver todos os filtros|Show all filters|Ver todos los filtros|Voir tous les filtres|Alle Filter zeigen';
+let chipsOpen = false;
+function fitChips(open = chipsOpen) {
+  const box = $('chips'),
+    more = $('moreChips');
+  $('activeFilters').classList.remove('open');
+  more.hidden = true;
+  const all = [...box.children];
+  const rest = () => all.filter((el) => el.offsetTop > all[0].offsetTop + 4).length;
+  if (rest()) more.hidden = false;
+  // The button itself takes room, so count again once it shows.
+  const hidden = rest();
+  chipsOpen = open && hidden > 0;
+  more.innerHTML = `<span translate="no">+${hidden}</span>` + icon('chevron-down');
+  more.title = wording(allFilters);
+  more.setAttribute('aria-label', wording(allFilters) + ' · ' + hidden);
+  more.setAttribute('aria-expanded', chipsOpen);
+  $('activeFilters').classList.toggle('open', chipsOpen);
+}
+$('moreChips').onclick = () => fitChips(!chipsOpen);
+document.addEventListener('click', (e) => {
+  if (chipsOpen && e.target.isConnected && !e.target.closest('#activeFilters')) fitChips(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && chipsOpen) fitChips(false);
+});
+if (typeof ResizeObserver === 'function') {
+  let width = 0;
+  new ResizeObserver(([entry]) => {
+    if (Math.abs(entry.contentRect.width - width) < 1) return;
+    width = entry.contentRect.width;
+    fitChips();
+  }).observe($('activeFilters'));
+}
 function filters(totals) {
   quickCategories();
   $('kinds').innerHTML = Object.keys(labels)
@@ -390,8 +427,9 @@ function filters(totals) {
   if (chosen.size > 1)
     a.push('<button class="link" id="combination">' + (all ? 'Todas juntas' : 'Qualquer uma') + '</button>');
   for (let k of chosen) a.push(tag(skills[k][0], 'skill', k));
-  $('chips').hidden = !a.length;
-  $('chips').innerHTML = a.join('') + '<button class="link" data-reset>Limpar filtros</button>';
+  $('chips').innerHTML = a.join('') || '<span class="noFilters">' + esc(wording(noFilters)) + '</span>';
+  $('clearChips').classList.toggle('off', !a.length);
+  fitChips();
   $('nsk').textContent = chosen.size || lookup.length;
   $('doneFilters').textContent = 'Ver ' + qty(shownCount(), 'resultado', 'resultados');
 }

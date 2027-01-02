@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 INDEX = ROOT / 'data/videos.json'
 CLIP = re.compile(r'''data-video-url=["']https://cdn\.poe2db\.tw/image/Art/Videos/SkillTutorials/([a-zA-Z0-9_ -]{1,120})\.webm["']''')
 SLUG = re.compile(r'[a-zA-Z0-9_%-]{1,160}')
-UA = 'POE2BUILD/1.0 (+https://github.com/rabrunos/POE2BUILD)'
+UA = 'poe2-almanac/1.0 (+https://github.com/rabrunos/poe2-almanac)'
 
 
 def read_page(slug):

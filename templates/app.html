@@ -7,7 +7,8 @@
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#111316" />
     <!--head-->
-    <link rel="icon" type="image/svg+xml" href="./assets/atlas.svg" />
+    <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+    <link rel="apple-touch-icon" href="./assets/icon.png" />
     <link rel="preload" href="./data/catalog.json" as="fetch" crossorigin />
     <link rel="stylesheet" href="./css/fonts.css" />
     <link rel="stylesheet" href="./css/header.css?v={{version}}" />
@@ -64,7 +65,6 @@
           <i class="ti ico-link"></i>Sinergias
         </button>
       </div>
-      <div id="chips" hidden></div>
       <main>
         <aside id="filters" class="box">
           <div class="flex title">
@@ -74,9 +74,6 @@
           <div id="kinds"></div>
           <hr />
           <div class="classPick" role="group" aria-label="Classe" translate="no"></div>
-          <p class="classHint">
-            A classe indica o grupo de gemas recomendado. Outras classes também podem usá-las.
-          </p>
           <label class="label" for="category">Categoria</label>
           <select id="category"></select>
           <label class="label" for="type">Tipo ou marcador</label>
@@ -127,6 +124,11 @@
                 <option value="desc">Maior nível</option>
               </select>
             </div>
+          </div>
+          <div id="activeFilters">
+            <div id="chips"></div>
+            <button id="moreChips" type="button" hidden aria-expanded="false" aria-controls="chips"></button>
+            <button id="clearChips" type="button" class="link" data-reset>Limpar</button>
           </div>
           <div id="list" tabindex="0" aria-label="Lista de resultados"></div>
         </section>
@@ -247,7 +249,7 @@
         <div class="atlasCredit">
           <div>
             <div class="brandTitle">
-              <strong>Atlas de Builds</strong><span class="atlasVersion" id="aboutVersion"></span>
+              <strong translate="no">{{title}}</strong><span class="atlasVersion" id="aboutVersion"></span>
             </div>
             <small
               ><span id="creditLabel">Criado por</span>
@@ -258,7 +260,7 @@
           </div>
           <a
             class="repoLink"
-            href="https://github.com/rabrunos/POE2BUILD"
+            href="https://github.com/rabrunos/poe2-almanac"
             target="_blank"
             rel="noopener noreferrer"
             >GitHub <i class="ti ico-external-link"></i
@@ -344,7 +346,7 @@
         <p class="fine">
           Path of Exile 2 e as ilustrações dos itens pertencem à Grinding Gear Games. Dados e imagens via
           PoE2DB e Grinding Gear Games. Este aplicativo não é oficial.
-          <a target="_blank" rel="noopener noreferrer" href="https://github.com/rabrunos/POE2BUILD#credits"
+          <a target="_blank" rel="noopener noreferrer" href="https://github.com/rabrunos/poe2-almanac#credits"
             >Fontes e licenças</a
           >. Os links externos exigem internet.
         </p>

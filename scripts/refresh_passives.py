@@ -17,7 +17,7 @@ DEST = Path(__file__).resolve().parents[1] / 'data' / 'passives'
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={'User-Agent': 'rabrunos-POE2BUILD/1.2'})
+    req = urllib.request.Request(url, headers={'User-Agent': 'rabrunos-poe2-almanac/1.2'})
     with urllib.request.urlopen(req, timeout=45) as response:
         return json.load(response)
 
@@ -218,7 +218,7 @@ def main():
     else:
         url=f'https://poe2db.tw/data/passive-skill-tree/{patch}/assets/skills.webp'
         try:
-            req=urllib.request.Request(url,headers={'User-Agent':'rabrunos-POE2BUILD/1.2'})
+            req=urllib.request.Request(url,headers={'User-Agent':'rabrunos-poe2-almanac/1.2'})
             with urllib.request.urlopen(req,timeout=45) as response:
                 image=response.read()
             if image[8:12]!=b'WEBP' or len(image)<100000:

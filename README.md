@@ -1,6 +1,8 @@
-# Build Atlas for Path of Exile 2
+# Exile's Almanac
 
-[Open Build Atlas](https://rabrunos.github.io/POE2BUILD/en/build/) · [Exile's Almanac](https://rabrunos.github.io/POE2BUILD/en/)
+An almanac and build planner for Path of Exile 2, in eleven languages.
+
+[Open the almanac](https://rabrunos.github.io/poe2-almanac/en/) · [Plan a build](https://rabrunos.github.io/poe2-almanac/en/build/)
 
 Search unique equipment, skill gems, item skills and supports. Plan builds in your browser and compare the effects of different items and gem links. No account or build step is needed.
 
@@ -8,6 +10,7 @@ Search unique equipment, skill gems, item skills and supports. Plan builds in yo
 
 - Start in **Planner**. Choose **Quarterstaff** to see skills that list it as an accepted weapon. Use **Weapon-exclusive** for skills with just one weapon type. Select the item or support tab to search those records instead. Skills without a documented weapon requirement are omitted from weapon-specific results.
 - **Class** is a row of emblems. Each click adds or removes one class, so two of them show the gems of both. With none or all of them picked, **All** is lit and nothing is hidden. Picking all one by one keeps each of them picked, and only **All** clears the choice. The emblems in `assets/classes.webp` come from the official [Path of Exile 2 site](https://pathofexile2.com/about). Class follows recommended gemcutting groups. Class associations derived from weapon types are suggestions. Other classes may use the same gems.
+- The bar above the results lists the active filters. It always has the same height, so the list stays in place. What does not fit opens over the list with the **+** button.
 - Open **Stats** and pick **Power charges**, **Life regeneration** or a specific modifier. Combine multiple selections with **All terms** or **Any term**. Counts on individual filters refer to the entire catalog. The apply button counts matches with the current filters. A number sign represents a variable roll.
 - Open **Twister** and follow **Whirling Slash** or **Whirlwind Lance** under **Possible synergies**. The former consumes a whirlwind, the latter two create one. Other examples include **Ice Nova** and **Frostbolt**, or **Tempest Bell** and **Gathering Storm**.
 - Skill links distinguish names explicitly mentioned in descriptions from suggested interactions detected through mechanics, such as charges, combo, infusions and detonators. Check conditions, timing, elements and weapon requirements in game. A suggestion does not guarantee a working combo.
@@ -20,9 +23,9 @@ The grid starts with **← Benefits from** in mint, followed by **→ Helps** in
 
 To add a mechanic, define complementary predicates in `src/synergies.js` and supply labels for both directions in Portuguese, English, Spanish, French and German. Restrict ambiguous matches with a pair predicate. Add a positive case and a counterexample in `tests/discovery.test.mjs`. Run `node --test tests/*.mjs`. Existing rules apply to future data automatically. Unknown named resources can match when descriptions use creation and consumption verbs. New mechanics or ambiguous wording may still require manual rules.
 
-## Exile's Almanac
+## The almanac pages
 
-The [almanac](https://rabrunos.github.io/POE2BUILD/en/) lists every unique item, skill and support with its own page. It shares one header with the planner, so moving between them keeps the page in place. **Equip in build** on an item page opens the planner and adds the item.
+The [almanac](https://rabrunos.github.io/poe2-almanac/en/) lists every unique item, skill and support with its own page. It shares one header with the planner, so moving between them keeps the page in place. **Equip in build** on an item page opens the planner and adds the item.
 
 On a computer the entry opens beside the list, and the list keeps its search and position. On a phone the entry takes the screen, with a bar to return to the same spot and arrows for the neighbours. The address always names the open entry, so copying it, reloading or using the back button works. `src/almanac.js` swaps the contents of the static pages, and every page still works without it.
 
@@ -48,7 +51,7 @@ Only a choice in the language menu is stored. Opening a link never changes it. `
 
 ### How the pages are built
 
-Chat apps read previews from HTML and never run JavaScript, so each entry needs a static page per language. `scripts/build_pages.mjs` writes the language folders, `index.html` and `404.html`. It runs the Atlas modules to reuse the same names, translations and synergies. Interface text for these pages is in `locales/site.json`, and the planner shell is `templates/app.html`. `scripts/build_previews.py` renders `assets/preview/` and `assets/thumb/` from the artwork packs and skips entries that did not change. Edit the sources, never the generated files.
+Chat apps read previews from HTML and never run JavaScript, so each entry needs a static page per language. `scripts/build_pages.mjs` writes the language folders, `index.html` and `404.html`. It runs the Atlas modules to reuse the same names, translations and synergies. Interface text for these pages is in `locales/site.json`, and the planner shell is `templates/app.html`. `scripts/build_previews.py` renders `assets/preview/` and `assets/thumb/` from the artwork packs and skips entries that did not change. Edit the sources, never the generated files. The project was called Build Atlas and lived at `POE2BUILD` before 2.7.0. File formats and storage keys still start with `atlas`, so older builds keep working.
 
 ```sh
 python3 scripts/build_previews.py  # only after artwork or entries change, needs Pillow
@@ -75,13 +78,13 @@ Clips stream from the PoE2DB CDN when the card is visible. Playback starts muted
 
 The scheduled **Refresh skill videos** workflow checks one seventh of the skill pages each day. It reads the published video links, keeps existing entries on missing responses and commits only changes to `data/videos.json`. The browser checks the main branch index daily when automatic updates are enabled, and checks a matching filename on demand for skills without a published link. Use **Updates → Check now** for a manual index refresh. This works independently of new PoB releases. Coverage depends on PoE2DB, GitHub Actions and browser WebM support.
 
-## Weapon sets (Atlas 1.7.1)
+## Weapon sets
 
 Switch between **I** and **II** over either hand in My build or the sidebar. Both hands switch together. Click a skill to set its I and II checkboxes. One mark means an exclusive binding, a blank means both, and X means none of the selected sets has a compatible weapon. Item skills follow their item. Skills stay in insertion order even when inactive. Each skill previews its own compatible setup. The overall totals, reservations and experimental PoB export use the active set.
 
 In the passive map, select **Shared**, **I** or **II** before allocating a path. Gold is shared, blue belongs to I and coral to II. Use Move to change an existing node if both paths remain connected. The allocation selector controls editing. The calculations label shows which equipment is being simulated. Ascendancy is shared. Counts above the standard 24 set points are flagged, since some classes can change this limit.
 
-One Atlas JSON preserves everything. The v2 format keeps shared equipment and active hands in `gear`, the inactive hands in `weaponSets.other`, gem bindings in `weaponSets.skills`, and a single connected graph in `passives.ids` with optional `passives.sets` tags. Omitted bindings are shared. Existing v1 plans import with set I equipped and continue exporting as v1 until they use sets.
+One JSON file preserves everything. The v2 format keeps shared equipment and active hands in `gear`, the inactive hands in `weaponSets.other`, gem bindings in `weaponSets.skills`, and a single connected graph in `passives.ids` with optional `passives.sets` tags. Omitted bindings are shared. Existing v1 plans import with set I equipped and continue exporting as v1 until they use sets.
 
 ## Assemble a build
 
@@ -123,7 +126,7 @@ Point counts are for planning. The planner does not enforce every level, quest, 
 
 ### Combat scenarios
 
-Open **Combat** on the tree, in the skill editor or in character stats. The scenario is shared across the build and stored in Atlas JSON. All inputs start at zero. Enter remaining armour, final resistances after exposure and curses, and the combined effect of Shock and Wither as percentages in their own fields. Enable only simultaneous states. Recent charge spending uses the listed time window. This is a scenario, without automatic uptime or charge generation.
+Open **Combat** on the tree, in the skill editor or in character stats. The scenario is shared across the build and stored in the JSON file. All inputs start at zero. Enter remaining armour, final resistances after exposure and curses, and the combined effect of Shock and Wither as percentages in their own fields. Enable only simultaneous states. Recent charge spending uses the listed time window. This is a scenario, without automatic uptime or charge generation.
 
 The implementation references PoB [offence](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Modules/CalcOffence.lua), [defence](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Modules/CalcDefence.lua), [Rage](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Modules/CalcPerform.lua) and [constants](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/v0.28.0/src/Data/Misc.lua). Enemy armour reduces normal and critical physical hits separately by A / (A + 10 × hit), capped at 75%. Ordinary elemental penetration stops at zero and only changes hits. Resistances here assume the standard enemy maximum of 75%. This projection does not reconstruct all enemy stats.
 
@@ -148,7 +151,7 @@ The calculator follows the community [Path of Building 2 offence implementation]
 
 ### Build versions
 
-**Data sources** shows the app release, the credits and the [project repository](https://github.com/rabrunos/POE2BUILD). The app was created by [rabrunos](https://github.com/rabrunos).
+**Data sources** shows the app release, the credits and the [project repository](https://github.com/rabrunos/poe2-almanac). The app was created by [rabrunos](https://github.com/rabrunos).
 
 JSON exports record the app release in `buildVersion` and a UTC timestamp in `exportedAt`. The existing `version` field identifies the Path of Building data release. Imported copies display the original file’s version and date when available. Legacy files without a build version are still accepted. Re-exporting stamps the current app release. Both XML and the compressed PoB code include the version and export time in Notes, leaving your saved notes unchanged.
 

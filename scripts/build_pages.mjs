@@ -6,7 +6,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
 
-const site = 'https://rabrunos.github.io/POE2BUILD/';
+const site = 'https://rabrunos.github.io/poe2-almanac/';
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const json = (path) => JSON.parse(read(path));
@@ -89,7 +89,7 @@ function header(language, active) {
   const { slug } = languages[language];
   const tab = (id, icon, href, label, count) =>
     `<a class="siteTab${id === active ? ' on" aria-current="page' : ''}" id="${id}" href="${slug}/${href}"${count ? ` aria-label="${escape(label)}"` : ''}><i class="ti ico-${icon}"></i><span>${escape(label)}</span>${count ? ` <small id="${count}">0</small>` : ''}</a>`;
-  return `<header class="site"><div class="siteBar"><a class="siteBrand" href="${slug}/"><img src="assets/atlas.svg" alt="" width="42" height="42"><span><small>Path of Exile 2</small>${escape(t.brand)}</span></a><nav class="siteTabs" aria-label="${escape(t.sections)}" translate="no">${[
+  return `<header class="site"><div class="siteBar"><a class="siteBrand" href="${slug}/"><img src="assets/icon.svg" alt="" width="42" height="42"><span><small>Path of Exile 2</small>${escape(t.title)}</span></a><nav class="siteTabs" aria-label="${escape(t.sections)}" translate="no">${[
     tab('almanac', 'book-2', '', t.tab),
     tab('catalog', 'layout-list', 'build/', t.planner),
     tab('builder', 'sword', 'build/#my-build', t.myBuild, 'bcount'),
@@ -125,7 +125,7 @@ export function buildPlanner(language) {
   const { slug, tag } = languages[language];
   const path = slug + '/build/';
   const version = 'v' + read('src/build.js').match(/atlasVersion = '([^']+)'/)[1];
-  const values = { tag, language, version, loading: t.loading, retry: t.retry, noscript: t.noscript };
+  const values = { tag, language, version, loading: t.loading, retry: t.retry, noscript: t.noscript, title: t.title };
   const html = read('templates/app.html')
     .replace(
       '<!--head-->',
@@ -134,7 +134,7 @@ export function buildPlanner(language) {
           language,
           path,
           title: t.buildTitle,
-          page: t.buildTitle + ' • ' + t.brand,
+          page: t.buildTitle + ' • ' + t.title,
           description: t.buildLead,
           image: 'atlas.jpg',
           size: [800, 420],
@@ -171,7 +171,8 @@ export function buildAlmanac(language) {
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#111316">
 ${head({ language, ...page })}
-<link rel="icon" type="image/svg+xml" href="assets/atlas.svg">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/header.css">
 <link rel="stylesheet" href="css/almanac.css">
@@ -182,7 +183,7 @@ ${head({ language, ...page })}
 ${header(language, 'almanac')}
 <script src="src/header.js"></script>
 ${page.body}
-<footer>${esc(t.foot)} <a href="https://github.com/rabrunos/POE2BUILD#credits" rel="noopener">GitHub</a></footer>
+<footer>${esc(t.foot)} <a href="https://github.com/rabrunos/poe2-almanac#credits" rel="noopener">GitHub</a></footer>
 </body>
 </html>
 `;
@@ -410,7 +411,7 @@ function plainPage({ title, script, body }) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 ${title}
-<link rel="icon" type="image/svg+xml" href="/POE2BUILD/assets/atlas.svg">
+<link rel="icon" type="image/svg+xml" href="/poe2-almanac/assets/icon.svg">
 ${script}
 <style>body{background:#0e1013;color:#f1ede6;font:16px/1.7 system-ui,sans-serif;text-align:center;padding:18vh 20px}a{color:#e8bf83;margin:0 8px;white-space:nowrap}h1{font-size:20px}</style>
 </head>
@@ -423,7 +424,7 @@ ${body}
 export function buildEntrances() {
   const table = read('src/language.js');
   const choices = Object.entries(languages)
-    .map(([key, l]) => `<a href="/POE2BUILD/${l.slug}/" lang="${l.tag}">${escape(text[key].title)}</a>`)
+    .map(([key, l]) => `<a href="/poe2-almanac/${l.slug}/" lang="${l.tag}">${escape(text[key].title)}</a>`)
     .join(' ');
   const home = plainPage({
     title: head({
@@ -447,7 +448,7 @@ location.replace(uiSlug + (location.hash.length > 1 ? '/build/' : '/') + locatio
     script: `<script>
 ${table}
 const missing = ${JSON.stringify(Object.fromEntries(Object.keys(languages).map((k) => [k, text[k].missing])))};
-const base = location.pathname.match(/^.*?\\/POE2BUILD\\//i)?.[0] || '/';
+const base = location.pathname.match(/^\\/[^/]+\\//)?.[0] || '/';
 const path = location.pathname.slice(base.length);
 const old = path.replace(/^wiki\\//, '').replace(/^pt\\//, 'pt-br/');
 // Addresses such as item/headhunter/ have no language. Use the visitor's.

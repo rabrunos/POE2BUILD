@@ -1,7 +1,6 @@
 {
  "pt": {
   "locale": "pt_BR",
-  "brand": "Atlas de Builds",
   "tab": "Almanaque",
   "title": "Almanaque do Exilado",
   "lead": "Itens únicos, habilidades e suportes de Path of Exile 2. Consulte, compartilhe e leve direto pra sua build.",
@@ -63,7 +62,6 @@
  },
  "en": {
   "locale": "en_US",
-  "brand": "Build Atlas",
   "tab": "Almanac",
   "title": "Exile's Almanac",
   "lead": "Unique items, skills and supports from Path of Exile 2. Look them up, share them and take them straight to your build.",
@@ -125,7 +123,6 @@
  },
  "es": {
   "locale": "es_ES",
-  "brand": "Atlas de builds",
   "tab": "Almanaque",
   "title": "Almanaque del Exiliado",
   "lead": "Objetos únicos, habilidades y asistencias de Path of Exile 2. Consúltalos, compártelos y llévalos directo a tu build.",
@@ -187,7 +184,6 @@
  },
  "fr": {
   "locale": "fr_FR",
-  "brand": "Atlas des builds",
   "tab": "Almanach",
   "title": "Almanach de l'Exilé",
   "lead": "Objets uniques, aptitudes et soutiens de Path of Exile 2. Consultez, partagez et ajoutez directement à votre build.",
@@ -249,7 +245,6 @@
  },
  "de": {
   "locale": "de_DE",
-  "brand": "Build-Atlas",
   "tab": "Almanach",
   "title": "Almanach des Verbannten",
   "lead": "Einzigartige Gegenstände, Fertigkeiten und Unterstützungen aus Path of Exile 2. Nachschlagen, teilen und direkt in den Build übernehmen.",
@@ -311,7 +306,6 @@
  },
  "ru": {
   "locale": "ru_RU",
-  "brand": "Build Atlas",
   "tab": "Альманах",
   "title": "Альманах изгнанника",
   "lead": "Уникальные предметы, умения и камни поддержки Path of Exile 2. Найдите нужное, поделитесь и сразу добавьте в свой билд.",
@@ -373,7 +367,6 @@
  },
  "ja": {
   "locale": "ja_JP",
-  "brand": "Build Atlas",
   "tab": "図鑑",
   "title": "エグザイル図鑑",
   "lead": "Path of Exile 2のユニークアイテム、スキル、サポートジェム。調べて、共有して、そのままビルドに追加できます。",
@@ -435,7 +428,6 @@
  },
  "ko": {
   "locale": "ko_KR",
-  "brand": "Build Atlas",
   "tab": "도감",
   "title": "추방자 도감",
   "lead": "Path of Exile 2의 고유 아이템, 스킬, 보조 젬. 찾아보고, 공유하고, 바로 빌드에 추가하세요.",
@@ -497,7 +489,6 @@
  },
  "th": {
   "locale": "th_TH",
-  "brand": "Build Atlas",
   "tab": "ปูม",
   "title": "ปูมผู้ถูกเนรเทศ",
   "lead": "ไอเทมยูนิค สกิล และหินเสริมของ Path of Exile 2 ค้นหา แชร์ และนำไปใส่ในบิลด์ได้ทันที",
@@ -559,7 +550,6 @@
  },
  "tw": {
   "locale": "zh_TW",
-  "brand": "Build Atlas",
   "tab": "圖鑑",
   "title": "流亡者圖鑑",
   "lead": "Path of Exile 2 的傳奇物品、技能與輔助寶石。查詢、分享，並直接加入你的構築。",
@@ -621,7 +611,6 @@
  },
  "cn": {
   "locale": "zh_CN",
-  "brand": "Build Atlas",
   "tab": "图鉴",
   "title": "流亡者图鉴",
   "lead": "Path of Exile 2 的传奇物品、技能与辅助宝石。查找、分享，并直接加入你的构筑。",

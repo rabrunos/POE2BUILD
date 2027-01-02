@@ -1,10 +1,4 @@
 {
- "Atlas de Builds": [
-  "Build Atlas",
-  "Atlas de builds",
-  "Atlas des builds",
-  "Build-Atlas"
- ],
  "Explorar": [
   "Explore",
   "Explorar",
@@ -2435,11 +2429,11 @@
   "Updates use the public PoB releases on GitHub. Recognized new text is available in English. Level tables, images, item bases, support compatibility and the trade list are from the initial snapshot.",
   "Updates use the public PoB releases on GitHub. Recognized new text is available in English. Level tables, images, item bases, support compatibility and the trade list are from the initial snapshot."
  ],
- "O Atlas consulta versões públicas do Path of Building no GitHub. Só baixa os dados quando há uma edição mais nova. Não envia sua build ou seus favoritos.": [
-  "Atlas checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device.",
-  "Atlas checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device.",
-  "Atlas checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device.",
-  "Atlas checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device."
+ "O site consulta versões públicas do Path of Building no GitHub. Só baixa os dados quando há uma edição mais nova. Não envia sua build ou seus favoritos.": [
+  "This site checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device.",
+  "Este sitio consulta las versiones públicas de Path of Building en GitHub y descarga datos cuando hay una más nueva. Tus builds y favoritos se quedan en este dispositivo.",
+  "Ce site consulte les versions publiques de Path of Building sur GitHub et télécharge les données quand une plus récente paraît. Vos builds et favoris restent sur cet appareil.",
+  "Diese Seite prüft öffentliche Path-of-Building-Versionen auf GitHub und lädt Daten, wenn eine neuere erscheint. Deine Builds und Favoriten bleiben auf diesem Gerät."
  ],
  "Se apenas um valor mudar e a linha for reconhecida, o português é mantido. Linhas novas ficam em inglês. Alterações ambíguas são sinalizadas. Os dados sincronizados ficam no navegador, sem alterar a base publicada.": [
   "Numeric changes can retain Portuguese wording. New text is shown in English. Ambiguous changes are flagged. Updates are stored locally.",
@@ -2513,11 +2507,11 @@
   "No calculated values for this combination. Check the skill card and effects below.",
   "No calculated values for this combination. Check the skill card and effects below."
  ],
- "Exportação experimental. Confira classe, árvore, joias, habilidades de itens, tipos de arma e condições dentro do PoB. Ajustes manuais de atributos e reserva do Atlas ficam apenas no JSON.": [
-  "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only available in the Atlas JSON file.",
-  "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only available in the Atlas JSON file.",
-  "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only available in the Atlas JSON file.",
-  "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only available in the Atlas JSON file."
+ "Exportação experimental. Confira classe, árvore, joias, habilidades de itens, tipos de arma e condições dentro do PoB. Ajustes manuais de atributos e reserva ficam apenas no JSON.": [
+  "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only kept in the JSON file.",
+  "Exportación experimental. Revisa clase, árbol, joyas, habilidades otorgadas, armas y condiciones en PoB. Los ajustes manuales solo se guardan en el JSON.",
+  "Export expérimental. Vérifiez la classe, l’arbre, les joyaux, les aptitudes accordées, les armes et les conditions dans PoB. Les réglages manuels restent dans le fichier JSON.",
+  "Experimenteller Export. Prüfe Klasse, Baum, Juwelen, gewährte Fertigkeiten, Waffen und Bedingungen in PoB. Manuelle Werte stehen nur in der JSON-Datei."
  ],
  "Com vídeo": [
   "With video",

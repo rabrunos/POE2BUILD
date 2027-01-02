@@ -132,7 +132,7 @@
   font: 550 12.5px/1.2 Inter, system-ui, sans-serif;
   cursor: pointer;
 }
-@media (max-width: 1180px) {
+@media (max-width: 1430px) {
   .siteTools a span,
   .siteTab .ti {
     display: none;
@@ -144,7 +144,7 @@
     width: 84px;
   }
 }
-@media (max-width: 800px) {
+@media (max-width: 1040px) {
   .siteBar {
     flex-wrap: wrap;
     gap: 0;
@@ -152,8 +152,17 @@
     padding-top: 8px;
   }
   .siteBrand {
+    flex: 1;
+    min-width: 0;
     font-size: 18px;
     gap: 9px;
+    white-space: normal;
+  }
+  .siteBrand span {
+    text-wrap: balance;
+  }
+  .siteBrand small {
+    white-space: nowrap;
   }
   .siteBrand img {
     width: 36px;
@@ -196,9 +205,14 @@
     padding: 0 0 0 7px;
   }
 }
-@media (max-width: 370px) {
+@media (max-width: 430px) {
   .siteBrand {
     font-size: 16px;
+  }
+}
+@media (max-width: 370px) {
+  .siteBrand {
+    font-size: 15px;
   }
   .siteBrand small {
     letter-spacing: 1.2px;

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
 import { buildEntrances, buildSite, languages } from '../scripts/build_pages.mjs';
 
-const site = 'https://rabrunos.github.io/POE2BUILD/';
+const site = 'https://rabrunos.github.io/poe2-almanac/';
 const path = (name) => new URL('../' + name, import.meta.url);
 const read = (name) => readFileSync(path(name), 'utf8');
 const json = (name) => JSON.parse(read(name));

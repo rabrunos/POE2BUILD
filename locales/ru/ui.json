@@ -1,5 +1,4 @@
 {
- "Build Atlas": "Build Atlas",
  "Explore": "Каталог",
  "Favorites": "Избранное",
  "My build": "Мой билд",
@@ -394,7 +393,7 @@
  "PoB versions 0.5.0, 0.8.0, 0.12.2, 0.15.0, 0.23.1 and 0.27.0 were compared. Selected game changes from 0.3.0 through 1.0.0 are shown separately. History is incomplete.": "Сравнивались версии PoB 0.5.0, 0.8.0, 0.12.2, 0.15.0, 0.23.1 и 0.27.0. Избранные изменения игры с 0.3.0 по 1.0.0 показаны отдельно. История неполная.",
  "Online updates": "Онлайн-обновления",
  "Updates use the public PoB releases on GitHub. Recognized new text is available in English. Level tables, images, item bases, support compatibility and the trade list are from the initial snapshot.": "Обновления берутся из публичных релизов PoB на GitHub. Новый текст доступен на английском. Таблицы уровней, изображения, базы предметов, совместимость поддержки и список торговли взяты из исходного снимка.",
- "Atlas checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device.": "Atlas проверяет публичные релизы Path of Building на GitHub и загружает данные, когда выходит новый. Ваши билды и избранное остаются на этом устройстве.",
+ "This site checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device.": "Сайт проверяет публичные релизы Path of Building на GitHub и загружает данные, когда выходит новый. Ваши билды и избранное остаются на этом устройстве.",
  "Numeric changes can retain Portuguese wording. New text is shown in English. Ambiguous changes are flagged. Updates are stored locally.": "При изменении чисел текст может остаться прежним. Новый текст показан на английском. Неоднозначные изменения отмечены. Обновления хранятся локально.",
  "PoB may take time to include new content. Artwork, level tables and support lists use the initial PoE2DB snapshot.": "PoB может добавить новое содержимое не сразу. Изображения, таблицы уровней и списки поддержки взяты из исходного снимка PoE2DB.",
  "Enter baseline values from level, campaign and passives. Leave them at zero to measure only the build contributions.": "Введите базовые значения от уровня, кампании и пассивных умений. Оставьте ноль, чтобы увидеть только вклад билда.",
@@ -407,7 +406,7 @@
  "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats and settings.": "Не учитывает полностью пассивные умения, условия боя, качество камней, эффекты врагов и DPS. Проверьте снаряжение в «Параметрах и настройках».",
  "Equip an item to adjust its rolls here.": "Наденьте предмет, чтобы настроить его значения здесь.",
  "No calculated values for this combination. Check the skill card and effects below.": "Для этого сочетания нет расчётных значений. Смотрите карточку умения и эффекты ниже.",
- "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only available in the Atlas JSON file.": "Экспериментальный экспорт. Проверьте в PoB класс, дерево, самоцветы, даруемые умения, оружие и условия. Ручные значения сохраняются только в JSON-файле Atlas.",
+ "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only kept in the JSON file.": "Экспериментальный экспорт. Проверьте в PoB класс, дерево, самоцветы, даруемые умения, оружие и условия. Ручные значения сохраняются только в JSON-файле.",
  "With video": "С видео",
  "Preview": "Предпросмотр",
  "Open video": "Открыть видео",
@@ -1032,5 +1031,7 @@
  "Click to change": "Нажмите, чтобы изменить",
  "Redo": "Повторить",
  "Keep": "Оставить",
- "The passives in red depend on this one and are removed with it.": "Красные пассивные умения зависят от этого и будут убраны вместе с ним."
+ "The passives in red depend on this one and are removed with it.": "Красные пассивные умения зависят от этого и будут убраны вместе с ним.",
+ "No active filters": "Нет активных фильтров",
+ "Show all filters": "Показать все фильтры"
 }

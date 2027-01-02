@@ -1,5 +1,4 @@
 {
- "Build Atlas": "Build Atlas",
  "Explore": "카탈로그",
  "Favorites": "즐겨찾기",
  "My build": "내 빌드",
@@ -394,7 +393,7 @@
  "PoB versions 0.5.0, 0.8.0, 0.12.2, 0.15.0, 0.23.1 and 0.27.0 were compared. Selected game changes from 0.3.0 through 1.0.0 are shown separately. History is incomplete.": "PoB 0.5.0, 0.8.0, 0.12.2, 0.15.0, 0.23.1, 0.27.0을 비교했습니다. 0.3.0부터 1.0.0까지의 주요 게임 변경은 따로 표시합니다. 기록은 완전하지 않습니다.",
  "Online updates": "온라인 업데이트",
  "Updates use the public PoB releases on GitHub. Recognized new text is available in English. Level tables, images, item bases, support compatibility and the trade list are from the initial snapshot.": "업데이트는 GitHub에 공개된 PoB 릴리스를 사용합니다. 새 문구는 영어로 제공됩니다. 레벨 표, 이미지, 아이템 기본 유형, 보조 젬 호환, 거래 목록은 최초 스냅샷의 것입니다.",
- "Atlas checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device.": "Atlas는 GitHub의 Path of Building 공개 릴리스를 확인하고 새 릴리스가 나오면 데이터를 내려받습니다. 빌드와 즐겨찾기는 이 기기에 남습니다.",
+ "This site checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device.": "이 사이트는 GitHub의 Path of Building 공개 릴리스를 확인하고 새 릴리스가 나오면 데이터를 내려받습니다. 빌드와 즐겨찾기는 이 기기에 남습니다.",
  "Numeric changes can retain Portuguese wording. New text is shown in English. Ambiguous changes are flagged. Updates are stored locally.": "수치만 바뀌면 기존 문구가 유지될 수 있습니다. 새 문구는 영어로 표시됩니다. 불분명한 변경에는 표시가 붙습니다. 업데이트는 기기에 저장됩니다.",
  "PoB may take time to include new content. Artwork, level tables and support lists use the initial PoE2DB snapshot.": "PoB에 새 콘텐츠가 반영되기까지 시간이 걸릴 수 있습니다. 이미지, 레벨 표, 보조 젬 목록은 PoE2DB 최초 스냅샷의 것입니다.",
  "Enter baseline values from level, campaign and passives. Leave them at zero to measure only the build contributions.": "레벨, 캠페인, 패시브에서 얻는 기본 수치를 입력하세요. 빌드의 기여만 보려면 0으로 두세요.",
@@ -407,7 +406,7 @@
  "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats and settings.": "패시브, 전투 조건, 젬 퀄리티, 적 효과, DPS를 완전히 반영하지는 않습니다. '능력치와 설정'에서 장비를 확인하세요.",
  "Equip an item to adjust its rolls here.": "아이템을 장착하면 여기에서 수치를 조정할 수 있습니다.",
  "No calculated values for this combination. Check the skill card and effects below.": "이 조합에는 계산된 수치가 없습니다. 스킬 카드와 아래 효과를 확인하세요.",
- "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only available in the Atlas JSON file.": "실험적인 내보내기입니다. PoB에서 클래스, 패시브 트리, 주얼, 부여 스킬, 무기, 조건을 확인하세요. 직접 입력한 값은 Atlas JSON 파일에만 저장됩니다.",
+ "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only kept in the JSON file.": "실험적인 내보내기입니다. PoB에서 클래스, 패시브 트리, 주얼, 부여 스킬, 무기, 조건을 확인하세요. 직접 입력한 값은 JSON 파일에만 저장됩니다.",
  "With video": "영상 있음",
  "Preview": "미리보기",
  "Open video": "영상 열기",
@@ -1032,5 +1031,7 @@
  "Click to change": "클릭하여 변경",
  "Redo": "다시 실행",
  "Keep": "유지",
- "The passives in red depend on this one and are removed with it.": "빨간색 패시브는 이 노드에 연결되어 있어 함께 제거됩니다."
+ "The passives in red depend on this one and are removed with it.": "빨간색 패시브는 이 노드에 연결되어 있어 함께 제거됩니다.",
+ "No active filters": "활성 필터 없음",
+ "Show all filters": "모든 필터 보기"
 }

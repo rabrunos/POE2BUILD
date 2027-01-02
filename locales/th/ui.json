@@ -1,5 +1,4 @@
 {
- "Build Atlas": "Build Atlas",
  "Explore": "แคตตาล็อก",
  "Favorites": "รายการโปรด",
  "My build": "บิลด์ของฉัน",
@@ -394,7 +393,7 @@
  "PoB versions 0.5.0, 0.8.0, 0.12.2, 0.15.0, 0.23.1 and 0.27.0 were compared. Selected game changes from 0.3.0 through 1.0.0 are shown separately. History is incomplete.": "เปรียบเทียบ PoB รุ่น 0.5.0, 0.8.0, 0.12.2, 0.15.0, 0.23.1 และ 0.27.0 การเปลี่ยนแปลงของเกมบางส่วนตั้งแต่ 0.3.0 ถึง 1.0.0 แสดงแยกต่างหาก ประวัติยังไม่สมบูรณ์",
  "Online updates": "อัปเดตออนไลน์",
  "Updates use the public PoB releases on GitHub. Recognized new text is available in English. Level tables, images, item bases, support compatibility and the trade list are from the initial snapshot.": "การอัปเดตใช้ PoB รุ่นที่เผยแพร่บน GitHub ข้อความใหม่แสดงเป็นภาษาอังกฤษ ตารางเลเวล รูปภาพ ฐานไอเทม ความเข้ากันได้ของหินเสริม และรายการซื้อขายมาจากสแนปช็อตเริ่มต้น",
- "Atlas checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device.": "Atlas ตรวจสอบ Path of Building รุ่นที่เผยแพร่บน GitHub และดาวน์โหลดข้อมูลเมื่อมีรุ่นใหม่ บิลด์และรายการโปรดของคุณยังอยู่ในเครื่องนี้",
+ "This site checks public Path of Building releases on GitHub and downloads data when a newer release appears. Your builds and favorites stay on this device.": "เว็บนี้ตรวจสอบ Path of Building รุ่นที่เผยแพร่บน GitHub และดาวน์โหลดข้อมูลเมื่อมีรุ่นใหม่ บิลด์และรายการโปรดของคุณยังอยู่ในเครื่องนี้",
  "Numeric changes can retain Portuguese wording. New text is shown in English. Ambiguous changes are flagged. Updates are stored locally.": "หากเปลี่ยนเฉพาะตัวเลข ข้อความเดิมอาจยังคงอยู่ ข้อความใหม่แสดงเป็นภาษาอังกฤษ การเปลี่ยนแปลงที่ไม่ชัดเจนจะมีเครื่องหมายกำกับ อัปเดตเก็บไว้ในเครื่อง",
  "PoB may take time to include new content. Artwork, level tables and support lists use the initial PoE2DB snapshot.": "PoB อาจใช้เวลาในการเพิ่มเนื้อหาใหม่ รูปภาพ ตารางเลเวล และรายการหินเสริมมาจากสแนปช็อตเริ่มต้นของ PoE2DB",
  "Enter baseline values from level, campaign and passives. Leave them at zero to measure only the build contributions.": "ใส่ค่าพื้นฐานจากเลเวล เนื้อเรื่อง และพาสซีฟ ปล่อยเป็นศูนย์หากต้องการดูเฉพาะส่วนที่บิลด์เพิ่มให้",
@@ -407,7 +406,7 @@
  "Does not fully model passives, combat conditions, gem quality, enemy effects or DPS. Check equipment in Stats and settings.": "ยังไม่ได้จำลองพาสซีฟ เงื่อนไขการต่อสู้ ค่าคุณภาพหิน ผลของศัตรู หรือ DPS อย่างครบถ้วน ตรวจสอบอุปกรณ์ใน \"ค่าสถานะและการตั้งค่า\"",
  "Equip an item to adjust its rolls here.": "สวมใส่ไอเทมเพื่อปรับค่าที่นี่",
  "No calculated values for this combination. Check the skill card and effects below.": "ไม่มีค่าที่คำนวณได้สำหรับชุดนี้ ดูการ์ดสกิลและผลด้านล่าง",
- "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only available in the Atlas JSON file.": "การส่งออกแบบทดลอง ตรวจสอบคลาส ต้นไม้พาสซีฟ จิวเวล สกิลที่ได้รับ อาวุธ และเงื่อนไขใน PoB ค่าที่กำหนดเองมีเฉพาะในไฟล์ JSON ของ Atlas",
+ "Experimental export. Check class, passive tree, jewels, granted skills, weapons and conditions in PoB. Manual overrides are only kept in the JSON file.": "การส่งออกแบบทดลอง ตรวจสอบคลาส ต้นไม้พาสซีฟ จิวเวล สกิลที่ได้รับ อาวุธ และเงื่อนไขใน PoB ค่าที่กำหนดเองมีเฉพาะในไฟล์ JSON",
  "With video": "มีวิดีโอ",
  "Preview": "ตัวอย่าง",
  "Open video": "เปิดวิดีโอ",
@@ -1032,5 +1031,7 @@
  "Click to change": "คลิกเพื่อเปลี่ยน",
  "Redo": "ทำซ้ำ",
  "Keep": "เก็บไว้",
- "The passives in red depend on this one and are removed with it.": "พาสซีฟสีแดงต้องพึ่งจุดนี้และจะถูกเอาออกไปด้วย"
+ "The passives in red depend on this one and are removed with it.": "พาสซีฟสีแดงต้องพึ่งจุดนี้และจะถูกเอาออกไปด้วย",
+ "No active filters": "ไม่มีตัวกรองที่ใช้อยู่",
+ "Show all filters": "ดูตัวกรองทั้งหมด"
 }

@@ -608,7 +608,7 @@ function damagePanel(g, m, t) {
  <details class="damageMath" ${d.shield && d.freq == null ? '<p class="helper">' + dtxt('shieldInfo') + '</p>' : ''}
  ${hit && d.freq == null ? 'open' : ''}><summary>${dtxt('breakdown')}</summary>
  <div class="damageFields">${settings.join('')}</div>${details.join('')}
- <p class="helper">${dtxt('noRepeat')} <a target="_blank" rel="noopener noreferrer" href="https://github.com/rabrunos/POE2BUILD#damage-estimates">${dtxt('formula')} ↗</a></p></details>
+ <p class="helper">${dtxt('noRepeat')} <a target="_blank" rel="noopener noreferrer" href="https://github.com/rabrunos/poe2-almanac#damage-estimates">${dtxt('formula')} ↗</a></p></details>
  <small class="scopeNote">${ct('single')}</small></section>`);
   }
   if (m.sup.length)
