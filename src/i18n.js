@@ -139,7 +139,7 @@ async function setupLanguage() {
           onlyFav,
           q: $('query').value,
           weapon: $('weapon').value,
-          track: $('classTrack').value,
+          classes: [...pickedClasses],
           only: $('onlyWeapon').checked,
           links: $('withLinks').checked,
           withVideo: $('withVideo').checked,
@@ -216,7 +216,7 @@ function restoreView() {
   matchEvery = state.every ?? true;
   $('query').value = state.q;
   $('weapon').value = state.weapon;
-  $('classTrack').value = state.track;
+  for (const k of state.classes || []) if (classNames[k]) pickedClasses.add(k);
   $('onlyWeapon').checked = state.only;
   $('withLinks').checked = state.links;
   $('withVideo').checked = !!state.withVideo;

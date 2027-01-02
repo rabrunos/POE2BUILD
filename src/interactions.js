@@ -42,18 +42,23 @@ const weaponSlots = {
   'Espadas de Uma Mão': 'One Hand Sword',
   'Espadas de Duas Mãos': 'Two Hand Sword',
 };
+// In the order of the emblems in assets/classes.webp.
 const classNames = {
+  Warrior: 'Guerreiro',
   Duelist: 'Duelista',
-  Monk: 'Monge',
+  Mercenary: 'Mercenário',
+  Ranger: 'Patrulheira',
   Huntress: 'Caçadora',
+  Druid: 'Druida',
   Witch: 'Bruxa',
   Sorceress: 'Feiticeira',
-  Ranger: 'Patrulheira',
-  Warrior: 'Guerreiro',
-  Druid: 'Druida',
-  Mercenary: 'Mercenário',
+  Monk: 'Monge',
   Shadow: 'Sombra',
 };
+const classList = Object.keys(classNames);
+// The classes picked in the filter. None and all of them both show everything.
+const pickedClasses = new Set();
+const classFilter = () => pickedClasses.size > 0 && pickedClasses.size < classList.length;
 const classByWeapon = {
   Staff: 'Monk',
   Spear: 'Huntress',
@@ -68,6 +73,32 @@ const classByWeapon = {
 };
 const weaponLabel = (k) => localeText(weaponNames[k] || k);
 const classLabel = (k) => localeText(classNames[k] || k);
+const classMark = (k) =>
+  classNames[k] ? `<i class="classMark" data-class="${k}" style="--n:${classList.indexOf(k)}"></i>` : '';
+function classPicker() {
+  const everything = !classFilter();
+  const html =
+    `<div class="classTop"><span class="label">${esc(localeText('Classe'))}</span><button type="button" class="everyClass" data-pick-class="" aria-pressed="${everything}" title="${attr(localeText('Todas as classes'))}">${esc(localeText('Todas'))}</button></div>` +
+    classList
+      .map((k) => {
+        const name = attr(classLabel(k));
+        return `<button type="button" data-pick-class="${k}" aria-pressed="${pickedClasses.has(k)}" aria-label="${name}" title="${name}">${classMark(k)}<small>${esc(classLabel(k))}</small></button>`;
+      })
+      .join('');
+  for (const el of document.querySelectorAll('.classPick')) {
+    // Drawing again must not take the keyboard focus away.
+    const held = el.contains(document.activeElement) ? document.activeElement.dataset.pickClass : null;
+    el.innerHTML = html;
+    if (held !== null) el.querySelector(`[data-pick-class="${held}"]`)?.focus({ preventScroll: true });
+  }
+}
+// Each class adds to the ones already picked. The button for all of them clears the choice.
+function pickClass(k) {
+  if (!k) pickedClasses.clear();
+  else if (!pickedClasses.delete(k)) pickedClasses.add(k);
+  if (classFilter()) refineSkills();
+  else render();
+}
 let relatedOnly = '';
 function connectSkills(pool) {
   // Role is always that of the suggested skill, relative to the open one.
@@ -287,24 +318,19 @@ function prepareInteractions() {
     weaponLabel,
     'Todas as armas',
   );
-  options(
-    ['classTrack', 'quickClass'],
-    catalog.flatMap((x) => x.tracks || []),
-    classLabel,
-    'Todas as classes',
-  );
 }
 function passesInteractionFilters(x) {
   if ($('withVideo').checked && !hasTutorial(x)) return false;
   if (relatedOnly && !byId.get(relatedOnly)?.related?.has(x.id)) return false;
   const w = $('weapon').value,
-    c = $('classTrack').value,
+    c = classFilter(),
     only = $('onlyWeapon').checked,
     linked = $('withLinks').checked;
   if (!w && !c && !only && !linked) return true;
+  const ofClass = (g) => g.tracks.some((k) => pickedClasses.has(k));
   const match = (g) =>
     (!w || g.arms.includes(w)) &&
-    (!c || g.tracks.includes(c)) &&
+    (!c || ofClass(g)) &&
     (!only || g.arms.length === 1) &&
     (!linked || g.related?.size);
   if (x.kind === 'S') return x.connections?.some(match);
@@ -313,8 +339,8 @@ function passesInteractionFilters(x) {
       (!w || x.arms.includes(w)) &&
       (!only || x.arms.length === 1) &&
       ((!c && !linked) ||
-        (!linked && x.tracks.includes(c)) ||
-        x.connections.some((g) => (!c || g.tracks.includes(c)) && (!linked || g.related.size)))
+        (!linked && ofClass(x)) ||
+        x.connections.some((g) => (!c || ofClass(g)) && (!linked || g.related.size)))
     );
   return match(x);
 }
@@ -336,15 +362,18 @@ function quickCategories() {
     )
     .join('');
   $('quickWeapon').value = $('weapon').value;
-  $('quickClass').value = $('classTrack').value;
+  classPicker();
   $('linkFilter').setAttribute('aria-pressed', $('withLinks').checked);
 }
 function interactionChips() {
   const a = [];
   if ($('withVideo').checked) a.push(tag(localeText('Com vídeo'), 'withVideo'));
   if (relatedOnly) a.push(tag(localeText('Sinergias') + ' · ' + byId.get(relatedOnly)?.n, 'related'));
-  for (const id of ['weapon', 'classTrack'])
-    if ($(id).value) a.push(tag($(id).selectedOptions[0].textContent, id));
+  if ($('weapon').value) a.push(tag($('weapon').selectedOptions[0].textContent, 'weapon'));
+  if (classFilter()) {
+    if (pickedClasses.size > 3) a.push(tag(localeText('Classe') + ' · ' + pickedClasses.size, 'class'));
+    else for (const k of classList) if (pickedClasses.has(k)) a.push(tag(classLabel(k), 'class', k));
+  }
   if ($('onlyWeapon').checked) a.push(tag(localeText('Exclusivas da arma'), 'onlyWeapon'));
   if ($('withLinks').checked) a.push(tag(localeText('Com sinergias'), 'withLinks'));
   return a;
@@ -352,13 +381,15 @@ function interactionChips() {
 function resetExtraFilters() {
   relatedOnly = '';
   $('withVideo').checked = false;
-  $('weapon').value = $('classTrack').value = '';
+  $('weapon').value = '';
+  pickedClasses.clear();
   $('onlyWeapon').checked = $('withLinks').checked = false;
 }
-function removeExtraFilter(key) {
+function removeExtraFilter(key, id) {
   if (key === 'related') relatedOnly = '';
   else if (key === 'withVideo' || key === 'onlyWeapon' || key === 'withLinks') $(key).checked = false;
-  else if (key === 'weapon' || key === 'classTrack') $(key).value = '';
+  else if (key === 'weapon') $(key).value = '';
+  else if (key === 'class') id ? pickedClasses.delete(id) : pickedClasses.clear();
   else return false;
   return true;
 }
@@ -388,6 +419,7 @@ function interactionHTML(x) {
           '" title="' +
           attr(localeText('Afinidade, sem restrição de classe')) +
           '">' +
+          classMark(k) +
           esc(classLabel(k)) +
           '</button>',
       )
@@ -502,16 +534,11 @@ function refineSkills() {
     setKind(!w || relevant('G') ? 'G' : relevant('H') ? 'H' : 'I');
   } else render();
 }
-for (const [id, other] of [
-  ['weapon', 'quickWeapon'],
-  ['classTrack', 'quickClass'],
-]) {
-  $(other).onchange = () => {
-    $(id).value = $(other).value;
-    refineSkills();
-  };
-  $(id).onchange = refineSkills;
-}
+$('quickWeapon').onchange = () => {
+  $('weapon').value = $('quickWeapon').value;
+  refineSkills();
+};
+$('weapon').onchange = refineSkills;
 $('onlyWeapon').onchange = $('withLinks').onchange = refineSkills;
 $('withVideo').onchange = () => render();
 $('linkFilter').onclick = () => {
@@ -519,12 +546,14 @@ $('linkFilter').onclick = () => {
   refineSkills();
 };
 document.addEventListener('click', (e) => {
+  const picked = e.target.closest('[data-pick-class]');
+  if (picked) return pickClass(picked.dataset.pickClass);
   const btn = e.target.closest('[data-arm],[data-track],[data-related]');
   if (!btn) return;
   const { arm, track, related } = btn.dataset;
   browse(related ? 'A' : 'G');
   if (arm) $('weapon').value = arm;
-  if (track) $('classTrack').value = track;
+  if (track) pickedClasses.add(track);
   if (related) relatedOnly = related;
   render();
 });

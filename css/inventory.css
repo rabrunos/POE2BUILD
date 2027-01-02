@@ -853,8 +853,8 @@ aside .classHint,
     height: 50px;
   }
   #fastFilters select {
-    width: 50%;
-    max-width: 50%;
+    width: 100%;
+    max-width: none;
     height: 46px;
   }
   #linkFilter {
@@ -1318,4 +1318,170 @@ aside .classHint,
   max-height: 100%;
   width: 100%;
   height: 100%;
+}
+/* Class filter. The emblems come from one image, used as a mask so each class has its colour. */
+.classMark {
+  flex: none;
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  background: var(--class-ink, var(--gold));
+  -webkit-mask: url(../assets/classes.webp) calc(var(--n) * 100% / 9) 0 / 1000% 100% no-repeat;
+  mask: url(../assets/classes.webp) calc(var(--n) * 100% / 9) 0 / 1000% 100% no-repeat;
+}
+[data-class='Warrior'] {
+  --class-ink: #e0708a;
+}
+[data-class='Duelist'] {
+  --class-ink: #e0975a;
+}
+[data-class='Mercenary'] {
+  --class-ink: #dcbc5c;
+}
+[data-class='Ranger'] {
+  --class-ink: #6cc078;
+}
+[data-class='Huntress'] {
+  --class-ink: #a5cf63;
+}
+[data-class='Druid'] {
+  --class-ink: #c987ea;
+}
+[data-class='Witch'] {
+  --class-ink: #9d9cf2;
+}
+[data-class='Sorceress'] {
+  --class-ink: #b79bff;
+}
+[data-class='Monk'] {
+  --class-ink: #5ccdd6;
+}
+[data-class='Shadow'] {
+  --class-ink: #69b2f0;
+}
+.classPick {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+.classTop {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 3px;
+}
+.classPick button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #333a3f;
+  border-radius: 8px;
+  background: #15191d;
+}
+.classPick .everyClass {
+  aspect-ratio: auto;
+  height: 28px;
+  padding: 0 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.classPick button small {
+  display: none;
+}
+.classPick button .classMark {
+  opacity: 0.72;
+}
+.classPick button:hover {
+  border-color: #6b6253;
+}
+.classPick button:hover .classMark,
+.classPick button[aria-pressed='true'] .classMark {
+  opacity: 1;
+}
+.classPick button[aria-pressed='true'] {
+  border-color: #cfa468;
+  background: #33291c;
+}
+.classPick .everyClass[aria-pressed='true'] {
+  color: var(--gold);
+}
+#filters .classHint {
+  margin: 9px 0 16px;
+}
+.quickClasses {
+  display: none;
+}
+.relTags button:has(.classMark) {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.relTags .classMark {
+  width: 16px;
+  height: 16px;
+}
+@media (min-width: 755px) and (max-width: 1579px) {
+  .quickClasses {
+    display: flex;
+    gap: 4px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .quickClasses .classTop {
+    display: contents;
+  }
+  .quickClasses .label {
+    display: none;
+  }
+  .quickClasses button,
+  .quickClasses .everyClass {
+    flex: 1 1 0;
+    height: 34px;
+    padding: 0;
+    aspect-ratio: auto;
+  }
+  .quickClasses .everyClass {
+    flex: 0 0 auto;
+    padding: 0 9px;
+  }
+  .quickClasses .classMark {
+    width: 24px;
+    height: 24px;
+  }
+}
+/* A touch screen has no tooltip, so the names are written out. */
+@media (max-width: 754px) {
+  #filters.open {
+    width: min(356px, calc(100vw - 20px));
+  }
+  .classPick button:not(.everyClass) {
+    aspect-ratio: auto;
+    height: 64px;
+  }
+  .classPick button small {
+    display: block;
+    width: 100%;
+    font-size: 10px;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #c0c4c9;
+  }
+  .classPick .everyClass {
+    height: 34px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+  .classPick .classMark {
+    width: 30px;
+    height: 30px;
+  }
 }

@@ -60,7 +60,6 @@
       </div>
       <div id="fastFilters">
         <select id="quickWeapon" aria-label="Arma"></select
-        ><select id="quickClass" aria-label="Classe"></select
         ><button id="linkFilter" class="secondary" aria-pressed="false">
           <i class="ti ico-link"></i>Sinergias
         </button>
@@ -74,6 +73,10 @@
           </div>
           <div id="kinds"></div>
           <hr />
+          <div class="classPick" role="group" aria-label="Classe" translate="no"></div>
+          <p class="classHint">
+            A classe indica o grupo de gemas recomendado. Outras classes também podem usá-las.
+          </p>
           <label class="label" for="category">Categoria</label>
           <select id="category"></select>
           <label class="label" for="type">Tipo ou marcador</label>
@@ -81,16 +84,11 @@
           <div id="specialFilters">
             <label class="label" for="weapon">Arma</label
             ><select id="weapon"></select>
-            <label class="label" for="classTrack">Classe</label
-            ><select id="classTrack"></select>
             <label class="toggle"
               ><input id="onlyWeapon" type="checkbox" /><span></span>Exclusivas da arma</label
             >
             <label class="toggle"><input id="withVideo" type="checkbox" /><span></span>Com vídeo</label>
             <label class="toggle"><input id="withLinks" type="checkbox" /><span></span>Com sinergias</label>
-            <p class="classHint">
-              A classe indica o grupo de gemas recomendado. Outras classes também podem usá-las.
-            </p>
           </div>
           <label class="label" for="hist">Histórico</label>
           <select id="hist">
@@ -115,6 +113,7 @@
         </aside>
         <section id="results" class="box" aria-label="Resultados">
           <div id="quickKinds"></div>
+          <div class="classPick quickClasses" role="group" aria-label="Classe" translate="no"></div>
           <div class="flex resulttop">
             <h2 id="count" aria-live="polite"></h2>
             <div class="order">

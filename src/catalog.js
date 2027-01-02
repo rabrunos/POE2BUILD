@@ -1304,7 +1304,7 @@ document.addEventListener('click', async (e) => {
       render();
       return;
     }
-    if (removeExtraFilter(a.remove)) {
+    if (removeExtraFilter(a.remove, a.key)) {
       render();
       return;
     }

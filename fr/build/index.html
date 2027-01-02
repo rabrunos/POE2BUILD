@@ -22,21 +22,21 @@
     <link rel="icon" type="image/svg+xml" href="./assets/atlas.svg" />
     <link rel="preload" href="./data/catalog.json" as="fetch" crossorigin />
     <link rel="stylesheet" href="./css/fonts.css" />
-    <link rel="stylesheet" href="./css/header.css?v=v2.4.0" />
-    <link rel="stylesheet" href="./css/catalog.css?v=v2.4.0" />
-    <link rel="stylesheet" href="./css/build.css?v=v2.4.0" />
-    <link rel="stylesheet" href="./css/planner.css?v=v2.4.0" />
-    <link rel="stylesheet" href="./css/start.css?v=v2.4.0" />
-    <script src="./src/language.js?v=v2.4.0"></script>
-    <script defer src="./src/start.js?v=v2.4.0"></script>
-    <link rel="stylesheet" href="./css/inventory.css?v=v2.4.0" />
+    <link rel="stylesheet" href="./css/header.css?v=v2.5.0" />
+    <link rel="stylesheet" href="./css/catalog.css?v=v2.5.0" />
+    <link rel="stylesheet" href="./css/build.css?v=v2.5.0" />
+    <link rel="stylesheet" href="./css/planner.css?v=v2.5.0" />
+    <link rel="stylesheet" href="./css/start.css?v=v2.5.0" />
+    <script src="./src/language.js?v=v2.5.0"></script>
+    <script defer src="./src/start.js?v=v2.5.0"></script>
+    <link rel="stylesheet" href="./css/inventory.css?v=v2.5.0" />
     <link rel="stylesheet" href="./css/videos.css" />
-    <link rel="stylesheet" href="./css/tree.css?v=v2.4.0" />
-    <link rel="stylesheet" href="./css/weapon-sets.css?v=v2.4.0" />
+    <link rel="stylesheet" href="./css/tree.css?v=v2.5.0" />
+    <link rel="stylesheet" href="./css/weapon-sets.css?v=v2.5.0" />
   </head>
   <body aria-busy="true">
     <header class="site"><div class="siteBar"><a class="siteBrand" href="fr/"><img src="assets/atlas.svg" alt="" width="42" height="42"><span><small>Path of Exile 2</small>Atlas des builds</span></a><nav class="siteTabs" aria-label="Sections" translate="no"><a class="siteTab" id="almanac" href="fr/"><i class="ti ico-book-2"></i><span>Almanach</span></a><a class="siteTab on" aria-current="page" id="catalog" href="fr/build/"><i class="ti ico-layout-list"></i><span>Créer</span></a><a class="siteTab" id="builder" href="fr/build/#my-build" aria-label="Mon build"><i class="ti ico-sword"></i><span>Mon build</span> <small id="bcount">0</small></a><a class="siteTab" id="treeTab" href="fr/build/#tree"><i class="ti ico-tree"></i><span>Arbre</span></a><a class="siteTab" id="favorites" href="fr/build/#favorites" aria-label="Favoris"><i class="ti ico-star"></i><span>Favoris</span> <small id="favcount">0</small></a></nav><div class="siteTools"><select id="language" aria-label="Langue" translate="no"><option value="pt">PT-BR · Português (Brasil)</option><option value="en">EN · English</option><option value="es">ES · Español</option><option value="fr" selected>FR · Français</option><option value="de">DE · Deutsch</option><option value="ru">RU · Русский</option><option value="ja">JA · 日本語</option><option value="ko">KO · 한국어</option><option value="th">TH · ไทย</option><option value="tw">繁中 · 繁體中文</option><option value="cn">简中 · 简体中文</option><option value="auto">Auto · Langue du navigateur</option></select><a id="refresh" href="fr/build/#updates" title="Mises à jour"><i class="ti ico-refresh"></i><span>Mises à jour</span></a><a id="about" href="fr/build/#about" title="À propos des données" aria-label="À propos des données"><i class="ti ico-database"></i></a></div></div></header>
-    <script src="./src/header.js?v=v2.4.0"></script>
+    <script src="./src/header.js?v=v2.5.0"></script>
     <section id="loading" role="status">
       <p id="loadState">Chargement du catalogue…</p>
       <progress id="progress"></progress>
@@ -72,7 +72,6 @@
       </div>
       <div id="fastFilters">
         <select id="quickWeapon" aria-label="Arma"></select
-        ><select id="quickClass" aria-label="Classe"></select
         ><button id="linkFilter" class="secondary" aria-pressed="false">
           <i class="ti ico-link"></i>Sinergias
         </button>
@@ -86,6 +85,10 @@
           </div>
           <div id="kinds"></div>
           <hr />
+          <div class="classPick" role="group" aria-label="Classe" translate="no"></div>
+          <p class="classHint">
+            A classe indica o grupo de gemas recomendado. Outras classes também podem usá-las.
+          </p>
           <label class="label" for="category">Categoria</label>
           <select id="category"></select>
           <label class="label" for="type">Tipo ou marcador</label>
@@ -93,16 +96,11 @@
           <div id="specialFilters">
             <label class="label" for="weapon">Arma</label
             ><select id="weapon"></select>
-            <label class="label" for="classTrack">Classe</label
-            ><select id="classTrack"></select>
             <label class="toggle"
               ><input id="onlyWeapon" type="checkbox" /><span></span>Exclusivas da arma</label
             >
             <label class="toggle"><input id="withVideo" type="checkbox" /><span></span>Com vídeo</label>
             <label class="toggle"><input id="withLinks" type="checkbox" /><span></span>Com sinergias</label>
-            <p class="classHint">
-              A classe indica o grupo de gemas recomendado. Outras classes também podem usá-las.
-            </p>
           </div>
           <label class="label" for="hist">Histórico</label>
           <select id="hist">
@@ -127,6 +125,7 @@
         </aside>
         <section id="results" class="box" aria-label="Resultados">
           <div id="quickKinds"></div>
+          <div class="classPick quickClasses" role="group" aria-label="Classe" translate="no"></div>
           <div class="flex resulttop">
             <h2 id="count" aria-live="polite"></h2>
             <div class="order">

@@ -47,11 +47,34 @@ function harness() {
 
 test('Weapon, class and supported gem filters use the same skill', () => {
   const check = harness();
-  check("$('weapon').value='Staff';$('classTrack').value='Monk';$('onlyWeapon').checked=true");
+  check("$('weapon').value='Staff';pickedClasses.add('Monk');$('onlyWeapon').checked=true");
   for (const k of ['G:Tempest_Bell', 'G:Ice_Strike', 'S:Rapid_Attacks_II'])
     assert.equal(check("passesInteractionFilters(byId.get('" + k + "'))"), true, k);
   assert.equal(check("passesInteractionFilters(byId.get('G:Twister'))"), false);
   assert.equal(check("items.filter(i=>passesInteractionFilters(i)).every(i=>i.t==='Bastões')"), true);
+});
+test('Classes add up in the filter, and none or all of them show everything', () => {
+  const check = harness();
+  const count = () => check('gems.filter(passesInteractionFilters).length');
+  const total = check('gems.length');
+  assert.equal(count(), total);
+  check("pickedClasses.add('Monk')");
+  const monk = count();
+  check("pickedClasses.clear();pickedClasses.add('Witch')");
+  const witch = count();
+  check("pickedClasses.add('Monk')");
+  assert.ok(count() > Math.max(monk, witch) && count() <= monk + witch);
+  check('classList.forEach(k=>pickedClasses.add(k))');
+  assert.equal(check('pickedClasses.size'), 10);
+  assert.equal(count(), total);
+  // One click away from all of them keeps the other nine.
+  check("pickedClasses.delete('Monk')");
+  assert.ok(check("classFilter() && pickedClasses.has('Witch')"));
+  assert.equal(
+    check('unique(catalog.flatMap(x=>x.tracks||[])).every(k=>classList.includes(k))'),
+    true,
+    'every class in the data has an emblem',
+  );
 });
 test('Directional links distinguish explicit mentions from inferred mechanics', () => {
   const check = harness();
