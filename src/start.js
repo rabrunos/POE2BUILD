@@ -40,6 +40,7 @@ const appScripts = [
   'named-build',
   'tree',
   'inventory',
+  'gem-card',
   'gear-hint',
   'item-text',
   'pob-import',
@@ -47,6 +48,7 @@ const appScripts = [
   'rune-sockets',
   'crafting-ui',
   'updates',
+  'one-screen',
   'share',
 ];
 const artRequests = new Map();

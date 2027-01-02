@@ -12,6 +12,7 @@ let hintFrom = null;
 const hintHeld = () => $('gearHint').classList.contains('detailed');
 function hideGearHint() {
   const tip = $('gearHint');
+  clearTimeout(hintTimer);
   hintFrom = null;
   tip.hidden = true;
   tip.classList.remove('detailed');
@@ -19,8 +20,12 @@ function hideGearHint() {
 // Beside the piece, on the side with more room, and always whole on the screen.
 function placeHint() {
   const tip = $('gearHint');
-  const r = hintFrom.getBoundingClientRect(),
-    w = tip.offsetWidth;
+  // In the list, the buttons at the end of the row stay free.
+  const row = hintFrom.closest('.row');
+  const r = (row || hintFrom).getBoundingClientRect();
+  const room = Math.max(r.left, innerWidth - r.right) - 18;
+  tip.style.maxWidth = row ? Math.max(360, Math.min(660, room)) + 'px' : '';
+  const w = tip.offsetWidth;
   const left = r.left > innerWidth - r.right ? r.left - w - 10 : r.right + 10;
   tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, left)) + 'px';
   tip.style.top = Math.max(8, Math.min(innerHeight - tip.offsetHeight - 8, r.top)) + 'px';
@@ -30,13 +35,15 @@ function previewGear(el) {
   if (drag || !el?.isConnected) return hideGearHint();
   const slot = el.dataset.pocket,
     tip = $('gearHint');
+  const listed = byId.get(el.dataset.item);
   const worn = byId.get(build.gear[slot]);
   const wanted = !worn && loadView() === 'now' && byId.get(build.loadouts.other.gear[slot]);
   const card = (x, note) => itemCard(x, { slot, note, side: cardSide(x, slot) });
-  if (worn) tip.innerHTML = card(worn);
+  if (listed) tip.innerHTML = listed.kind === 'I' ? itemCard(listed, { side: cardSide(listed) }) : gemCard(listed);
+  else if (worn) tip.innerHTML = card(worn);
   else if (wanted) tip.innerHTML = withLoadout('plan', () => card(wanted, loadText('missing')));
   else tip.innerHTML = '<p class="emptyHint"><b>' + esc(localeText(slotName(slot))) + '</b> ' + esc(localeText('Escolher equipamento')) + '</p>';
-  if (worn || wanted)
+  if (listed || worn || wanted)
     tip.innerHTML +=
       '<p class="holdHint"><kbd>Alt</kbd> ' + esc(hintText('hold')) + '</p><button type="button" class="cardButton" data-pin-card title="' + attr(hintText('pin')) + '" aria-label="' + attr(hintText('pin')) + '">' + pinIcon + '</button>';
   observeArtwork(tip);
@@ -45,15 +52,23 @@ function previewGear(el) {
   tip.hidden = false;
   placeHint();
 }
+// The places of the equipment, and the records of the list while the mouse rests on them.
+let hintTimer;
 for (const name of ['pointerover', 'focusin'])
   document.addEventListener(name, (e) => {
-    const p = e.target.closest?.('[data-pocket]');
-    if (e.pointerType !== 'touch' && p && !p.contains(e.relatedTarget)) previewGear(p);
+    const p = e.target.closest?.('[data-pocket]' + (name === 'pointerover' ? ', #list .item[data-item]' : ''));
+    if (e.pointerType === 'touch' || !p || p.contains(e.relatedTarget)) return;
+    clearTimeout(hintTimer);
+    if (p.dataset.item && $('gearHint').hidden) hintTimer = setTimeout(() => p.matches(':hover') && !document.documentElement.classList.contains('gliding') && previewGear(p), 220);
+    else previewGear(p);
   });
 for (const name of ['pointerout', 'focusout'])
   document.addEventListener(name, (e) => {
-    const p = e.target.closest?.('[data-pocket]');
-    if (p && !p.contains(e.relatedTarget) && !hintHeld()) hideGearHint();
+    const p = e.target.closest?.('[data-pocket], #list .item[data-item]');
+    if (!p || p.contains(e.relatedTarget)) return;
+    clearTimeout(hintTimer);
+    // From one record to the next, the card only changes.
+    if (!hintHeld() && !(p.dataset.item && e.relatedTarget?.closest?.('#list .item[data-item]'))) hideGearHint();
   });
 window.addEventListener('scroll', () => !hintHeld() && hideGearHint(), true);
 

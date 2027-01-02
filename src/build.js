@@ -1,6 +1,6 @@
 'use strict';
 // The app release and the Path of Building data release have independent versions.
-const atlasVersion = '3.10.0';
+const atlasVersion = '3.11.0';
 const buildLabels = [
   'Criado por|Created by|Creado por|Créé par|Erstellt von',
   'Arquivo de origem|Source file|Archivo de origen|Fichier source|Quelldatei',
@@ -187,21 +187,21 @@ function savePlan() {
   nav();
   if (!buildMode) renderRack();
   if (buildMode) drawBuild();
-  else {
-    const top = $('list').scrollTop;
-    if ($('inBuild').checked) render(true);
-    else {
-      allBuildSet = allBuildIDs();
-      let n = rendered;
-      $('list').innerHTML = '';
-      rendered = 0;
-      do {
-        addRows();
-      } while (rendered < n && rendered < visibleRows.length);
-      $('list').scrollTop = top;
-      detail();
-    }
-  }
+  if (!buildMode || shelfOpen()) refreshList();
+}
+// Draw the same rows again, with the marks of what is in the build.
+function refreshList() {
+  const top = $('list').scrollTop;
+  if ($('inBuild').checked) return render(true);
+  allBuildSet = allBuildIDs();
+  const n = rendered;
+  $('list').innerHTML = '';
+  rendered = 0;
+  do {
+    addRows();
+  } while (rendered < n && rendered < visibleRows.length);
+  $('list').scrollTop = top;
+  detail();
 }
 function compatible(g, s) {
   return (
@@ -443,10 +443,12 @@ function drawBuild() {
 function goBuild() {
   hideGearHint();
   closeAll();
+  const favorites = onlyFav;
   onlyFav = false;
   showView('plan');
   syncTree();
   drawBuild();
+  if (favorites) render();
 }
 function renamePlan(isNew) {
   showGeneral(

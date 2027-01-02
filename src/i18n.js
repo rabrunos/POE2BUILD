@@ -126,7 +126,6 @@ function translateTree(root) {
   for (const child of root.childNodes) translateTree(child);
 }
 async function setupLanguage() {
-  document.body.append($('gearHint'));
   for (const a of document.querySelectorAll('[data-db]')) a.href = poe2db(a.dataset.db);
   $('language').onchange = (e) => {
     try {

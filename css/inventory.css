@@ -1400,9 +1400,8 @@ h4.flowMark {
   width: 16px;
   height: 16px;
 }
-@media (min-width: 755px) and (max-width: 1579px) {
+@media (min-width: 755px) {
   .quickClasses {
-    display: grid;
     grid-template-columns: auto repeat(6, minmax(0, 1fr));
     gap: 4px;
     padding: 8px 10px;
@@ -1428,6 +1427,14 @@ h4.flowMark {
   .quickClasses .classMark {
     width: 24px;
     height: 24px;
+  }
+  .shelf .quickClasses {
+    display: grid;
+  }
+}
+@media (min-width: 755px) and (max-width: 1579px) {
+  .quickClasses {
+    display: grid;
   }
 }
 /* A touch screen has no tooltip, so the names are written out. */

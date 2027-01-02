@@ -117,6 +117,10 @@ The scheduled **Refresh skill videos** workflow checks one seventh of the skill 
 
 Every item has the same card: in the equipment, in its sheet, in the editor and on its page. The name and the frame have the colour of the rarity, white for normal, blue for magic, yellow for rare and orange for unique, and the rarity is also written. Below come the numbers with quality and local modifiers, the requirements and one effect in each row. Lines from corruption, anoints, runes, Verisium alloys, essences and desecration, and the fractured ones, have their own colour and a small label. In the equipment, a range shows the value in use and then the range.
 
+**Build** and **My build** are the two ends of one screen. Going to **My build** pushes the list to the left and grows the equipment that was beside it, and going back does the opposite. In **My build**, the tab at the left edge opens the same list, with its search and filters, over the build. On a wide screen the build moves aside, so an item can be dragged from the list to its place. `src/one-screen.js` and `css/one-screen.css` keep this, and the browser animates it with view transitions.
+
+Over a record of the list, the mouse shows the same card as over the equipment. Gems have one too, in `src/gem-card.js`. A click opens the full sheet.
+
 Over a piece of the equipment the card is short, with the item at its right and its runes below it. Over a rune of the card, a bubble says what it gives in this item and in the others. Holding **Alt** keeps it there and adds ranges, origins, prefix or suffix and tier, and underlines the words of the game. The pin leaves the card on the screen, where it can be dragged by its title. An underlined word explains itself under the mouse or with a tap. The texts come from the glossary of the game in [RePoE](https://github.com/repoe-fork/poe2), read by the browser the first time a card needs it.
 
 `src/item-card.js` and `css/item-card.css` draw it. `scripts/unique_bases.mjs` writes the implicit lines and the sockets of the bases of unique items to `data/bases.json`. Run it after `scripts/refresh_crafting.mjs`.
@@ -274,7 +278,9 @@ node --test tests/*.test.mjs
 | `src/equipment.js`, `src/skill-stats.js` | Equipment stats, reservations, costs and recognized modifiers |
 | `src/item-card.js`, `css/item-card.css` | The card of an item |
 | `src/rune-sockets.js`, `css/rune-sockets.css` | Sockets over the items and the choice of runes |
-| `src/gear-hint.js` | The card over the equipment, Alt and pinned cards |
+| `src/gear-hint.js` | The card over the equipment and the list, Alt and pinned cards |
+| `src/gem-card.js` | The card of a gem |
+| `src/one-screen.js` | The move between the catalog and the build, and the list inside the build |
 | `src/hints.js` | Coins and the explained words |
 | `src/prices.js`, `scripts/refresh_prices.mjs` | Prices of unique items |
 | `src/loadouts.js`, `css/loadouts.css` | Planned and current equipment of a build |

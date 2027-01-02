@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="./css/crafting.css?v={{version}}" />
     <link rel="stylesheet" href="./css/item-card.css?v={{version}}" />
     <link rel="stylesheet" href="./css/rune-sockets.css?v={{version}}" />
+    <link rel="stylesheet" href="./css/one-screen.css?v={{version}}" />
   </head>
   <body aria-busy="true">
     <!--header-->
@@ -37,6 +38,7 @@
       <noscript>{{noscript}}</noscript>
       <a class="aiGuide" href="./llms.txt">{{aiGuide}}</a>
     </section>
+    <div id="stage">
     <div id="app">
       <div class="toolbar">
         <label class="search"
@@ -140,9 +142,12 @@
         <section id="detail" class="box" aria-label="Ficha" tabindex="-1"></section>
         <aside id="rack" class="box" aria-label="Equipamentos"></aside>
       </main>
-      <div id="gearHint" role="tooltip" hidden></div>
     </div>
+    <div id="shelfShade"></div>
+    <button id="shelfTab" type="button" aria-controls="app" translate="no"></button>
     <div id="plan" hidden></div>
+    </div>
+    <div id="gearHint" role="tooltip" hidden></div>
     <section id="passives" hidden></section>
     <dialog id="effectModal" aria-labelledby="effectTitle">
       <div class="dhead">

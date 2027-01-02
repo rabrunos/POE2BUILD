@@ -1,0 +1,281 @@
+/* The catalog and the build share one screen. In the build, the list opens over the left edge. */
+#stage {
+  display: contents;
+}
+[data-view='plan'] #stage {
+  --shelf: min(430px, calc(100vw - 42px));
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+#shelfTab,
+#shelfShade {
+  display: none;
+}
+[data-view='plan'] #shelfTab {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 0;
+  padding: 16px 7px;
+  translate: 0 -50%;
+  border: 1px solid #705534;
+  border-left: 0;
+  border-radius: 0 10px 10px 0;
+  background: #2a231a;
+  box-shadow: 0 6px 24px #0009;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+  writing-mode: vertical-rl;
+}
+#shelfTab:hover {
+  background: #3a2f20;
+}
+#shelfTab span {
+  rotate: 180deg;
+}
+.shelf #shelfTab {
+  left: var(--shelf);
+  padding: 20px 4px;
+}
+.shelf #shelfShade {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: block;
+  background: #0009;
+}
+.shelf #app {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 8;
+  width: var(--shelf);
+  padding: 12px;
+  border-right: 1px solid #705534;
+  background: #101215;
+  box-shadow: 8px 0 40px #000a;
+}
+.shelf main {
+  display: flex;
+  flex-direction: column;
+}
+.shelf #results {
+  flex: 1;
+  width: 100%;
+}
+.shelf #detail,
+.shelf #rack,
+.shelf #fastFilters,
+.shelf #openEffects,
+.shelf #openSkills,
+.shelf .lv {
+  display: none;
+}
+.shelf .toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 9px;
+  margin-right: 0;
+}
+.shelf .toolbar .search {
+  grid-column: auto;
+}
+.shelf .toolbar .search,
+.shelf #filterToggle {
+  height: 44px;
+}
+.shelf #filterToggle,
+.shelf #quickKinds {
+  display: flex;
+}
+.shelf #filters {
+  position: absolute;
+  top: 64px;
+  right: 12px;
+  left: 12px;
+  z-index: 8;
+  display: none;
+  width: auto;
+  max-height: calc(100% - 78px);
+  border-color: #48423b;
+  box-shadow: 0 20px 80px #000d;
+}
+.shelf #filters.open {
+  display: block;
+}
+.shelf #filters #specialFilters {
+  display: block;
+}
+.shelf #doneFilters {
+  display: flex;
+  width: 100%;
+  margin-top: 10px;
+}
+/* With room for both, the build moves aside instead of staying under the list. */
+@media (min-width: 1180px) {
+  .shelf #stage {
+    padding-left: calc(var(--shelf) + 20px);
+  }
+  .shelf #shelfShade {
+    display: none;
+  }
+  .shelf #app {
+    box-shadow: none;
+  }
+}
+/* Dragging to a place under the list: it steps out of the way. */
+@media (max-width: 1179px) {
+  .shelf #app,
+  .shelf #shelfTab {
+    transition: transform 0.22s;
+  }
+  .dragging.shelf #app,
+  .dragging.shelf #shelfTab {
+    transform: translateX(calc(40px - var(--shelf)));
+    transition-delay: 0.06s;
+  }
+  .dragging.shelf #shelfShade {
+    visibility: hidden;
+  }
+}
+
+/* A phone has no margin to spare at the side. */
+@media (max-width: 754px) {
+  [data-view='plan']:not(.shelf) #shelfTab {
+    top: auto;
+    right: 14px;
+    bottom: 14px;
+    left: auto;
+    padding: 11px 17px;
+    translate: none;
+    border: 1px solid #705534;
+    border-radius: 24px;
+    writing-mode: horizontal-tb;
+  }
+  :not(.shelf) > * > #shelfTab span {
+    rotate: none;
+  }
+}
+
+/* The gem in the card of the list, with the colour of its kind. */
+.gem-G {
+  --rarity: #95dfc9;
+}
+.gem-S {
+  --rarity: #d1b5f5;
+}
+.gem-H {
+  --rarity: #9bc9f1;
+}
+.gemCard .cardText {
+  max-width: 440px;
+}
+.gemCard .cardNumbers dt,
+.gemCard .cardNumbers dd {
+  text-transform: none;
+}
+.gemAbout {
+  margin: 8px 18px 0;
+  color: #c9c2b0;
+}
+.itemCard .gemPart {
+  color: #8a8f98;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#gearHint:not(.detailed) .gemQuality {
+  display: none;
+}
+.gemCard .cardArt {
+  min-height: 74px;
+}
+.gemCard .cardSide {
+  width: 108px;
+}
+.gemCard .cardArt img {
+  max-width: 74px;
+}
+
+/* The move from one end to the other. */
+@media (prefers-reduced-motion: no-preference) {
+  .gliding #results {
+    view-transition-name: results;
+  }
+  .gliding #filters {
+    view-transition-name: filters;
+  }
+  .gliding #detail {
+    view-transition-name: detail;
+  }
+  .gliding .toolbar {
+    view-transition-name: toolbar;
+  }
+  .gliding #shelfTab {
+    view-transition-name: shelftab;
+  }
+  .gliding #rack,
+  .gliding #plan {
+    view-transition-name: build;
+  }
+  .gliding #rack .board,
+  .gliding #plan .board {
+    view-transition-name: board;
+  }
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(results),
+::view-transition-group(filters),
+::view-transition-group(detail),
+::view-transition-group(toolbar),
+::view-transition-group(shelftab),
+::view-transition-group(build),
+::view-transition-group(board) {
+  animation-duration: 0.46s;
+  animation-timing-function: cubic-bezier(0.3, 0.75, 0.25, 1);
+}
+/* What goes away leaves by the left, and comes back from there. */
+::view-transition-old(results):only-child,
+::view-transition-old(filters):only-child,
+::view-transition-old(detail):only-child,
+::view-transition-old(toolbar):only-child {
+  animation: 0.42s cubic-bezier(0.5, 0, 0.7, 0.4) both leaveLeft;
+}
+::view-transition-new(results):only-child,
+::view-transition-new(filters):only-child,
+::view-transition-new(detail):only-child,
+::view-transition-new(toolbar):only-child {
+  animation: 0.46s cubic-bezier(0.2, 0.7, 0.2, 1) both comeFromLeft;
+}
+@keyframes leaveLeft {
+  to {
+    opacity: 0.2;
+    transform: translateX(-100vw);
+  }
+}
+@keyframes comeFromLeft {
+  from {
+    opacity: 0.2;
+    transform: translateX(-100vw);
+  }
+}
+/* The panel grows around its content instead of stretching it. */
+::view-transition-image-pair(build) {
+  overflow: clip;
+}
+::view-transition-old(build),
+::view-transition-new(build) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: 0 0;
+}

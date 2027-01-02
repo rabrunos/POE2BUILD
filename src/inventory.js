@@ -501,7 +501,7 @@ function removeGear(slot) {
 }
 document.addEventListener('click', (e) => {
   if (!e.target.closest('#gearHint')) hideGearHint();
-  if (e.target.closest('[data-fullbuild]')) goBuild();
+  if (e.target.closest('[data-fullbuild]')) glide(goBuild);
   if (e.target.closest('[data-quick-add]')) {
     const x = byId.get(e.target.closest('[data-quick-add]').dataset.quickAdd);
     if (x.kind === 'I') {

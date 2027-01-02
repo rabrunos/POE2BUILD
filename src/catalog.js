@@ -634,6 +634,7 @@ function choose(x, index = rowOf(x)) {
     el.querySelector('.item').setAttribute('aria-pressed', 'true');
   }
   detail();
+  if (shelfOpen()) return sheet(x);
   if (small.matches && !$('itemModal').open) {
     $('itemModal').append($('detail'));
     $('itemModal').showModal();
@@ -1044,18 +1045,32 @@ function setKind(k) {
   fillTypes(true);
   render();
 }
-// One of three screens is visible: the catalog, the build or the passive tree.
+// One of three screens is visible: the catalog, the build or the passive tree. The build can have the
+// list of the catalog open at its left.
+let shelf = false;
+const shelfOpen = () => shelf && buildMode;
 function showView(name) {
   view = name;
   buildMode = name === 'plan';
-  $('app').hidden = name !== 'app';
+  document.body.dataset.view = name;
+  document.body.classList.toggle('shelf', shelfOpen());
+  $('app').hidden = name !== 'app' && !shelfOpen();
   $('plan').hidden = name !== 'plan';
   $('passives').hidden = name !== 'tree';
   if (name !== 'tree') closeTree();
 }
+function openShelf(open = true) {
+  shelf = open;
+  showView('plan');
+  drawShelfTab();
+  popFilters(false);
+  if (open) refreshList();
+}
+// From the build, the list opens beside it.
 function browse(k = 'A', options = {}) {
   closeAll();
-  showView('app');
+  if (buildMode) openShelf();
+  else showView('app');
   onlyFav = false;
   reset();
   scope = k;
@@ -1196,15 +1211,14 @@ $('category').onchange = () => {
 };
 const tabs = {
   catalog() {
-    if (buildMode) return browse();
-    // Coming back from the tree keeps the search that was open.
-    const back = view === 'tree';
+    // Coming back from the build or the tree keeps the search that was open.
+    const back = view !== 'app' && !onlyFav;
     showView('app');
     onlyFav = false;
     render(back);
   },
   favorites() {
-    if (view !== 'app') browse();
+    showView('app');
     onlyFav = true;
     reset();
     render();
@@ -1218,7 +1232,9 @@ for (const [id, open] of Object.entries(tabs))
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     closeAll();
-    open();
+    // The tree loads its data first, so it takes no part in the move.
+    if (id === 'treeTab') open();
+    else glide(open);
   };
 $('filterToggle').onclick = () => popFilters(!$('filters').classList.contains('open'));
 $('doneFilters').onclick = () => popFilters(false);
@@ -1431,16 +1447,19 @@ for (const dlg of document.querySelectorAll('dialog'))
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
   });
 window.addEventListener('keydown', (e) => {
-  if (document.querySelector('dialog[open]') || view !== 'app') return;
+  if (document.querySelector('dialog[open]') || view === 'tree') return;
   if (e.key === 'Escape') {
+    if (shelfOpen() && !$('filters').classList.contains('open') && !document.querySelector('.pinnedCard')) toggleShelf(false);
     popFilters(false);
     return;
   }
-  if ((e.key === '/' && !e.target.matches('input,select')) || ((e.ctrlKey || e.metaKey) && e.key === 'k')) {
+  if ((e.key === '/' && !e.target.matches('input,select,textarea')) || ((e.ctrlKey || e.metaKey) && e.key === 'k')) {
     e.preventDefault();
+    if (buildMode && !shelf) return toggleShelf(true);
     $('query').focus();
     $('query').select();
   }
+  if (buildMode) return;
   if (
     ['ArrowDown', 'ArrowUp'].includes(e.key) &&
     !small.matches &&
