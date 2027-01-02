@@ -1,0 +1,141 @@
+/* Sockets over the picture of an item: a dark hole in a worn metal ring. */
+.runeSockets {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  place-content: center;
+  justify-content: center;
+  gap: 2% 3%;
+  pointer-events: none;
+}
+.runeSocket {
+  position: relative;
+  flex: 0 0 39%;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #050505 0 47%, #15110c 50%, #6b5a41 55%, #cdbb93 60%, #8d7957 64%, #3c3222 69%, #0c0a07 71%, transparent 72%);
+  box-shadow: none;
+  opacity: 0.62;
+  pointer-events: auto;
+  transition: opacity 0.12s;
+}
+.runeSocket.filled,
+.socketArt .runeSocket,
+.socketBox:hover .runeSocket,
+.runeSocket:focus-visible {
+  opacity: 1;
+}
+button.runeSocket:hover {
+  background: radial-gradient(circle, #1d1710 0 47%, #2a2117 50%, #94794d 55%, #ffe6b4 60%, #c5a267 64%, #57472e 69%, #0c0a07 71%, transparent 72%);
+}
+.runeSocket:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -3px;
+}
+.runeSocket img,
+.pocket ~ .runeSockets img {
+  width: 58%;
+  height: 58%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 3px #000);
+  pointer-events: none;
+}
+.runeSocket .ti {
+  color: #d8c69d;
+  font-size: 15px;
+}
+.runeSocket.more {
+  border: 1.5px dashed #8d7957;
+  background: #0b0a08cc;
+  transform: scale(0.72);
+}
+/* On a touch screen the item itself opens its window, where the rings are large. */
+@media (hover: none) {
+  .board .runeSocket {
+    pointer-events: none;
+  }
+}
+.socketArt {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 130px;
+  height: 130px;
+  margin: 0 auto;
+}
+.faceArt .socketArt {
+  width: auto;
+  height: 100%;
+  aspect-ratio: 1;
+}
+.socketPanel {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 10px 4px 12px;
+}
+.socketPanel .socketArt {
+  width: 116px;
+  height: 116px;
+  border-radius: 8px;
+  background: radial-gradient(color-mix(in srgb, var(--rarity) 22%, #14120f), #121110 88%);
+}
+.socketPanel .socketArt > img,
+.socketPanel .socketArt > svg {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  object-fit: contain;
+}
+#supportOptions .socketPanel .runeSocket {
+  display: grid;
+  grid-template-columns: 1fr;
+  place-items: center;
+  width: auto;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+#supportOptions .socketPanel .runeSocket.more {
+  border: 1.5px dashed #8d7957;
+}
+.socketPanel ul {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: #87d0bd;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.socketPanel li b {
+  display: block;
+  color: #e9dfc8;
+  font-weight: 600;
+}
+.socketPanel .helper {
+  margin: 0;
+}
+#supportOptions .craftChips {
+  margin: 10px 0 12px;
+}
+#supportOptions .craftChips button {
+  display: inline-flex;
+  width: auto;
+  min-height: 34px;
+  padding: 0 12px;
+  white-space: nowrap;
+}
+#supportOptions .baseRow {
+  padding: 9px 11px;
+}

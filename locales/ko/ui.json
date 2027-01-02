@@ -1187,5 +1187,9 @@
  "In Import/Export Build, click Authorize with Path of Exile and sign in on the site of the game.": "Import/Export Build에서 Authorize with Path of Exile을 누르고 게임 사이트에서 로그인하세요.",
  "Click Start, choose the character and use both buttons: Passive Tree and Jewels, and Items and Skills.": "Start를 누르고 캐릭터를 고른 다음 Passive Tree and Jewels와 Items and Skills 버튼을 모두 누르세요.",
  "In Build Sharing, click Generate and then Copy.": "Build Sharing에서 Generate를 누른 뒤 Copy를 누르세요.",
- "Paste it here and choose where to put it: a new build or the current items of this one.": "여기에 붙여 넣고 넣을 곳을 고르세요. 새 빌드 또는 이 빌드의 현재 아이템입니다."
+ "Paste it here and choose where to put it: a new build or the current items of this one.": "여기에 붙여 넣고 넣을 곳을 고르세요. 새 빌드 또는 이 빌드의 현재 아이템입니다.",
+ "Press a socket to put a rune in it.": "소켓을 누르면 룬을 넣을 수 있습니다.",
+ "Extra socket, from an exceptional base or corruption": "추가 소켓: 특출난 기본 아이템 또는 타락",
+ "Choose a rune": "룬 선택",
+ "Remove rune": "룬 제거"
 }

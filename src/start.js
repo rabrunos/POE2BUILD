@@ -42,6 +42,7 @@ const appScripts = [
   'item-text',
   'pob-import',
   'unique-extras',
+  'rune-sockets',
   'crafting-ui',
   'updates',
   'share',

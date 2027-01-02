@@ -8,7 +8,7 @@ const json = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
 const crafting = json('data/crafting.json');
 function planner(language) {
   const app = atlas(language, {
-    modules: ['codec', 'build-code', 'skill-stats', 'damage-ui', 'planner', 'passives', 'passive-effects', 'named-build', 'item-text', 'inventory', 'crafting-ui', 'unique-extras'],
+    modules: ['codec', 'build-code', 'skill-stats', 'damage-ui', 'planner', 'passives', 'passive-effects', 'named-build', 'item-text', 'inventory', 'crafting-ui', 'unique-extras', 'rune-sockets'],
     globals: {
       ...{ setTimeout, clearTimeout, TextEncoder, TextDecoder, Blob, CompressionStream, DecompressionStream, atob, btoa },
       ...{ Response, URLSearchParams, AbortSignal },

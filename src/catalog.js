@@ -298,10 +298,11 @@ function say(msg) {
   parent.append(t);
   t.hidden = false;
   t.textContent = msg;
-  toastTimer = setTimeout(() => {
-    t.hidden = true;
-    document.body.append(t);
-  }, 2900);
+  toastTimer = setTimeout(hideToast, 2900);
+}
+function hideToast() {
+  $('toast').hidden = true;
+  document.body.append($('toast'));
 }
 function saveLocal(k, v) {
   try {

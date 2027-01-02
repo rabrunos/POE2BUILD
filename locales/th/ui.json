@@ -1187,5 +1187,9 @@
  "In Import/Export Build, click Authorize with Path of Exile and sign in on the site of the game.": "ใน Import/Export Build กด Authorize with Path of Exile แล้วเข้าสู่ระบบที่เว็บของเกม",
  "Click Start, choose the character and use both buttons: Passive Tree and Jewels, and Items and Skills.": "กด Start เลือกตัวละคร แล้วกดทั้งสองปุ่ม: Passive Tree and Jewels และ Items and Skills",
  "In Build Sharing, click Generate and then Copy.": "ใน Build Sharing กด Generate แล้วกด Copy",
- "Paste it here and choose where to put it: a new build or the current items of this one.": "วางที่นี่แล้วเลือกว่าจะใส่ที่ไหน: บิลด์ใหม่ หรือไอเทมปัจจุบันของบิลด์นี้"
+ "Paste it here and choose where to put it: a new build or the current items of this one.": "วางที่นี่แล้วเลือกว่าจะใส่ที่ไหน: บิลด์ใหม่ หรือไอเทมปัจจุบันของบิลด์นี้",
+ "Press a socket to put a rune in it.": "กดช่องเพื่อใส่รูน",
+ "Extra socket, from an exceptional base or corruption": "ช่องเพิ่ม จากฐานพิเศษหรือการทำให้มีมลทิน",
+ "Choose a rune": "เลือกรูน",
+ "Remove rune": "ถอดรูน"
 }

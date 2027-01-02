@@ -1187,5 +1187,9 @@
  "In Import/Export Build, click Authorize with Path of Exile and sign in on the site of the game.": "在 Import/Export Build 點擊 Authorize with Path of Exile，並在遊戲官網登入。",
  "Click Start, choose the character and use both buttons: Passive Tree and Jewels, and Items and Skills.": "點擊 Start，選擇角色，然後使用兩個按鈕：Passive Tree and Jewels 和 Items and Skills。",
  "In Build Sharing, click Generate and then Copy.": "在 Build Sharing 點擊 Generate，再點擊 Copy。",
- "Paste it here and choose where to put it: a new build or the current items of this one.": "貼到這裡並選擇放在哪裡：新的流派，或這個流派目前的裝備。"
+ "Paste it here and choose where to put it: a new build or the current items of this one.": "貼到這裡並選擇放在哪裡：新的流派，或這個流派目前的裝備。",
+ "Press a socket to put a rune in it.": "點擊插槽即可放入符文。",
+ "Extra socket, from an exceptional base or corruption": "額外插槽，來自卓越基底或汙染",
+ "Choose a rune": "選擇符文",
+ "Remove rune": "移除符文"
 }

@@ -19,7 +19,6 @@ function craftBaseOf(x) {
   const name = baseName(x);
   return crafting.bases.find((b) => b.n === (crafting.renamed?.[name] || name)) || null;
 }
-const extraSockets = (b) => (b?.s ? b.s + 1 : 0);
 // The notables of the tree by name, in English and in the language of the page.
 let notableCache;
 function notableNames() {
@@ -92,13 +91,14 @@ function extrasHTML(x, slot) {
     choices.map(([id, text]) => '<option value="' + attr(id) + '"' + (id === value ? ' selected' : '') + '>' + esc(text) + '</option>').join('') +
     '</select></label>';
   const out = [];
-  if (extraSockets(b)) {
+  const most = b?.s || 0;
+  if (most) {
     const runes = crafting.runes
       .filter(([name]) => runeLines(name, b).length)
       .map(([name]) => [name, craftName(name) + ' · ' + runeLines(name, b).map(craftLine).join(' · ')])
       .sort((a, c) => cmp(a[1], c[1]));
     const used = extras.runes || [];
-    for (let i = 0; i < Math.min(used.length + 1, extraSockets(b)); i++) out.push(pick('rune' + i, extraText('rune') + ' ' + (i + 1), runes, used[i]));
+    for (let i = 0; i < Math.min(used.length + 1, most); i++) out.push(pick('rune' + i, extraText('rune') + ' ' + (i + 1), runes, used[i]));
   }
   const enchants = b ? modOptions(b).filter((option) => option.s === 'corrupted') : [];
   if (enchants.length)

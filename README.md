@@ -115,7 +115,11 @@ The scheduled **Refresh skill videos** workflow checks one seventh of the skill 
 
 Every item has the same card: in the equipment, in its sheet, in the editor and on its page. The name and the frame have the colour of the rarity, white for normal, blue for magic, yellow for rare and orange for unique, and the rarity is also written. Below come the numbers with quality and local modifiers, the requirements and one effect in each row. Lines from corruption, anoints, runes, Verisium alloys, essences and desecration, and the fractured ones, have their own colour and a small label. In the equipment, a range shows the value in use and then the range.
 
-`src/item-card.js` and `css/item-card.css` draw it. `scripts/base_implicits.mjs` writes the implicit lines of the bases of unique items to `data/bases.json`. Run it after `scripts/refresh_crafting.mjs`.
+`src/item-card.js` and `css/item-card.css` draw it. `scripts/unique_bases.mjs` writes the implicit lines and the sockets of the bases of unique items to `data/bases.json`. Run it after `scripts/refresh_crafting.mjs`.
+
+## Rune sockets
+
+The sockets are drawn over the picture of the item, as in the game. In the equipment, press one to choose a rune, a soul core or an idol. On a phone, tap the item first: its window shows the sockets in a good size for a finger. An item starts with the usual sockets of its type, two for body armour and two-handed weapons and one for the others. When they are full, a dashed one adds the extra socket of an exceptional base or of corruption. It is in `src/rune-sockets.js` and `css/rune-sockets.css`, also used by the editor.
 
 ## Prices
 
@@ -265,6 +269,7 @@ node --test tests/*.test.mjs
 | `src/damage.js`, `src/damage-ui.js` | Hit modelling, DPS and per-support impact |
 | `src/equipment.js`, `src/skill-stats.js` | Equipment stats, reservations, costs and recognized modifiers |
 | `src/item-card.js`, `css/item-card.css` | The card of an item |
+| `src/rune-sockets.js`, `css/rune-sockets.css` | Sockets over the items and the choice of runes |
 | `src/prices.js`, `scripts/refresh_prices.mjs` | Prices of unique items |
 | `src/loadouts.js`, `css/loadouts.css` | Planned and current equipment of a build |
 | `src/pob-import.js` | Reads the code or XML of Path of Building 2 into a build |

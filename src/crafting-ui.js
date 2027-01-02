@@ -279,7 +279,8 @@ function tierText(tier) {
   );
 }
 
-const itemFace = (x, row) => itemCard(x, { row, marked: true, art: '<div class="faceArt">' + basePicture(x.base) + '</div>' });
+const itemFace = (x, row, rings = '') =>
+  itemCard(x, { row, marked: true, art: '<div class="faceArt"><div class="socketArt">' + basePicture(x.base) + rings + '</div></div>' });
 const craftSlot = () => craft.slot || craftSlotOf(craftBase());
 
 // What the build gains or loses with the item in its slot.
@@ -536,7 +537,7 @@ function editHTML() {
     b = craftBase();
   const implicit = implicitLines(b, plan);
   const models = modelsFor(b.t);
-  const sockets = (b.s || 0) + (plan.corrupted && b.s ? 1 : 0);
+  const sockets = b.s || 0;
   const section = (title, body) => '<section><h4>' + esc(crText(title)) + '</h4>' + body + '</section>';
   return (
     '<div class="craftGrid"><div class="craftSide" id="craftSide"></div><div class="craftForm">' +
@@ -668,7 +669,7 @@ function drawCraftSide() {
   if (!side) return;
   const x = byId.get(writeMade(craft.plan));
   side.innerHTML =
-    itemFace(x, itemRow(x, craftSlot())) +
+    itemFace(x, itemRow(x, craftSlot()), ringsHTML(craft.plan.runes, craftBase().s, (at) => 'data-craft="socket:' + at + '"', true)) +
     '<div class="craftRow">' +
     craftButton('most', esc(crText('most')), '', 'link') +
     craftButton('least', esc(crText('least')), '', 'link') +
@@ -686,38 +687,8 @@ function pickHTML() {
   let chips = '',
     body = '';
   if (kind === 'rune') {
-    const names = ['Runas|Runes|Runas|Runes|Runen', 'Núcleos de alma|Soul cores|Núcleos de alma|Noyaux d’âme|Seelenkerne', 'Ídolos|Idols|Ídolos|Idoles|Götzen'];
-    const list = crafting.runes.filter((rune) => runeLines(rune[0], b).length);
-    const kindOf = (rune) => (rune[1] > 2 ? 2 : rune[1]);
-    const kinds = [...new Set(list.map(kindOf))].sort();
-    chips = kinds.map((k) => ['rune' + k, wording(names[k])]);
-    body = list
-      .filter((rune) => !craft.source || craft.source === 'rune' + kindOf(rune))
-      .filter((rune) => contains(norm([rune[0], craftName(rune[0]), ...runeLines(rune[0], b), ...runeLines(rune[0], b).map(craftLine)].join(' ')), terms))
-      .sort((x, y) => x[1] - y[1] || x[4] - y[4] || y[2] - x[2] || cmp(craftName(x[0]), craftName(y[0])))
-      .map((rune) => {
-        const full = rune[4] && craft.plan.runes.filter((name) => name === rune[0]).length >= rune[4];
-        return (
-          '<button type="button" class="baseRow" data-craft="rune:' +
-          attr(rune[0]) +
-          '"' +
-          (full ? ' disabled' : '') +
-          '><span class="tiny">' +
-          runePicture(rune[0]) +
-          '</span><span translate="no"><b>' +
-          esc(craftName(rune[0])) +
-          '</b>' +
-          runeLines(rune[0], b)
-            .map((line) => '<small class="imp">' + esc(craftLine(line)) + '</small>')
-            .join('') +
-          '<small>' +
-          esc(localeText('Nível') + ' ' + rune[2]) +
-          '</small></span>' +
-          icon('plus') +
-          '</button>'
-        );
-      })
-      .join('');
+    chips = runeChoices(b).chips;
+    body = runeListHTML(b, craft.plan.runes.filter((_, i) => i !== craft.at), { source: craft.source, terms, mark: (name) => 'data-craft="rune:' + attr(name) + '"' });
   } else {
     const p = kind === 'suffix' ? 1 : 0;
     const all = modOptions(b).filter((o) => (kind === 'enchant' ? o.s === 'corrupted' : o.s !== 'corrupted' && o.p === p));
@@ -868,7 +839,8 @@ const craftActions = {
   forget: (id) => (forgetItem(id), drawCrafter(true)),
   rarity: (r) => (fitRarity(r), drawCrafter(true)),
   model: (at) => (fillModel(+at), drawCrafter(true)),
-  pick: (kind) => craftGo('pick', { kind }),
+  pick: (kind) => craftGo('pick', { kind, at: undefined }),
+  socket: (at) => craftGo('pick', { kind: 'rune', at: +at }),
   source: (key) => ((craft.source = craft.source === key ? '' : key), drawCrafter()),
   mod(key) {
     addMod(
@@ -877,7 +849,7 @@ const craftActions = {
     );
     craftGo('edit');
   },
-  rune: (name) => (craft.plan.runes.push(name), craftGo('edit')),
+  rune: (name) => ((craft.plan.runes = withRune(craft.plan.runes, craft.at, name)), craftGo('edit')),
   drop(place) {
     const [list, at] = place.split('.');
     craft.plan[list].splice(+at, 1);
@@ -1021,7 +993,7 @@ function madeCard(x) {
     '<article data-card="' +
     attr(x.id) +
     '" data-variant="0"><div class="madeSheet">' +
-    itemFace(x, row) +
+    itemFace(x, row, worn ? socketRings(x, worn, true) : ringsHTML(x.plan.runes, x.base.s)) +
     '<div class="actions"><button class="primary" data-craft-slot="' +
     (worn || '') +
     '" data-craft-edit="' +

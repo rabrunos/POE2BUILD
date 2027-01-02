@@ -96,6 +96,7 @@ function inventoryHTML(compact, meter = '') {
         '>' +
         (item || wanted ? pic(item || wanted) : slotIcon(slot)) +
         '</button>' +
+        (item ? socketRings(item, slot) : '') +
         (owned ? '<span class="ownedMark" aria-hidden="true">' + icon('check') + '</span>' : '') +
         (item
           ? '<div class="gearActions"><button data-slotpick="' +
@@ -309,6 +310,7 @@ function showGemPicker(available, support, chooseOne, target, slot) {
       $('supportTitle').textContent = heading + ' · ' + choices.length;
       const currentRow = equipped
         ? `<div class="gearPickRow worn ${rarityClass(equipped)}"><button class="gearPresent" data-current-item="${attr(equipped.id)}"><span class="tiny">${pic(equipped)}</span><span><small>${localeText('Na build')}</small><b translate="no">${esc(equipped.n)}</b></span>${icon('chevron-right')}</button>
+          ${socketPanel(equipped, slot)}
           <details><summary>${localeText('Efeitos')} · ${displayMods(equipped).length}</summary>${itemCard(equipped, { slot })}</details></div>`
         : '';
       list.innerHTML =
@@ -363,6 +365,7 @@ function showGemPicker(available, support, chooseOne, target, slot) {
   };
   search();
   dialog.showModal();
+  list.scrollTop = 0;
   input.focus();
 }
 function toggleGemRemoval(button) {
@@ -474,6 +477,9 @@ function undoNotice(message, undo) {
   btn.textContent = localeText('Desfazer');
   btn.onclick = undo;
   $('toast').append(btn);
+  // Time to read it and decide.
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 6500);
 }
 function gearNotice(message, snapshot) {
   let undoGear = { owner: build, set: currentSet(), view: loadView(), snapshot };
