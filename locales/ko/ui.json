@@ -426,7 +426,6 @@
  "Complete backup as JSON.": "JSON 형식의 전체 백업입니다.",
  "Download file": "파일 내려받기",
  "Import build": "빌드 가져오기",
- "Link or code": "링크 또는 코드",
  "Choose file": "파일 선택",
  "Created by": "제작",
  "Source file": "원본 파일",
@@ -1181,7 +1180,6 @@
  "Liquid emotion": "액체 감정",
  "Fractured": "분열",
  "Approximate price": "대략적인 가격",
- "Paste the link or code you got. The code of Path of Building 2 works too.": "받은 링크나 코드를 붙여 넣으세요. Path of Building 2 코드도 됩니다.",
  "Bring your character from the game": "게임 캐릭터 가져오기",
  "On the PC, install {site} and open a new build.": "PC에 {site}를 설치하고 새 빌드를 여세요.",
  "In Import/Export Build, click Authorize with Path of Exile and sign in on the site of the game.": "Import/Export Build에서 Authorize with Path of Exile을 누르고 게임 사이트에서 로그인하세요.",
@@ -1194,5 +1192,15 @@
  "Remove rune": "룬 제거",
  "keeps it open and shows the details": "누르고 있으면 고정되고 세부 정보가 표시됩니다",
  "Prefix": "접두어",
- "Suffix": "접미어"
+ "Suffix": "접미어",
+ "Paste the link, the code or the contents of the JSON file. The code of Path of Building 2 works too.": "링크, 코드 또는 JSON 파일의 내용을 붙여 넣으세요. Path of Building 2 코드도 됩니다.",
+ "Link, code or JSON": "링크, 코드 또는 JSON",
+ "You already have this build": "이미 있는 빌드입니다",
+ "In your list": "내 목록",
+ "In what you imported": "가져온 빌드",
+ "Update the one I have": "기존 빌드 업데이트",
+ "Create a new one": "새로 만들기",
+ "Updating replaces only what came. Current items, tree and notes stay when they do not come. You can undo it.": "업데이트는 가져온 내용만 바꿉니다. 현재 아이템, 트리, 메모는 가져온 내용에 없으면 그대로 남습니다. 실행 취소할 수 있습니다.",
+ "Build updated": "빌드를 업데이트했습니다",
+ "Update the open build": "열린 빌드 업데이트"
 }

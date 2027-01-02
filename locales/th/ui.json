@@ -426,7 +426,6 @@
  "Complete backup as JSON.": "ข้อมูลสำรองทั้งหมดในรูปแบบ JSON",
  "Download file": "ดาวน์โหลดไฟล์",
  "Import build": "นำเข้าบิลด์",
- "Link or code": "ลิงก์หรือโค้ด",
  "Choose file": "เลือกไฟล์",
  "Created by": "สร้างโดย",
  "Source file": "ไฟล์ต้นทาง",
@@ -1181,7 +1180,6 @@
  "Liquid emotion": "อารมณ์เหลว",
  "Fractured": "แตกร้าว",
  "Approximate price": "ราคาโดยประมาณ",
- "Paste the link or code you got. The code of Path of Building 2 works too.": "วางลิงก์หรือโค้ดที่ได้รับ ใช้โค้ดของ Path of Building 2 ได้ด้วย",
  "Bring your character from the game": "นำตัวละครจากเกมเข้ามา",
  "On the PC, install {site} and open a new build.": "บนพีซี ติดตั้ง {site} แล้วเปิดบิลด์ใหม่",
  "In Import/Export Build, click Authorize with Path of Exile and sign in on the site of the game.": "ใน Import/Export Build กด Authorize with Path of Exile แล้วเข้าสู่ระบบที่เว็บของเกม",
@@ -1194,5 +1192,15 @@
  "Remove rune": "ถอดรูน",
  "keeps it open and shows the details": "ค้างไว้เพื่อดูรายละเอียด",
  "Prefix": "คำนำหน้า",
- "Suffix": "คำต่อท้าย"
+ "Suffix": "คำต่อท้าย",
+ "Paste the link, the code or the contents of the JSON file. The code of Path of Building 2 works too.": "วางลิงก์ โค้ด หรือเนื้อหาของไฟล์ JSON ใช้โค้ดของ Path of Building 2 ได้ด้วย",
+ "Link, code or JSON": "ลิงก์ โค้ด หรือ JSON",
+ "You already have this build": "คุณมีบิลด์นี้อยู่แล้ว",
+ "In your list": "ในรายการของคุณ",
+ "In what you imported": "ในสิ่งที่นำเข้า",
+ "Update the one I have": "อัปเดตบิลด์ที่มีอยู่",
+ "Create a new one": "สร้างใหม่",
+ "Updating replaces only what came. Current items, tree and notes stay when they do not come. You can undo it.": "การอัปเดตจะเปลี่ยนเฉพาะสิ่งที่นำเข้ามา ไอเทมปัจจุบัน ต้นไม้ และบันทึกจะคงอยู่หากไม่ได้มาด้วย เลิกทำได้",
+ "Build updated": "อัปเดตบิลด์แล้ว",
+ "Update the open build": "อัปเดตบิลด์ที่เปิดอยู่"
 }

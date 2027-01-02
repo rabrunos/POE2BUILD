@@ -140,7 +140,7 @@ function planKey(plan) {
               .map((k) => [k, sorted(v[k])]),
           )
         : v;
-  return JSON.stringify(sorted(shortPlan(plannedFirst(plan))));
+  return JSON.stringify(sorted({ ...shortPlan(plannedFirst(plan)), uid: 0 }));
 }
 
 // The code sits after #, so it never leaves the browser.
@@ -193,18 +193,77 @@ async function exportPrompt(withNotes = true, withNow = true) {
   const redraw = () => exportPrompt($('codeNotes')?.checked ?? true, $('codeNow')?.checked ?? true);
   for (const id of ['codeNotes', 'codeNow']) if ($(id)) $(id).onchange = redraw;
 }
+const importWords = {
+  intro: [
+    'Cole o link, o código ou o conteúdo do arquivo JSON. Também vale o código do Path of Building 2.',
+    'Paste the link, the code or the contents of the JSON file. The code of Path of Building 2 works too.',
+    'Pega el enlace, el código o el contenido del archivo JSON. También sirve el código de Path of Building 2.',
+    'Colle le lien, le code ou le contenu du fichier JSON. Le code de Path of Building 2 marche aussi.',
+    'Füge den Link, den Code oder den Inhalt der JSON-Datei ein. Auch der Code von Path of Building 2 geht.',
+  ],
+  input: ['Link, código ou JSON', 'Link, code or JSON', 'Enlace, código o JSON', 'Lien, code ou JSON', 'Link, Code oder JSON'],
+  known: ['Você já tem esta build', 'You already have this build', 'Ya tienes esta build', 'Tu as déjà ce build', 'Diesen Build hast du schon'],
+  mine: ['Na sua lista', 'In your list', 'En tu lista', 'Dans ta liste', 'In deiner Liste'],
+  theirs: ['No que você importou', 'In what you imported', 'En lo que importaste', 'Dans ce que tu importes', 'Im Import'],
+  update: ['Atualizar a que já tenho', 'Update the one I have', 'Actualizar la que tengo', 'Mettre à jour celui que j’ai', 'Vorhandenen aktualisieren'],
+  another: ['Criar uma nova', 'Create a new one', 'Crear una nueva', 'En créer un nouveau', 'Neuen erstellen'],
+  note: [
+    'Atualizar troca só o que veio. Itens atuais, árvore e anotações ficam se não vierem. Dá para desfazer.',
+    'Updating replaces only what came. Current items, tree and notes stay when they do not come. You can undo it.',
+    'Actualizar cambia solo lo que vino. Los objetos actuales, el árbol y las notas se quedan si no vienen. Se puede deshacer.',
+    'La mise à jour ne remplace que ce qui arrive. Objets actuels, arbre et notes restent s’ils n’arrivent pas. Tu peux annuler.',
+    'Aktualisieren ersetzt nur, was mitkommt. Aktuelle Gegenstände, Baum und Notizen bleiben sonst. Du kannst es rückgängig machen.',
+  ],
+  updated: ['Build atualizada', 'Build updated', 'Build actualizada', 'Build mis à jour', 'Build aktualisiert'],
+  open: ['Atualizar a build aberta', 'Update the open build', 'Actualizar la build abierta', 'Mettre à jour le build ouvert', 'Offenen Build aktualisieren'],
+};
+const importWord = (key) => wording(importWords[key]);
+// Ask once when the list already has this build. Closing the window gives up.
+function askImport(known, tmp) {
+  const side = (title, plan) =>
+    '<div><small>' + esc(title) + '</small><b translate="no">' + esc(plan.name) + '</b>' + [[localeText('Nível'), levelOf(plannedFirst(plan))], ...planCounts(plannedFirst(plan))].map(([label, n]) => '<span>' + esc(label) + ' <b>' + n + '</b></span>').join('') + '</div>';
+  showGeneral(
+    importWord('known'),
+    '<div class="shareBox importChoice"><div class="importSides">' +
+      side(importWord('mine'), known) +
+      side(importWord('theirs'), tmp) +
+      '</div><p class="note">' +
+      esc(importWord('note')) +
+      '</p><div class="shareActions"><button type="button" class="primary" data-import-as="update">' +
+      esc(importWord('update')) +
+      '</button><button type="button" class="secondary" data-import-as="new">' +
+      esc(importWord('another')) +
+      '</button></div></div>',
+  );
+  const dialog = $('general');
+  return new Promise((resolve) => {
+    let choice = null;
+    dialog.addEventListener('close', () => resolve(choice), { once: true });
+    for (const button of $('contentG').querySelectorAll('[data-import-as]'))
+      button.onclick = () => {
+        choice = button.dataset.importAs;
+        dialog.close();
+      };
+  });
+}
 function importPrompt() {
   showGeneral(
     'Importar build',
     '<form class="shareBox" id="codeForm"><p>' +
-      esc(pobText('intro')) +
+      esc(importWord('intro')) +
       '</p>' +
       pobGuide() +
-      '<textarea id="codeInput" rows="4" required spellcheck="false" autocomplete="off" aria-label="Link ou código" placeholder="Link ou código"></textarea>' +
+      '<textarea id="codeInput" rows="4" required spellcheck="false" autocomplete="off" aria-label="' +
+      attr(importWord('input')) +
+      '" placeholder="' +
+      attr(importWord('input')) +
+      '"></textarea>' +
       '<label class="statinput"><span>' +
       esc(loadText('where')) +
       '</span><select id="codeWhere" translate="no"><option value="">' +
       esc(loadText('newBuild')) +
+      '</option><option value="update">' +
+      esc(importWord('open') + ' · ' + build.name) +
       '</option><option value="now">' +
       esc(loadText('nowOf') + ' · ' + build.name) +
       '</option></select></label>' +
@@ -228,7 +287,8 @@ async function importText(text, where = '') {
   const source = text.trim();
   let pob;
   const done = await importPlan(async () => {
-    if (source[0] === '{') return JSON.parse(source);
+    // The text may come with words around it, or inside the marks of a chat.
+    if (/"(?:plan|format)"\s*:/.test(source)) return JSON.parse(source.slice(source.indexOf('{'), source.lastIndexOf('}') + 1));
     const xml = await findPob(source);
     if (xml) return (pob = await readPobBuild(xml)).file;
     const named = source.match(/(?:^|#)plan[?&]\S+/)?.[0];

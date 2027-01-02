@@ -34,13 +34,6 @@ const pobWords = {
   ],
   nodes: ['Pontos da árvore', 'Points of the tree', 'Puntos del árbol', 'Points de l’arbre', 'Punkte des Baums'],
   full: ['Sem encaixe livre', 'No free slot', 'Sin hueco libre', 'Aucun emplacement libre', 'Kein freier Platz'],
-  intro: [
-    'Cole o link ou o código que você recebeu. Também vale o código do Path of Building 2.',
-    'Paste the link or code you got. The code of Path of Building 2 works too.',
-    'Pega el enlace o código que recibiste. También sirve el código de Path of Building 2.',
-    'Colle le lien ou le code reçu. Le code de Path of Building 2 marche aussi.',
-    'Füge den erhaltenen Link oder Code ein. Auch der Code von Path of Building 2 geht.',
-  ],
   how: ['Trazer o seu personagem do jogo', 'Bring your character from the game', 'Traer tu personaje del juego', 'Récupérer ton personnage du jeu', 'Deinen Charakter aus dem Spiel holen'],
   step1: [
     'No PC, instale o {site} e abra uma build nova.',
@@ -383,13 +376,15 @@ async function readPobBuild(source) {
   return { file: { format, version: data.version, source: 'pob', plan }, missed: [...new Set(missed)], more };
 }
 // Say what came in and what did not.
+const planCounts = (plan) => [
+  [localeText('Equipamentos'), Object.keys(plan.gear).length + Object.keys(plan.weaponSets?.other || {}).length],
+  [localeText('Habilidades'), plan.gems.length],
+  [localeText('Suportes'), Object.values(plan.supports).flat().length],
+  [pobText('nodes'), plan.passives?.ids.length || 0],
+];
 function pobReport({ file: { plan }, missed, more }, where = '') {
-  const counts = [
-    [localeText('Equipamentos'), Object.keys(plan.gear).length + Object.keys(plan.weaponSets?.other || {}).length],
-    [localeText('Habilidades'), plan.gems.length],
-    [localeText('Suportes'), Object.values(plan.supports).flat().length],
-    [pobText('nodes'), plan.passives?.ids.length || 0],
-  ];
+  const counts = planCounts(plan);
+  if (updateNotice) $('general').addEventListener('close', updateNotice, { once: true });
   showGeneral(
     pobText('done'),
     '<div class="shareBox pobReport"><h3>' +

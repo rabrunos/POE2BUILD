@@ -426,7 +426,6 @@
  "Complete backup as JSON.": "JSON 格式的完整备份。",
  "Download file": "下载文件",
  "Import build": "导入构筑",
- "Link or code": "链接或代码",
  "Choose file": "选择文件",
  "Created by": "制作",
  "Source file": "来源文件",
@@ -1181,7 +1180,6 @@
  "Liquid emotion": "液态情绪",
  "Fractured": "破裂",
  "Approximate price": "参考价格",
- "Paste the link or code you got. The code of Path of Building 2 works too.": "粘贴你收到的链接或代码。Path of Building 2 的代码也可以。",
  "Bring your character from the game": "导入游戏中的角色",
  "On the PC, install {site} and open a new build.": "在电脑上安装 {site}，并打开新的流派。",
  "In Import/Export Build, click Authorize with Path of Exile and sign in on the site of the game.": "在 Import/Export Build 点击 Authorize with Path of Exile，并在游戏官网登录。",
@@ -1194,5 +1192,15 @@
  "Remove rune": "移除符文",
  "keeps it open and shows the details": "按住可保持打开并显示详细信息",
  "Prefix": "前缀",
- "Suffix": "后缀"
+ "Suffix": "后缀",
+ "Paste the link, the code or the contents of the JSON file. The code of Path of Building 2 works too.": "粘贴链接、代码或 JSON 文件的内容。Path of Building 2 的代码也可以。",
+ "Link, code or JSON": "链接、代码或 JSON",
+ "You already have this build": "你已经有这个构筑",
+ "In your list": "你的列表",
+ "In what you imported": "导入的内容",
+ "Update the one I have": "更新现有的构筑",
+ "Create a new one": "创建新的",
+ "Updating replaces only what came. Current items, tree and notes stay when they do not come. You can undo it.": "更新只会替换导入的部分。当前的物品、天赋树和笔记若未包含在内，会保持不变。可以撤销。",
+ "Build updated": "构筑已更新",
+ "Update the open build": "更新打开的构筑"
 }

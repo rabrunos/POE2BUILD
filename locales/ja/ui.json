@@ -426,7 +426,6 @@
  "Complete backup as JSON.": "JSON形式の完全なバックアップ。",
  "Download file": "ファイルをダウンロード",
  "Import build": "ビルドをインポート",
- "Link or code": "リンクまたはコード",
  "Choose file": "ファイルを選ぶ",
  "Created by": "作成者",
  "Source file": "元のファイル",
@@ -1181,7 +1180,6 @@
  "Liquid emotion": "液体の感情",
  "Fractured": "分断",
  "Approximate price": "参考価格",
- "Paste the link or code you got. The code of Path of Building 2 works too.": "受け取ったリンクかコードを貼り付けてください。Path of Building 2のコードも使えます。",
  "Bring your character from the game": "ゲームのキャラクターを取り込む",
  "On the PC, install {site} and open a new build.": "PCに{site}をインストールし、新しいビルドを開きます。",
  "In Import/Export Build, click Authorize with Path of Exile and sign in on the site of the game.": "Import/Export BuildでAuthorize with Path of Exileを押し、ゲームのサイトでログインします。",
@@ -1194,5 +1192,15 @@
  "Remove rune": "ルーンを外す",
  "keeps it open and shows the details": "で開いたまま詳細を表示",
  "Prefix": "プレフィックス",
- "Suffix": "サフィックス"
+ "Suffix": "サフィックス",
+ "Paste the link, the code or the contents of the JSON file. The code of Path of Building 2 works too.": "リンク、コード、またはJSONファイルの中身を貼り付けてください。Path of Building 2のコードも使えます。",
+ "Link, code or JSON": "リンク、コード、JSON",
+ "You already have this build": "このビルドはすでにあります",
+ "In your list": "リストにあるもの",
+ "In what you imported": "インポートしたもの",
+ "Update the one I have": "今あるビルドを更新",
+ "Create a new one": "新しく作成",
+ "Updating replaces only what came. Current items, tree and notes stay when they do not come. You can undo it.": "更新ではインポートに含まれるものだけが置き換わります。現在のアイテム、ツリー、メモは、含まれていなければそのまま残ります。元に戻せます。",
+ "Build updated": "ビルドを更新しました",
+ "Update the open build": "開いているビルドを更新"
 }

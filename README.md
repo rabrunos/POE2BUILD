@@ -97,7 +97,9 @@ Runes, a corrupted modifier and the anointed notable of a unique item are chosen
 
 ## Share a build
 
-Open **My build** and press **Share**. Phones open the system share sheet with a link. Anyone who opens it gets a copy of the build, and builds already in that browser are kept. Opening the same link again selects the existing copy. **Export** offers the link, the bare code and the JSON file. **Import** accepts a link, a code or a file.
+Open **My build** and press **Share**. Phones open the system share sheet with a link. Anyone who opens it gets a copy of the build, and builds already in that browser are kept. Opening the same link again selects the existing copy. **Export** offers the link, the bare code and the JSON file. **Import** accepts a link, a code, a file or the contents of the JSON file pasted as text, even with words around it.
+
+Each build has a number that follows it into files, codes and links. When an import is another version of a build in the list, by that number or by its name, the site asks whether to update the one you have or create a new one. An update replaces what the import brings and keeps what it does not, such as current items, tree and notes, and can be undone. **Import** can also update the open build with anything, such as a new code of Path of Building.
 
 Nothing is uploaded or stored on a server. The build is compressed into the part of the address after `#`, which browsers do not send. A short build takes about 200 characters. A complete one with 18 items, 45 supports and 131 passives takes about 1,200 to 1,700. The dialog shows the length, warns above 1,900 characters and can leave notes out.
 
@@ -146,7 +148,7 @@ One JSON file preserves everything. The v2 format keeps shared equipment and act
 1. On desktop, drag an item from the list or its picture onto a highlighted equipment slot in the right panel. In both **My build** and the sidebar, click an empty or occupied slot to open a searchable picker for that slot, including flasks, charms and jewels. Select an item or press Enter to equip the first match and return to the same view. Use Escape to cancel or Undo to reverse a swap. Item-granted skills follow their equipment.
 2. Drop active gems into the skill area and drag supports onto a compatible skill. Use **Supports and stats** to inspect levels, variants and up to five links. On touch devices use the buttons.
 3. Set the character **Level** in **My build**. Life, mana, accuracy, attributes and the Spirit of the campaign follow from it, from the class, the items and the tree. In **Stats**, each item value starts at its best roll with 20% quality. Lower it to match your item. Check reserved Spirit and the list of effects excluded from the estimate.
-4. Builds, notes and favorites are stored in this browser. Share a link, copy a code or export a JSON backup to move a build to another device. You can also import from the original standalone HTML. Importing adds a copy. Path of Building XML export is experimental.
+4. Builds, notes and favorites are stored in this browser. Share a link, copy a code or export a JSON backup to move a build to another device. You can also import from the original standalone HTML. Importing adds a copy or updates the build you already have. Path of Building XML export is experimental.
 
 ### Passive tree
 

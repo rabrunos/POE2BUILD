@@ -1,6 +1,6 @@
 'use strict';
 // The app release and the Path of Building data release have independent versions.
-const atlasVersion = '3.8.0';
+const atlasVersion = '3.9.0';
 const buildLabels = [
   'Criado por|Created by|Creado por|Créé par|Erstellt von',
   'Arquivo de origem|Source file|Archivo de origen|Fichier source|Quelldatei',
@@ -41,7 +41,10 @@ function originLabel(origin) {
   return [source, v && 'v' + v, status, dateLabel].filter(Boolean).join(' · ');
 }
 const storageKey = 'poe2-montador-2';
+// A build keeps its number in files, codes and links, so an import can find the one it came from.
+const newPlanId = () => Math.random().toString(36).slice(2, 12).padEnd(10, '0');
 const emptyPlan = (name = localeText('Minha build')) => ({
+  uid: newPlanId(),
   name,
   gear: {},
   gems: [],
@@ -50,6 +53,7 @@ const emptyPlan = (name = localeText('Minha build')) => ({
 });
 let saved = localRead(storageKey, null);
 if (!saved?.list?.length) saved = { list: [emptyPlan()], index: 0 };
+for (const plan of saved.list) plan.uid ??= newPlanId();
 let build = saved.list[saved.index] || saved.list[0];
 const slots = {
   main: 'Mão principal',
@@ -502,6 +506,7 @@ async function readPlan(imp) {
   )
     throw Error();
   const tmp = emptyPlan(v.name.slice(0, 80));
+  tmp.uid = /^[\w-]{6,24}$/.test(v.uid) ? v.uid : undefined;
   tmp.importedFrom = importOrigin(imp);
   tmp.notes = v.notes.slice(0, 50000);
   for (const [slot, id] of Object.entries(v.gear)) {
@@ -536,15 +541,83 @@ async function readPlan(imp) {
   }
   return tmp;
 }
+// The build of the list that an import is a version of: by its number, or by its name when it has none.
+function sameBuild(tmp) {
+  const at = tmp.uid ? saved.list.findIndex((plan) => plan.uid === tmp.uid) : -1;
+  if (at >= 0) return at;
+  const named = (plan) => norm(plan.name) === norm(tmp.name);
+  return named(build) ? saved.index : saved.list.findIndex(named);
+}
+function freeName(name) {
+  const used = new Set(saved.list.map((plan) => plan.name));
+  let next = name;
+  for (let n = 2; used.has(next); n++) next = name.replace(/ \(\d+\)$/, '').slice(0, 74) + ' (' + n + ')';
+  return next;
+}
+// Show again how to undo the last update, for when a window was covering it.
+let updateNotice = null;
+// Put an import in the place of a build. What the import does not bring stays as it was.
+function updatePlan(at, tmp) {
+  const old = saved.list[at],
+    from = saved.index,
+    view = loadView(old),
+    mine = JSON.parse(JSON.stringify(plannedFirst(old)));
+  const next = { ...tmp, uid: old.uid };
+  // The name and notes written here stay, unless the import is a newer copy of this same build.
+  if (tmp.uid !== old.uid) Object.assign(next, { name: old.name, notes: old.notes || tmp.notes });
+  const keep = (...fields) => fields.forEach((field) => mine[field] !== undefined && (next[field] = mine[field]));
+  if (!Object.keys(next.gear).length && !Object.keys(next.weaponSets?.other || {}).length)
+    keep('gear', 'weaponSets', 'rolls', 'quality', 'extras');
+  if (!next.gems.length && !Object.keys(next.supports).length) keep('gems', 'supports', 'skillOrder', 'socketPositions');
+  for (const field of ['notes', 'passives', 'level', 'combat', 'tuning']) if (isEmpty(next[field])) keep(field);
+  if (!next.loadouts && mine.loadouts) {
+    if (currentSet(next) !== currentSet(mine)) swapHands(next, currentSet(mine));
+    next.loadouts = mine.loadouts;
+  }
+  swapLoadout(next, view);
+  const open = (plan, index) => {
+    saved.list[at] = plan;
+    saved.index = index;
+    build = saved.list[index];
+    clearPassiveMemo();
+    savePlan();
+  };
+  open(next, at);
+  updateNotice = () =>
+    undoNotice(importWord('updated') + ' · ' + next.name, () => {
+      if (saved.list[at] !== next) return;
+      open(old, from);
+      say(localeText('Alteração desfeita'));
+    });
+  updateNotice();
+}
 async function importPlan(readFile, where = '') {
+  updateNotice = null;
   try {
     const tmp = await readPlan(await readFile());
     if (where === 'now') {
       takeAsCurrent(tmp);
       return true;
     }
+    if (where === 'update') {
+      updatePlan(saved.index, tmp);
+      return true;
+    }
     // Opening the same link twice selects the copy that is already here.
     const known = saved.list.findIndex((plan) => planKey(plan) === planKey(tmp));
+    const older = known < 0 ? sameBuild(tmp) : -1;
+    if (older >= 0) {
+      const choice = await askImport(saved.list[older], tmp);
+      if (!choice) return false;
+      if (choice === 'update') {
+        updatePlan(older, tmp);
+        return true;
+      }
+      // Another copy is another build from now on.
+      tmp.uid = undefined;
+      tmp.name = freeName(tmp.name);
+    }
+    tmp.uid ??= newPlanId();
     saved.index = known < 0 ? saved.list.push(tmp) - 1 : known;
     build = saved.list[saved.index];
     savePlan();

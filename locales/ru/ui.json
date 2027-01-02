@@ -426,7 +426,6 @@
  "Complete backup as JSON.": "Полная копия в JSON.",
  "Download file": "Скачать файл",
  "Import build": "Импорт билда",
- "Link or code": "Ссылка или код",
  "Choose file": "Выбрать файл",
  "Created by": "Автор",
  "Source file": "Исходный файл",
@@ -1181,7 +1180,6 @@
  "Liquid emotion": "Жидкая эмоция",
  "Fractured": "Расколотое",
  "Approximate price": "Примерная цена",
- "Paste the link or code you got. The code of Path of Building 2 works too.": "Вставьте полученную ссылку или код. Подходит и код Path of Building 2.",
  "Bring your character from the game": "Перенести персонажа из игры",
  "On the PC, install {site} and open a new build.": "На ПК установите {site} и откройте новый билд.",
  "In Import/Export Build, click Authorize with Path of Exile and sign in on the site of the game.": "В Import/Export Build нажмите Authorize with Path of Exile и войдите на сайте игры.",
@@ -1194,5 +1192,15 @@
  "Remove rune": "Убрать руну",
  "keeps it open and shows the details": "удерживает карточку и показывает подробности",
  "Prefix": "Префикс",
- "Suffix": "Суффикс"
+ "Suffix": "Суффикс",
+ "Paste the link, the code or the contents of the JSON file. The code of Path of Building 2 works too.": "Вставьте ссылку, код или содержимое файла JSON. Подходит и код Path of Building 2.",
+ "Link, code or JSON": "Ссылка, код или JSON",
+ "You already have this build": "Этот билд у вас уже есть",
+ "In your list": "В вашем списке",
+ "In what you imported": "В импорте",
+ "Update the one I have": "Обновить имеющийся",
+ "Create a new one": "Создать новый",
+ "Updating replaces only what came. Current items, tree and notes stay when they do not come. You can undo it.": "Обновление заменяет только то, что пришло. Текущие предметы, дерево и заметки остаются, если их нет в импорте. Это можно отменить.",
+ "Build updated": "Билд обновлён",
+ "Update the open build": "Обновить открытый билд"
 }
