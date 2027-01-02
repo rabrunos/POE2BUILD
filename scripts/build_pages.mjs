@@ -6,7 +6,7 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runInNewContext } from 'node:vm';
 
-const site = 'https://rabrunos.github.io/poe2-almanac/';
+export const site = 'https://rabrunos.github.io/poe2-almanac/';
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
 const json = (path) => JSON.parse(read(path));
@@ -24,7 +24,8 @@ const optional = (path) => (existsSync(new URL(path, root)) ? json(path) : {});
 const escape = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-function atlas(language) {
+// Other scripts can add modules, globals and the names they need.
+export function atlas(language, { modules: more = [], globals = {}, names = '' } = {}) {
   const { resources, gemOrder, ...data } = json('data/catalog.json');
   for (const [key, paths] of Object.entries(resources)) {
     const chunks = paths.map(json);
@@ -56,9 +57,10 @@ function atlas(language) {
     matchMedia: () => ({ addEventListener() {} }),
     navigator: { languages: [] },
     localStorage: { getItem: () => null },
+    ...globals,
   };
   const modules = ['language', 'i18n', 'pob-reader', 'changes', 'catalog', 'weapon-sets', 'build', 'damage'];
-  modules.push('combat', 'actors', 'equipment', 'synergies', 'interactions', 'effects', 'share');
+  modules.push('combat', 'actors', 'equipment', 'synergies', 'interactions', 'effects', 'share', ...more);
   runInNewContext(
     modules.map((name) => read('src/' + name + '.js')).join('\n') +
       `
@@ -74,7 +76,7 @@ function atlas(language) {
   return runInNewContext(
     `({ catalog, byId, languages, esc, bold, ul, norm, cmp, sub, unique, idOf, localeText, historyLine, uniqueId, displayMods,
         levelStats, synergyGroups, relationLabel, flowLabel, flowArrows, entryRoute, familyOf, familyName,
-        gradeOf, poe2db })`,
+        gradeOf, poe2db, ${names} })`,
     env,
   );
 }

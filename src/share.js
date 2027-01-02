@@ -81,6 +81,7 @@ function openLinked(hash = location.hash) {
   if (text === 'my-build') return tabs.builder();
   if (text === 'tree') return tabs.treeTab();
   if (text === 'about' || text === 'updates') return $(text === 'about' ? 'about' : 'refresh').click();
+  if (/^plan[?&]/.test(text)) return openNamedBuild(text);
   const code = text.match(/^(?:build=)?([zj][\w-]{8,})$/)?.[1];
   if (code) return openBuildLink(code);
   const route = text.replace(/^use\//, '');

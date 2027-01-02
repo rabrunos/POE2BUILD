@@ -30,6 +30,7 @@ const appScripts = [
   'videos',
   'passives',
   'passive-effects',
+  'named-build',
   'tree',
   'inventory',
   'updates',

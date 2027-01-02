@@ -207,6 +207,8 @@ function importText(text) {
   const source = text.trim();
   return importPlan(async () => {
     if (source[0] === '{') return JSON.parse(source);
+    const named = source.match(/(?:^|#)plan[?&]\S+/)?.[0];
+    if (named) return (await readNamedBuild(named)).file;
     const code = source.match(/#(?:build=)?([zj][\w-]+)/)?.[1] || source.replace(/\s+/g, '');
     return readBuildCode(code);
   });

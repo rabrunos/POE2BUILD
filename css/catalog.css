@@ -1886,3 +1886,8 @@ main {
   display: inline-flex;
   align-items: center;
 }
+.aiReport ul {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.7;
+}
