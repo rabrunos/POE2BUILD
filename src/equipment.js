@@ -4,7 +4,10 @@ function slotKey(slot) {
 }
 const bound = (n, a, b) => Math.min(b, Math.max(a, +n || 0)),
   gearKey = (s, i, j) => slotKey(s) + '.' + build.gear[s] + '.' + i + '.' + j;
-const baseName = (x) => data.raw[x.v[0]]?.[3] || x.b;
+const baseName = (x) => x.eb || data.raw[x.v[0]]?.[3] || x.b;
+// Base numbers and weapon type of any item, from the catalog or put together by the person.
+const baseOf = (x) => x.stats || data.bases[baseName(x)] || {};
+const weaponKind = (x) => (x.made ? x.arm : data.weaponType[baseName(x)]);
 function itemRolls(x, s) {
   const parts = [];
   const values = x.en.map((line, i) => {
@@ -91,6 +94,7 @@ const metricLabels = {
   Armour: 'Armadura',
   Evasion: 'Evasão',
   EnergyShield: 'Escudo de energia',
+  Ward: 'Salvaguarda rúnica',
   BlockChance: 'Bloqueio local %',
   life: 'Vida',
   mana: 'Mana',
@@ -140,8 +144,28 @@ const metricLabels = {
   lifePct: 'Regeneração de vida %/s',
   buffEff: 'Eficiência de bônus %',
 };
-const defKeys = ['Armour', 'Evasion', 'EnergyShield'],
+const defKeys = ['Armour', 'Evasion', 'EnergyShield', 'Ward'],
   elements = ['Physical', 'Cold', 'Fire', 'Lightning', 'Chaos'];
+const weaponDamage = {
+  Physical: 'Físico|Physical|Físico|Physique|Physisch',
+  Cold: 'Frio|Cold|Frío|Froid|Kälte',
+  Fire: 'Fogo|Fire|Fuego|Feu|Feuer',
+  Lightning: 'Elétrico|Lightning|Eléctrico|Foudre|Blitz',
+  Chaos: 'Caos|Chaos|Caos|Chaos|Chaos',
+};
+const weaponWords = {
+  rate: 'ataques/s|attacks/s|ataques/s|attaques/s|Angriffe/s',
+  crit: 'crítico|critical|crítico|critique|kritisch',
+};
+// The defences named in a line such as "Armour, Evasion and Energy Shield".
+const defenceNames = {
+  ...{ armour: 'Armour', evasion: 'Evasion', 'evasion rating': 'Evasion', 'energy shield': 'EnergyShield' },
+  'runic ward': 'Ward',
+};
+function defencesIn(text) {
+  const names = text.split(/, | and /).map((name) => defenceNames[name]);
+  return names.every(Boolean) ? names : null;
+}
 const rates = {
   'attack speed': 'attack',
   'cast speed': 'cast',
@@ -196,7 +220,7 @@ function gearTotals(passiveDraft) {
   });
   for (const k of gearStats) t[k] = 0;
   for (const [k, n] of Object.entries(baseStats())) t[k] = (t[k] || 0) + n;
-  const inc = { Armour: 0, Evasion: 0, EnergyShield: 0 };
+  const inc = { Armour: 0, Evasion: 0, EnergyShield: 0, Ward: 0 };
   if (typeof passiveData !== 'undefined' && passiveData && (passiveDraft || build.passives)) {
     const plan = passiveDraft ?? checkedPassives(build.passives);
     if (plan) applyPassives(t, inc, setView(plan, build.weaponSets?.active || 1));
@@ -204,7 +228,7 @@ function gearTotals(passiveDraft) {
   for (const [slot, id] of Object.entries(build.gear)) {
     const x = byId.get(id);
     if (!x) continue;
-    const base = data.bases[baseName(x)] || {},
+    const base = baseOf(x),
       w = !!base.AttackRateBase,
       def = defKeys.some((k) => base[k]),
       c = !!base.spirit;
@@ -215,6 +239,7 @@ function gearTotals(passiveDraft) {
         Armour: 0,
         Evasion: 0,
         EnergyShield: 0,
+        Ward: 0,
         BlockChance: 0,
         spirit: 0,
         physical: 0,
@@ -227,7 +252,7 @@ function gearTotals(passiveDraft) {
       row.off = values.map((v, i) => i);
       continue;
     }
-    const quality = bound(build.quality?.[slotKey(slot) + '.' + id] ?? fullQuality, 0, 40);
+    const quality = bound(build.quality?.[slotKey(slot) + '.' + id] ?? x.plan?.quality ?? fullQuality, 0, 40);
     function parse(str) {
       const a = flat(str),
         n = +(a.match(/[+-]?\d+(?:\.\d+)?/)?.[0] || 0);
@@ -370,8 +395,9 @@ function gearTotals(passiveDraft) {
         local.CritChanceBase += n;
         return true;
       }
-      if (['armour', 'evasion rating', 'maximum energy shield'].includes(k)) {
-        const name = k === 'armour' ? 'Armour' : k === 'evasion rating' ? 'Evasion' : 'EnergyShield',
+      const flatDefence = defenceNames[k.replace(/^maximum /, '')];
+      if (flatDefence) {
+        const name = flatDefence,
           o = def ? local : t;
         o[name] = (o[name] || 0) + n;
         return true;
@@ -379,13 +405,11 @@ function gearTotals(passiveDraft) {
       if (!/^(increased|reduced) /.test(k)) return false;
       const desc = k.replace(/^\w+ /, ''),
         v = k.startsWith('reduced') ? -n : n;
-      if (
-        /^(?:armour|evasion(?: rating)?|energy shield)(?: and (?:evasion(?: rating)?|energy shield))?$/.test(
-          desc,
-        )
-      ) {
-        const o = def ? sc : inc;
-        for (let name of defKeys) if (desc.replaceAll(' ', '').includes(name.toLowerCase())) o[name] += v;
+      // "Global" and "maximum" mark the lines that reach the other pieces too.
+      const named = defencesIn(desc.replace(/^(?:global|maximum) /, ''));
+      if (named) {
+        const o = def && !/^(?:global|maximum) /.test(desc) ? sc : inc;
+        for (const name of named) o[name] += v;
         return true;
       }
       if (desc === 'block chance' && local.BlockChance) {
@@ -414,21 +438,24 @@ function gearTotals(passiveDraft) {
           local[k] * (1 + sc[k] / 100) * (1 + (k === 'BlockChance' ? 0 : quality) / 100),
         );
         (row.defences ??= {})[k] = val;
-        row.summary.push(metricLabels[k] + ' ' + val);
+        row.summary.push(localeText(metricLabels[k]) + ' ' + val);
         t[k] += val;
       }
     if (w) {
       if (local.noPhysical) local.PhysicalMin = local.PhysicalMax = 0;
       local.rate = Math.round(local.AttackRateBase * (1 + sc.attack / 100) * 100) / 100;
       local.crit = local.CritChanceBase * (1 + sc.crit / 100);
-      row.summary.push(fmtNum(local.rate) + ' ataques/s', fmtNum(local.crit) + '% crítico');
+      row.summary.push(
+        fmtNum(local.rate) + ' ' + wording(weaponWords.rate),
+        fmtNum(local.crit) + '% ' + wording(weaponWords.crit),
+      );
       for (let el of elements)
         if (local[el + 'Max']) {
           if (el === 'Physical')
             for (let end of ['Min', 'Max'])
               local[el + end] = Math.round(local[el + end] * (1 + sc.physical / 100) * (1 + quality / 100));
           row.summary.push(
-            { Physical: 'Físico', Cold: 'Frio', Lightning: 'Elétrico', Fire: 'Fogo', Chaos: 'Caos' }[el] +
+            wording(weaponDamage[el]) +
               ' ' +
               local[el + 'Min'] +
               '–' +

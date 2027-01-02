@@ -1,0 +1,135 @@
+# Normal, magic and rare belts
+
+Put an item together as Rare:Base:Modifier,Modifier. Each modifier shows its best tier with its lowest and highest value, and the site uses the highest. A mark such as [essence] or [desecrated] says where a modifier comes from. Without a mark it is a regular one.
+
+
+## Belts: bases
+
+- Fine_Belt (level 62): Has (1-3) Charm Slot; Flasks gain (0.25-0.33) charges per Second
+- Utility_Belt (level 55): Has (1-3) Charm Slot; 20% of Flask Recovery applied Instantly
+- Heavy_Belt (level 50): Has (1-3) Charm Slot; (20-30)% increased Stun Threshold
+- Double_Belt (level 44): Has (1-3) Charm Slot; (20-30)% increased Charm Charges gained
+- Mail_Belt (level 40): (10-15)% reduced Flask Charges used; Has (1-3) Charm Slot
+- Stalking_Belt (level 40): Has 1 Charm Slot; This item gains bonuses from Socketed Items as though it was Boots
+- Invoking_Belt (level 32): (8-12)% increased Cast Speed; Has 1 Charm Slot
+- Sinew_Belt (level 32): +(15-20) to Strength; Has 1 Charm Slot
+- Forking_Belt (level 32): Adds 1 to (20-30) Lightning damage to Attacks; Has 1 Charm Slot
+- Ornate_Belt (level 31): Has (1-3) Charm Slot; (10-15)% reduced Charm Charges used
+- Plate_Belt (level 24): +(140-180) to Armour; Has (1-3) Charm Slot
+- Long_Belt (level 20): (15-20)% increased Charm Effect Duration; Has (1-3) Charm Slot
+- Wide_Belt (level 14): Has (1-3) Charm Slot; (20-30)% increased Flask Charges gained
+- Golden_Obi: (20-30)% increased Rarity of Items found; Has (1-3) Charm Slot
+- Rawhide_Belt: Has (1-3) Charm Slot; (30-40)% increased Life Recovery from Flasks
+- Linen_Belt: Has (1-3) Charm Slot; (30-40)% increased Mana Recovery from Flasks
+
+## Belts: prefixes
+
+- to_maximum_Life: +(160 to 179) to maximum Life
+- to_maximum_Mana: +(105 to 124) to maximum Mana
+- to_Armour: +(312 to 351) to Armour
+- to_maximum_Energy_Shield: +(80 to 89) to maximum Energy Shield
+- to_Physical_Thorns_damage: (101 to 151) to (152 to 220) Physical Thorns damage
+- increased_Flask_Life_Recovery_rate: (35 to 40)% increased Flask Life Recovery rate
+- increased_Flask_Mana_Recovery_rate: (35 to 40)% increased Flask Mana Recovery rate
+- increased_Charm_Effect_Duration: (28 to 33)% increased Charm Effect Duration
+- Flasks_gain_charges_per_Second: Flasks gain (0.57 to 0.62) charges per Second
+- Minions_have_increased_maximum_Life: Minions have (27 to 30)% increased maximum Life
+- Minions_Revive_faster: Minions Revive (10 to 12)% faster
+- Minions_deal_increased_Damage_with_Command_Skills: Minions deal (53 to 61)% increased Damage with Command Skills
+- increased_Spell_Damage_during_any_Flask_Effect: (50 to 55)% increased Spell Damage during any Flask Effect
+- of_Damage_is_taken_from_Mana_before_Life: (13 to 15)% of Damage is taken from Mana before Life
+- Spells_have_increased_Cooldown_Recovery_Rate: Spells have (21 to 25)% increased Cooldown Recovery Rate
+- Life_Flasks_gain_charges_per_Second: Life Flasks gain (0.1 to 0.2) charges per Second [desecrated]
+- chance_for_Flasks_you_use_to_not_consume_Charges: (10 to 18)% chance for Flasks you use to not consume Charges [desecrated]
+- increased_Life_Regeneration_rate_during_Effect_of_any_Life_Flask: (20 to 30)% increased Life Regeneration rate during Effect of any Life Flask [desecrated]
+- Charms_gain_charges_per_Second: Charms gain (0.1 to 0.2) charges per Second [desecrated]
+- to_Fire_Thorns_damage_per_maximum_Life: (2) to (4) Fire Thorns damage per (100) maximum Life [desecrated]
+- chance_for_Charms_you_use_to_not_consume_Charges: (10 to 18)% chance for Charms you use to not consume Charges [desecrated]
+- Mana_Flasks_gain_charges_per_Second: Mana Flasks gain (0.1 to 0.2) charges per Second [desecrated]
+- Gain_of_Maximum_Mana_as_Armour: Gain (6 to 12)% of Maximum Mana as Armour [desecrated]
+- to_maximum_Life: +(120 to 139) to maximum Life [essence]
+- to_maximum_Mana: +(80 to 89) to maximum Mana [essence]
+- to_Strength_Dexterity_or_Intelligence: +(25 to 27) to Strength, Dexterity or Intelligence [essence]
+- increased_Runic_Ward_Regeneration_Rate: (15 to 20)% increased Runic Ward Regeneration Rate [alloy]
+- Recover_Runic_Ward_when_a_Charm_is_used: Recover (32 to 45) Runic Ward when a Charm is used [alloy]
+- increased_Explicit_Resistance_Modifier_magnitudes: (20 to 30)% increased Explicit Resistance Modifier magnitudes [alloy]
+- increased_Fire_Damage_if_youve_collected_a_Fire_Infusion_in_the_past_seconds: (41 to 59)% increased Fire Damage if you've collected a Fire Infusion in the past (8) seconds [genesis]
+- increased_Lightning_Damage_if_youve_collected_a_Lightning_Infusion_in_the_past_seconds: (41 to 59)% increased Lightning Damage if you've collected a Lightning Infusion in the past (8) seconds [genesis]
+- increased_Cold_Damage_if_youve_collected_a_Cold_Infusion_in_the_past_seconds: (41 to 59)% increased Cold Damage if you've collected a Cold Infusion in the past (8) seconds [genesis]
+- increased_effect_of_Archon_Buffs_on_you: (20 to 39)% increased effect of Archon Buffs on you [genesis]
+- increased_Minion_Damage_per_different_Command_Skill_used_in_the_past_seconds: (7 to 12)% increased Minion Damage per different Command Skill used in the past (15) seconds [genesis]
+- Your_Minions_are_Gigantic_if_they_have_Revived_Recently: Your Minions are Gigantic if they have Revived Recently [genesis]
+- of_Damage_from_Hits_is_taken_from_your_Spectres_Life_before_you: (5)% of Damage from Hits is taken from your Spectres' Life before you [genesis]
+
+## Belts: suffixes
+
+- to_Strength: +(34 to 36) to Strength
+- to_Fire_Resistance: +(41 to 45)% to Fire Resistance
+- to_Cold_Resistance: +(41 to 45)% to Cold Resistance
+- to_Lightning_Resistance: +(41 to 45)% to Lightning Resistance
+- to_Chaos_Resistance: +(24 to 27)% to Chaos Resistance
+- to_Stun_Threshold: +(254 to 304) to Stun Threshold
+- Life_Regeneration_per_second: (23.1 to 29) Life Regeneration per second
+- increased_Mana_Regeneration_Rate: (60 to 69)% increased Mana Regeneration Rate
+- increased_Flask_Charges_gained: (35 to 40)% increased Flask Charges gained
+- reduced_Flask_Charges_used: (23 to 25)% reduced Flask Charges used
+- increased_Charm_Charges_gained: (35 to 40)% increased Charm Charges gained
+- reduced_Charm_Charges_used: (23 to 25)% reduced Charm Charges used
+- Minions_have_increased_Movement_Speed: Minions have (14 to 16)% increased Movement Speed
+- to_Level_of_all_Minion_Skills: +(2) to Level of all Minion Skills
+- Minions_have_increased_Immobilisation_buildup: Minions have (50 to 55)% increased Immobilisation buildup
+- Offering_Skills_have_increased_Duration: Offering Skills have (46 to 55)% increased Duration
+- Minions_have_increased_Area_of_Effect: Minions have (21 to 24)% increased Area of Effect
+- chance_for_Remnants_you_pick_up_to_count_as_picking_up_an_additional_Remnant: (15 to 16)% chance for Remnants you pick up to count as picking up an additional Remnant
+- increased_Cast_Speed_during_any_Mana_Flask_Effect: (17 to 19)% increased Cast Speed during any Mana Flask Effect
+- to_Lightning_and_Chaos_Resistances: +(13 to 17)% to Lightning and Chaos Resistances [desecrated]
+- to_Strength_and_Dexterity: +(9 to 15) to Strength and Dexterity [desecrated]
+- to_Fire_and_Chaos_Resistances: +(13 to 17)% to Fire and Chaos Resistances [desecrated]
+- to_Strength_and_Intelligence: +(9 to 15) to Strength and Intelligence [desecrated]
+- to_Cold_and_Chaos_Resistances: +(13 to 17)% to Cold and Chaos Resistances [desecrated]
+- to_Dexterity_and_Intelligence: +(9 to 15) to Dexterity and Intelligence [desecrated]
+- reduced_Poison_Duration_on_you: (20 to 30)% reduced Poison Duration on you [desecrated]
+- reduced_Ignite_Duration_on_you: (20 to 30)% reduced Ignite Duration on you [desecrated]
+- reduced_Duration_of_Bleeding_on_You: (20 to 30)% reduced Duration of Bleeding on You [desecrated]
+- reduced_Slowing_Potency_of_Debuffs_on_You_if_youve_used_a_Charm_Recently: (17 to 25)% reduced Slowing Potency of Debuffs on You if you've used a Charm Recently [desecrated]
+- to_Thorns_Critical_Hit_Chance: +(2 to 4)% to Thorns Critical Hit Chance [desecrated]
+- increased_Mana_Regeneration_Rate: (30 to 40)% increased Mana Regeneration Rate [desecrated]
+- to_Chaos_Resistance: +(16 to 19)% to Chaos Resistance [essence]
+- to_Stun_Threshold: +(254 to 304) to Stun Threshold [essence]
+- On_Corruption_Item_gains_two_Enchantments: On Corruption, Item gains two Enchantments [essence]
+- to_Fire_Resistance: +(31 to 35)% to Fire Resistance [essence]
+- of_Fire_Damage_taken_Recouped_as_Life: (26 to 30)% of Fire Damage taken Recouped as Life [essence]
+- to_Cold_Resistance: +(31 to 35)% to Cold Resistance [essence]
+- to_Lightning_Resistance: +(31 to 35)% to Lightning Resistance [essence]
+- Minions_have_Surpassing_chance_to_fire_an_additional_Projectile: Minions have +(50 to 100)% Surpassing chance to fire an additional Projectile [genesis]
+- Sealed_Skills_have_increased_Seal_gain_frequency: Sealed Skills have (21 to 35)% increased Seal gain frequency [genesis]
+- Skills_have_chance_to_not_remove_Elemental_Infusions_but_still_count_as_consuming_them_if_youve_lost_an_Archon_Buff_in_the_past_seconds: Skills have (40 to 50)% chance to not remove Elemental Infusions but still count as consuming them if you've lost an Archon Buff in the past (6) seconds [genesis]
+- increased_Magnitude_of_Elemental_Ailments_you_inflict_with_Spells: (30 to 40)% increased Magnitude of Elemental Ailments you inflict with Spells [genesis]
+- increased_Archon_Buff_duration: (40 to 50)% increased Archon Buff duration [genesis]
+- chance_to_gain_Archon_of_Undeath_when_you_create_an_Offering: (35 to 50)% chance to gain Archon of Undeath when you create an Offering [genesis]
+- increased_Reservation_Efficiency_of_Minion_Skills: (7 to 10)% increased Reservation Efficiency of Minion Skills [genesis]
+- Minions_Strikes_have_Melee_Splash: Minions' Strikes have Melee Splash [genesis]
+- increased_Minion_Duration: (35 to 49)% increased Minion Duration [genesis]
+- Grants_Skill_Purity_of_Fire: Grants Skill: Purity of Fire [blood]
+- Grants_Skill_Purity_of_Ice: Grants Skill: Purity of Ice [blood]
+- Grants_Skill_Purity_of_Lightning: Grants Skill: Purity of Lightning [blood]
+- increased_bonuses_gained_from_left_Equipped_Ring: (15 to 20)% increased bonuses gained from left Equipped Ring [blood]
+- increased_bonuses_gained_from_right_Equipped_Ring: (15 to 20)% increased bonuses gained from right Equipped Ring [blood]
+- Legacy_of: Legacy of (1 to 14) [blood]
+- Trigger_Blood_Nova_when_you_use_a_Life_Flask: Trigger Blood Nova when you use a Life Flask [blood]
+- Charm_Slot: +(1) Charm Slot [blood]
+
+## Belts: corruption, written Corrupted_Name
+
+- to_maximum_Life: +(30 to 40) to maximum Life [corrupted]
+- increased_Armour: (15 to 25)% increased Armour [corrupted]
+- increased_Evasion_Rating: (15 to 25)% increased Evasion Rating [corrupted]
+- increased_maximum_Energy_Shield: (15 to 25)% increased maximum Energy Shield [corrupted]
+- to_Fire_Resistance: +(20 to 25)% to Fire Resistance [corrupted]
+- to_Cold_Resistance: +(20 to 25)% to Cold Resistance [corrupted]
+- to_Lightning_Resistance: +(20 to 25)% to Lightning Resistance [corrupted]
+- to_Maximum_Fire_Resistance: +(1 to 3)% to Maximum Fire Resistance [corrupted]
+- to_Maximum_Endurance_Charges: +(1) to Maximum Endurance Charges [corrupted]
+- to_Strength: +(10 to 15) to Strength [corrupted]
+- to_Dexterity: +(10 to 15) to Dexterity [corrupted]
+- to_Intelligence: +(10 to 15) to Intelligence [corrupted]

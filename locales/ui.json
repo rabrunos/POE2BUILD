@@ -3712,5 +3712,47 @@
   "absorción de maná física",
   "drain de mana physique",
   "physischer Manaentzug"
+ ],
+ "Machados de Uma Mão": [
+  "One Hand Axes",
+  "Hachas a una mano",
+  "Haches à une main",
+  "Einhandäxte"
+ ],
+ "Machados de Duas Mãos": [
+  "Two Hand Axes",
+  "Hachas a dos manos",
+  "Haches à deux mains",
+  "Zweihandäxte"
+ ],
+ "Manguais": [
+  "Flails",
+  "Manguales",
+  "Fléaux d’armes",
+  "Flegel"
+ ],
+ "Garras": [
+  "Claws",
+  "Garras",
+  "Griffes",
+  "Klauen"
+ ],
+ "Armadilhas": [
+  "Traps",
+  "Trampas",
+  "Pièges",
+  "Fallen"
+ ],
+ "Salvaguarda rúnica": [
+  "Runic ward",
+  "Barrera rúnica",
+  "Sauvegarde runique",
+  "Runenschutz"
+ ],
+ "Copiado": [
+  "Copied",
+  "Copiado",
+  "Copié",
+  "Kopiert"
  ]
 }

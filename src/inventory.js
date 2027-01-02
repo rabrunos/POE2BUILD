@@ -254,8 +254,9 @@ function showSkillPicker() {
   const available = gems.filter((g) => g.kind === 'G' && !equipped.has(g.id));
   showGemPicker(available, false, (id) => addToPlan(byId.get(id)));
 }
-function showGearPicker(slot) {
+async function showGearPicker(slot) {
   if (!Object.hasOwn(slots, slot)) return;
+  if (myItems().length) await loadCrafting().catch(() => {});
   const current = byId.get(build.gear[slot]);
   const available = items.filter((item) => slotsFor(item).includes(slot) && item !== current);
   showGemPicker(
@@ -310,7 +311,9 @@ function showGemPicker(available, support, chooseOne, target, slot) {
         ? `<button class="gearPresent" data-current-item="${attr(equipped.id)}"><span class="tiny">${pic(equipped)}</span><span><small>${localeText('Na build')}</small><b translate="no">${esc(equipped.n)}</b></span>${icon('chevron-right')}</button>`
         : '';
       list.innerHTML =
-        currentRow + (choices.map((item) => gearPickerRow(item, slot, terms)).join('') || empty);
+        currentRow +
+        craftRows(slot, terms, equipped) +
+        (choices.map((item) => gearPickerRow(item, slot, terms)).join('') || empty);
     } else
       list.innerHTML =
         choices
@@ -346,7 +349,8 @@ function showGemPicker(available, support, chooseOne, target, slot) {
   list.onclick = (e) => {
     if (e.target.closest('[data-current-item]') && equipped) {
       dialog.close();
-      sheet(equipped);
+      if (equipped.made) openCrafter({ slot, id: equipped.id });
+      else sheet(equipped);
       return;
     }
     const id = e.target.closest('[data-pick-one]')?.dataset.pickOne;

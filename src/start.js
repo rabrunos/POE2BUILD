@@ -11,6 +11,7 @@ const appScripts = [
   'i18n',
   'pob-reader',
   'changes',
+  'crafting',
   'catalog',
   'weapon-sets',
   'build',
@@ -33,6 +34,8 @@ const appScripts = [
   'named-build',
   'tree',
   'inventory',
+  'item-text',
+  'crafting-ui',
   'updates',
   'share',
 ];
@@ -122,6 +125,7 @@ async function startAtlas() {
     await Promise.all(appScripts.map(loadScript));
     removedArt.observe(document.body, { subtree: true, childList: true });
     await Promise.all([setupLanguage(), setupTutorials()]);
+    if (usesCrafting(saved)) await loadCrafting().catch(() => {});
     if (build.passives?.ids?.length) await loadPassives(treeOf(build.passives)).catch(() => {});
     setupCredits();
     const init = boot();

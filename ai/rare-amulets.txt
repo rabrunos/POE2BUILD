@@ -1,0 +1,143 @@
+# Normal, magic and rare amulets
+
+Put an item together as Rare:Base:Modifier,Modifier. Each modifier shows its best tier with its lowest and highest value, and the site uses the highest. A mark such as [essence] or [desecrated] says where a modifier comes from. Without a mark it is a regular one.
+
+
+## Amulets: bases
+
+- Enriched_Crimson_Amulet (level 52): Regenerate (1.5-3)% of maximum Life per second
+- Enriched_Bloodstone_Amulet (level 52): (5-7)% increased maximum Life
+- Absent_Amulet (level 50): -1 Prefix Modifier allowed; -1 Suffix Modifier allowed; one of: Grants Skill: Level (1-20) Cast on Elemental Ailment / Grants Skill: Level (1-20) Cast on Critical / Grants Skill: Level (1-20) Cast on Dodge / Grants Skill: Level (1-20) Rhoa Mount / Grants Skill: Level (1-20) Archmage / Grants Skill: Level (1-20) Trinity / Grants Skill: Level (1-20) Eternal Rage
+- Lament_Amulet (level 42): -1 Prefix Modifier allowed; one of: Grants Skill: Level (1-20) Arctic Armour / Grants Skill: Level (1-20) Herald of Ash / Grants Skill: Level (1-20) Herald of Ice / Grants Skill: Level (1-20) Herald of Thunder / Grants Skill: Level (1-20) Plague Bearer / Grants Skill: Level (1-20) Barrier Invocation / Grants Skill: Level (1-20) Lingering Illusion / Grants Skill: Level (1-20) Ghost Dance / Grants Skill: Level (1-20) Mana Remnants / Grants Skill: Level (1-20) Magma Barrier / Grants Skill: Level (1-20) Arcane Parry / Grants Skill: Level (1-20) Raging Spirits / Grants Skill: Level (1-20) Wind Dancer / Grants Skill: Level (1-20) Cast on Minion Death / Grants Skill: Level (1-20) Scavenged Plating / Grants Skill: Level (1-20) War Banner / Grants Skill: Level (1-20) Defiance Banner / Grants Skill: Level (1-20) Dread Banner / Grants Skill: Level (1-20) Time of Need / Grants Skill: Level (1-20) Attrition / Grants Skill: Level (1-20) Charge Regulation / Grants Skill: Level (1-20) Shard Scavenger / Grants Skill: Level (1-20) Overwhelming Presence / Grants Skill: Level (1-20) Alchemist's Boon / Grants Skill: Level (1-20) Reaper's Invocation / Grants Skill: Level (1-20) Berserk / Grants Skill: Level (1-20) Herald of Plague / Grants Skill: Level (1-20) Herald of Blood / Grants Skill: Level (1-20) Withering Presence / Grants Skill: Level (1-20) Ravenous Swarm / Grants Skill: Level (1-20) Combat Frenzy / Grants Skill: Level (1-20) Trail of Caltrops / Grants Skill: Level (1-20) Convalescence / Grants Skill: Level (1-20) Iron Ward / Grants Skill: Level (1-20) Siphon Elements / Grants Skill: Level (1-20) Briarpatch / Grants Skill: Level (1-20) Savage Fury / Grants Skill: Level (1-20) Barkskin / Grants Skill: Level (1-20) Seething Metal / Grants Skill: Level (1-20) Scrap Collector / Grants Skill: Level (1-20) Jagged Edge / Grants Skill: Level (1-20) Spirits of Solerai
+- Portent_Amulet (level 42): -1 Suffix Modifier allowed; one of: Grants Skill: Level (1-20) Wolf Pack / Grants Skill: Level (1-20) Blink / Grants Skill: Level (1-20) Elemental Invocation / Grants Skill: Level (1-20) Elemental Conflux / Grants Skill: Level (1-20) Sacrifice / Grants Skill: Level (1-20) Projected Mirage / Grants Skill: Level (1-20) Feral Invocation / Grants Skill: Level (1-20) Grim Bargain / Grants Skill: Level (1-20) Cloak of Darkness
+- Corona_Amulet (level 40): This item gains bonuses from Socketed Items as though it was a Helmet
+- Gold_Amulet (level 35): (12-20)% increased Rarity of Items found
+- Solar_Amulet (level 30): +(10-15) to Spirit
+- Pearlescent_Amulet (level 30): +(7-10)% to all Elemental Resistances
+- Stellar_Amulet (level 24): +(5-7) to all Attributes
+- Bloodstone_Amulet (level 18): +(30-40) to maximum Life
+- Lunar_Amulet (level 14): +(20-30) to maximum Energy Shield
+- Amber_Amulet (level 8): +(10-15) to Strength
+- Jade_Amulet (level 8): +(10-15) to Dexterity
+- Lapis_Amulet (level 8): +(10-15) to Intelligence
+- Crimson_Amulet: (2-4) Life Regeneration per second
+- Azure_Amulet: (20-30)% increased Mana Regeneration Rate
+- Dusk_Amulet: +1 Prefix Modifier allowed; -1 Suffix Modifier allowed
+- Gloam_Amulet: -1 Prefix Modifier allowed; +1 Suffix Modifier allowed
+- Penumbra_Amulet: +2 Prefix Modifiers allowed; -2 Suffix Modifiers allowed
+- Tenebrous_Amulet: -2 Prefix Modifiers allowed; +2 Suffix Modifiers allowed
+- Twisted_Amulet: -1 Prefix Modifier allowed
+- Distorted_Amulet: -1 Suffix Modifier allowed
+
+## Amulets: prefixes
+
+- to_maximum_Life: +(140 to 159) to maximum Life
+- increased_maximum_Life: (7 to 8)% increased maximum Life
+- to_maximum_Mana: +(180 to 189) to maximum Mana
+- increased_maximum_Mana: (7 to 8)% increased maximum Mana
+- to_maximum_Energy_Shield: +(80 to 89) to maximum Energy Shield
+- increased_Armour: (45 to 50)% increased Armour
+- increased_Evasion_Rating: (45 to 50)% increased Evasion Rating
+- increased_maximum_Energy_Shield: (45 to 50)% increased maximum Energy Shield
+- to_Accuracy_Rating: +(347 to 450) to Accuracy Rating
+- increased_Rarity_of_Items_found: (16 to 19)% increased Rarity of Items found
+- to_Spirit: +(47 to 50) to Spirit
+- increased_Spell_Damage: (42 to 48)% increased Spell Damage
+- increased_Attack_Damage_while_on_Low_Life: (15 to 25)% increased Attack Damage while on Low Life [desecrated]
+- Remnants_you_create_have_increased_effect: Remnants you create have (8 to 15)% increased effect [desecrated]
+- Minions_deal_increased_Damage_if_youve_Hit_Recently: Minions deal (15 to 25)% increased Damage if you've Hit Recently [desecrated]
+- increased_Spell_Damage_while_on_Full_Energy_Shield: (15 to 25)% increased Spell Damage while on Full Energy Shield [desecrated]
+- increased_Evasion_Rating_from_Equipped_Body_Armour: (35 to 50)% increased Evasion Rating from Equipped Body Armour [desecrated]
+- increased_Deflection_Rating: (10 to 20)% increased Deflection Rating [desecrated]
+- chance_for_Skills_to_retain_of_Glory_on_use: (20 to 30)% chance for Skills to retain (40)% of Glory on use [desecrated]
+- increased_Armour_from_Equipped_Body_Armour: (35 to 50)% increased Armour from Equipped Body Armour [desecrated]
+- increased_Global_Armour_Evasion_and_Energy_Shield: (15 to 25)% increased Global Armour, Evasion and Energy Shield [desecrated]
+- increased_Energy_Shield_from_Equipped_Body_Armour: (35 to 50)% increased Energy Shield from Equipped Body Armour [desecrated]
+- Invocated_Spells_have_chance_to_consume_half_as_much_Energy: Invocated Spells have (10 to 20)% chance to consume half as much Energy [desecrated]
+- to_maximum_Life: +(100 to 119) to maximum Life [essence]
+- to_maximum_Mana: +(90 to 104) to maximum Mana [essence]
+- to_Strength_Dexterity_or_Intelligence: +(25 to 27) to Strength, Dexterity or Intelligence [essence]
+- increased_Global_Armour_Evasion_and_Energy_Shield: (20 to 30)% increased Global Armour, Evasion and Energy Shield [essence]
+- increased_Strength_Dexterity_or_Intelligence: (7 to 10)% increased Strength, Dexterity or Intelligence [essence]
+- to_Maximum_Quality: +(20)% to Maximum Quality [essence]
+- increased_maximum_Runic_Ward: (6 to 10)% increased maximum Runic Ward [alloy]
+- increased_Explicit_Resistance_Modifier_magnitudes: (20 to 30)% increased Explicit Resistance Modifier magnitudes [alloy]
+- Gain_of_Physical_Damage_as_Extra_Cold_Damage: Gain (10 to 20)% of Physical Damage as Extra Cold Damage [genesis]
+- Inflict_Anaemia_on_Hit_increasing_additional_Life_Loss_from_Corrupted_Blood_by: Inflict Anaemia on Hit, increasing additional Life Loss from Corrupted Blood by (2 to 3)% [genesis]
+
+## Amulets: suffixes
+
+- to_Strength: +(31 to 33) to Strength
+- to_Dexterity: +(31 to 33) to Dexterity
+- to_Intelligence: +(31 to 33) to Intelligence
+- to_all_Attributes: +(23 to 24) to all Attributes
+- to_Fire_Resistance: +(41 to 45)% to Fire Resistance
+- to_Cold_Resistance: +(41 to 45)% to Cold Resistance
+- to_Lightning_Resistance: +(41 to 45)% to Lightning Resistance
+- to_all_Elemental_Resistances: +(17 to 18)% to all Elemental Resistances
+- to_Chaos_Resistance: +(24 to 27)% to Chaos Resistance
+- to_Level_of_all_Spell_Skills: +(3) to Level of all Spell Skills
+- to_Level_of_all_Minion_Skills: +(3) to Level of all Minion Skills
+- to_Level_of_all_Trap_Skills: +(3) to Level of all Trap Skills
+- to_Level_of_all_Melee_Skills: +(3) to Level of all Melee Skills
+- to_Level_of_all_Projectile_Skills: +(3) to Level of all Projectile Skills
+- Life_Regeneration_per_second: (29.1 to 33) Life Regeneration per second
+- increased_Mana_Regeneration_Rate: (60 to 69)% increased Mana Regeneration Rate
+- increased_Critical_Hit_Chance: (35 to 40)% increased Critical Hit Chance
+- increased_Critical_Damage_Bonus: (35 to 39)% increased Critical Damage Bonus
+- increased_Rarity_of_Items_found: (15 to 18)% increased Rarity of Items found
+- of_Damage_taken_Recouped_as_Life: (22 to 24)% of Damage taken Recouped as Life
+- of_Damage_taken_Recouped_as_Mana: (22 to 24)% of Damage taken Recouped as Mana
+- increased_Cast_Speed: (21 to 24)% increased Cast Speed
+- to_Lightning_and_Chaos_Resistances: +(13 to 17)% to Lightning and Chaos Resistances [desecrated]
+- to_Strength_and_Dexterity: +(9 to 15) to Strength and Dexterity [desecrated]
+- to_Fire_and_Chaos_Resistances: +(13 to 17)% to Fire and Chaos Resistances [desecrated]
+- to_Strength_and_Intelligence: +(9 to 15) to Strength and Intelligence [desecrated]
+- to_Cold_and_Chaos_Resistances: +(13 to 17)% to Cold and Chaos Resistances [desecrated]
+- to_Dexterity_and_Intelligence: +(9 to 15) to Dexterity and Intelligence [desecrated]
+- increased_Skill_Speed: (3 to 6)% increased Skill Speed [desecrated]
+- Recover_of_maximum_Life_on_Kill: Recover (2 to 3)% of maximum Life on Kill [desecrated]
+- increased_Skill_Effect_Duration: (8 to 12)% increased Skill Effect Duration [desecrated]
+- Remnants_can_be_collected_from_further_away: Remnants can be collected from (20 to 30)% further away [desecrated]
+- increased_Exposure_Effect: (10 to 15)% increased Exposure Effect [desecrated]
+- increased_Cooldown_Recovery_Rate: (8 to 12)% increased Cooldown Recovery Rate [desecrated]
+- Recover_of_maximum_Mana_on_Kill: Recover (2 to 3)% of maximum Mana on Kill [desecrated]
+- increased_Reservation_Efficiency_of_Herald_Skills: (10 to 20)% increased Reservation Efficiency of Herald Skills [desecrated]
+- to_Level_of_all_Skills: +(1) to Level of all Skills [desecrated]
+- Equipment_and_Skill_Gems_have_reduced_Attribute_Requirements: Equipment and Skill Gems have (10 to 15)% reduced Attribute Requirements [desecrated]
+- Aura_Skills_have_increased_Magnitudes: Aura Skills have (8 to 16)% increased Magnitudes [desecrated]
+- Minions_have_increased_Cooldown_Recovery_Rate: Minions have (12 to 20)% increased Cooldown Recovery Rate [desecrated]
+- of_Damage_is_taken_from_Mana_before_Life: (8 to 16)% of Damage is taken from Mana before Life [desecrated]
+- to_Quality_of_all_Skills: +(3 to 5)% to Quality of all Skills [desecrated]
+- to_Chaos_Resistance: +(16 to 19)% to Chaos Resistance [essence]
+- of_Damage_taken_Recouped_as_Life: (19 to 21)% of Damage taken Recouped as Life [essence]
+- to_Fire_Resistance: +(31 to 35)% to Fire Resistance [essence]
+- to_Cold_Resistance: +(31 to 35)% to Cold Resistance [essence]
+- to_Lightning_Resistance: +(31 to 35)% to Lightning Resistance [essence]
+- increased_Rarity_of_Items_found: (15 to 18)% increased Rarity of Items found [essence]
+- to_Fire_Spell_Critical_Hit_Chance: +(4 to 5)% to Fire Spell Critical Hit Chance [genesis]
+- Sealed_Skills_have_to_maximum_Seals: Sealed Skills have +(1) to maximum Seals [genesis]
+- Grants_Skill_Unleash: Grants Skill: Unleash [blood]
+- Grants_Skill_Impurity: Grants Skill: Impurity [blood]
+- Grants_Skill_Spellslinger: Grants Skill: Spellslinger [blood]
+- Grants_Skill_Sigil_of_Power: Grants Skill: Sigil of Power [blood]
+- Skills_which_can_be_boosted_by_Elemental_Ground_Surfaces_can_also_be_Boosted_by_Blood_Ground: Skills which can be boosted by Elemental Ground Surfaces can also be Boosted by Blood Ground [blood]
+- Opening_Blows_Leech_of_Physical_Attack_Damage_as_Life: Opening Blows Leech (30)% of Physical Attack Damage as Life [blood]
+- Warcries_inflict_Blind: Warcries inflict Blind [blood]
+- Gain_Darkness_on_Hit_with_Chaos_Skills: Gain (1) Darkness on Hit with Chaos Skills [blood]
+- to_Level_of_all_Warcry_Skill_Gems: +(2 to 3) to Level of all Warcry Skill Gems [blood]
+
+## Amulets: corruption, written Corrupted_Name
+
+- Leech_of_Physical_Attack_Damage_as_Life: Leech (3)% of Physical Attack Damage as Life [corrupted]
+- Leech_of_Physical_Attack_Damage_as_Mana: Leech (2)% of Physical Attack Damage as Mana [corrupted]
+- to_all_Maximum_Elemental_Resistances: +(1)% to all Maximum Elemental Resistances [corrupted]
+- to_all_Elemental_Resistances: +(5 to 10)% to all Elemental Resistances [corrupted]
+- increased_Rarity_of_Items_found: (10 to 15)% increased Rarity of Items found [corrupted]
+- to_Level_of_all_Skills: +(1) to Level of all Skills [corrupted]
+- to_Strength: +(10 to 15) to Strength [corrupted]
+- to_Dexterity: +(10 to 15) to Dexterity [corrupted]
+- to_Intelligence: +(10 to 15) to Intelligence [corrupted]
+- Life_Flasks_gain_charges_per_Second: Life Flasks gain (0.08 to 0.17) charges per Second [corrupted]
+- Mana_Flasks_gain_charges_per_Second: Mana Flasks gain (0.08 to 0.17) charges per Second [corrupted]
+- Charms_gain_charges_per_Second: Charms gain (0.08 to 0.17) charges per Second [corrupted]

@@ -174,7 +174,7 @@ function passiveGear(gear, g, tagged, cfg) {
       const weapons = skillWeapons(gear, g, tagged);
       const w = weapons[cfg.hand] || weapons[0];
       if (!w) continue;
-      const kind = flat(data.weaponType[baseName(w.x)]),
+      const kind = flat(weaponKind(w.x)),
         required = scope.slice(7);
       if (
         required.endsWith(' hand')

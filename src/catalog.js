@@ -122,8 +122,14 @@ let favs = new Set(localRead(key, [])),
   rendered = 0,
   lang = 'pt',
   toastTimer;
+// An item put together by the person is not in the catalog. Its id tells how to make it.
+class Entries extends Map {
+  get(id) {
+    return super.get(id) || (typeof id === 'string' && id.startsWith('M:') ? madeItem(id) : undefined);
+  }
+}
 let catalog = [],
-  byId = new Map(),
+  byId = new Entries(),
   lookup = [],
   skills = {},
   counts = {},
@@ -136,7 +142,8 @@ let catalog = [],
   view = 'app',
   fromBuild = false;
 const texts = raw.map((r) => norm(r.slice(0, 5).join(' ')));
-const idOf = (k) => 'H:' + k;
+// Skills of items are listed by name. The ones that are also gems keep the whole id.
+const idOf = (k) => (k[1] === ':' ? k : 'H:' + k);
 // Numbered versions of a gem, such as Rapid Attacks I and II, share one row and one page.
 const gradeWord = / (I{1,3}|IV|V)$/;
 const gradeOf = (x) => x.e.match(gradeWord)?.[1] || 'I';
@@ -171,7 +178,7 @@ const attr = (s) => esc(s);
 function reindex() {
   localizeData();
   catalog = [...items, ...gems];
-  byId = new Map(catalog.map((x) => [x.id, x]));
+  byId = new Entries(catalog.map((x) => [x.id, x]));
   numbers = { A: catalog.length, I: items.length, G: 0, H: 0, S: 0 };
   skills = {};
   lookup = [];
@@ -273,6 +280,7 @@ function reindex() {
   $('ns').textContent = numbers.S;
 }
 function pic(x) {
+  if (x.made) return basePicture(x.base);
   const key = x.kind === 'I' ? 'i' + x.i : x.im;
   return data.art[key]
     ? '<img decoding="async" alt="" data-picture="' + attr(key) + '">'
@@ -885,6 +893,7 @@ function gradeTabs(x) {
   );
 }
 function card(x, level = 0, variant = 0) {
+  if (x.made) return madeCard(x);
   let it = x.kind === 'I',
     saved = allBuildIDs().has(x.id),
     active = x.kind === 'H';
@@ -987,6 +996,7 @@ function closeAll() {
     'simulation',
     'effectModal',
     'general',
+    'crafter',
     'skillModal',
     'sheetModal',
     'itemModal',
@@ -1410,7 +1420,8 @@ document.addEventListener('click', async (e) => {
 });
 for (const dlg of document.querySelectorAll('dialog'))
   dlg.addEventListener('click', (e) => {
-    if (e.target !== dlg) return;
+    // Letting go of a slider outside of the editor would close it.
+    if (e.target !== dlg || dlg.id === 'crafter') return;
     const r = dlg.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
   });

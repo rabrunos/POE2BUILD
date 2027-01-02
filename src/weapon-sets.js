@@ -76,7 +76,7 @@ function handsFor(p, n) {
   return { main: hands?.main, off: hands?.off };
 }
 function grantSets(g, p) {
-  const has = (id) => byId.get(id)?.keys?.includes(g.u);
+  const has = (id) => byId.get(id)?.keys?.some((k) => k === g.u || k === g.id);
   if (Object.entries(p.gear).some(([slot, id]) => slot !== 'main' && slot !== 'off' && has(id)))
     return [1, 2];
   return [1, 2].filter((n) => Object.values(handsFor(p, n)).some(has));
@@ -87,7 +87,7 @@ function worksWith(g, p, n) {
   const right = byId.get(main),
     left = byId.get(off);
   const kind = (item) =>
-    item && (item.arms?.[0] || weaponSlots[item.t] || data.weaponType?.[data.raw[item.v[0]]?.[3]]);
+    item && (item.arms?.[0] || weaponSlots[item.t] || weaponKind(item));
   const pair = [kind(right), kind(left)];
   // Some requirements are stricter than the catalog's list of alternatives.
   if (g.u === 'Cyclone' || g.u === 'Gladiators_Prowess')
@@ -98,7 +98,7 @@ function worksWith(g, p, n) {
   )?.[1];
   if (req === 'Requer: Armadilhas') return pair.includes('Trap');
   if (req === 'Requer: Escudo Blindado')
-    return pair[1] === 'Shield' && !!data.bases[data.raw[left.v[0]]?.[3]]?.Armour;
+    return pair[1] === 'Shield' && !!baseOf(left).Armour;
   const types = g.weapons?.length ? g.weapons : g.arms || [];
   if (req === 'Requer: Qualquer Escudo' || types.includes('Shield')) return pair[1] === 'Shield';
   return !types.length || types.some((type) => (type === 'None' ? !right : pair.includes(type)));

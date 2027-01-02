@@ -1,0 +1,244 @@
+# Normal, magic and rare bows
+
+Put an item together as Rare:Base:Modifier,Modifier. Each modifier shows its best tier with its lowest and highest value, and the site uses the highest. A mark such as [essence] or [desecrated] says where a modifier comes from. Without a mark it is a regular one.
+
+
+## Bows: bases
+
+- Fanatic_Bow (level 79): Physical Min 45; Physical Max 75; Chaos Min 28; Chaos Max 64; Crit Chance 6.5; Attack Rate 1.2
+- Gemini_Bow (level 78): Physical Min 39; Physical Max 72; Crit Chance 5; Attack Rate 1.15; Bow Attacks have +50% Surpassing chance to fire an additional Projectile
+- Obliterator_Bow (level 78): Physical Min 49; Physical Max 91; Crit Chance 5; Attack Rate 1.15; Bow Rain Skills fire 50% increased number of Projectiles
+- Guardian_Bow (level 77): Physical Min 53; Physical Max 88; Crit Chance 5; Attack Rate 1.15; Projectile Attacks have (25-35)% chance to Chain
+- Warmonger_Bow (level 77): Physical Min 56; Physical Max 84; Crit Chance 5; Attack Rate 1.2
+- Chieftain_Bow (level 76): Physical Min 38; Physical Max 79; Crit Chance 5; Attack Rate 1.15; Targets can be affected by +1 of your Poisons at the same time
+- Warbow (level 75): Physical Min 46; Physical Max 77; Crit Chance 5; Attack Rate 1.1; +20% to Maximum Quality; 50% reduced Projectile Range
+- Cavalry_Bow (level 72): Physical Min 49; Physical Max 82; Crit Chance 5; Attack Rate 1.2
+- Ironwood_Shortbow (level 67): Physical Min 41; Physical Max 76; Crit Chance 5; Attack Rate 1.25
+- Militant_Bow (level 62): Physical Min 46; Physical Max 69; Crit Chance 5; Attack Rate 1.2
+- Heavy_Bow (level 61): Physical Min 45; Physical Max 75; Crit Chance 5; Attack Rate 1.15; Mark Skills have +1 to Limit
+- Adherent_Bow (level 59): Physical Min 35; Physical Max 59; Chaos Min 14; Chaos Max 32; Crit Chance 5; Attack Rate 1.2
+- Greatbow (level 58): Physical Min 33; Physical Max 68; Crit Chance 6.5; Attack Rate 1.1; +20% to Maximum Quality; 50% reduced Projectile Range
+- Double_Limb_Bow (level 54): Physical Min 37; Physical Max 55; Crit Chance 5; Attack Rate 1.15; Repeatable Attacks have (20-25)% chance to Repeat an additional time
+- Twin_Bow (level 54): Physical Min 32; Physical Max 60; Crit Chance 5; Attack Rate 1.15; Bow Attacks have +50% Surpassing chance to fire an additional Projectile
+- Rider_Bow (level 51): Physical Min 36; Physical Max 61; Crit Chance 5; Attack Rate 1.2
+- Tribal_Bow (level 50): Physical Min 37; Physical Max 55; Crit Chance 5; Attack Rate 1.15; Targets can be affected by +1 of your Poisons at the same time
+- Protector_Bow (level 48): Physical Min 35; Physical Max 53; Crit Chance 5; Attack Rate 1.15; Projectile Attacks have (25-35)% chance to Chain
+- Artillery_Bow (level 45): Physical Min 31; Physical Max 57; Crit Chance 5; Attack Rate 1.15; Bow Rain Skills fire 50% increased number of Projectiles
+- Snakewood_Shortbow (level 45): Physical Min 29; Physical Max 54; Crit Chance 5; Attack Rate 1.25
+
+## Bows: prefixes
+
+- Adds_to_Physical_Damage: Adds (26 to 39) to (44 to 66) Physical Damage
+- Adds_to_Fire_Damage: Adds (88 to 101) to (133 to 154) Fire Damage
+- Adds_to_Cold_Damage: Adds (72 to 81) to (110 to 123) Cold Damage
+- Adds_to_Lightning_Damage: Adds (1 to 12) to (202 to 234) Lightning Damage
+- increased_Physical_Damage: (170 to 179)% increased Physical Damage
+- increased_Physical_Damage_to_Accuracy_Rating: (75 to 79)% increased Physical Damage and +(175 to 200) to Accuracy Rating
+- to_Accuracy_Rating: +(551 to 650) to Accuracy Rating
+- increased_Elemental_Damage_with_Attacks: (87 to 100)% increased Elemental Damage with Attacks
+- Hits_with_this_Weapon_Penetrate_Lightning_Resistance: Hits with this Weapon Penetrate (15 to 25)% Lightning Resistance [desecrated]
+- Hits_with_this_Weapon_Penetrate_Fire_Resistance: Hits with this Weapon Penetrate (15 to 25)% Fire Resistance [desecrated]
+- Hits_with_this_Weapon_Penetrate_Cold_Resistance: Hits with this Weapon Penetrate (15 to 25)% Cold Resistance [desecrated]
+- Projectiles_deal_increased_Damage_with_Hits_against_Enemies_further_than_m: Projectiles deal (60 to 79)% increased Damage with Hits against Enemies further than (6)m [desecrated]
+- Companions_deal_increased_Damage_increased_Damage_while_your_Companion_is_in_your_Presence: Companions deal (40 to 59)% increased Damage and (40 to 59)% increased Damage while your Companion is in your Presence [desecrated]
+- increased_Area_of_Effect_for_Attacks: (12 to 23)% increased Area of Effect for Attacks [desecrated]
+- Projectiles_have_chance_to_Chain_an_additional_time_from_terrain: Projectiles have (25 to 35)% chance to Chain an additional time from terrain [desecrated]
+- increased_bonuses_gained_from_Equipped_Quiver: (30 to 40)% increased bonuses gained from Equipped Quiver [desecrated]
+- Adds_to_Physical_Damage: Adds (16 to 24) to (28 to 42) Physical Damage [essence]
+- Adds_to_Fire_Damage: Adds (35 to 44) to (56 to 71) Fire Damage [essence]
+- Adds_to_Cold_Damage: Adds (31 to 38) to (47 to 59) Cold Damage [essence]
+- Adds_to_Lightning_Damage: Adds (1 to 6) to (85 to 107) Lightning Damage [essence]
+- to_Accuracy_Rating: +(237 to 346) to Accuracy Rating [essence]
+- to_Strength_Dexterity_or_Intelligence: +(25 to 27) to Strength, Dexterity or Intelligence [essence]
+- Gain_of_Damage_as_Extra_Physical_Damage: Gain (15 to 20)% of Damage as Extra Physical Damage [essence]
+- Gain_of_Damage_as_Extra_Fire_Damage: Gain (15 to 20)% of Damage as Extra Fire Damage [essence]
+- Gain_of_Damage_as_Extra_Cold_Damage: Gain (15 to 20)% of Damage as Extra Cold Damage [essence]
+- Gain_of_Damage_as_Extra_Lightning_Damage: Gain (15 to 20)% of Damage as Extra Lightning Damage [essence]
+- to_Accuracy_Rating_increased_Critical_Hit_Chance: +(327 to 427) to Accuracy Rating and (5 to 8)% increased Critical Hit Chance [alloy]
+
+## Bows: suffixes
+
+- to_Dexterity: +(31 to 33) to Dexterity
+- reduced_Attribute_Requirements: (35)% reduced Attribute Requirements
+- to_Level_of_all_Projectile_Skills: +(4) to Level of all Projectile Skills
+- Leeches_of_Physical_Damage_as_Life: Leeches (9 to 9.9)% of Physical Damage as Life
+- Leeches_of_Physical_Damage_as_Mana: Leeches (8 to 8.9)% of Physical Damage as Mana
+- Gain_Life_per_enemy_killed: Gain (69 to 84) Life per enemy killed
+- Gain_Mana_per_enemy_killed: Gain (36 to 45) Mana per enemy killed
+- Grants_Life_per_Enemy_Hit: Grants (5) Life per Enemy Hit
+- increased_Attack_Speed: (17 to 19)% increased Attack Speed
+- increased_Critical_Hit_Chance: (57 to 66)% increased Critical Hit Chance
+- to_Critical_Damage_Bonus: +(23 to 25)% to Critical Damage Bonus
+- to_Accuracy_Rating_increased_Light_Radius: +(41 to 60) to Accuracy Rating and (15)% increased Light Radius
+- Bow_Attacks_have_Surpassing_chance_to_fire_an_additional_Projectile: Bow Attacks have +(175 to 200)% Surpassing chance to fire an additional Projectile
+- chance_when_you_gain_a_Frenzy_Charge_to_gain_an_additional_Frenzy_Charge: (30 to 50)% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge
+- reduced_Movement_Speed_Penalty_from_using_Skills_while_moving: (10 to 20)% reduced Movement Speed Penalty from using Skills while moving
+- increased_Magnitude_of_Damaging_Ailments_you_inflict: (31 to 45)% increased Magnitude of Damaging Ailments you inflict
+- of_Skill_Mana_Costs_Converted_to_Life_Costs: (15 to 20)% of Skill Mana Costs Converted to Life Costs [desecrated]
+- increased_Spirit_Reservation_Efficiency: (5 to 10)% increased Spirit Reservation Efficiency [desecrated]
+- increased_Cost_Efficiency_of_Attacks: (8 to 15)% increased Cost Efficiency of Attacks [desecrated]
+- Projectile_Attacks_have_a_chance_to_fire_two_additional_Projectiles_while_moving: Projectile Attacks have a (10 to 18)% chance to fire two additional Projectiles while moving [desecrated]
+- increased_Attack_Speed_increased_Attack_Speed_while_your_Companion_is_in_your_Presence: (8 to 13)% increased Attack Speed and (8 to 13)% increased Attack Speed while your Companion is in your Presence [desecrated]
+- increased_Attack_Speed_Companions_have_increased_Attack_Speed: (12 to 18)% increased Attack Speed and Companions have (12 to 18)% increased Attack Speed [desecrated]
+- Surpassing_chance_to_Pierce_a_target: +(40 to 60)% Surpassing chance to Pierce a target [desecrated]
+- Projectiles_have_increased_Critical_Hit_Chance_against_Enemies_further_than_m: Projectiles have (25 to 34)% increased Critical Hit Chance against Enemies further than (6)m [desecrated]
+- increased_Immobilisation_Buildup: (25 to 34)% increased Immobilisation Buildup [desecrated]
+- increased_Attack_Speed: (14 to 16)% increased Attack Speed [essence]
+- to_Level_of_all_Attack_Skills: +(2) to Level of all Attack Skills [essence]
+- chance_to_gain_Onslaught_on_Killing_Hits_with_this_Weapon: (20 to 25)% chance to gain Onslaught on Killing Hits with this Weapon [essence]
+- increased_Critical_Hit_Chance: (37 to 46)% increased Critical Hit Chance [essence]
+- increased_Explicit_Physical_Modifier_magnitudes: (10 to 15)% increased Explicit Physical Modifier magnitudes [influence]
+- increased_Explicit_Fire_Modifier_magnitudes: (15 to 20)% increased Explicit Fire Modifier magnitudes [influence]
+- increased_Explicit_Lightning_Modifier_magnitudes: (15 to 20)% increased Explicit Lightning Modifier magnitudes [influence]
+- increased_Explicit_Cold_Modifier_magnitudes: (15 to 20)% increased Explicit Cold Modifier magnitudes [influence]
+- increased_Explicit_Elemental_Damage_Modifier_magnitudes: (15 to 20)% increased Explicit Elemental Damage Modifier magnitudes [influence]
+- increased_Explicit_Chaos_Modifier_magnitudes: (15 to 20)% increased Explicit Chaos Modifier magnitudes [influence]
+- increased_Explicit_Mana_Modifier_magnitudes: (25 to 30)% increased Explicit Mana Modifier magnitudes [influence]
+- to_maximum_Runic_Ward: +(51 to 74) to maximum Runic Ward [alloy]
+- increased_Magnitude_of_Ailments_you_inflict: (20 to 30)% increased Magnitude of Ailments you inflict [alloy]
+- increased_effect_of_Socketed_Augment_Items: (20 to 30)% increased effect of Socketed Augment Items [alloy]
+- increased_Physical_Damage_to_all_Attributes: (15 to 20)% increased Physical Damage and +(7 to 10) to all Attributes [alloy]
+- increased_Effect_of_your_Mark_Skills: (40 to 50)% increased Effect of your Mark Skills [alloy]
+- Always_Poison_on_Hit_with_Attacks: Always Poison on Hit with Attacks [blood]
+- chance_to_gain_Natures_Archon_when_your_Plants_Overgrow: (20 to 30)% chance to gain Nature's Archon when your Plants Overgrow [blood]
+- Repeatable_Attacks_have_chance_to_Repeat_an_additional_time: Repeatable Attacks have (15 to 25)% chance to Repeat an additional time [blood]
+- Trigger_Toxic_Pustule_when_you_Poison_an_enemy: Trigger Toxic Pustule when you Poison an enemy [blood]
+
+## Bows: corruption, written Corrupted_Name
+
+- reduced_Attribute_Requirements: (10 to 20)% reduced Attribute Requirements [corrupted]
+- increased_Physical_Damage: (15 to 25)% increased Physical Damage [corrupted]
+- Adds_to_Fire_Damage: Adds (9 to 14) to (15 to 22) Fire Damage [corrupted]
+- Adds_to_Cold_Damage: Adds (8 to 12) to (13 to 19) Cold Damage [corrupted]
+- Adds_to_Lightning_Damage: Adds (1 to 2) to (29 to 43) Lightning Damage [corrupted]
+- Adds_to_Chaos_damage: Adds (7 to 11) to (12 to 18) Chaos damage [corrupted]
+- increased_Attack_Speed: (6 to 8)% increased Attack Speed [corrupted]
+- to_Critical_Damage_Bonus: +(5 to 10)% to Critical Damage Bonus [corrupted]
+- chance_to_Maim_on_Hit: (10 to 15)% chance to Maim on Hit [corrupted]
+- increased_Elemental_Damage_with_Attacks: (20 to 30)% increased Elemental Damage with Attacks [corrupted]
+- Bow_Attacks_fire_an_additional_Arrow: Bow Attacks fire an additional Arrow [corrupted]
+
+## Bows: runes and other socketed items, up to 4
+
+- Opilotis_Soul_Core_of_Assault: 50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge
+- Guatelitzis_Soul_Core_of_Endurance: 50% chance when you gain an Endurance Charge to gain an additional Endurance Charge
+- Xopecs_Soul_Core_of_Power: 50% chance when you gain a Power Charge to gain an additional Power Charge
+- Cholotls_Soul_Core_of_War: Projectiles have 20% chance to Chain an additional time from terrain
+- Citaqualotls_Soul_Core_of_Foulness: Adds 19 to 29 Chaos damage
+- Jiquanis_Soul_Core_of_Automation: +1 to Level of all Totem Skill Gems
+- Jiquanis_Soul_Core_of_Malediction: +1 to Level of all Curse Skills
+- Jiquanis_Soul_Core_of_Targeting: +1 to Level of all Mark Skills
+- Jiquanis_Soul_Core_of_Rallying: +1 to Level of all Warcry Skill Gems
+- Jiquanis_Soul_Core_of_Radiance: +1 to Level of all Herald Skill Gems
+- Jiquanis_Soul_Core_of_Severing: +1 to Level of all Strike Skill Gems
+- Jiquanis_Soul_Core_of_Rippling: +1 to Level of all Nova Skill Gems
+- Jiquanis_Soul_Core_of_Quaking: +1 to Level of all Slam Skill Gems
+- Jiquanis_Soul_Core_of_Munitions: +1 to Level of all Grenade Skill Gems
+- Jiquanis_Soul_Core_of_Snares: +1 to Level of all Hazard Skill Gems
+- Jiquanis_Soul_Core_of_Abundance: +1 to Level of all Plant Skill Gems
+- Jiquanis_Soul_Core_of_Squalls: +1 to Level of all Wind Skill Gems
+- Jiquanis_Soul_Core_of_Thundering: +1 to Level of all Storm Skill Gems
+- Soul_Core_of_Vizoma: +150 to Accuracy Rating
+- Soul_Core_of_Tacati: 25% increased Magnitude of Poison you inflict
+- Soul_Core_of_Opiloti: 40% increased Magnitude of Bleeding you inflict
+- Soul_Core_of_Jiquani: Recover 5% of maximum Life on Kill
+- Soul_Core_of_Zalatl: Recover 4% of maximum Mana on Kill
+- Soul_Core_of_Citaqualotl: 40% increased Elemental Damage with Attacks
+- Soul_Core_of_Puhuarte: 40% increased Ignite Magnitude
+- Soul_Core_of_Tzamoto: 60% increased Freeze Buildup
+- Soul_Core_of_Xopec: 25% increased Magnitude of Shock you inflict
+- Soul_Core_of_Azcapa: +15 to Spirit
+- Soul_Core_of_Topotante: Attacks with this Weapon Penetrate 25% Elemental Resistances
+- Soul_Core_of_Quipolatl: 5% increased Attack Speed
+- Soul_Core_of_Ticaba: +5% to Critical Damage Bonus
+- Soul_Core_of_Atmohua: Convert 40% of Requirements to Strength
+- Soul_Core_of_Cholotl: Convert 40% of Requirements to Dexterity
+- Soul_Core_of_Zantipi: Convert 40% of Requirements to Intelligence
+- Desert_Rune: Adds 7 to 11 Fire Damage
+- Glacial_Rune: Adds 6 to 10 Cold Damage
+- Storm_Rune: Adds 1 to 20 Lightning Damage
+- Iron_Rune: 16% increased Physical Damage
+- Body_Rune: Leeches 6% of Physical Damage as Life
+- Mind_Rune: Leeches 6% of Physical Damage as Mana
+- Rebirth_Rune: Gain 25 Life per enemy killed
+- Inspiration_Rune: Gain 20 Mana per enemy killed
+- Stone_Rune: Causes 30% increased Stun Buildup
+- Vision_Rune: +90 to Accuracy Rating
+- Lesser_Desert_Rune: Adds 4 to 6 Fire Damage
+- Lesser_Glacial_Rune: Adds 3 to 5 Cold Damage
+- Lesser_Storm_Rune: Adds 1 to 10 Lightning Damage
+- Lesser_Iron_Rune: 14% increased Physical Damage
+- Lesser_Body_Rune: Leeches 5% of Physical Damage as Life
+- Lesser_Mind_Rune: Leeches 5% of Physical Damage as Mana
+- Lesser_Rebirth_Rune: Gain 15 Life per enemy killed
+- Lesser_Inspiration_Rune: Gain 10 Mana per enemy killed
+- Lesser_Stone_Rune: Causes 20% increased Stun Buildup
+- Lesser_Vision_Rune: +60 to Accuracy Rating
+- Greater_Desert_Rune: Adds 13 to 16 Fire Damage
+- Greater_Glacial_Rune: Adds 9 to 15 Cold Damage
+- Greater_Storm_Rune: Adds 1 to 30 Lightning Damage
+- Greater_Iron_Rune: 18% increased Physical Damage
+- Greater_Body_Rune: Leeches 7% of Physical Damage as Life
+- Greater_Mind_Rune: Leeches 7% of Physical Damage as Mana
+- Greater_Rebirth_Rune: Gain 35 Life per enemy killed
+- Greater_Inspiration_Rune: Gain 30 Mana per enemy killed
+- Greater_Stone_Rune: Causes 40% increased Stun Buildup
+- Greater_Vision_Rune: +120 to Accuracy Rating
+- Perfect_Desert_Rune: Adds 17 to 20 Fire Damage
+- Perfect_Glacial_Rune: Adds 16 to 20 Cold Damage
+- Perfect_Storm_Rune: Adds 1 to 40 Lightning Damage
+- Perfect_Iron_Rune: 20% increased Physical Damage
+- Perfect_Body_Rune: Leeches 8% of Physical Damage as Life
+- Perfect_Mind_Rune: Leeches 8% of Physical Damage as Mana
+- Perfect_Rebirth_Rune: Gain 45 Life per enemy killed
+- Perfect_Inspiration_Rune: Gain 40 Mana per enemy killed
+- Perfect_Stone_Rune: Causes 50% increased Stun Buildup
+- Perfect_Vision_Rune: +150 to Accuracy Rating
+- Lesser_Robust_Rune: +6 to Strength
+- Robust_Rune: +9 to Strength
+- Greater_Robust_Rune: +12 to Strength
+- Perfect_Robust_Rune: +15 to Strength
+- Lesser_Adept_Rune: +6 to Dexterity
+- Adept_Rune: +9 to Dexterity
+- Greater_Adept_Rune: +12 to Dexterity
+- Perfect_Adept_Rune: +15 to Dexterity
+- Lesser_Resolve_Rune: +6 to Intelligence
+- Resolve_Rune: +9 to Intelligence
+- Greater_Resolve_Rune: +12 to Intelligence
+- Perfect_Resolve_Rune: +15 to Intelligence
+- Lesser_Tempered_Rune: Adds 3 to 4 Physical Damage
+- Tempered_Rune: Adds 6 to 9 Physical Damage
+- Greater_Tempered_Rune: Adds 9 to 12 Physical Damage
+- Greater_Rune_of_Leadership: Minions Gain 10% of their Physical Damage as Extra Lightning Damage
+- Greater_Rune_of_Tithing: Meta Skills gain 10% increased Energy
+- Greater_Rune_of_Alacrity: 8% increased Skill Speed
+- Greater_Rune_of_Nobility: Attacks with this Weapon have 10% chance to inflict Exposure
+- Saqawals_Rune_of_the_Sky: Gain 5% of Damage as Extra Damage of all Elements
+- Fenumus_Rune_of_Agony: Gain 13% of Damage as Extra Chaos Damage
+- Farruls_Rune_of_the_Hunt: 50% increased Attack Damage against Rare or Unique Enemies
+- Countess_Seskes_Rune_of_Archery: Bow Attacks fire an additional Arrow
+- Thane_Myrks_Rune_of_Summer: Adds 23 to 34 Fire Damage to Attacks against Ignited Enemies
+- Lady_Hestras_Rune_of_Winter: Adds 19 to 28 Cold Damage against Chilled Enemies
+- Thane_Lelds_Rune_of_Spring: Adds 1 to 60 Lightning Damage against Shocked Enemies
+- Masterwork_Rune: Upgrades a socketed Rune
+- Warding_Rune_of_Disintegration: Attacks Break Armour equal to 15% of maximum Runic Ward
+- Warding_Rune_of_Annihilation: Attacks spend 5% of your maximum Runic Ward if possible to gain that much added Physical damage
+- Warding_Rune_of_Armature: Gain maximum Runic Ward equal to 15% of this Weapon's maximum damage
+- Passion_of_Aldur: Transforms all Cold and Lightning modifiers on the item into equivalent Fire modifiers
+- Breath_of_Aldur: When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers
+- Ire_of_Aldur: Transforms all Fire and Cold modifiers on the item into equivalent Lightning modifiers
+- Betrayal_of_Aldur: Transforms all Fire, Cold and Lightning modifiers on the item into equivalent Chaos modifiers
+- Ancient_Rune_of_Splinters: Bow Attacks have +50% Surpassing chance to fire an additional Projectile
+- Rune_of_Vitality: +80 to maximum Life
+- Rune_of_Liberation: +1 Charm Slot
+- Rune_of_Accumulation: On Hitting an enemy, gains maximum added Cold damage equal to the enemy's Power for 20 seconds, up to a total of 32
+- Serles_Triumph: +1 Suffix Modifier allowed
+- Astrids_Creativity: Can have 1 additional Crafted Modifier
+- Thruds_Might: Can roll Destruction modifiers
+- Aldurs_Legacy: When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power
+- Legacy_of_Quill_Rain: 50% increased Attack Speed; 20% less Attack Damage
+- Legacy_of_Ironbound: Hits with this weapon have 1 to 3 Added Physical Damage per 1% Block Chance
+- Idol_of_Thruldana: Poisons you inflict deal Damage 10% slower; Targets can be affected by +1 of your Poisons at the same time
+- Idol_of_the_Sycophant: Gain 20% of Damage as Extra Damage of a random Element; -20% to all Elemental Resistances
+- Idol_of_the_Martyr: 25% reduced Spirit; Meta Skills gain 40% increased Energy
+- Idol_of_the_Pharisee: Gain 2% of Damage as Extra Physical Damage per ten percent missing Mana; 30% reduced maximum Mana

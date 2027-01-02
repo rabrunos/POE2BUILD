@@ -1,0 +1,157 @@
+# Normal, magic and rare rings
+
+Put an item together as Rare:Base:Modifier,Modifier. Each modifier shows its best tier with its lowest and highest value, and the site uses the highest. A mark such as [essence] or [desecrated] says where a modifier comes from. Without a mark it is a regular one.
+
+
+## Rings: bases
+
+- Biostatic_Ring (level 52): +1% to all maximum Resistances
+- Oneiric_Ring (level 47): (11-23)% increased Chaos Damage
+- Unset_Ring (level 44): Grants 1 additional Skill Slot
+- Gold_Ring (level 40): (6-15)% increased Rarity of Items found
+- Vitalic_Ring (level 40): (4-6)% increased maximum Life
+- Mnemonic_Ring (level 40): (4-6)% increased maximum Mana
+- Kinetic_Ring (level 40): Adds (6-9) to (11-15) Physical Damage to Attacks
+- Grasping_Ring (level 40): This item gains bonuses from Socketed Items as though it was Gloves
+- Breach_Ring (level 40): +20% to Maximum Quality
+- Refined_Breach_Ring (level 40): +25% to Maximum Quality
+- Prismatic_Ring (level 35): +(7-10)% to all Elemental Resistances
+- Pearl_Ring (level 32): (7-10)% increased Cast Speed
+- Emerald_Ring (level 26): +(120-160) to Accuracy Rating
+- Amethyst_Ring (level 20): +(7-13)% to Chaos Resistance
+- Topaz_Ring (level 16): +(20-30)% to Lightning Resistance
+- Golden_Hoop (level 12): +(8-12) to all Attributes
+- Sapphire_Ring (level 12): +(20-30)% to Cold Resistance
+- Ruby_Ring (level 8): +(20-30)% to Fire Resistance
+- Iron_Ring: Adds 1 to 4 Physical Damage to Attacks
+- Lazuli_Ring: +(20-30) to maximum Mana
+- Abyssal_Signet: Inflict Abyssal Wasting on Hit
+- Two_Stone_Ring: +(12-16)% to Fire and Cold Resistances
+- Ring: no numbers of its own
+- Dusk_Ring: +1 Prefix Modifier allowed; -1 Suffix Modifier allowed
+- Gloam_Ring: -1 Prefix Modifier allowed; +1 Suffix Modifier allowed
+- Penumbra_Ring: +2 Prefix Modifiers allowed; -2 Suffix Modifiers allowed
+- Tenebrous_Ring: -2 Prefix Modifiers allowed; +2 Suffix Modifiers allowed
+
+## Rings: prefixes
+
+- to_maximum_Life: +(120 to 139) to maximum Life
+- to_maximum_Mana: +(165 to 179) to maximum Mana
+- to_Evasion_Rating: +(203 to 233) to Evasion Rating
+- Adds_to_Physical_Damage_to_Attacks: Adds (12 to 19) to (22 to 32) Physical Damage to Attacks
+- Adds_to_Fire_damage_to_Attacks: Adds (25 to 29) to (37 to 45) Fire damage to Attacks
+- Adds_to_Cold_damage_to_Attacks: Adds (21 to 24) to (32 to 37) Cold damage to Attacks
+- Adds_to_Lightning_damage_to_Attacks: Adds (1 to 4) to (60 to 71) Lightning damage to Attacks
+- to_Accuracy_Rating: +(347 to 450) to Accuracy Rating
+- increased_Rarity_of_Items_found: (16 to 19)% increased Rarity of Items found
+- increased_Fire_Damage: (35 to 40)% increased Fire Damage
+- increased_Cold_Damage: (35 to 40)% increased Cold Damage
+- increased_Lightning_Damage: (35 to 40)% increased Lightning Damage
+- increased_Chaos_Damage: (35 to 40)% increased Chaos Damage
+- Minions_deal_increased_Damage: Minions deal (28 to 31)% increased Damage
+- Minions_have_increased_maximum_Life: Minions have (27 to 30)% increased maximum Life
+- increased_Spell_Damage: (35 to 39)% increased Spell Damage
+- increased_Mana_Cost_Efficiency_of_Spells: (23 to 26)% increased Mana Cost Efficiency of Spells
+- increased_effect_of_Arcane_Surge_on_you: (33 to 39)% increased effect of Arcane Surge on you
+- increased_Curse_Magnitudes: (10 to 12)% increased Curse Magnitudes
+- increased_Attack_Damage_while_on_Low_Life: (15 to 25)% increased Attack Damage while on Low Life [desecrated]
+- Remnants_you_create_have_increased_effect: Remnants you create have (8 to 15)% increased effect [desecrated]
+- Minions_deal_increased_Damage_if_youve_Hit_Recently: Minions deal (15 to 25)% increased Damage if you've Hit Recently [desecrated]
+- increased_Spell_Damage_while_on_Full_Energy_Shield: (15 to 25)% increased Spell Damage while on Full Energy Shield [desecrated]
+- increased_Magnitude_of_Shock_if_youve_consumed_a_Frenzy_Charge_Recently: (20 to 30)% increased Magnitude of Shock if you've consumed a Frenzy Charge Recently [desecrated]
+- increased_Magnitude_of_Ignite_if_youve_consumed_an_Endurance_Charge_Recently: (20 to 30)% increased Magnitude of Ignite if you've consumed an Endurance Charge Recently [desecrated]
+- increased_Freeze_Buildup_if_youve_consumed_an_Power_Charge_Recently: (20 to 30)% increased Freeze Buildup if you've consumed an Power Charge Recently [desecrated]
+- to_maximum_Life: +(80 to 99) to maximum Life [essence]
+- to_maximum_Mana: +(90 to 104) to maximum Mana [essence]
+- to_Strength_Dexterity_or_Intelligence: +(25 to 27) to Strength, Dexterity or Intelligence [essence]
+- increased_maximum_Mana: (4 to 6)% increased maximum Mana [essence]
+- to_Maximum_Quality: +(20)% to Maximum Quality [essence]
+- to_maximum_Runic_Ward: +(37 to 49) to maximum Runic Ward [alloy]
+- increased_Explicit_Resistance_Modifier_magnitudes: (20 to 30)% increased Explicit Resistance Modifier magnitudes [alloy]
+- Offering_Skills_have_increased_Buff_effect: Offering Skills have (16 to 23)% increased Buff effect [genesis]
+- Minions_Break_Armour_equal_to_of_Physical_damage_dealt: Minions Break Armour equal to (2 to 4)% of Physical damage dealt [genesis]
+- Minions_have_increased_Magnitude_of_Damaging_Ailments: Minions have (35 to 45)% increased Magnitude of Damaging Ailments [genesis]
+- Gain_of_Damage_as_Extra_Lightning_Damage_with_Spells: Gain (8 to 12)% of Damage as Extra Lightning Damage with Spells [genesis]
+- Gain_of_Damage_as_Extra_Fire_Damage_with_Spells: Gain (8 to 12)% of Damage as Extra Fire Damage with Spells [genesis]
+- Gain_of_Damage_as_Extra_Cold_Damage_with_Spells: Gain (8 to 12)% of Damage as Extra Cold Damage with Spells [genesis]
+- Spells_Gain_of_Damage_as_extra_Chaos_Damage: Spells Gain (8 to 12)% of Damage as extra Chaos Damage [genesis]
+- of_Damage_is_taken_from_Mana_before_Life: (8 to 12)% of Damage is taken from Mana before Life [genesis]
+
+## Rings: suffixes
+
+- to_Strength: +(31 to 33) to Strength
+- to_Dexterity: +(31 to 33) to Dexterity
+- to_Intelligence: +(31 to 33) to Intelligence
+- to_all_Attributes: +(11 to 13) to all Attributes
+- to_Fire_Resistance: +(41 to 45)% to Fire Resistance
+- to_Cold_Resistance: +(41 to 45)% to Cold Resistance
+- to_Lightning_Resistance: +(41 to 45)% to Lightning Resistance
+- to_all_Elemental_Resistances: +(15 to 16)% to all Elemental Resistances
+- to_Chaos_Resistance: +(24 to 27)% to Chaos Resistance
+- Life_Regeneration_per_second: (13.1 to 18) Life Regeneration per second
+- increased_Mana_Regeneration_Rate: (60 to 69)% increased Mana Regeneration Rate
+- Leech_of_Physical_Attack_Damage_as_Life: Leech (7 to 7.9)% of Physical Attack Damage as Life
+- Leech_of_Physical_Attack_Damage_as_Mana: Leech (6 to 6.9)% of Physical Attack Damage as Mana
+- Gain_Life_per_enemy_killed: Gain (41 to 53) Life per enemy killed
+- Gain_Mana_per_enemy_killed: Gain (21 to 27) Mana per enemy killed
+- increased_Rarity_of_Items_found: (15 to 18)% increased Rarity of Items found
+- increased_Mana_Regeneration_Rate_increased_Light_Radius: (18 to 22)% increased Mana Regeneration Rate and (15)% increased Light Radius
+- Minions_have_to_all_Elemental_Resistances: Minions have +(23 to 25)% to all Elemental Resistances
+- Minions_have_increased_Attack_and_Cast_Speed: Minions have (9 to 10)% increased Attack and Cast Speed
+- Minions_have_increased_Critical_Hit_Chance: Minions have (45 to 52)% increased Critical Hit Chance
+- Minions_have_increased_Critical_Damage_Bonus: Minions have (31 to 35)% increased Critical Damage Bonus
+- increased_Critical_Hit_Chance_for_Spells: (22 to 25)% increased Critical Hit Chance for Spells
+- increased_Critical_Spell_Damage_Bonus: (26 to 29)% increased Critical Spell Damage Bonus
+- to_Level_of_all_Spell_Skills: +(1) to Level of all Spell Skills
+- Spell_Skills_have_increased_Area_of_Effect: Spell Skills have (12 to 14)% increased Area of Effect
+- Remnants_can_be_collected_from_further_away: Remnants can be collected from (44 to 51)% further away
+- increased_Cast_Speed: (19 to 20)% increased Cast Speed
+- to_Lightning_and_Chaos_Resistances: +(13 to 17)% to Lightning and Chaos Resistances [desecrated]
+- to_Strength_and_Dexterity: +(9 to 15) to Strength and Dexterity [desecrated]
+- to_Fire_and_Chaos_Resistances: +(13 to 17)% to Fire and Chaos Resistances [desecrated]
+- to_Strength_and_Intelligence: +(9 to 15) to Strength and Intelligence [desecrated]
+- to_Cold_and_Chaos_Resistances: +(13 to 17)% to Cold and Chaos Resistances [desecrated]
+- to_Dexterity_and_Intelligence: +(9 to 15) to Dexterity and Intelligence [desecrated]
+- increased_Skill_Speed: (3 to 6)% increased Skill Speed [desecrated]
+- Recover_of_maximum_Life_on_Kill: Recover (2 to 3)% of maximum Life on Kill [desecrated]
+- increased_Skill_Effect_Duration: (8 to 12)% increased Skill Effect Duration [desecrated]
+- Remnants_can_be_collected_from_further_away: Remnants can be collected from (20 to 30)% further away [desecrated]
+- increased_Exposure_Effect: (10 to 15)% increased Exposure Effect [desecrated]
+- increased_Cooldown_Recovery_Rate: (8 to 12)% increased Cooldown Recovery Rate [desecrated]
+- Recover_of_maximum_Mana_on_Kill: Recover (2 to 3)% of maximum Mana on Kill [desecrated]
+- increased_amount_of_Life_Leeched: (12 to 20)% increased amount of Life Leeched [desecrated]
+- increased_amount_of_Mana_Leeched: (12 to 20)% increased amount of Mana Leeched [desecrated]
+- to_Chaos_Resistance: +(16 to 19)% to Chaos Resistance [essence]
+- increased_Mana_Regeneration_Rate: (50 to 59)% increased Mana Regeneration Rate [essence]
+- to_Fire_Resistance: +(31 to 35)% to Fire Resistance [essence]
+- to_Cold_Resistance: +(31 to 35)% to Cold Resistance [essence]
+- to_Lightning_Resistance: +(31 to 35)% to Lightning Resistance [essence]
+- increased_Rarity_of_Items_found: (15 to 18)% increased Rarity of Items found [essence]
+- increased_Attack_Speed: (7 to 9)% increased Attack Speed [alloy]
+- to_maximum_number_of_Elemental_Infusions: +(1) to maximum number of Elemental Infusions [genesis]
+- Temporary_Minion_Skills_have_to_Limit_of_Minions_summoned: Temporary Minion Skills have +(1) to Limit of Minions summoned [genesis]
+- Minions_have_increased_Skill_Speed_with_Command_Skills: Minions have (20 to 30)% increased Skill Speed with Command Skills [genesis]
+- Minions_have_increased_Cooldown_Recovery_Rate: Minions have (21 to 29)% increased Cooldown Recovery Rate [genesis]
+- increased_Exposure_Effect: (25 to 35)% increased Exposure Effect [genesis]
+- Invocated_skills_have_increased_Maximum_Energy: Invocated skills have (25 to 35)% increased Maximum Energy [genesis]
+- increased_Magnitude_of_Impales_inflicted_with_Spells: (20 to 30)% increased Magnitude of Impales inflicted with Spells [genesis]
+- to_Level_of_all_Wind_Skill_Gems: +(1) to Level of all Wind Skill Gems [blood]
+- Enemies_in_your_Storms_have_to_all_Elemental_Resistances: Enemies in your Storms have -(25 to 15)% to all Elemental Resistances [blood]
+- increased_Skill_Speed_while_in_Storm_Skills_you_use_yourself: (10 to 12)% increased Skill Speed while in Storm Skills you use yourself [blood]
+- Break_of_Armour_on_Heavy_Stunning_an_Enemy: Break (10 to 25)% of Armour on Heavy Stunning an Enemy [blood]
+- increased_Reservation_Efficiency_of_Skills: (5 to 10)% increased Reservation Efficiency of Skills [blood]
+
+## Rings: corruption, written Corrupted_Name
+
+- to_maximum_Mana: +(20 to 25) to maximum Mana [corrupted]
+- to_Chaos_Resistance: +(13 to 19)% to Chaos Resistance [corrupted]
+- increased_Life_Regeneration_rate: (15 to 25)% increased Life Regeneration rate [corrupted]
+- increased_Mana_Regeneration_Rate: (20 to 30)% increased Mana Regeneration Rate [corrupted]
+- to_all_Elemental_Resistances: +(5 to 10)% to all Elemental Resistances [corrupted]
+- increased_Rarity_of_Items_found: (10 to 15)% increased Rarity of Items found [corrupted]
+- increased_Damage: (20 to 30)% increased Damage [corrupted]
+- increased_Skill_Speed: (4 to 6)% increased Skill Speed [corrupted]
+- increased_Critical_Damage_Bonus: (15 to 20)% increased Critical Damage Bonus [corrupted]
+- to_Strength: +(10 to 15) to Strength [corrupted]
+- to_Dexterity: +(10 to 15) to Dexterity [corrupted]
+- to_Intelligence: +(10 to 15) to Intelligence [corrupted]

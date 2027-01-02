@@ -1,0 +1,408 @@
+# Normal, magic and rare jewels
+
+Put an item together as Rare:Base:Modifier,Modifier. Each modifier shows its best tier with its lowest and highest value, and the site uses the highest. A mark such as [essence] or [desecrated] says where a modifier comes from. Without a mark it is a regular one.
+
+
+## Jewels: bases
+
+- Ruby: no numbers of its own
+- Emerald: no numbers of its own
+- Sapphire: no numbers of its own
+- Diamond: no numbers of its own
+- Time_Lost_Ruby: no numbers of its own
+- Time_Lost_Emerald: no numbers of its own
+- Time_Lost_Sapphire: no numbers of its own
+- Time_Lost_Diamond: no numbers of its own
+
+## Jewels: prefixes
+
+- increased_Area_of_Effect: (4 to 6)% increased Area of Effect
+- increased_Armour: (12 to 18)% increased Armour
+- Break_increased_Armour: Break (8 to 12)% increased Armour
+- increased_Attack_Damage: (8 to 12)% increased Attack Damage
+- increased_Block_chance: (4 to 6)% increased Block chance
+- increased_Magnitude_of_Damaging_Ailments_you_inflict_with_Critical_Hits: (12 to 18)% increased Magnitude of Damaging Ailments you inflict with Critical Hits
+- increased_Damage_against_Enemies_with_Fully_Broken_Armour: (16 to 24)% increased Damage against Enemies with Fully Broken Armour
+- increased_Elemental_Damage: (8 to 12)% increased Elemental Damage
+- Empowered_Attacks_deal_increased_Damage: Empowered Attacks deal (12 to 18)% increased Damage
+- increased_Fire_Damage: (8 to 12)% increased Fire Damage
+- Damage_Penetrates_Fire_Resistance: Damage Penetrates (6 to 9)% Fire Resistance
+- increased_Ignite_Magnitude: (8 to 12)% increased Ignite Magnitude
+- increased_Damage_with_Maces: (9 to 12)% increased Damage with Maces
+- to_Maximum_Rage: +(1 to 2) to Maximum Rage
+- increased_Melee_Damage: (8 to 12)% increased Melee Damage
+- Minions_have_increased_Area_of_Effect: Minions have (5 to 8)% increased Area of Effect
+- Minions_have_increased_maximum_Life: Minions have (8 to 12)% increased maximum Life
+- increased_Global_Physical_Damage: (8 to 12)% increased Global Physical Damage
+- increased_Armour_Evasion_and_Energy_Shield_from_Equipped_Shield: (20 to 30)% increased Armour, Evasion and Energy Shield from Equipped Shield
+- increased_Magnitude_of_Bleeding_you_inflict: (8 to 12)% increased Magnitude of Bleeding you inflict
+- increased_Damage_with_Swords: (9 to 12)% increased Damage with Swords
+- increased_Thorns_damage: (12 to 18)% increased Thorns damage
+- increased_Totem_Damage: (12 to 16)% increased Totem Damage
+- increased_Totem_Life: (12 to 18)% increased Totem Life
+- increased_Damage_with_Warcries: (12 to 18)% increased Damage with Warcries
+- Banner_Skills_have_increased_Area_of_Effect: Banner Skills have (9 to 12)% increased Area of Effect
+- increased_Presence_Area_of_Effect: (16 to 24)% increased Presence Area of Effect
+- increased_Damage_while_Shapeshifted: (5 to 15)% increased Damage while Shapeshifted
+- increased_Damage_with_Plant_Skills: (5 to 15)% increased Damage with Plant Skills
+- increased_Effect_of_Suffixes: (40 to 60)% increased Effect of Suffixes [emotion]
+- Suffix_Modifier_allowed: +(1) Suffix Modifier allowed [emotion]
+- increased_Spell_Damage_increased_Armour: (4 to 8)% increased Spell Damage and (5 to 10)% increased Armour [desecrated]
+- increased_Spell_Damage_increased_Evasion_Rating: (4 to 8)% increased Spell Damage and (5 to 10)% increased Evasion Rating [desecrated]
+- increased_Spell_Damage_increased_maximum_Energy_Shield: (4 to 8)% increased Spell Damage and (5 to 10)% increased maximum Energy Shield [desecrated]
+- increased_Armour_increased_Attack_Damage: (5 to 10)% increased Armour and (4 to 8)% increased Attack Damage [desecrated]
+- increased_Evasion_Rating_increased_Attack_Damage: (5 to 10)% increased Evasion Rating and (4 to 8)% increased Attack Damage [desecrated]
+- increased_maximum_Energy_Shield_increased_Attack_Damage: (5 to 10)% increased maximum Energy Shield and (4 to 8)% increased Attack Damage [desecrated]
+- increased_Armour_Minions_deal_increased_Damage: (5 to 10)% increased Armour and Minions deal (4 to 8)% increased Damage [desecrated]
+- increased_Evasion_Rating_Minions_deal_increased_Damage: (5 to 10)% increased Evasion Rating and Minions deal (4 to 8)% increased Damage [desecrated]
+- increased_maximum_Energy_Shield_Minions_deal_increased_Damage: (5 to 10)% increased maximum Energy Shield and Minions deal (4 to 8)% increased Damage [desecrated]
+- increased_Armour_increased_Thorns_damage: (5 to 10)% increased Armour and (4 to 8)% increased Thorns damage [desecrated]
+- increased_Evasion_Rating_increased_Thorns_damage: (5 to 10)% increased Evasion Rating and (4 to 8)% increased Thorns damage [desecrated]
+- increased_maximum_Energy_Shield_increased_Thorns_damage: (5 to 10)% increased maximum Energy Shield and (4 to 8)% increased Thorns damage [desecrated]
+- increased_Armour_increased_Totem_Damage: (5 to 10)% increased Armour and (4 to 8)% increased Totem Damage [desecrated]
+- increased_Evasion_Rating_increased_Totem_Damage: (5 to 10)% increased Evasion Rating and (4 to 8)% increased Totem Damage [desecrated]
+- increased_maximum_Energy_Shield_increased_Totem_Damage: (5 to 10)% increased maximum Energy Shield and (4 to 8)% increased Totem Damage [desecrated]
+- increased_Fire_Damage_Damage_Penetrates_Fire_Resistance: (4 to 8)% increased Fire Damage and Damage Penetrates (4 to 7)% Fire Resistance [desecrated]
+- increased_Lightning_Damage_Damage_Penetrates_Lightning_Resistance: (4 to 8)% increased Lightning Damage and Damage Penetrates (4 to 7)% Lightning Resistance [desecrated]
+- increased_Cold_Damage_Damage_Penetrates_Cold_Resistance: (4 to 8)% increased Cold Damage and Damage Penetrates (4 to 7)% Cold Resistance [desecrated]
+- increased_Warcry_Buff_Effect_increased_Damage_with_Warcries: (4 to 8)% increased Warcry Buff Effect and (5 to 10)% increased Damage with Warcries [desecrated]
+- Companions_deal_increased_Damage_Companions_have_increased_maximum_Life: Companions deal (5 to 10)% increased Damage and Companions have (5 to 10)% increased maximum Life [desecrated]
+- increased_Global_Physical_Damage_Break_increased_Armour: (4 to 8)% increased Global Physical Damage and Break (4 to 8)% increased Armour [desecrated]
+- increased_Elemental_Damage_increased_Magnitude_of_Ailments_you_inflict: (4 to 8)% increased Elemental Damage and (4 to 8)% increased Magnitude of Ailments you inflict [desecrated]
+- increased_Chaos_Damage_increased_Withered_Magnitude: (4 to 8)% increased Chaos Damage and (3 to 6)% increased Withered Magnitude [desecrated]
+- Minions_have_increased_maximum_Life: Minions have (4 to 8)% increased maximum Life [desecrated]
+- increased_Presence_Area_of_Effect_Aura_Skills_have_increased_Magnitudes: (8 to 15)% increased Presence Area of Effect and Aura Skills have (2 to 4)% increased Magnitudes [desecrated]
+- increased_Exposure_Effect: (4 to 8)% increased Exposure Effect [desecrated]
+- increased_Magnitude_of_Abyssal_Wasting_you_inflict: (10 to 20)% increased Magnitude of Abyssal Wasting you inflict [desecrated]
+- increased_Accuracy_Rating: (6 to 9)% increased Accuracy Rating
+- increased_Magnitude_of_Ailments_you_inflict: (8 to 12)% increased Magnitude of Ailments you inflict
+- increased_Blind_Effect: (6 to 9)% increased Blind Effect
+- increased_Damage_with_Hits_against_Rare_and_Unique_Enemies: (12 to 18)% increased Damage with Hits against Rare and Unique Enemies
+- increased_Accuracy_Rating_with_Bows: (8 to 12)% increased Accuracy Rating with Bows
+- increased_Damage_with_Bows: (9 to 12)% increased Damage with Bows
+- increased_Damage_while_you_have_an_active_Charm: (12 to 18)% increased Damage while you have an active Charm
+- increased_Damage_with_Crossbows: (9 to 12)% increased Damage with Crossbows
+- increased_Evasion_Rating: (12 to 18)% increased Evasion Rating
+- Herald_Skills_deal_increased_Damage: Herald Skills deal (16 to 24)% increased Damage
+- increased_Lightning_Damage: (8 to 12)% increased Lightning Damage
+- Damage_Penetrates_Lightning_Resistance: Damage Penetrates (6 to 9)% Lightning Resistance
+- increased_Effect_of_your_Mark_Skills: (4 to 8)% increased Effect of your Mark Skills
+- increased_Magnitude_of_Poison_you_inflict: (8 to 12)% increased Magnitude of Poison you inflict
+- increased_Projectile_Damage: (8 to 12)% increased Projectile Damage
+- increased_Projectile_Speed: (4 to 8)% increased Projectile Speed
+- increased_Damage_with_Quarterstaves: (9 to 12)% increased Damage with Quarterstaves
+- increased_bonuses_gained_from_Equipped_Quiver: (4 to 6)% increased bonuses gained from Equipped Quiver
+- increased_Magnitude_of_Shock_you_inflict: (10 to 15)% increased Magnitude of Shock you inflict
+- increased_Damage_with_Spears: (9 to 12)% increased Damage with Spears
+- increased_Projectile_Damage_if_youve_dealt_a_Melee_Hit_in_the_past_eight_seconds: (12 to 18)% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds
+- increased_Melee_Damage_if_youve_dealt_a_Projectile_Attack_Hit_in_the_past_eight_seconds: (12 to 18)% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds
+- increased_Parry_Damage: (16 to 24)% increased Parry Damage
+- Companions_deal_increased_Damage: Companions deal (12 to 18)% increased Damage
+- Companions_have_increased_maximum_Life: Companions have (12 to 18)% increased maximum Life
+- increased_Hazard_Damage: (12 to 18)% increased Hazard Damage
+- increased_Damage_with_Ambushing_Skills: (10 to 15)% increased Damage with Ambushing Skills
+- increased_Impale_Magnitude: (8 to 12)% increased Impale Magnitude
+- Surpassing_chance_to_extract_an_additional_Impale: (6 to 10)% Surpassing chance to extract an additional Impale
+- Fragment_Skills_deal_increased_Damage: Fragment Skills deal (10 to 15)% increased Damage
+- increased_Chaos_Damage: (8 to 12)% increased Chaos Damage
+- increased_Cold_Damage: (8 to 12)% increased Cold Damage
+- Damage_Penetrates_Cold_Resistance: Damage Penetrates (6 to 9)% Cold Resistance
+- increased_Damage_if_you_have_Consumed_a_Corpse_Recently: (12 to 18)% increased Damage if you have Consumed a Corpse Recently
+- increased_Area_of_Effect_of_Curses: (8 to 12)% increased Area of Effect of Curses
+- increased_Curse_Magnitudes: (2 to 4)% increased Curse Magnitudes
+- increased_Damage_with_Daggers: (9 to 12)% increased Damage with Daggers
+- increased_maximum_Energy_Shield: (12 to 18)% increased maximum Energy Shield
+- faster_start_of_Energy_Shield_Recharge: (10 to 15)% faster start of Energy Shield Recharge
+- increased_Energy_Shield_from_Equipped_Focus: (32 to 48)% increased Energy Shield from Equipped Focus
+- Minions_deal_increased_Damage: Minions deal (8 to 12)% increased Damage
+- Offerings_have_increased_Maximum_Life: Offerings have (16 to 24)% increased Maximum Life
+- increased_Spell_Damage: (8 to 12)% increased Spell Damage
+- increased_Trap_Damage: (9 to 12)% increased Trap Damage
+- Triggered_Spells_deal_increased_Spell_Damage: Triggered Spells deal (12 to 16)% increased Spell Damage
+- increased_Withered_Magnitude: (6 to 9)% increased Withered Magnitude
+- Upgrades_Radius_to_Medium: Upgrades Radius to Medium
+- Upgrades_Radius_to_Large_reduced_Effect_of_Small_Passive_Skills_in_Radius: Upgrades Radius to Large and (25)% reduced Effect of Small Passive Skills in Radius
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Area_of_Effect: Notable Passive Skills in Radius also grant (2 to 3)% increased Area of Effect
+- Small_Passive_Skills_in_Radius_also_grant_increased_Armour: Small Passive Skills in Radius also grant (2 to 3)% increased Armour
+- Small_Passive_Skills_in_Radius_also_grant_Break_increased_Armour: Small Passive Skills in Radius also grant Break (1 to 2)% increased Armour
+- Small_Passive_Skills_in_Radius_also_grant_increased_Attack_Damage: Small Passive Skills in Radius also grant (1 to 2)% increased Attack Damage
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Block_chance: Notable Passive Skills in Radius also grant (1 to 3)% increased Block chance
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Magnitude_of_Damaging_Ailments_you_inflict_with_Critical_Hits: Notable Passive Skills in Radius also grant (6 to 9)% increased Magnitude of Damaging Ailments you inflict with Critical Hits
+- Small_Passive_Skills_in_Radius_also_grant_increased_Damage_against_Enemies_with_Fully_Broken_Armour: Small Passive Skills in Radius also grant (3 to 4)% increased Damage against Enemies with Fully Broken Armour
+- Small_Passive_Skills_in_Radius_also_grant_increased_Elemental_Damage: Small Passive Skills in Radius also grant (1 to 2)% increased Elemental Damage
+- Small_Passive_Skills_in_Radius_also_grant_Empowered_Attacks_deal_increased_Damage: Small Passive Skills in Radius also grant Empowered Attacks deal (2 to 3)% increased Damage
+- Small_Passive_Skills_in_Radius_also_grant_increased_Fire_Damage: Small Passive Skills in Radius also grant (1 to 2)% increased Fire Damage
+- Small_Passive_Skills_in_Radius_also_grant_Damage_Penetrates_Fire_Resistance: Small Passive Skills in Radius also grant Damage Penetrates (1 to 2)% Fire Resistance
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Ignite_Magnitude: Notable Passive Skills in Radius also grant (4 to 6)% increased Ignite Magnitude
+- Small_Passive_Skills_in_Radius_also_grant_increased_Damage_with_Maces: Small Passive Skills in Radius also grant (1 to 2)% increased Damage with Maces
+- Notable_Passive_Skills_in_Radius_also_grant_to_Maximum_Rage: Notable Passive Skills in Radius also grant +(1) to Maximum Rage
+- Small_Passive_Skills_in_Radius_also_grant_increased_Melee_Damage: Small Passive Skills in Radius also grant (1 to 2)% increased Melee Damage
+- Notable_Passive_Skills_in_Radius_also_grant_Minions_have_increased_Area_of_Effect: Notable Passive Skills in Radius also grant Minions have (3 to 5)% increased Area of Effect
+- Small_Passive_Skills_in_Radius_also_grant_Minions_have_increased_maximum_Life: Small Passive Skills in Radius also grant Minions have (1 to 2)% increased maximum Life
+- Small_Passive_Skills_in_Radius_also_grant_increased_Global_Physical_Damage: Small Passive Skills in Radius also grant (1 to 2)% increased Global Physical Damage
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Armour_Evasion_and_Energy_Shield_from_Equipped_Shield: Notable Passive Skills in Radius also grant (9 to 14)% increased Armour, Evasion and Energy Shield from Equipped Shield
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Magnitude_of_Bleeding_you_inflict: Notable Passive Skills in Radius also grant (4 to 6)% increased Magnitude of Bleeding you inflict
+- Small_Passive_Skills_in_Radius_also_grant_increased_Damage_with_Swords: Small Passive Skills in Radius also grant (1 to 2)% increased Damage with Swords
+- Small_Passive_Skills_in_Radius_also_grant_increased_Thorns_damage: Small Passive Skills in Radius also grant (2 to 3)% increased Thorns damage
+- Small_Passive_Skills_in_Radius_also_grant_increased_Totem_Damage: Small Passive Skills in Radius also grant (2 to 3)% increased Totem Damage
+- Small_Passive_Skills_in_Radius_also_grant_increased_Totem_Life: Small Passive Skills in Radius also grant (2 to 3)% increased Totem Life
+- Small_Passive_Skills_in_Radius_also_grant_increased_Damage_with_Warcries: Small Passive Skills in Radius also grant (2 to 3)% increased Damage with Warcries
+- Small_Passive_Skills_in_Radius_also_grant_Banner_Skills_have_increased_Area_of_Effect: Small Passive Skills in Radius also grant Banner Skills have (2 to 3)% increased Area of Effect
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Presence_Area_of_Effect: Notable Passive Skills in Radius also grant (8 to 12)% increased Presence Area of Effect
+- Small_Passive_Skills_in_Radius_also_grant_increased_Damage_while_Shapeshifted: Small Passive Skills in Radius also grant (1 to 2)% increased Damage while Shapeshifted
+- Small_Passive_Skills_in_Radius_also_grant_increased_Damage_with_Plant_Skills: Small Passive Skills in Radius also grant (1 to 2)% increased Damage with Plant Skills
+- Increases_and_Reductions_to_Cold_and_Lightning_Damage_in_Radius_are_transformed_to_apply_to_Fire_Damage: Increases and Reductions to Cold and Lightning Damage in Radius are transformed to apply to Fire Damage [emotion]
+- Notable_Passive_Skills_in_Radius_also_grant_of_Damage_taken_Recouped_as_Life: Notable Passive Skills in Radius also grant (1)% of Damage taken Recouped as Life [desecrated]
+- Notable_Passive_Skills_in_Radius_also_grant_of_Damage_taken_Recouped_as_Mana: Notable Passive Skills in Radius also grant (1)% of Damage taken Recouped as Mana [desecrated]
+- Notable_Passive_Skills_in_Radius_also_grant_increased_maximum_Mana: Notable Passive Skills in Radius also grant (1)% increased maximum Mana [desecrated]
+- Notable_Passive_Skills_in_Radius_also_grant_increased_maximum_Life: Notable Passive Skills in Radius also grant (1)% increased maximum Life [desecrated]
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Global_Armour_Evasion_and_Energy_Shield: Notable Passive Skills in Radius also grant (2 to 3)% increased Global Armour, Evasion and Energy Shield [desecrated]
+- Notable_Passive_Skills_in_Radius_also_grant_of_Damage_is_taken_from_Mana_before_Life: Notable Passive Skills in Radius also grant (1)% of Damage is taken from Mana before Life [desecrated]
+- Small_Passive_Skills_in_Radius_also_grant_increased_Accuracy_Rating: Small Passive Skills in Radius also grant (1 to 2)% increased Accuracy Rating
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Magnitude_of_Ailments_you_inflict: Notable Passive Skills in Radius also grant (4 to 6)% increased Magnitude of Ailments you inflict
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Blind_Effect: Notable Passive Skills in Radius also grant (3 to 5)% increased Blind Effect
+- Small_Passive_Skills_in_Radius_also_grant_increased_Damage_with_Hits_against_Rare_and_Unique_Enemies: Small Passive Skills in Radius also grant (2 to 3)% increased Damage with Hits against Rare and Unique Enemies
+- Small_Passive_Skills_in_Radius_also_grant_increased_Accuracy_Rating_with_Bows: Small Passive Skills in Radius also grant (1 to 2)% increased Accuracy Rating with Bows
+- Small_Passive_Skills_in_Radius_also_grant_increased_Damage_with_Bows: Small Passive Skills in Radius also grant (1 to 2)% increased Damage with Bows
+- Small_Passive_Skills_in_Radius_also_grant_increased_Damage_while_you_have_an_active_Charm: Small Passive Skills in Radius also grant (2 to 3)% increased Damage while you have an active Charm
+- Small_Passive_Skills_in_Radius_also_grant_increased_Damage_with_Crossbows: Small Passive Skills in Radius also grant (1 to 2)% increased Damage with Crossbows
+- Small_Passive_Skills_in_Radius_also_grant_increased_Evasion_Rating: Small Passive Skills in Radius also grant (2 to 3)% increased Evasion Rating
+- Small_Passive_Skills_in_Radius_also_grant_Herald_Skills_deal_increased_Damage: Small Passive Skills in Radius also grant Herald Skills deal (2 to 4)% increased Damage
+- Small_Passive_Skills_in_Radius_also_grant_increased_Lightning_Damage: Small Passive Skills in Radius also grant (1 to 2)% increased Lightning Damage
+- Small_Passive_Skills_in_Radius_also_grant_Damage_Penetrates_Lightning_Resistance: Small Passive Skills in Radius also grant Damage Penetrates (1 to 2)% Lightning Resistance
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Effect_of_your_Mark_Skills: Notable Passive Skills in Radius also grant (2 to 3)% increased Effect of your Mark Skills
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Magnitude_of_Poison_you_inflict: Notable Passive Skills in Radius also grant (4 to 6)% increased Magnitude of Poison you inflict
+- Small_Passive_Skills_in_Radius_also_grant_increased_Projectile_Damage: Small Passive Skills in Radius also grant (1 to 2)% increased Projectile Damage
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Projectile_Speed: Notable Passive Skills in Radius also grant (2 to 3)% increased Projectile Speed
+- Small_Passive_Skills_in_Radius_also_grant_increased_Damage_with_Quarterstaves: Small Passive Skills in Radius also grant (1 to 2)% increased Damage with Quarterstaves
+- Notable_Passive_Skills_in_Radius_also_grant_increased_bonuses_gained_from_Equipped_Quiver: Notable Passive Skills in Radius also grant (2 to 3)% increased bonuses gained from Equipped Quiver
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Magnitude_of_Shock_you_inflict: Notable Passive Skills in Radius also grant (5 to 7)% increased Magnitude of Shock you inflict
+- Small_Passive_Skills_in_Radius_also_grant_increased_Damage_with_Spears: Small Passive Skills in Radius also grant (1 to 2)% increased Damage with Spears
+- Small_Passive_Skills_in_Radius_also_grant_increased_Projectile_Damage_if_youve_dealt_a_Melee_Hit_in_the_past_eight_seconds: Small Passive Skills in Radius also grant (2 to 3)% increased Projectile Damage if you've dealt a Melee Hit in the past eight seconds
+- Small_Passive_Skills_in_Radius_also_grant_increased_Melee_Damage_if_youve_dealt_a_Projectile_Attack_Hit_in_the_past_eight_seconds: Small Passive Skills in Radius also grant (2 to 3)% increased Melee Damage if you've dealt a Projectile Attack Hit in the past eight seconds
+- Small_Passive_Skills_in_Radius_also_grant_increased_Parry_Damage: Small Passive Skills in Radius also grant (2 to 3)% increased Parry Damage
+- Small_Passive_Skills_in_Radius_also_grant_Companions_deal_increased_Damage: Small Passive Skills in Radius also grant Companions deal (2 to 3)% increased Damage
+- Small_Passive_Skills_in_Radius_also_grant_Companions_have_increased_maximum_Life: Small Passive Skills in Radius also grant Companions have (2 to 3)% increased maximum Life
+- Small_Passive_Skills_in_Radius_also_grant_increased_Hazard_Damage: Small Passive Skills in Radius also grant (2 to 3)% increased Hazard Damage
+- Small_Passive_Skills_in_Radius_also_grant_increased_Damage_with_Ambushing_Skills: Small Passive Skills in Radius also grant (2 to 3)% increased Damage with Ambushing Skills
+- Small_Passive_Skills_in_Radius_also_grant_increased_Impale_Magnitude: Small Passive Skills in Radius also grant (2 to 3)% increased Impale Magnitude
+- Small_Passive_Skills_in_Radius_also_grant_Fragment_Skills_deal_increased_Damage: Small Passive Skills in Radius also grant Fragment Skills deal (2 to 3)% increased Damage
+- Increases_and_Reductions_to_Cold_and_Fire_Damage_in_Radius_are_transformed_to_apply_to_Lightning_Damage: Increases and Reductions to Cold and Fire Damage in Radius are transformed to apply to Lightning Damage [emotion]
+- Small_Passive_Skills_in_Radius_also_grant_increased_Chaos_Damage: Small Passive Skills in Radius also grant (1 to 2)% increased Chaos Damage
+- Small_Passive_Skills_in_Radius_also_grant_increased_Cold_Damage: Small Passive Skills in Radius also grant (1 to 2)% increased Cold Damage
+- Small_Passive_Skills_in_Radius_also_grant_Damage_Penetrates_Cold_Resistance: Small Passive Skills in Radius also grant Damage Penetrates (1 to 2)% Cold Resistance
+- Small_Passive_Skills_in_Radius_also_grant_increased_Damage_if_you_have_Consumed_a_Corpse_Recently: Small Passive Skills in Radius also grant (2 to 3)% increased Damage if you have Consumed a Corpse Recently
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Area_of_Effect_of_Curses: Notable Passive Skills in Radius also grant (4 to 6)% increased Area of Effect of Curses
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Curse_Magnitudes: Notable Passive Skills in Radius also grant (1)% increased Curse Magnitudes
+- Small_Passive_Skills_in_Radius_also_grant_increased_Damage_with_Daggers: Small Passive Skills in Radius also grant (1 to 2)% increased Damage with Daggers
+- Small_Passive_Skills_in_Radius_also_grant_increased_maximum_Energy_Shield: Small Passive Skills in Radius also grant (2 to 3)% increased maximum Energy Shield
+- Notable_Passive_Skills_in_Radius_also_grant_faster_start_of_Energy_Shield_Recharge: Notable Passive Skills in Radius also grant (5 to 7)% faster start of Energy Shield Recharge
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Energy_Shield_from_Equipped_Focus: Notable Passive Skills in Radius also grant (16 to 24)% increased Energy Shield from Equipped Focus
+- Small_Passive_Skills_in_Radius_also_grant_Minions_deal_increased_Damage: Small Passive Skills in Radius also grant Minions deal (1 to 2)% increased Damage
+- Small_Passive_Skills_in_Radius_also_grant_Offerings_have_increased_Maximum_Life: Small Passive Skills in Radius also grant Offerings have (2 to 3)% increased Maximum Life
+- Small_Passive_Skills_in_Radius_also_grant_increased_Spell_Damage: Small Passive Skills in Radius also grant (1 to 2)% increased Spell Damage
+- Small_Passive_Skills_in_Radius_also_grant_increased_Trap_Damage: Small Passive Skills in Radius also grant (1 to 2)% increased Trap Damage
+- Small_Passive_Skills_in_Radius_also_grant_Triggered_Spells_deal_increased_Spell_Damage: Small Passive Skills in Radius also grant Triggered Spells deal (2 to 3)% increased Spell Damage
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Withered_Magnitude: Notable Passive Skills in Radius also grant (3 to 5)% increased Withered Magnitude
+- Increases_and_Reductions_to_Fire_and_Lightning_Damage_in_Radius_are_transformed_to_apply_to_Cold_Damage: Increases and Reductions to Fire and Lightning Damage in Radius are transformed to apply to Cold Damage [emotion]
+
+## Jewels: suffixes
+
+- increased_Armour_Break_Duration: (12 to 18)% increased Armour Break Duration
+- increased_Bleeding_Duration: (6 to 9)% increased Bleeding Duration
+- increased_Critical_Damage_Bonus: (12 to 18)% increased Critical Damage Bonus
+- increased_Flammability_Magnitude: (12 to 18)% increased Flammability Magnitude
+- increased_Skill_Effect_Duration: (6 to 9)% increased Skill Effect Duration
+- increased_Knockback_Distance: (8 to 12)% increased Knockback Distance
+- of_Skill_Mana_Costs_Converted_to_Life_Costs: (4 to 6)% of Skill Mana Costs Converted to Life Costs
+- increased_amount_of_Life_Leeched: (8 to 12)% increased amount of Life Leeched
+- increased_Life_Regeneration_rate: (6 to 9)% increased Life Regeneration rate
+- increased_Stun_Buildup_with_Maces: (16 to 24)% increased Stun Buildup with Maces
+- to_Maximum_Fire_Resistance: +(1)% to Maximum Fire Resistance
+- Minions_have_additional_Physical_Damage_Reduction: Minions have (9 to 12)% additional Physical Damage Reduction
+- Gain_Rage_on_Melee_Hit: Gain (1) Rage on Melee Hit
+- Gain_Rage_when_Hit_by_an_Enemy: Gain (1 to 3) Rage when Hit by an Enemy
+- increased_Stun_Buildup: (12 to 18)% increased Stun Buildup
+- increased_Stun_Threshold: (9 to 12)% increased Stun Threshold
+- increased_Totem_Placement_speed: (12 to 18)% increased Totem Placement speed
+- increased_Warcry_Cooldown_Recovery_Rate: (8 to 12)% increased Warcry Cooldown Recovery Rate
+- increased_Warcry_Speed: (12 to 18)% increased Warcry Speed
+- increased_Glory_generation_for_Banner_Skills: (14 to 21)% increased Glory generation for Banner Skills
+- Banner_Skills_have_increased_Duration: Banner Skills have (16 to 24)% increased Duration
+- Sand_Disks_have_increased_Area_of_Effect: Sand Disks have (4 to 6)% increased Area of Effect
+- increased_Sand_Disk_Travel_Distance: (4 to 6)% increased Sand Disk Travel Distance
+- Surpassing_Chance_to_create_an_additional_Fissure: (6 to 10)% Surpassing Chance to create an additional Fissure
+- Debilitate_Enemies_on_Hit_while_you_have_an_Emerald_and_a_Sapphire_socketed_in_your_tree: Debilitate Enemies on Hit while you have an Emerald and a Sapphire socketed in your tree [emotion]
+- increased_Effect_of_Prefixes: (40 to 60)% increased Effect of Prefixes [emotion]
+- Prefix_Modifier_allowed: +(1) Prefix Modifier allowed [emotion]
+- increased_Strength: (1 to 2)% increased Strength [desecrated]
+- increased_Dexterity: (1 to 2)% increased Dexterity [desecrated]
+- increased_Intelligence: (1 to 2)% increased Intelligence [desecrated]
+- increased_chance_to_inflict_Ailments: (8 to 12)% increased chance to inflict Ailments
+- increased_Elemental_Ailment_Threshold: (12 to 18)% increased Elemental Ailment Threshold
+- increased_Attack_Speed: (2 to 4)% increased Attack Speed
+- Projectiles_have_chance_to_Chain_an_additional_time_from_terrain: Projectiles have (3 to 5)% chance to Chain an additional time from terrain
+- increased_Charm_Effect_Duration: (8 to 12)% increased Charm Effect Duration
+- increased_Charm_Charges_gained: (8 to 12)% increased Charm Charges gained
+- increased_Cooldown_Recovery_Rate: (3 to 5)% increased Cooldown Recovery Rate
+- increased_Crossbow_Reload_speed: (10 to 15)% increased Crossbow Reload speed
+- increased_Duration_of_Damaging_Ailments_on_Enemies: (6 to 9)% increased Duration of Damaging Ailments on Enemies
+- Debuffs_on_you_expire_faster: Debuffs on you expire (6 to 9)% faster
+- increased_Duration_of_Ignite_Shock_and_Chill_on_Enemies: (6 to 9)% increased Duration of Ignite, Shock and Chill on Enemies
+- Damaging_Ailments_deal_damage_faster: Damaging Ailments deal damage (4 to 6)% faster
+- increased_Flask_Charges_gained: (6 to 9)% increased Flask Charges gained
+- increased_Flask_Effect_Duration: (6 to 9)% increased Flask Effect Duration
+- Projectiles_have_chance_for_an_additional_Projectile_when_Forking: Projectiles have (10 to 15)% chance for an additional Projectile when Forking
+- increased_Life_Recovery_from_Flasks: (8 to 12)% increased Life Recovery from Flasks
+- increased_Life_Flask_Charges_gained: (12 to 18)% increased Life Flask Charges gained
+- increased_Mana_Recovery_from_Flasks: (8 to 12)% increased Mana Recovery from Flasks
+- increased_Mana_Flask_Charges_gained: (12 to 18)% increased Mana Flask Charges gained
+- increased_amount_of_Mana_Leeched: (8 to 12)% increased amount of Mana Leeched
+- Mark_Skills_have_increased_Use_Speed: Mark Skills have (8 to 12)% increased Use Speed
+- Mark_Skills_have_increased_Skill_Effect_Duration: Mark Skills have (20 to 30)% increased Skill Effect Duration
+- to_Maximum_Lightning_Resistance: +(1)% to Maximum Lightning Resistance
+- increased_Movement_Speed: (1 to 2)% increased Movement Speed
+- Surpassing_chance_to_Pierce_a_target: +(12 to 18)% Surpassing chance to Pierce a target
+- increased_Pin_Buildup: (12 to 18)% increased Pin Buildup
+- increased_Poison_Duration: (6 to 9)% increased Poison Duration
+- increased_Freeze_Buildup_with_Quarterstaves: (12 to 18)% increased Freeze Buildup with Quarterstaves
+- increased_chance_to_Shock: (12 to 18)% increased chance to Shock
+- increased_Shock_Duration: (16 to 24)% increased Shock Duration
+- reduced_Slowing_Potency_of_Debuffs_on_You: (6)% reduced Slowing Potency of Debuffs on You
+- increased_Stun_Threshold_if_you_havent_been_Stunned_Recently: (16 to 24)% increased Stun Threshold if you haven't been Stunned Recently
+- increased_Parried_Debuff_Duration: (10 to 15)% increased Parried Debuff Duration
+- increased_Stun_Threshold_while_Parrying: (16 to 24)% increased Stun Threshold while Parrying
+- increased_Cooldown_Recovery_Rate_for_throwing_Traps: (6 to 10)% increased Cooldown Recovery Rate for throwing Traps
+- You_can_apply_Maximum_Impales_on_targets: You can apply +(1 to 2) Maximum Impales on targets
+- Shades_have_increased_maximum_Life: Shades have (10 to 15)% increased maximum Life
+- increased_Shade_duration: (10 to 15)% increased Shade duration
+- Hazards_have_Surpassing_Chance_to_Rearm: Hazards have (4 to 6)% Surpassing Chance to Rearm
+- Blind_Enemies_on_Hit_while_you_have_a_Ruby_and_a_Sapphire_socketed_in_your_tree: Blind Enemies on Hit while you have a Ruby and a Sapphire socketed in your tree [emotion]
+- increased_Cast_Speed: (2 to 4)% increased Cast Speed
+- increased_Chill_Duration_on_Enemies: (16 to 24)% increased Chill Duration on Enemies
+- faster_Curse_Activation: (8)% faster Curse Activation
+- increased_Curse_Duration: (16 to 24)% increased Curse Duration
+- of_Damage_is_taken_from_Mana_before_Life: (6)% of Damage is taken from Mana before Life
+- Meta_Skills_gain_increased_Energy: Meta Skills gain (4 to 8)% increased Energy
+- increased_Freeze_Buildup: (12 to 18)% increased Freeze Buildup
+- increased_Freeze_Threshold: (20 to 30)% increased Freeze Threshold
+- Recover_of_maximum_Life_on_Kill: Recover (1 to 2)% of maximum Life on Kill
+- of_Damage_taken_Recouped_as_Life: (2 to 3)% of Damage taken Recouped as Life
+- Recover_of_maximum_Mana_on_Kill: Recover (1 to 2)% of maximum Mana on Kill
+- increased_Mana_Regeneration_Rate: (8 to 12)% increased Mana Regeneration Rate
+- to_Maximum_Cold_Resistance: +(1)% to Maximum Cold Resistance
+- Minions_have_increased_Attack_and_Cast_Speed: Minions have (2 to 4)% increased Attack and Cast Speed
+- Minions_have_to_Chaos_Resistance: Minions have +(8 to 12)% to Chaos Resistance
+- Minions_have_increased_Critical_Damage_Bonus: Minions have (16 to 24)% increased Critical Damage Bonus
+- Minions_have_to_all_Elemental_Resistances: Minions have +(6 to 9)% to all Elemental Resistances
+- Offering_Skills_have_increased_Duration: Offering Skills have (16 to 24)% increased Duration
+- Add_of_maximum_Energy_Shield_to_your_Stun_Threshold: Add (8 to 12)% of maximum Energy Shield to your Stun Threshold
+- Add_of_maximum_Energy_Shield_to_your_Ailment_Threshold: Add (8 to 12)% of maximum Energy Shield to your Ailment Threshold
+- Inflict_Elemental_Exposure_on_Hit_while_you_have_a_Ruby_and_an_Emerald_socketed_in_your_tree: Inflict Elemental Exposure on Hit while you have a Ruby and an Emerald socketed in your tree [emotion]
+- to_Maximum_Chaos_Resistance: +(1)% to Maximum Chaos Resistance [emotion]
+- increased_Effect_of_Small_Passive_Skills_in_Radius: (16 to 24)% increased Effect of Small Passive Skills in Radius
+- increased_Effect_of_Notable_Passive_Skills_in_Radius: (16 to 24)% increased Effect of Notable Passive Skills in Radius
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Armour_Break_Duration: Notable Passive Skills in Radius also grant (6 to 9)% increased Armour Break Duration
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Bleeding_Duration: Notable Passive Skills in Radius also grant (4 to 6)% increased Bleeding Duration
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Critical_Damage_Bonus: Notable Passive Skills in Radius also grant (6 to 9)% increased Critical Damage Bonus
+- Small_Passive_Skills_in_Radius_also_grant_increased_Flammability_Magnitude: Small Passive Skills in Radius also grant (2 to 3)% increased Flammability Magnitude
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Skill_Effect_Duration: Notable Passive Skills in Radius also grant (3 to 5)% increased Skill Effect Duration
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Knockback_Distance: Notable Passive Skills in Radius also grant (4 to 6)% increased Knockback Distance
+- Notable_Passive_Skills_in_Radius_also_grant_of_Skill_Mana_Costs_Converted_to_Life_Costs: Notable Passive Skills in Radius also grant (2 to 3)% of Skill Mana Costs Converted to Life Costs
+- Small_Passive_Skills_in_Radius_also_grant_increased_amount_of_Life_Leeched: Small Passive Skills in Radius also grant (2 to 3)% increased amount of Life Leeched
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Life_Regeneration_rate: Notable Passive Skills in Radius also grant (3 to 5)% increased Life Regeneration rate
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Stun_Buildup_with_Maces: Notable Passive Skills in Radius also grant (8 to 12)% increased Stun Buildup with Maces
+- Small_Passive_Skills_in_Radius_also_grant_Minions_have_additional_Physical_Damage_Reduction: Small Passive Skills in Radius also grant Minions have (1 to 2)% additional Physical Damage Reduction
+- Notable_Passive_Skills_in_Radius_also_grant_Gain_Rage_on_Melee_Hit: Notable Passive Skills in Radius also grant Gain (1) Rage on Melee Hit
+- Notable_Passive_Skills_in_Radius_also_grant_Gain_Rage_when_Hit_by_an_Enemy: Notable Passive Skills in Radius also grant Gain (1 to 2) Rage when Hit by an Enemy
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Stun_Buildup: Notable Passive Skills in Radius also grant (6 to 9)% increased Stun Buildup
+- Small_Passive_Skills_in_Radius_also_grant_increased_Stun_Threshold: Small Passive Skills in Radius also grant (1 to 2)% increased Stun Threshold
+- Small_Passive_Skills_in_Radius_also_grant_increased_Totem_Placement_speed: Small Passive Skills in Radius also grant (2 to 3)% increased Totem Placement speed
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Warcry_Cooldown_Recovery_Rate: Notable Passive Skills in Radius also grant (4 to 6)% increased Warcry Cooldown Recovery Rate
+- Small_Passive_Skills_in_Radius_also_grant_increased_Warcry_Speed: Small Passive Skills in Radius also grant (2 to 3)% increased Warcry Speed
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Glory_generation_for_Banner_Skills: Notable Passive Skills in Radius also grant (8 to 12)% increased Glory generation for Banner Skills
+- Small_Passive_Skills_in_Radius_also_grant_Banner_Skills_have_increased_Duration: Small Passive Skills in Radius also grant Banner Skills have (3 to 4)% increased Duration
+- Notable_Passive_Skills_in_Radius_also_grant_Sand_Disks_have_increased_Area_of_Effect: Notable Passive Skills in Radius also grant Sand Disks have (3 to 4)% increased Area of Effect
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Sand_Disk_Travel_Distance: Notable Passive Skills in Radius also grant (3 to 4)% increased Sand Disk Travel Distance
+- Notable_Passive_Skills_in_Radius_also_grant_Surpassing_Chance_to_create_an_additional_Fissure: Notable Passive Skills in Radius also grant (3 to 4)% Surpassing Chance to create an additional Fissure
+- Notable_Passive_Skills_in_Radius_also_grant_to_Fire_Resistance: Notable Passive Skills in Radius also grant +(5 to 7)% to Fire Resistance [emotion]
+- Notable_Passive_Skills_in_Radius_also_grant_Regenerate_of_maximum_Life_per_second: Notable Passive Skills in Radius also grant Regenerate (0.1 to 0.15)% of maximum Life per second [desecrated]
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Mana_Cost_Efficiency: Notable Passive Skills in Radius also grant (2 to 3)% increased Mana Cost Efficiency [desecrated]
+- Notable_Passive_Skills_in_Radius_also_grant_Hits_have_reduced_Critical_Hit_Chance_against_you: Notable Passive Skills in Radius also grant Hits have (3 to 5)% reduced Critical Hit Chance against you [desecrated]
+- Notable_Passive_Skills_in_Radius_also_grant_Mana_Flasks_gain_charges_per_Second: Notable Passive Skills in Radius also grant Mana Flasks gain (0.1) charges per Second [desecrated]
+- Notable_Passive_Skills_in_Radius_also_grant_Life_Flasks_gain_charges_per_Second: Notable Passive Skills in Radius also grant Life Flasks gain (0.1) charges per Second [desecrated]
+- Notable_Passive_Skills_in_Radius_also_grant_Charms_gain_charges_per_Second: Notable Passive Skills in Radius also grant Charms gain (0.1) charges per Second [desecrated]
+- Notable_Passive_Skills_in_Radius_also_grant_increased_chance_to_inflict_Ailments: Notable Passive Skills in Radius also grant (4 to 6)% increased chance to inflict Ailments
+- Small_Passive_Skills_in_Radius_also_grant_increased_Elemental_Ailment_Threshold: Small Passive Skills in Radius also grant (2 to 3)% increased Elemental Ailment Threshold
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Attack_Speed: Notable Passive Skills in Radius also grant (1 to 2)% increased Attack Speed
+- Notable_Passive_Skills_in_Radius_also_grant_Projectiles_have_chance_to_Chain_an_additional_time_from_terrain: Notable Passive Skills in Radius also grant Projectiles have (1 to 2)% chance to Chain an additional time from terrain
+- Small_Passive_Skills_in_Radius_also_grant_increased_Charm_Effect_Duration: Small Passive Skills in Radius also grant (1 to 2)% increased Charm Effect Duration
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Charm_Charges_gained: Notable Passive Skills in Radius also grant (4 to 6)% increased Charm Charges gained
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Cooldown_Recovery_Rate: Notable Passive Skills in Radius also grant (1 to 3)% increased Cooldown Recovery Rate
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Crossbow_Reload_speed: Notable Passive Skills in Radius also grant (5 to 7)% increased Crossbow Reload speed
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Duration_of_Damaging_Ailments_on_Enemies: Notable Passive Skills in Radius also grant (4 to 5)% increased Duration of Damaging Ailments on Enemies
+- Notable_Passive_Skills_in_Radius_also_grant_Debuffs_on_you_expire_faster: Notable Passive Skills in Radius also grant Debuffs on you expire (3 to 5)% faster
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Duration_of_Ignite_Shock_and_Chill_on_Enemies: Notable Passive Skills in Radius also grant (3 to 5)% increased Duration of Ignite, Shock and Chill on Enemies
+- Notable_Passive_Skills_in_Radius_also_grant_Damaging_Ailments_deal_damage_faster: Notable Passive Skills in Radius also grant Damaging Ailments deal damage (2 to 3)% faster
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Flask_Charges_gained: Notable Passive Skills in Radius also grant (3 to 5)% increased Flask Charges gained
+- Small_Passive_Skills_in_Radius_also_grant_increased_Flask_Effect_Duration: Small Passive Skills in Radius also grant (1 to 2)% increased Flask Effect Duration
+- Notable_Passive_Skills_in_Radius_also_grant_Projectiles_have_chance_for_an_additional_Projectile_when_Forking: Notable Passive Skills in Radius also grant Projectiles have (5 to 7)% chance for an additional Projectile when Forking
+- Small_Passive_Skills_in_Radius_also_grant_increased_Life_Recovery_from_Flasks: Small Passive Skills in Radius also grant (2 to 3)% increased Life Recovery from Flasks
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Life_Flask_Charges_gained: Notable Passive Skills in Radius also grant (6 to 9)% increased Life Flask Charges gained
+- Small_Passive_Skills_in_Radius_also_grant_increased_Mana_Recovery_from_Flasks: Small Passive Skills in Radius also grant (1 to 2)% increased Mana Recovery from Flasks
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Mana_Flask_Charges_gained: Notable Passive Skills in Radius also grant (6 to 9)% increased Mana Flask Charges gained
+- Small_Passive_Skills_in_Radius_also_grant_increased_amount_of_Mana_Leeched: Small Passive Skills in Radius also grant (1 to 2)% increased amount of Mana Leeched
+- Small_Passive_Skills_in_Radius_also_grant_Mark_Skills_have_increased_Use_Speed: Small Passive Skills in Radius also grant Mark Skills have (2 to 3)% increased Use Speed
+- Small_Passive_Skills_in_Radius_also_grant_Mark_Skills_have_increased_Skill_Effect_Duration: Small Passive Skills in Radius also grant Mark Skills have (3 to 4)% increased Skill Effect Duration
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Movement_Speed: Notable Passive Skills in Radius also grant (1)% increased Movement Speed
+- Notable_Passive_Skills_in_Radius_also_grant_Surpassing_chance_to_Pierce_a_target: Notable Passive Skills in Radius also grant +(6 to 9)% Surpassing chance to Pierce a target
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Pin_Buildup: Notable Passive Skills in Radius also grant (6 to 9)% increased Pin Buildup
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Poison_Duration: Notable Passive Skills in Radius also grant (4 to 6)% increased Poison Duration
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Freeze_Buildup_with_Quarterstaves: Notable Passive Skills in Radius also grant (6 to 9)% increased Freeze Buildup with Quarterstaves
+- Small_Passive_Skills_in_Radius_also_grant_increased_chance_to_Shock: Small Passive Skills in Radius also grant (2 to 3)% increased chance to Shock
+- Small_Passive_Skills_in_Radius_also_grant_increased_Shock_Duration: Small Passive Skills in Radius also grant (2 to 3)% increased Shock Duration
+- Notable_Passive_Skills_in_Radius_also_grant_reduced_Slowing_Potency_of_Debuffs_on_You: Notable Passive Skills in Radius also grant (2 to 5)% reduced Slowing Potency of Debuffs on You
+- Small_Passive_Skills_in_Radius_also_grant_increased_Stun_Threshold_if_you_havent_been_Stunned_Recently: Small Passive Skills in Radius also grant (2 to 3)% increased Stun Threshold if you haven't been Stunned Recently
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Parried_Debuff_Duration: Notable Passive Skills in Radius also grant (6 to 9)% increased Parried Debuff Duration
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Stun_Threshold_while_Parrying: Notable Passive Skills in Radius also grant (8 to 12)% increased Stun Threshold while Parrying
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Cooldown_Recovery_Rate_for_throwing_Traps: Notable Passive Skills in Radius also grant (3 to 4)% increased Cooldown Recovery Rate for throwing Traps
+- Notable_Passive_Skills_in_Radius_also_grant_Surpassing_chance_to_extract_an_additional_Impale: Notable Passive Skills in Radius also grant (3 to 4)% Surpassing chance to extract an additional Impale
+- Small_Passive_Skills_in_Radius_also_grant_Shades_have_increased_maximum_Life: Small Passive Skills in Radius also grant Shades have (2 to 3)% increased maximum Life
+- Small_Passive_Skills_in_Radius_also_grant_increased_Shade_duration: Small Passive Skills in Radius also grant (2 to 3)% increased Shade duration
+- Notable_Passive_Skills_in_Radius_also_grant_Hazards_have_Surpassing_Chance_to_Rearm: Notable Passive Skills in Radius also grant Hazards have (3 to 5)% Surpassing Chance to Rearm
+- Notable_Passive_Skills_in_Radius_also_grant_to_Lightning_Resistance: Notable Passive Skills in Radius also grant +(5 to 7)% to Lightning Resistance [emotion]
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Cast_Speed: Notable Passive Skills in Radius also grant (1 to 2)% increased Cast Speed
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Chill_Duration_on_Enemies: Notable Passive Skills in Radius also grant (8 to 12)% increased Chill Duration on Enemies
+- Small_Passive_Skills_in_Radius_also_grant_increased_Curse_Duration: Small Passive Skills in Radius also grant (2 to 4)% increased Curse Duration
+- Notable_Passive_Skills_in_Radius_also_grant_of_Damage_is_taken_from_Mana_before_Life: Notable Passive Skills in Radius also grant (1)% of Damage is taken from Mana before Life
+- Notable_Passive_Skills_in_Radius_also_grant_Meta_Skills_gain_increased_Energy: Notable Passive Skills in Radius also grant Meta Skills gain (2 to 4)% increased Energy
+- Notable_Passive_Skills_in_Radius_also_grant_increased_Freeze_Buildup: Notable Passive Skills in Radius also grant (6 to 9)% increased Freeze Buildup
+- Small_Passive_Skills_in_Radius_also_grant_increased_Freeze_Threshold: Small Passive Skills in Radius also grant (2 to 4)% increased Freeze Threshold
+- Notable_Passive_Skills_in_Radius_also_grant_Recover_of_maximum_Life_on_Kill: Notable Passive Skills in Radius also grant Recover (1)% of maximum Life on Kill
+- Notable_Passive_Skills_in_Radius_also_grant_of_Damage_taken_Recouped_as_Life: Notable Passive Skills in Radius also grant (1)% of Damage taken Recouped as Life
+- Notable_Passive_Skills_in_Radius_also_grant_Recover_of_maximum_Mana_on_Kill: Notable Passive Skills in Radius also grant Recover (1)% of maximum Mana on Kill
+- Small_Passive_Skills_in_Radius_also_grant_increased_Mana_Regeneration_Rate: Small Passive Skills in Radius also grant (1 to 2)% increased Mana Regeneration Rate
+- Notable_Passive_Skills_in_Radius_also_grant_Minions_have_increased_Attack_and_Cast_Speed: Notable Passive Skills in Radius also grant Minions have (1 to 2)% increased Attack and Cast Speed
+- Small_Passive_Skills_in_Radius_also_grant_Minions_have_to_Chaos_Resistance: Small Passive Skills in Radius also grant Minions have +(1 to 2)% to Chaos Resistance
+- Notable_Passive_Skills_in_Radius_also_grant_Minions_have_increased_Critical_Hit_Chance: Notable Passive Skills in Radius also grant Minions have (6 to 9)% increased Critical Hit Chance
+- Notable_Passive_Skills_in_Radius_also_grant_Minions_have_increased_Critical_Damage_Bonus: Notable Passive Skills in Radius also grant Minions have (8 to 12)% increased Critical Damage Bonus
+- Small_Passive_Skills_in_Radius_also_grant_Minions_have_to_all_Elemental_Resistances: Small Passive Skills in Radius also grant Minions have +(1 to 2)% to all Elemental Resistances
+- Notable_Passive_Skills_in_Radius_also_grant_Offering_Skills_have_increased_Duration: Notable Passive Skills in Radius also grant Offering Skills have (8 to 12)% increased Duration
+- Small_Passive_Skills_in_Radius_also_grant_Add_of_maximum_Energy_Shield_to_your_Stun_Threshold: Small Passive Skills in Radius also grant Add (1 to 2)% of maximum Energy Shield to your Stun Threshold
+- Small_Passive_Skills_in_Radius_also_grant_Add_of_maximum_Energy_Shield_to_your_Ailment_Threshold: Small Passive Skills in Radius also grant Add (1 to 2)% of maximum Energy Shield to your Ailment Threshold
+- Notable_Passive_Skills_in_Radius_also_grant_to_Cold_Resistance: Notable Passive Skills in Radius also grant +(5 to 7)% to Cold Resistance [emotion]
+- Notable_Passive_Skills_in_Radius_also_grant_to_Chaos_Resistance: Notable Passive Skills in Radius also grant +(4 to 5)% to Chaos Resistance [emotion]
+
+## Jewels: corruption, written Corrupted_Name
+
+- to_Strength: +(4 to 6) to Strength [corrupted]
+- to_Dexterity: +(4 to 6) to Dexterity [corrupted]
+- to_Intelligence: +(4 to 6) to Intelligence [corrupted]
+- to_Fire_Resistance: +(5 to 10)% to Fire Resistance [corrupted]
+- to_Cold_Resistance: +(5 to 10)% to Cold Resistance [corrupted]
+- to_Lightning_Resistance: +(5 to 10)% to Lightning Resistance [corrupted]
+- to_Chaos_Resistance: +(3 to 7)% to Chaos Resistance [corrupted]
+- Immune_to_Maim: Immune to Maim [corrupted]
+- You_cannot_be_Hindered: You cannot be Hindered [corrupted]
+- Corrupted_Blood_cannot_be_inflicted_on_you: Corrupted Blood cannot be inflicted on you [corrupted]
+- Cannot_be_Blinded: Cannot be Blinded [corrupted]

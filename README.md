@@ -68,6 +68,23 @@ The fonts are written into `css/fonts.css`, so the header has its final size on 
 
 Run the page scripts after changing the catalog, translations, interaction rules or the app release. `tests/pages.test.mjs` fails when a page or picture is stale. Entries found by an online update share a planner link until the next release includes them.
 
+## Make a normal, magic or rare item
+
+Click a slot and press **Create item**. Pick the base, then **Ready-made sets** to fill it in one click, or add prefixes and suffixes one by one. Everything enters at its best tier and highest value. Lower it with the sliders, the number fields or the tier list. The item also takes runes, soul cores, idols, corruption enchantments, quality and a catalyst. **Change to the build** shows what the character gains or loses, including the damage of each skill, before you equip it.
+
+Modifiers come from every source that Path of Building lists: regular, desecrated, essences, rune influence, Verisium alloys, the Genesis Tree, bloodmarked, liquid emotions and the ones that no longer drop. An item cannot have two of the same kind, and the number of prefixes and suffixes follows its rarity and base.
+
+**Paste item from the game** reads the text that Ctrl+C copies in the game, in English or in the language of the page, and the text of an item in Path of Building. Finished items stay in **My items**, in this browser, for other builds.
+
+There is no stored list of made items. The id of an item is the item, such as `M:r|Spiked Club|+LocalAddedPhysicalDamage9|sIron Rune`, so builds, codes, links and undo carry it without extra fields. `src/crafting.js` turns that id into the same object as a unique item, which is why every calculation works with it. `src/crafting-ui.js` is the editor and `src/item-text.js` reads and writes item text.
+
+```sh
+node scripts/refresh_crafting.mjs             # bases and modifiers of the newest Path of Building release
+node scripts/refresh_locales.mjs --crafting   # their text in every language
+```
+
+Pictures of the bases load from the image server of the game. Without them, the outline of the slot appears.
+
 ## Share a build
 
 Open **My build** and press **Share**. Phones open the system share sheet with a link. Anyone who opens it gets a copy of the build, and builds already in that browser are kept. Opening the same link again selects the existing copy. **Export** offers the link, the bare code and the JSON file. **Import** accepts a link, a code or a file.
@@ -228,6 +245,6 @@ node --test tests/*.test.mjs
 
 ## Credits
 
-Unofficial fan project. Path of Exile 2, its artwork and game content belong to Grinding Gear Games. Data sources include [Path of Exile trade](https://www.pathofexile.com/api/trade2/data/items), [PoE2DB](https://poe2db.tw/us/), [Path of Building Community for PoE 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) and [RePoE for PoE 2](https://github.com/repoe-fork/poe2). The Simplified Chinese character table comes from [OpenCC](https://github.com/BYVoid/OpenCC), under the Apache 2.0 license.
+Unofficial fan project. Path of Exile 2, its artwork and game content belong to Grinding Gear Games. Data sources include [Path of Exile trade](https://www.pathofexile.com/api/trade2/data/items), [PoE2DB](https://poe2db.tw/us/), [Path of Building Community for PoE 2](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) and [RePoE for PoE 2](https://github.com/repoe-fork/poe2). The addresses of the base pictures come from [Exiled Exchange 2](https://github.com/Kvan7/Exiled-Exchange-2). The Simplified Chinese character table comes from [OpenCC](https://github.com/BYVoid/OpenCC), under the Apache 2.0 license.
 
 Original code is provided under the [MIT license](LICENSE). Third-party content, artwork and fonts retain their respective rights and licenses. See the notices for [Path of Building](licenses/path-of-building.md), [Tabler Icons](licenses/tabler.txt), [Inter](licenses/inter.txt) and [Cinzel](licenses/cinzel.txt).

@@ -1,0 +1,477 @@
+# Normal, magic and rare swords
+
+Put an item together as Rare:Base:Modifier,Modifier. Each modifier shows its best tier with its lowest and highest value, and the site uses the highest. A mark such as [essence] or [desecrated] says where a modifier comes from. Without a mark it is a regular one.
+
+
+## One Hand Swords: bases
+
+- Molten_Shortsword (level 79): Physical Min 43; Physical Max 79; Fire Min 18; Fire Max 34; Crit Chance 5; Attack Rate 1.45; Grants Skill: Parry; Ignites you inflict deal Damage (15-25)% faster
+- Imperial_Sword (level 78): Physical Min 55; Physical Max 74; Crit Chance 5; Attack Rate 1.45; Grants Skill: Parry; Rallies for (10-12)% of Weapon Damage
+- Messer (level 77): Physical Min 52; Physical Max 78; Crit Chance 5; Attack Rate 1.5; Grants Skill: Parry; Ready Stance has 25% less Movement Speed Penalty
+- Vampiric_Sword (level 76): Physical Min 43; Physical Max 64; Crit Chance 5; Attack Rate 1.45; Grants Skill: Parry; Your Strikes are Vampirically Boosted once every 6 seconds
+- Machete (level 75): Physical Min 58; Physical Max 87; Crit Chance 5; Attack Rate 1.35; Grants Skill: Parry
+- Kalguuran_Shortsword (level 73): Physical Min 35; Physical Max 74; Crit Chance 6; Attack Rate 1.5; Grants Skill: Parry; +1 to maximum Sockets
+- Sabre (level 71): Physical Min 42; Physical Max 70; Crit Chance 5; Attack Rate 1.55; Grants Skill: Parry
+- Mortuary_Sword (level 67): Physical Min 40; Physical Max 67; Crit Chance 5; Attack Rate 1.45; Grants Skill: Parry; Parried Debuff lasts for an additional +1 second
+- Dark_Blade (level 63): Physical Min 33; Physical Max 69; Crit Chance 5; Attack Rate 1.45; Grants Skill: Parry; Grants (2-3) Rage on Hit; Gains 1 to 2 Added Chaos damage per Rage
+- Gothic_Sword (level 61): Physical Min 35; Physical Max 53; Crit Chance 5; Attack Rate 1.45; Grants Skill: Parry; Your Strikes are Vampirically Boosted once every 6 seconds
+- Falchion (level 57): Physical Min 40; Physical Max 67; Crit Chance 5; Attack Rate 1.4; Grants Skill: Parry
+- Commander_Sword (level 54): Physical Min 40; Physical Max 54; Crit Chance 5; Attack Rate 1.45; Grants Skill: Parry; Rallies for (10-12)% of Weapon Damage
+- Kopis (level 51): Physical Min 30; Physical Max 56; Crit Chance 8; Attack Rate 1.4; Grants Skill: Parry
+- Runic_Shortsword (level 48): Physical Min 25; Physical Max 51; Crit Chance 6; Attack Rate 1.5; Grants Skill: Parry; +1 to maximum Sockets
+- Cutlass (level 45): Physical Min 33; Physical Max 49; Crit Chance 5; Attack Rate 1.5; Grants Skill: Parry; Ready Stance has 25% less Movement Speed Penalty
+
+## One Hand Swords: prefixes
+
+- Adds_to_Physical_Damage: Adds (26 to 39) to (44 to 66) Physical Damage
+- Adds_to_Fire_Damage: Adds (88 to 101) to (133 to 154) Fire Damage
+- Adds_to_Cold_Damage: Adds (72 to 81) to (110 to 123) Cold Damage
+- Adds_to_Lightning_Damage: Adds (1 to 12) to (202 to 234) Lightning Damage
+- increased_Physical_Damage: (170 to 179)% increased Physical Damage
+- increased_Physical_Damage_to_Accuracy_Rating: (75 to 79)% increased Physical Damage and +(175 to 200) to Accuracy Rating
+- to_Accuracy_Rating: +(451 to 550) to Accuracy Rating
+- increased_Elemental_Damage_with_Attacks: (87 to 100)% increased Elemental Damage with Attacks
+- Hits_with_this_Weapon_Penetrate_Lightning_Resistance: Hits with this Weapon Penetrate (15 to 25)% Lightning Resistance [desecrated]
+- Hits_with_this_Weapon_Penetrate_Fire_Resistance: Hits with this Weapon Penetrate (15 to 25)% Fire Resistance [desecrated]
+- Hits_with_this_Weapon_Penetrate_Cold_Resistance: Hits with this Weapon Penetrate (15 to 25)% Cold Resistance [desecrated]
+- increased_Damage_if_you_have_used_a_skill_from_Ready_Stance_Recently: (60 to 79)% increased Damage if you have used a skill from Ready Stance Recently [desecrated]
+- increased_Magnitude_of_Damaging_Ailments_you_inflict: (30 to 42)% increased Magnitude of Damaging Ailments you inflict [desecrated]
+- increased_Attack_Damage_while_Surrounded: (60 to 79)% increased Attack Damage while Surrounded [desecrated]
+- Skills_used_while_Readied_have_increased_Area_of_Effect: Skills used while Readied have (7 to 15)% increased Area of Effect [desecrated]
+- Channelling_Skills_deal_increased_Damage: Channelling Skills deal (60 to 79)% increased Damage [desecrated]
+- increased_Damage_while_at_least_Buried_Blades_are_in_your_Presence: (60 to 79)% increased Damage while at least (5) Buried Blades are in your Presence [desecrated]
+- Adds_to_Physical_Damage: Adds (16 to 24) to (28 to 42) Physical Damage [essence]
+- Adds_to_Fire_Damage: Adds (35 to 44) to (56 to 71) Fire Damage [essence]
+- Adds_to_Cold_Damage: Adds (31 to 38) to (47 to 59) Cold Damage [essence]
+- Adds_to_Lightning_Damage: Adds (1 to 6) to (85 to 107) Lightning Damage [essence]
+- to_Accuracy_Rating: +(237 to 346) to Accuracy Rating [essence]
+- to_Strength_Dexterity_or_Intelligence: +(25 to 27) to Strength, Dexterity or Intelligence [essence]
+- Gain_of_Damage_as_Extra_Physical_Damage: Gain (15 to 20)% of Damage as Extra Physical Damage [essence]
+- Gain_of_Damage_as_Extra_Fire_Damage: Gain (15 to 20)% of Damage as Extra Fire Damage [essence]
+- Gain_of_Damage_as_Extra_Cold_Damage: Gain (15 to 20)% of Damage as Extra Cold Damage [essence]
+- Gain_of_Damage_as_Extra_Lightning_Damage: Gain (15 to 20)% of Damage as Extra Lightning Damage [essence]
+- to_Accuracy_Rating_increased_Critical_Hit_Chance: +(327 to 427) to Accuracy Rating and (5 to 8)% increased Critical Hit Chance [alloy]
+
+## One Hand Swords: suffixes
+
+- to_Strength: +(31 to 33) to Strength
+- to_Dexterity: +(31 to 33) to Dexterity
+- reduced_Attribute_Requirements: (35)% reduced Attribute Requirements
+- to_Level_of_all_Melee_Skills: +(4) to Level of all Melee Skills
+- Leeches_of_Physical_Damage_as_Life: Leeches (9 to 9.9)% of Physical Damage as Life
+- Leeches_of_Physical_Damage_as_Mana: Leeches (8 to 8.9)% of Physical Damage as Mana
+- Gain_Life_per_enemy_killed: Gain (69 to 84) Life per enemy killed
+- Gain_Mana_per_enemy_killed: Gain (36 to 45) Mana per enemy killed
+- Grants_Life_per_Enemy_Hit: Grants (5) Life per Enemy Hit
+- increased_Attack_Speed: (26 to 28)% increased Attack Speed
+- increased_Critical_Hit_Chance: (57 to 66)% increased Critical Hit Chance
+- to_Critical_Damage_Bonus: +(23 to 25)% to Critical Damage Bonus
+- to_Accuracy_Rating_increased_Light_Radius: +(41 to 60) to Accuracy Rating and (15)% increased Light Radius
+- Causes_increased_Stun_Buildup: Causes (71 to 80)% increased Stun Buildup
+- to_Maximum_Rage: +(9 to 12) to Maximum Rage
+- Generate_Glory_when_you_kill_an_enemy: Generate (2) Glory when you kill an enemy
+- Break_increased_Armour: Break (76 to 100)% increased Armour
+- chance_when_you_gain_a_Frenzy_Charge_to_gain_an_additional_Frenzy_Charge: (30 to 50)% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge
+- increased_Magnitude_of_Damaging_Ailments_you_inflict: (31 to 45)% increased Magnitude of Damaging Ailments you inflict
+- of_Skill_Mana_Costs_Converted_to_Life_Costs: (15 to 20)% of Skill Mana Costs Converted to Life Costs [desecrated]
+- increased_Spirit_Reservation_Efficiency: (5 to 10)% increased Spirit Reservation Efficiency [desecrated]
+- increased_Cost_Efficiency_of_Attacks: (8 to 15)% increased Cost Efficiency of Attacks [desecrated]
+- increased_Duration_of_Damaging_Ailments_on_Enemies: (12 to 22)% increased Duration of Damaging Ailments on Enemies [desecrated]
+- reduced_Movement_Speed_Penalty_while_Readied: (14 to 22)% reduced Movement Speed Penalty while Readied [desecrated]
+- Sword_Skills_used_from_Ready_Stance_have_chance_to_be_Echoed: Sword Skills used from Ready Stance have (12 to 15)% chance to be Echoed [desecrated]
+- increased_Surrounded_Area_of_Effect: (10 to 20)% increased Surrounded Area of Effect [desecrated]
+- increased_Mana_Cost_Efficiency_of_Channelling_Skills: (7 to 15)% increased Mana Cost Efficiency of Channelling Skills [desecrated]
+- to_Buried_Blade_Limit: +(1 to 3) to Buried Blade Limit [desecrated]
+- increased_Attack_Speed: (23 to 25)% increased Attack Speed [essence]
+- to_Level_of_all_Attack_Skills: +(2) to Level of all Attack Skills [essence]
+- chance_to_gain_Onslaught_on_Killing_Hits_with_this_Weapon: (20 to 25)% chance to gain Onslaught on Killing Hits with this Weapon [essence]
+- increased_Critical_Hit_Chance: (37 to 46)% increased Critical Hit Chance [essence]
+- increased_Explicit_Physical_Modifier_magnitudes: (10 to 15)% increased Explicit Physical Modifier magnitudes [influence]
+- increased_Explicit_Fire_Modifier_magnitudes: (15 to 20)% increased Explicit Fire Modifier magnitudes [influence]
+- increased_Explicit_Lightning_Modifier_magnitudes: (15 to 20)% increased Explicit Lightning Modifier magnitudes [influence]
+- increased_Explicit_Cold_Modifier_magnitudes: (15 to 20)% increased Explicit Cold Modifier magnitudes [influence]
+- increased_Explicit_Elemental_Damage_Modifier_magnitudes: (15 to 20)% increased Explicit Elemental Damage Modifier magnitudes [influence]
+- increased_Explicit_Chaos_Modifier_magnitudes: (15 to 20)% increased Explicit Chaos Modifier magnitudes [influence]
+- increased_Explicit_Mana_Modifier_magnitudes: (25 to 30)% increased Explicit Mana Modifier magnitudes [influence]
+- to_maximum_Runic_Ward: +(51 to 74) to maximum Runic Ward [alloy]
+- increased_Magnitude_of_Ailments_you_inflict: (20 to 30)% increased Magnitude of Ailments you inflict [alloy]
+- increased_effect_of_Socketed_Augment_Items: (20 to 30)% increased effect of Socketed Augment Items [alloy]
+- increased_Physical_Damage_to_all_Attributes: (15 to 20)% increased Physical Damage and +(7 to 10) to all Attributes [alloy]
+- Strikes_deal_Splash_Damage: Strikes deal Splash Damage [blood]
+- Trigger_Flesh_Chunks_on_kill: Trigger Flesh Chunks on kill [blood]
+- Trigger_Impaling_Blade_when_you_Heavy_Stun_an_enemy: Trigger Impaling Blade when you Heavy Stun an enemy [blood]
+
+## One Hand Swords: corruption, written Corrupted_Name
+
+- reduced_Attribute_Requirements: (10 to 20)% reduced Attribute Requirements [corrupted]
+- increased_Physical_Damage: (15 to 25)% increased Physical Damage [corrupted]
+- Adds_to_Fire_Damage: Adds (9 to 14) to (15 to 22) Fire Damage [corrupted]
+- Adds_to_Cold_Damage: Adds (8 to 12) to (13 to 19) Cold Damage [corrupted]
+- Adds_to_Lightning_Damage: Adds (1 to 2) to (29 to 43) Lightning Damage [corrupted]
+- Adds_to_Chaos_damage: Adds (7 to 11) to (12 to 18) Chaos damage [corrupted]
+- increased_Attack_Speed: (6 to 8)% increased Attack Speed [corrupted]
+- to_Critical_Damage_Bonus: +(5 to 10)% to Critical Damage Bonus [corrupted]
+- Causes_increased_Stun_Buildup: Causes (20 to 30)% increased Stun Buildup [corrupted]
+- increased_Melee_Strike_Range_with_this_weapon: (10 to 20)% increased Melee Strike Range with this weapon [corrupted]
+- Grants_Rage_on_Hit: Grants (1) Rage on Hit [corrupted]
+- increased_Elemental_Damage_with_Attacks: (20 to 30)% increased Elemental Damage with Attacks [corrupted]
+
+## One Hand Swords: runes and other socketed items, up to 3
+
+- Opilotis_Soul_Core_of_Assault: 50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge
+- Guatelitzis_Soul_Core_of_Endurance: 50% chance when you gain an Endurance Charge to gain an additional Endurance Charge
+- Xopecs_Soul_Core_of_Power: 50% chance when you gain a Power Charge to gain an additional Power Charge
+- Citaqualotls_Soul_Core_of_Foulness: Adds 19 to 29 Chaos damage
+- Jiquanis_Soul_Core_of_Automation: +1 to Level of all Totem Skill Gems
+- Jiquanis_Soul_Core_of_Malediction: +1 to Level of all Curse Skills
+- Jiquanis_Soul_Core_of_Targeting: +1 to Level of all Mark Skills
+- Jiquanis_Soul_Core_of_Rallying: +1 to Level of all Warcry Skill Gems
+- Jiquanis_Soul_Core_of_Radiance: +1 to Level of all Herald Skill Gems
+- Jiquanis_Soul_Core_of_Severing: +1 to Level of all Strike Skill Gems
+- Jiquanis_Soul_Core_of_Rippling: +1 to Level of all Nova Skill Gems
+- Jiquanis_Soul_Core_of_Quaking: +1 to Level of all Slam Skill Gems
+- Jiquanis_Soul_Core_of_Munitions: +1 to Level of all Grenade Skill Gems
+- Jiquanis_Soul_Core_of_Snares: +1 to Level of all Hazard Skill Gems
+- Jiquanis_Soul_Core_of_Abundance: +1 to Level of all Plant Skill Gems
+- Jiquanis_Soul_Core_of_Squalls: +1 to Level of all Wind Skill Gems
+- Jiquanis_Soul_Core_of_Thundering: +1 to Level of all Storm Skill Gems
+- Soul_Core_of_Vizoma: +150 to Accuracy Rating
+- Soul_Core_of_Tacati: 25% increased Magnitude of Poison you inflict
+- Soul_Core_of_Opiloti: 40% increased Magnitude of Bleeding you inflict
+- Soul_Core_of_Jiquani: Recover 5% of maximum Life on Kill
+- Soul_Core_of_Zalatl: Recover 4% of maximum Mana on Kill
+- Soul_Core_of_Citaqualotl: 40% increased Elemental Damage with Attacks
+- Soul_Core_of_Puhuarte: 40% increased Ignite Magnitude
+- Soul_Core_of_Tzamoto: 60% increased Freeze Buildup
+- Soul_Core_of_Xopec: 25% increased Magnitude of Shock you inflict
+- Soul_Core_of_Azcapa: +15 to Spirit
+- Soul_Core_of_Topotante: Attacks with this Weapon Penetrate 25% Elemental Resistances
+- Soul_Core_of_Quipolatl: 5% increased Attack Speed
+- Soul_Core_of_Ticaba: +5% to Critical Damage Bonus
+- Soul_Core_of_Atmohua: Convert 40% of Requirements to Strength
+- Soul_Core_of_Cholotl: Convert 40% of Requirements to Dexterity
+- Soul_Core_of_Zantipi: Convert 40% of Requirements to Intelligence
+- Desert_Rune: Adds 7 to 11 Fire Damage
+- Glacial_Rune: Adds 6 to 10 Cold Damage
+- Storm_Rune: Adds 1 to 20 Lightning Damage
+- Iron_Rune: 16% increased Physical Damage
+- Body_Rune: Leeches 6% of Physical Damage as Life
+- Mind_Rune: Leeches 6% of Physical Damage as Mana
+- Rebirth_Rune: Gain 25 Life per enemy killed
+- Inspiration_Rune: Gain 20 Mana per enemy killed
+- Stone_Rune: Causes 30% increased Stun Buildup
+- Vision_Rune: +90 to Accuracy Rating
+- Lesser_Desert_Rune: Adds 4 to 6 Fire Damage
+- Lesser_Glacial_Rune: Adds 3 to 5 Cold Damage
+- Lesser_Storm_Rune: Adds 1 to 10 Lightning Damage
+- Lesser_Iron_Rune: 14% increased Physical Damage
+- Lesser_Body_Rune: Leeches 5% of Physical Damage as Life
+- Lesser_Mind_Rune: Leeches 5% of Physical Damage as Mana
+- Lesser_Rebirth_Rune: Gain 15 Life per enemy killed
+- Lesser_Inspiration_Rune: Gain 10 Mana per enemy killed
+- Lesser_Stone_Rune: Causes 20% increased Stun Buildup
+- Lesser_Vision_Rune: +60 to Accuracy Rating
+- Greater_Desert_Rune: Adds 13 to 16 Fire Damage
+- Greater_Glacial_Rune: Adds 9 to 15 Cold Damage
+- Greater_Storm_Rune: Adds 1 to 30 Lightning Damage
+- Greater_Iron_Rune: 18% increased Physical Damage
+- Greater_Body_Rune: Leeches 7% of Physical Damage as Life
+- Greater_Mind_Rune: Leeches 7% of Physical Damage as Mana
+- Greater_Rebirth_Rune: Gain 35 Life per enemy killed
+- Greater_Inspiration_Rune: Gain 30 Mana per enemy killed
+- Greater_Stone_Rune: Causes 40% increased Stun Buildup
+- Greater_Vision_Rune: +120 to Accuracy Rating
+- Perfect_Desert_Rune: Adds 17 to 20 Fire Damage
+- Perfect_Glacial_Rune: Adds 16 to 20 Cold Damage
+- Perfect_Storm_Rune: Adds 1 to 40 Lightning Damage
+- Perfect_Iron_Rune: 20% increased Physical Damage
+- Perfect_Body_Rune: Leeches 8% of Physical Damage as Life
+- Perfect_Mind_Rune: Leeches 8% of Physical Damage as Mana
+- Perfect_Rebirth_Rune: Gain 45 Life per enemy killed
+- Perfect_Inspiration_Rune: Gain 40 Mana per enemy killed
+- Perfect_Stone_Rune: Causes 50% increased Stun Buildup
+- Perfect_Vision_Rune: +150 to Accuracy Rating
+- Lesser_Robust_Rune: +6 to Strength
+- Robust_Rune: +9 to Strength
+- Greater_Robust_Rune: +12 to Strength
+- Perfect_Robust_Rune: +15 to Strength
+- Lesser_Adept_Rune: +6 to Dexterity
+- Adept_Rune: +9 to Dexterity
+- Greater_Adept_Rune: +12 to Dexterity
+- Perfect_Adept_Rune: +15 to Dexterity
+- Lesser_Resolve_Rune: +6 to Intelligence
+- Resolve_Rune: +9 to Intelligence
+- Greater_Resolve_Rune: +12 to Intelligence
+- Perfect_Resolve_Rune: +15 to Intelligence
+- Lesser_Tempered_Rune: Adds 3 to 4 Physical Damage
+- Tempered_Rune: Adds 6 to 9 Physical Damage
+- Greater_Tempered_Rune: Adds 9 to 12 Physical Damage
+- Greater_Rune_of_Leadership: Minions Gain 10% of their Physical Damage as Extra Lightning Damage
+- Greater_Rune_of_Tithing: Meta Skills gain 10% increased Energy
+- Greater_Rune_of_Alacrity: 8% increased Skill Speed
+- Greater_Rune_of_Nobility: Attacks with this Weapon have 10% chance to inflict Exposure
+- Saqawals_Rune_of_the_Sky: Gain 5% of Damage as Extra Damage of all Elements
+- Fenumus_Rune_of_Agony: Gain 13% of Damage as Extra Chaos Damage
+- Farruls_Rune_of_the_Hunt: 50% increased Attack Damage against Rare or Unique Enemies
+- Thane_Myrks_Rune_of_Summer: Adds 23 to 34 Fire Damage to Attacks against Ignited Enemies
+- Lady_Hestras_Rune_of_Winter: Adds 19 to 28 Cold Damage against Chilled Enemies
+- Thane_Lelds_Rune_of_Spring: Adds 1 to 60 Lightning Damage against Shocked Enemies
+- Masterwork_Rune: Upgrades a socketed Rune
+- Warding_Rune_of_Disintegration: Attacks Break Armour equal to 15% of maximum Runic Ward
+- Warding_Rune_of_Annihilation: Attacks spend 5% of your maximum Runic Ward if possible to gain that much added Physical damage
+- Warding_Rune_of_Armature: Gain maximum Runic Ward equal to 15% of this Weapon's maximum damage
+- Passion_of_Aldur: Transforms all Cold and Lightning modifiers on the item into equivalent Fire modifiers
+- Breath_of_Aldur: When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers
+- Ire_of_Aldur: Transforms all Fire and Cold modifiers on the item into equivalent Lightning modifiers
+- Betrayal_of_Aldur: Transforms all Fire, Cold and Lightning modifiers on the item into equivalent Chaos modifiers
+- Rune_of_Vitality: +80 to maximum Life
+- Rune_of_Liberation: +1 Charm Slot
+- Ancient_Rune_of_Blades: 20% reduced Movement Speed Penalty while Readied
+- Serles_Triumph: +1 Suffix Modifier allowed
+- Astrids_Creativity: Can have 1 additional Crafted Modifier
+- Thruds_Might: Can roll Destruction modifiers
+- Aldurs_Legacy: When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power
+- Legacy_of_Greentusk: Parried Debuff lasts for an additional +1 second
+- Legacy_of_Bluetongue: 75% increased Damage while on Low Mana
+- Legacy_of_Redbeak: 75% increased Damage while on Low Life
+- Idol_of_Thruldana: Poisons you inflict deal Damage 10% slower; Targets can be affected by +1 of your Poisons at the same time
+- Idol_of_the_Sycophant: Gain 20% of Damage as Extra Damage of a random Element; -20% to all Elemental Resistances
+- Idol_of_the_Martyr: 25% reduced Spirit; Meta Skills gain 40% increased Energy
+- Idol_of_the_Pharisee: Gain 2% of Damage as Extra Physical Damage per ten percent missing Mana; 30% reduced maximum Mana
+
+## Two Hand Swords: bases
+
+- Balanced_Longsword (level 79): Physical Min 92; Physical Max 124; Crit Chance 5; Attack Rate 1.2; Grants Skill: Parry
+- Tyrant_Blade (level 78): Physical Min 66; Physical Max 138; Crit Chance 5; Attack Rate 1.2; Intimidate enemies in your Presence on kill
+- Khanda (level 77): Physical Min 72; Physical Max 133; Crit Chance 5; Attack Rate 1.2; Breaks (100-150) Armour on Hit
+- Ancestral_Sword (level 76): Physical Min 59; Physical Max 110; Crit Chance 5; Attack Rate 1.25; Buried Blades are Ancestrally Boosted
+- Holy_Longsword (level 75): Physical Min 79; Physical Max 131; Crit Chance 5; Attack Rate 1.25; Purifies on Killing Blow
+- Ornate_Longsword (level 74): Physical Min 64; Physical Max 133; Crit Chance 5; Attack Rate 1.25; Bejewelled
+- Greatsword (level 73): Physical Min 81; Physical Max 190; Crit Chance 7.5; Attack Rate 1; 25% increased Melee Strike Range with this weapon
+- Lithe_Blade (level 72): Physical Min 64; Physical Max 118; Crit Chance 5; Attack Rate 1.3
+- Flamberge (level 71): Physical Min 57; Physical Max 118; Crit Chance 8; Attack Rate 1.25; Hits have (10-15)% chance to refresh Bleeding Duration
+- Hungering_Longsword (level 67): Physical Min 64; Physical Max 107; Crit Chance 5; Attack Rate 1.25; Leeches (10-15)% of Physical Damage as Life
+- Dread_Longsword (level 61): Physical Min 54; Physical Max 112; Crit Chance 5; Attack Rate 1.2; Intimidate enemies in your Presence on kill
+- Regalia_Longsword (level 58): Physical Min 63; Physical Max 104; Crit Chance 5; Attack Rate 1.25; Purifies on Killing Blow
+- Montante (level 56): Physical Min 67; Physical Max 100; Crit Chance 6.5; Attack Rate 1.15; (15-20)% increased Area of Effect for Attacks
+- Twilight_Longsword (level 54): Physical Min 48; Physical Max 101; Crit Chance 5; Attack Rate 1.25; Bejewelled
+- Claymore (level 51): Physical Min 67; Physical Max 91; Crit Chance 5; Attack Rate 1.2; Culling Strike against Unique Enemies
+- Chieftain_Sword (level 47): Physical Min 39; Physical Max 72; Crit Chance 5; Attack Rate 1.25; Buried Blades are Ancestrally Boosted
+- Arming_Longsword (level 45): Physical Min 46; Physical Max 96; Crit Chance 5; Attack Rate 1.2
+
+## Two Hand Swords: prefixes
+
+- Adds_to_Physical_Damage: Adds (34 to 51) to (58 to 86) Physical Damage
+- Adds_to_Fire_Damage: Adds (123 to 143) to (187 to 216) Fire Damage
+- Adds_to_Cold_Damage: Adds (102 to 114) to (154 to 173) Cold Damage
+- Adds_to_Lightning_Damage: Adds (1 to 18) to (283 to 328) Lightning Damage
+- increased_Physical_Damage: (170 to 179)% increased Physical Damage
+- increased_Physical_Damage_to_Accuracy_Rating: (75 to 79)% increased Physical Damage and +(175 to 200) to Accuracy Rating
+- to_Accuracy_Rating: +(451 to 550) to Accuracy Rating
+- increased_Elemental_Damage_with_Attacks: (120 to 139)% increased Elemental Damage with Attacks
+- Hits_with_this_Weapon_Penetrate_Lightning_Resistance: Hits with this Weapon Penetrate (15 to 25)% Lightning Resistance [desecrated]
+- Hits_with_this_Weapon_Penetrate_Fire_Resistance: Hits with this Weapon Penetrate (15 to 25)% Fire Resistance [desecrated]
+- Hits_with_this_Weapon_Penetrate_Cold_Resistance: Hits with this Weapon Penetrate (15 to 25)% Cold Resistance [desecrated]
+- increased_Damage_if_you_have_used_a_skill_from_Ready_Stance_Recently: (86 to 99)% increased Damage if you have used a skill from Ready Stance Recently [desecrated]
+- increased_Magnitude_of_Damaging_Ailments_you_inflict: (40 to 64)% increased Magnitude of Damaging Ailments you inflict [desecrated]
+- increased_Attack_Damage_while_Surrounded: (86 to 99)% increased Attack Damage while Surrounded [desecrated]
+- Skills_used_while_Readied_have_increased_Area_of_Effect: Skills used while Readied have (10 to 20)% increased Area of Effect [desecrated]
+- Channelling_Skills_deal_increased_Damage: Channelling Skills deal (86 to 99)% increased Damage [desecrated]
+- increased_Damage_while_at_least_Buried_Blades_are_in_your_Presence: (86 to 99)% increased Damage while at least (5) Buried Blades are in your Presence [desecrated]
+- Adds_to_Physical_Damage: Adds (21 to 32) to (36 to 54) Physical Damage [essence]
+- Adds_to_Fire_Damage: Adds (51 to 64) to (77 to 98) Fire Damage [essence]
+- Adds_to_Cold_Damage: Adds (42 to 53) to (64 to 81) Cold Damage [essence]
+- Adds_to_Lightning_Damage: Adds (1 to 8) to (117 to 149) Lightning Damage [essence]
+- to_Accuracy_Rating: +(237 to 346) to Accuracy Rating [essence]
+- to_Strength_Dexterity_or_Intelligence: +(25 to 27) to Strength, Dexterity or Intelligence [essence]
+- Gain_of_Damage_as_Extra_Physical_Damage: Gain (25 to 33)% of Damage as Extra Physical Damage [essence]
+- Gain_of_Damage_as_Extra_Fire_Damage: Gain (25 to 33)% of Damage as Extra Fire Damage [essence]
+- Gain_of_Damage_as_Extra_Cold_Damage: Gain (25 to 33)% of Damage as Extra Cold Damage [essence]
+- Gain_of_Damage_as_Extra_Lightning_Damage: Gain (25 to 33)% of Damage as Extra Lightning Damage [essence]
+- to_Accuracy_Rating_increased_Critical_Hit_Chance: +(327 to 427) to Accuracy Rating and (5 to 8)% increased Critical Hit Chance [alloy]
+
+## Two Hand Swords: suffixes
+
+- to_Strength: +(31 to 33) to Strength
+- to_Dexterity: +(31 to 33) to Dexterity
+- reduced_Attribute_Requirements: (35)% reduced Attribute Requirements
+- to_Level_of_all_Melee_Skills: +(5) to Level of all Melee Skills
+- Leeches_of_Physical_Damage_as_Life: Leeches (9 to 9.9)% of Physical Damage as Life
+- Leeches_of_Physical_Damage_as_Mana: Leeches (8 to 8.9)% of Physical Damage as Mana
+- Gain_Life_per_enemy_killed: Gain (69 to 84) Life per enemy killed
+- Gain_Mana_per_enemy_killed: Gain (36 to 45) Mana per enemy killed
+- Grants_Life_per_Enemy_Hit: Grants (5) Life per Enemy Hit
+- increased_Attack_Speed: (26 to 28)% increased Attack Speed
+- increased_Critical_Hit_Chance: (57 to 66)% increased Critical Hit Chance
+- to_Critical_Damage_Bonus: +(23 to 25)% to Critical Damage Bonus
+- to_Accuracy_Rating_increased_Light_Radius: +(41 to 60) to Accuracy Rating and (15)% increased Light Radius
+- Causes_increased_Stun_Buildup: Causes (71 to 80)% increased Stun Buildup
+- to_Maximum_Rage: +(13 to 18) to Maximum Rage
+- Generate_Glory_when_you_kill_an_enemy: Generate (2) Glory when you kill an enemy
+- Break_increased_Armour: Break (76 to 100)% increased Armour
+- chance_when_you_gain_a_Frenzy_Charge_to_gain_an_additional_Frenzy_Charge: (30 to 50)% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge
+- increased_Magnitude_of_Damaging_Ailments_you_inflict: (31 to 45)% increased Magnitude of Damaging Ailments you inflict
+- of_Skill_Mana_Costs_Converted_to_Life_Costs: (15 to 20)% of Skill Mana Costs Converted to Life Costs [desecrated]
+- increased_Spirit_Reservation_Efficiency: (5 to 10)% increased Spirit Reservation Efficiency [desecrated]
+- increased_Cost_Efficiency_of_Attacks: (8 to 15)% increased Cost Efficiency of Attacks [desecrated]
+- increased_Duration_of_Damaging_Ailments_on_Enemies: (20 to 30)% increased Duration of Damaging Ailments on Enemies [desecrated]
+- reduced_Movement_Speed_Penalty_while_Readied: (20 to 30)% reduced Movement Speed Penalty while Readied [desecrated]
+- Sword_Skills_used_from_Ready_Stance_have_chance_to_be_Echoed: Sword Skills used from Ready Stance have (12 to 20)% chance to be Echoed [desecrated]
+- increased_Surrounded_Area_of_Effect: (15 to 25)% increased Surrounded Area of Effect [desecrated]
+- increased_Mana_Cost_Efficiency_of_Channelling_Skills: (10 to 20)% increased Mana Cost Efficiency of Channelling Skills [desecrated]
+- to_Buried_Blade_Limit: +(2 to 4) to Buried Blade Limit [desecrated]
+- increased_Attack_Speed: (23 to 25)% increased Attack Speed [essence]
+- to_Level_of_all_Attack_Skills: +(3) to Level of all Attack Skills [essence]
+- chance_to_gain_Onslaught_on_Killing_Hits_with_this_Weapon: (20 to 25)% chance to gain Onslaught on Killing Hits with this Weapon [essence]
+- increased_Critical_Hit_Chance: (37 to 46)% increased Critical Hit Chance [essence]
+- increased_Explicit_Physical_Modifier_magnitudes: (10 to 15)% increased Explicit Physical Modifier magnitudes [influence]
+- increased_Explicit_Fire_Modifier_magnitudes: (15 to 20)% increased Explicit Fire Modifier magnitudes [influence]
+- increased_Explicit_Lightning_Modifier_magnitudes: (15 to 20)% increased Explicit Lightning Modifier magnitudes [influence]
+- increased_Explicit_Cold_Modifier_magnitudes: (15 to 20)% increased Explicit Cold Modifier magnitudes [influence]
+- increased_Explicit_Elemental_Damage_Modifier_magnitudes: (15 to 20)% increased Explicit Elemental Damage Modifier magnitudes [influence]
+- increased_Explicit_Chaos_Modifier_magnitudes: (15 to 20)% increased Explicit Chaos Modifier magnitudes [influence]
+- increased_Explicit_Mana_Modifier_magnitudes: (25 to 30)% increased Explicit Mana Modifier magnitudes [influence]
+- to_maximum_Runic_Ward: +(51 to 74) to maximum Runic Ward [alloy]
+- increased_Magnitude_of_Ailments_you_inflict: (20 to 30)% increased Magnitude of Ailments you inflict [alloy]
+- increased_effect_of_Socketed_Augment_Items: (20 to 30)% increased effect of Socketed Augment Items [alloy]
+- increased_Physical_Damage_to_all_Attributes: (15 to 20)% increased Physical Damage and +(7 to 10) to all Attributes [alloy]
+- Your_Sand_Disks_are_Vampiric_Trigger_Blood_Pool_when_your_Sand_Disks_expire: Your Sand Disks are Vampiric and Trigger Blood Pool when your Sand Disks expire [blood]
+- Strikes_deal_Splash_Damage: Strikes deal Splash Damage [blood]
+- Trigger_Flesh_Chunks_on_kill: Trigger Flesh Chunks on kill [blood]
+- Trigger_Impaling_Blade_when_you_Heavy_Stun_an_enemy: Trigger Impaling Blade when you Heavy Stun an enemy [blood]
+
+## Two Hand Swords: corruption, written Corrupted_Name
+
+- reduced_Attribute_Requirements: (10 to 20)% reduced Attribute Requirements [corrupted]
+- increased_Physical_Damage: (15 to 25)% increased Physical Damage [corrupted]
+- Adds_to_Fire_Damage: Adds (13 to 20) to (21 to 31) Fire Damage [corrupted]
+- Adds_to_Cold_Damage: Adds (11 to 17) to (18 to 26) Cold Damage [corrupted]
+- Adds_to_Lightning_Damage: Adds (1 to 3) to (41 to 61) Lightning Damage [corrupted]
+- Adds_to_Chaos_damage: Adds (10 to 16) to (17 to 25) Chaos damage [corrupted]
+- increased_Attack_Speed: (6 to 8)% increased Attack Speed [corrupted]
+- to_Critical_Damage_Bonus: +(5 to 10)% to Critical Damage Bonus [corrupted]
+- Causes_increased_Stun_Buildup: Causes (20 to 30)% increased Stun Buildup [corrupted]
+- increased_Melee_Strike_Range_with_this_weapon: (10 to 20)% increased Melee Strike Range with this weapon [corrupted]
+- Grants_Rage_on_Hit: Grants (1) Rage on Hit [corrupted]
+- increased_Elemental_Damage_with_Attacks: (40 to 50)% increased Elemental Damage with Attacks [corrupted]
+
+## Two Hand Swords: runes and other socketed items, up to 4
+
+- Opilotis_Soul_Core_of_Assault: 50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge
+- Guatelitzis_Soul_Core_of_Endurance: 50% chance when you gain an Endurance Charge to gain an additional Endurance Charge
+- Xopecs_Soul_Core_of_Power: 50% chance when you gain a Power Charge to gain an additional Power Charge
+- Citaqualotls_Soul_Core_of_Foulness: Adds 19 to 29 Chaos damage
+- Jiquanis_Soul_Core_of_Automation: +1 to Level of all Totem Skill Gems
+- Jiquanis_Soul_Core_of_Malediction: +1 to Level of all Curse Skills
+- Jiquanis_Soul_Core_of_Targeting: +1 to Level of all Mark Skills
+- Jiquanis_Soul_Core_of_Rallying: +1 to Level of all Warcry Skill Gems
+- Jiquanis_Soul_Core_of_Radiance: +1 to Level of all Herald Skill Gems
+- Jiquanis_Soul_Core_of_Severing: +1 to Level of all Strike Skill Gems
+- Jiquanis_Soul_Core_of_Rippling: +1 to Level of all Nova Skill Gems
+- Jiquanis_Soul_Core_of_Quaking: +1 to Level of all Slam Skill Gems
+- Jiquanis_Soul_Core_of_Munitions: +1 to Level of all Grenade Skill Gems
+- Jiquanis_Soul_Core_of_Snares: +1 to Level of all Hazard Skill Gems
+- Jiquanis_Soul_Core_of_Abundance: +1 to Level of all Plant Skill Gems
+- Jiquanis_Soul_Core_of_Squalls: +1 to Level of all Wind Skill Gems
+- Jiquanis_Soul_Core_of_Thundering: +1 to Level of all Storm Skill Gems
+- Soul_Core_of_Vizoma: +150 to Accuracy Rating
+- Soul_Core_of_Tacati: 25% increased Magnitude of Poison you inflict
+- Soul_Core_of_Opiloti: 40% increased Magnitude of Bleeding you inflict
+- Soul_Core_of_Jiquani: Recover 5% of maximum Life on Kill
+- Soul_Core_of_Zalatl: Recover 4% of maximum Mana on Kill
+- Soul_Core_of_Citaqualotl: 40% increased Elemental Damage with Attacks
+- Soul_Core_of_Puhuarte: 40% increased Ignite Magnitude
+- Soul_Core_of_Tzamoto: 60% increased Freeze Buildup
+- Soul_Core_of_Xopec: 25% increased Magnitude of Shock you inflict
+- Soul_Core_of_Azcapa: +15 to Spirit
+- Soul_Core_of_Topotante: Attacks with this Weapon Penetrate 25% Elemental Resistances
+- Soul_Core_of_Quipolatl: 5% increased Attack Speed
+- Soul_Core_of_Ticaba: +5% to Critical Damage Bonus
+- Soul_Core_of_Atmohua: Convert 40% of Requirements to Strength
+- Soul_Core_of_Cholotl: Convert 40% of Requirements to Dexterity
+- Soul_Core_of_Zantipi: Convert 40% of Requirements to Intelligence
+- Desert_Rune: Adds 7 to 11 Fire Damage
+- Glacial_Rune: Adds 6 to 10 Cold Damage
+- Storm_Rune: Adds 1 to 20 Lightning Damage
+- Iron_Rune: 16% increased Physical Damage
+- Body_Rune: Leeches 6% of Physical Damage as Life
+- Mind_Rune: Leeches 6% of Physical Damage as Mana
+- Rebirth_Rune: Gain 25 Life per enemy killed
+- Inspiration_Rune: Gain 20 Mana per enemy killed
+- Stone_Rune: Causes 30% increased Stun Buildup
+- Vision_Rune: +90 to Accuracy Rating
+- Lesser_Desert_Rune: Adds 4 to 6 Fire Damage
+- Lesser_Glacial_Rune: Adds 3 to 5 Cold Damage
+- Lesser_Storm_Rune: Adds 1 to 10 Lightning Damage
+- Lesser_Iron_Rune: 14% increased Physical Damage
+- Lesser_Body_Rune: Leeches 5% of Physical Damage as Life
+- Lesser_Mind_Rune: Leeches 5% of Physical Damage as Mana
+- Lesser_Rebirth_Rune: Gain 15 Life per enemy killed
+- Lesser_Inspiration_Rune: Gain 10 Mana per enemy killed
+- Lesser_Stone_Rune: Causes 20% increased Stun Buildup
+- Lesser_Vision_Rune: +60 to Accuracy Rating
+- Greater_Desert_Rune: Adds 13 to 16 Fire Damage
+- Greater_Glacial_Rune: Adds 9 to 15 Cold Damage
+- Greater_Storm_Rune: Adds 1 to 30 Lightning Damage
+- Greater_Iron_Rune: 18% increased Physical Damage
+- Greater_Body_Rune: Leeches 7% of Physical Damage as Life
+- Greater_Mind_Rune: Leeches 7% of Physical Damage as Mana
+- Greater_Rebirth_Rune: Gain 35 Life per enemy killed
+- Greater_Inspiration_Rune: Gain 30 Mana per enemy killed
+- Greater_Stone_Rune: Causes 40% increased Stun Buildup
+- Greater_Vision_Rune: +120 to Accuracy Rating
+- Perfect_Desert_Rune: Adds 17 to 20 Fire Damage
+- Perfect_Glacial_Rune: Adds 16 to 20 Cold Damage
+- Perfect_Storm_Rune: Adds 1 to 40 Lightning Damage
+- Perfect_Iron_Rune: 20% increased Physical Damage
+- Perfect_Body_Rune: Leeches 8% of Physical Damage as Life
+- Perfect_Mind_Rune: Leeches 8% of Physical Damage as Mana
+- Perfect_Rebirth_Rune: Gain 45 Life per enemy killed
+- Perfect_Inspiration_Rune: Gain 40 Mana per enemy killed
+- Perfect_Stone_Rune: Causes 50% increased Stun Buildup
+- Perfect_Vision_Rune: +150 to Accuracy Rating
+- Lesser_Robust_Rune: +6 to Strength
+- Robust_Rune: +9 to Strength
+- Greater_Robust_Rune: +12 to Strength
+- Perfect_Robust_Rune: +15 to Strength
+- Lesser_Adept_Rune: +6 to Dexterity
+- Adept_Rune: +9 to Dexterity
+- Greater_Adept_Rune: +12 to Dexterity
+- Perfect_Adept_Rune: +15 to Dexterity
+- Lesser_Resolve_Rune: +6 to Intelligence
+- Resolve_Rune: +9 to Intelligence
+- Greater_Resolve_Rune: +12 to Intelligence
+- Perfect_Resolve_Rune: +15 to Intelligence
+- Lesser_Tempered_Rune: Adds 3 to 4 Physical Damage
+- Tempered_Rune: Adds 6 to 9 Physical Damage
+- Greater_Tempered_Rune: Adds 9 to 12 Physical Damage
+- Greater_Rune_of_Leadership: Minions Gain 10% of their Physical Damage as Extra Lightning Damage
+- Greater_Rune_of_Tithing: Meta Skills gain 10% increased Energy
+- Greater_Rune_of_Alacrity: 8% increased Skill Speed
+- Greater_Rune_of_Nobility: Attacks with this Weapon have 10% chance to inflict Exposure
+- Saqawals_Rune_of_the_Sky: Gain 5% of Damage as Extra Damage of all Elements
+- Fenumus_Rune_of_Agony: Gain 13% of Damage as Extra Chaos Damage
+- Farruls_Rune_of_the_Hunt: 50% increased Attack Damage against Rare or Unique Enemies
+- Thane_Myrks_Rune_of_Summer: Adds 23 to 34 Fire Damage to Attacks against Ignited Enemies
+- Lady_Hestras_Rune_of_Winter: Adds 19 to 28 Cold Damage against Chilled Enemies
+- Thane_Lelds_Rune_of_Spring: Adds 1 to 60 Lightning Damage against Shocked Enemies
+- Masterwork_Rune: Upgrades a socketed Rune
+- Warding_Rune_of_Disintegration: Attacks Break Armour equal to 15% of maximum Runic Ward
+- Warding_Rune_of_Annihilation: Attacks spend 5% of your maximum Runic Ward if possible to gain that much added Physical damage
+- Warding_Rune_of_Armature: Gain maximum Runic Ward equal to 15% of this Weapon's maximum damage
+- Passion_of_Aldur: Transforms all Cold and Lightning modifiers on the item into equivalent Fire modifiers
+- Breath_of_Aldur: When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers
+- Ire_of_Aldur: Transforms all Fire and Cold modifiers on the item into equivalent Lightning modifiers
+- Betrayal_of_Aldur: Transforms all Fire, Cold and Lightning modifiers on the item into equivalent Chaos modifiers
+- Rune_of_Vitality: +80 to maximum Life
+- Rune_of_Liberation: +1 Charm Slot
+- Ancient_Rune_of_Blades: 20% reduced Movement Speed Penalty while Readied
+- Serles_Triumph: +1 Suffix Modifier allowed
+- Astrids_Creativity: Can have 1 additional Crafted Modifier
+- Thruds_Might: Can roll Destruction modifiers
+- Aldurs_Legacy: When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power
+- Legacy_of_Shiversting: Cannot be Frozen
+- Idol_of_Thruldana: Poisons you inflict deal Damage 10% slower; Targets can be affected by +1 of your Poisons at the same time
+- Idol_of_the_Sycophant: Gain 20% of Damage as Extra Damage of a random Element; -20% to all Elemental Resistances
+- Idol_of_the_Martyr: 25% reduced Spirit; Meta Skills gain 40% increased Energy
+- Idol_of_the_Pharisee: Gain 2% of Damage as Extra Physical Damage per ten percent missing Mana; 30% reduced maximum Mana

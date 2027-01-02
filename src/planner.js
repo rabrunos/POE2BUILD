@@ -109,6 +109,7 @@ function gearHTML() {
     ['Armadura', t.Armour],
     ['Evasão', t.Evasion],
     ['Escudo de energia', t.EnergyShield],
+    ...(t.Ward ? [['Salvaguarda rúnica', t.Ward]] : []),
   ];
   return (
     '<section class="box overview">' +
@@ -196,9 +197,10 @@ function openStats() {
           '</small></summary><div id="base-' +
           slot +
           '" class="local"></div>' +
+          (x.made ? '<button class="secondary" data-craft-slot="' + slot + '" data-craft-edit="' + attr(x.id) + '">' + icon('edit') + esc(crText('edit')) + '</button>' : '') +
           (inactive
             ? '<p class="helper">Item de uso temporário ou especial, sem bônus permanente aplicado.</p>'
-            : (def || w
+            : ((def || w) && !x.made
                 ? field(
                     'data-quality="' + attr(ky) + '"',
                     'Qualidade padrão (%)',
@@ -689,14 +691,10 @@ function pobXML(lvl) {
     const n = nodes.length + 1,
       bn = baseName(x),
       title = x.e + ', ' + bn;
-    let raw = [
-      'Rarity: UNIQUE',
-      x.e,
-      bn,
-      'Quality: ' + (build.quality?.[slotKey(slot) + '.' + x.id] || 0),
-      'Implicits: 0',
-      ...values,
-    ].join('\n');
+    const quality = build.quality?.[slotKey(slot) + '.' + x.id] ?? x.plan?.quality ?? fullQuality;
+    const raw = x.made
+      ? itemAsText(x, quality)
+      : ['Rarity: UNIQUE', x.e, bn, 'Quality: ' + quality, 'Implicits: 0', ...values].join('\n');
     nodes.push('<Item id="' + n + '">\n' + xml(raw) + '\n</Item>');
     if (slotMap[slot]) {
       links.push('<Slot name="' + slotMap[slot] + '" itemId="' + n + '"/>');

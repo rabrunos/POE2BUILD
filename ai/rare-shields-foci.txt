@@ -1,0 +1,922 @@
+# Normal, magic and rare shields foci
+
+Put an item together as Rare:Base:Modifier,Modifier. Each modifier shows its best tier with its lowest and highest value, and the site uses the highest. A mark such as [essence] or [desecrated] says where a modifier comes from. Without a mark it is a regular one.
+
+
+## Tower Shields: bases
+
+- Tawhoan_Tower_Shield (level 80): Block Chance 26; Armour 264; Grants Skill: Raise Shield
+- Vaal_Tower_Shield (level 75): Block Chance 26; Armour 244; Grants Skill: Raise Shield
+- Fortress_Tower_Shield (level 70): Block Chance 26; Armour 223; Grants Skill: Raise Shield
+- Royal_Tower_Shield (level 65): Block Chance 26; Armour 203; Grants Skill: Raise Shield
+- Blacksteel_Tower_Shield (level 61): Block Chance 26; Armour 192; Grants Skill: Raise Shield
+- Goldworked_Tower_Shield (level 61): Block Chance 26; Armour 192; Grants Skill: Raise Shield
+- Noble_Tower_Shield (level 59): Block Chance 26; Armour 186; Grants Skill: Raise Shield
+- Defiant_Tower_Shield (level 58): Block Chance 26; Armour 183; Grants Skill: Raise Shield
+- Phalanx_Tower_Shield (level 54): Block Chance 26; Armour 171; Grants Skill: Raise Shield
+- Bulwark_Tower_Shield (level 54): Block Chance 26; Armour 171; Grants Skill: Raise Shield
+- Cultist_Tower_Shield (level 51): Block Chance 26; Armour 163; Grants Skill: Raise Shield
+- Ancestor_Tower_Shield (level 50): Block Chance 26; Armour 160; Grants Skill: Raise Shield
+- Metalworked_Tower_Shield (level 48): Block Chance 26; Armour 154; Grants Skill: Raise Shield
+- Crucible_Tower_Shield (level 45): Block Chance 26; Armour 145; Grants Skill: Raise Shield
+- Aged_Tower_Shield (level 45): Block Chance 26; Armour 145; Grants Skill: Raise Shield
+
+## Tower Shields: prefixes
+
+- to_maximum_Life: +(180 to 199) to maximum Life
+- to_Armour: +(249 to 277) to Armour
+- increased_Armour: (101 to 110)% increased Armour
+- increased_Armour_to_Stun_Threshold: (39 to 42)% increased Armour and +(95 to 136) to Stun Threshold
+- to_Physical_Thorns_damage: (101 to 151) to (152 to 220) Physical Thorns damage
+- increased_Block_chance: (25 to 30)% increased Block chance
+- to_maximum_Life: +(120 to 139) to maximum Life [essence]
+- increased_Armour_Evasion_and_Energy_Shield: (68 to 79)% increased Armour, Evasion and Energy Shield [essence]
+- to_Strength_Dexterity_or_Intelligence: +(25 to 27) to Strength, Dexterity or Intelligence [essence]
+- increased_Block_chance: (20 to 24)% increased Block chance [essence]
+- increased_Runic_Ward: (24 to 30)% increased Runic Ward [alloy]
+- increased_Evasion_Rating: (101 to 110)% increased Evasion Rating
+- increased_Energy_Shield: (101 to 110)% increased Energy Shield
+- increased_Armour_and_Evasion: (101 to 110)% increased Armour and Evasion
+- increased_Armour_and_Energy_Shield: (101 to 110)% increased Armour and Energy Shield
+- increased_Evasion_and_Energy_Shield: (101 to 110)% increased Evasion and Energy Shield
+
+## Tower Shields: suffixes
+
+- to_Strength: +(31 to 33) to Strength
+- to_Fire_Resistance: +(41 to 45)% to Fire Resistance
+- to_Cold_Resistance: +(41 to 45)% to Cold Resistance
+- to_Lightning_Resistance: +(41 to 45)% to Lightning Resistance
+- to_Chaos_Resistance: +(24 to 27)% to Chaos Resistance
+- reduced_Attribute_Requirements: (35)% reduced Attribute Requirements
+- to_Stun_Threshold: +(254 to 304) to Stun Threshold
+- additional_Physical_Damage_Reduction: (8)% additional Physical Damage Reduction
+- to_Maximum_Fire_Resistance: +(3)% to Maximum Fire Resistance
+- to_Maximum_Cold_Resistance: +(3)% to Maximum Cold Resistance
+- to_Maximum_Lightning_Resistance: +(3)% to Maximum Lightning Resistance
+- to_Maximum_Chaos_Resistance: +(3)% to Maximum Chaos Resistance
+- to_all_Maximum_Elemental_Resistances: +(2)% to all Maximum Elemental Resistances
+- of_Armour_also_applies_to_Elemental_Damage: +(44 to 50)% of Armour also applies to Elemental Damage
+- to_Lightning_and_Chaos_Resistances: +(13 to 17)% to Lightning and Chaos Resistances [desecrated]
+- to_Strength_and_Dexterity: +(9 to 15) to Strength and Dexterity [desecrated]
+- to_Fire_and_Chaos_Resistances: +(13 to 17)% to Fire and Chaos Resistances [desecrated]
+- to_Strength_and_Intelligence: +(9 to 15) to Strength and Intelligence [desecrated]
+- to_Cold_and_Chaos_Resistances: +(13 to 17)% to Cold and Chaos Resistances [desecrated]
+- to_Dexterity_and_Intelligence: +(9 to 15) to Dexterity and Intelligence [desecrated]
+- Hits_have_reduced_Critical_Hit_Chance_against_you: Hits have (17 to 25)% reduced Critical Hit Chance against you [desecrated]
+- of_Damage_taken_Recouped_as_Life: (10 to 20)% of Damage taken Recouped as Life [desecrated]
+- reduced_effect_of_Curses_on_you: (25 to 35)% reduced effect of Curses on you [desecrated]
+- of_Damage_taken_Recouped_as_Mana: (10 to 20)% of Damage taken Recouped as Mana [desecrated]
+- of_Armour_also_applies_to_Chaos_Damage: +(23 to 31)% of Armour also applies to Chaos Damage [desecrated]
+- to_maximum_Block_chance: +(1 to 2)% to maximum Block chance [desecrated]
+- of_Physical_damage_taken_as_Lightning_damage_while_Blocking: (30 to 40)% of Physical damage taken as Lightning damage while Blocking [desecrated]
+- Shield_Skills_fully_Break_Armour_when_they_Heavy_Stun_targets: Shield Skills fully Break Armour when they Heavy Stun targets [desecrated]
+- Your_Heavy_Stun_buildup_empties_faster: Your Heavy Stun buildup empties (30 to 40)% faster [desecrated]
+- to_all_maximum_Resistances: +(1)% to all maximum Resistances [desecrated]
+- Mana_gained_when_you_Block: (6 to 12) Mana gained when you Block [desecrated]
+- to_Chaos_Resistance: +(16 to 19)% to Chaos Resistance [essence]
+- to_Fire_Resistance: +(31 to 35)% to Fire Resistance [essence]
+- to_Cold_Resistance: +(31 to 35)% to Cold Resistance [essence]
+- to_Lightning_Resistance: +(31 to 35)% to Lightning Resistance [essence]
+- Recover_Runic_Ward_when_you_Block: Recover (10 to 15) Runic Ward when you Block [alloy]
+- increased_Totem_Placement_speed: (30 to 49)% increased Totem Placement speed [alloy]
+- to_maximum_number_of_Summoned_Totems: +(1) to maximum number of Summoned Totems [blood]
+- increased_Cooldown_Recovery_Rate: (20 to 30)% increased Cooldown Recovery Rate [blood]
+- to_maximum_Block_chance: +(2 to 4)% to maximum Block chance [blood]
+- Hits_against_you_have_reduced_Critical_Damage_Bonus: Hits against you have (75 to 100)% reduced Critical Damage Bonus [blood]
+- of_Elemental_Damage_taken_Recouped_as_Energy_Shield: (10 to 20)% of Elemental Damage taken Recouped as Energy Shield [desecrated]
+- increased_Parried_Debuff_Magnitude: (20 to 30)% increased Parried Debuff Magnitude [desecrated]
+- increased_Parried_Debuff_Duration: (25 to 35)% increased Parried Debuff Duration [desecrated]
+- increased_Energy_Shield_Recharge_Rate_if_youve_Blocked_Recently: (40 to 50)% increased Energy Shield Recharge Rate if you've Blocked Recently [desecrated]
+
+## Tower Shields: corruption, written Corrupted_Name
+
+- increased_Armour: (15 to 25)% increased Armour [corrupted]
+- reduced_Attribute_Requirements: (10 to 20)% reduced Attribute Requirements [corrupted]
+- increased_Thorns_damage: (40 to 50)% increased Thorns damage [corrupted]
+- increased_Block_chance: (10 to 15)% increased Block chance [corrupted]
+- to_maximum_Block_chance: +(3)% to maximum Block chance [corrupted]
+- Life_gained_when_you_Block: (20 to 25) Life gained when you Block [corrupted]
+- Mana_gained_when_you_Block: (10 to 15) Mana gained when you Block [corrupted]
+
+## Tower Shields: runes and other socketed items, up to 3
+
+- Soul_Core_of_Tacati: +13% to Chaos Resistance
+- Soul_Core_of_Citaqualotl: +6% to all Elemental Resistances
+- Soul_Core_of_Ticaba: Hits against you have 50% reduced Critical Damage Bonus
+- Soul_Core_of_Atmohua: Convert 40% of Requirements to Strength
+- Soul_Core_of_Cholotl: Convert 40% of Requirements to Dexterity
+- Soul_Core_of_Zantipi: Convert 40% of Requirements to Intelligence
+- Desert_Rune: +14% to Fire Resistance
+- Glacial_Rune: +14% to Cold Resistance
+- Storm_Rune: +14% to Lightning Resistance
+- Iron_Rune: 16% increased Armour, Evasion and Energy Shield
+- Body_Rune: +60 to maximum Life
+- Mind_Rune: +30 to maximum Mana
+- Rebirth_Rune: Regenerate 0.4% of maximum Life per second
+- Inspiration_Rune: 15% increased Mana Regeneration Rate
+- Stone_Rune: +80 to Stun and Ailment Threshold
+- Vision_Rune: 12% increased Life and Mana Recovery from Flasks
+- Lesser_Desert_Rune: +10% to Fire Resistance
+- Lesser_Glacial_Rune: +10% to Cold Resistance
+- Lesser_Storm_Rune: +10% to Lightning Resistance
+- Lesser_Iron_Rune: 14% increased Armour, Evasion and Energy Shield
+- Lesser_Body_Rune: +30 to maximum Life
+- Lesser_Mind_Rune: +20 to maximum Mana
+- Lesser_Rebirth_Rune: Regenerate 0.35% of maximum Life per second
+- Lesser_Inspiration_Rune: 12% increased Mana Regeneration Rate
+- Lesser_Stone_Rune: +50 to Stun and Ailment Threshold
+- Lesser_Vision_Rune: 8% increased Life and Mana Recovery from Flasks
+- Greater_Desert_Rune: +18% to Fire Resistance
+- Greater_Glacial_Rune: +18% to Cold Resistance
+- Greater_Storm_Rune: +18% to Lightning Resistance
+- Greater_Iron_Rune: 18% increased Armour, Evasion and Energy Shield
+- Greater_Body_Rune: +75 to maximum Life
+- Greater_Mind_Rune: +40 to maximum Mana
+- Greater_Rebirth_Rune: Regenerate 0.45% of maximum Life per second
+- Greater_Inspiration_Rune: 18% increased Mana Regeneration Rate
+- Greater_Stone_Rune: +110 to Stun and Ailment Threshold
+- Greater_Vision_Rune: 16% increased Life and Mana Recovery from Flasks
+- Perfect_Desert_Rune: +22% to Fire Resistance
+- Perfect_Glacial_Rune: +22% to Cold Resistance
+- Perfect_Storm_Rune: +22% to Lightning Resistance
+- Perfect_Iron_Rune: 20% increased Armour, Evasion and Energy Shield
+- Perfect_Body_Rune: +90 to maximum Life
+- Perfect_Mind_Rune: +50 to maximum Mana
+- Perfect_Rebirth_Rune: Regenerate 0.5% of maximum Life per second
+- Perfect_Inspiration_Rune: 21% increased Mana Regeneration Rate
+- Perfect_Stone_Rune: +140 to Stun and Ailment Threshold
+- Perfect_Vision_Rune: 20% increased Life and Mana Recovery from Flasks
+- Lesser_Robust_Rune: +6 to Strength
+- Robust_Rune: +9 to Strength
+- Greater_Robust_Rune: +12 to Strength
+- Perfect_Robust_Rune: +15 to Strength
+- Lesser_Adept_Rune: +6 to Dexterity
+- Adept_Rune: +9 to Dexterity
+- Greater_Adept_Rune: +12 to Dexterity
+- Perfect_Adept_Rune: +15 to Dexterity
+- Lesser_Resolve_Rune: +6 to Intelligence
+- Resolve_Rune: +9 to Intelligence
+- Greater_Resolve_Rune: +12 to Intelligence
+- Perfect_Resolve_Rune: +15 to Intelligence
+- Lesser_Tempered_Rune: 6 to 9 Physical Thorns damage
+- Tempered_Rune: 14 to 21 Physical Thorns damage
+- Greater_Tempered_Rune: 31 to 52 Physical Thorns damage
+- Greater_Rune_of_Leadership: Minions take 10% of Physical Damage as Lightning Damage
+- Greater_Rune_of_Tithing: 1 to 100 Lightning Thorns damage
+- Greater_Rune_of_Alacrity: Debuffs on you expire 8% faster
+- Greater_Rune_of_Nobility: 10% reduced effect of Shock on you
+- Masterwork_Rune: Upgrades a socketed Rune
+- Lesser_Ward_Rune: +15 to maximum Runic Ward
+- Ward_Rune: +20 to maximum Runic Ward
+- Greater_Ward_Rune: +25 to maximum Runic Ward
+- Perfect_Ward_Rune: +30 to maximum Runic Ward
+- Lesser_Charging_Rune: 8% increased Runic Ward Regeneration Rate
+- Charging_Rune: 12% increased Runic Ward Regeneration Rate
+- Greater_Charging_Rune: 16% increased Runic Ward Regeneration Rate
+- Perfect_Charging_Rune: 20% increased Runic Ward Regeneration Rate
+- Warding_Rune_of_Reinforcement: 20% increased Runic Ward
+- Warding_Rune_of_Protection: Every 4 seconds, gain Guard equal to 20% of maximum Runic Ward for 2 seconds
+- Warding_Rune_of_Stability: +4 to Stun Threshold per 10 maximum Runic Ward
+- Warding_Rune_of_Nourishment: 15% Life Recovery from Flasks also applies to Runic Ward
+- Ancient_Rune_of_Retaliation: 8% increased Attack Speed if you have Blocked Recently
+- Rune_of_Vitality: Recover 15 Life when you Block
+- Serles_Triumph: +1 Suffix Modifier allowed
+- Astrids_Creativity: Can have 1 additional Crafted Modifier
+- Aldurs_Legacy: When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power
+- Legacy_of_Dionadair: Stun Threshold is Doubled while Blocking
+- Legacy_of_Wulfsbane: Intimidate Enemies on Block for 8 seconds
+- Legacy_of_Chernobogs_Pillar: Gain 1% of damage as Fire damage per 2% Chance to Block
+- Legacy_of_Alkem_Eira: 30% of damage Blocked is Recouped as Mana
+- Legacy_of_Oaksworn: 50% increased Life Regeneration rate
+- Legacy_of_Svalinn: Chance to Block Damage is Lucky; You take 20% of damage from Blocked Hits
+- Legacy_of_Eyes_of_the_Runefather: Off-hand Hits inflict Runefather's Challenge
+- Legacy_of_Aegis_Aurora: +5% Chance to Block
+- Ox_Idol: 15% increased Block chance
+- Idol_of_Greust: +25% of Armour also applies to Elemental Damage
+- Idol_of_Silk: 15% increased Block chance while your Companion is in your Presence
+
+## Crest Shields: bases
+
+- Blacksteel_Crest_Shield (level 80): Block Chance 25; Armour 145; Energy Shield 40; Grants Skill: Raise Shield
+- Vaal_Crest_Shield (level 75): Block Chance 25; Armour 134; Energy Shield 37; Grants Skill: Raise Shield
+- Sekheman_Crest_Shield (level 70): Block Chance 25; Armour 123; Energy Shield 34; Grants Skill: Raise Shield
+- Intricate_Crest_Shield (level 65): Block Chance 25; Armour 112; Energy Shield 31; Grants Skill: Raise Shield
+- Glowering_Crest_Shield (level 62): Block Chance 25; Armour 107; Energy Shield 30; Grants Skill: Raise Shield
+- Deified_Crest_Shield (level 61): Block Chance 25; Armour 105; Energy Shield 29; Grants Skill: Raise Shield
+- Quartered_Crest_Shield (level 59): Block Chance 25; Armour 102; Energy Shield 29; Grants Skill: Raise Shield
+- Empyreal_Crest_Shield (level 57): Block Chance 25; Armour 99; Energy Shield 28; Grants Skill: Raise Shield
+- Stoic_Crest_Shield (level 54): Block Chance 25; Armour 94; Energy Shield 27; Grants Skill: Raise Shield
+- Dekharan_Crest_Shield (level 54): Block Chance 25; Armour 94; Energy Shield 27; Grants Skill: Raise Shield
+- Descry_Crest_Shield (level 51): Block Chance 25; Armour 89; Energy Shield 26; Grants Skill: Raise Shield
+- Seer_Crest_Shield (level 50): Block Chance 25; Armour 88; Energy Shield 25; Grants Skill: Raise Shield
+- Engraved_Crest_Shield (level 48): Block Chance 25; Armour 85; Energy Shield 24; Grants Skill: Raise Shield
+- Wayward_Crest_Shield (level 45): Block Chance 25; Armour 80; Energy Shield 23; Grants Skill: Raise Shield
+- Painted_Crest_Shield (level 45): Block Chance 25; Armour 80; Energy Shield 23; Grants Skill: Raise Shield
+
+## Crest Shields: prefixes
+
+- to_maximum_Life: +(180 to 199) to maximum Life
+- to_Armour_to_maximum_Energy_Shield: +(128 to 149) to Armour and +(37 to 42) to maximum Energy Shield
+- increased_Armour_and_Energy_Shield: (101 to 110)% increased Armour and Energy Shield
+- increased_Armour_and_Energy_Shield_to_Stun_Threshold: (39 to 42)% increased Armour and Energy Shield and +(95 to 136) to Stun Threshold
+- to_Physical_Thorns_damage: (101 to 151) to (152 to 220) Physical Thorns damage
+- increased_Block_chance: (25 to 30)% increased Block chance
+- to_maximum_Life: +(120 to 139) to maximum Life [essence]
+- increased_Armour_Evasion_and_Energy_Shield: (68 to 79)% increased Armour, Evasion and Energy Shield [essence]
+- to_Strength_Dexterity_or_Intelligence: +(25 to 27) to Strength, Dexterity or Intelligence [essence]
+- increased_Block_chance: (20 to 24)% increased Block chance [essence]
+- increased_Runic_Ward: (24 to 30)% increased Runic Ward [alloy]
+
+## Crest Shields: suffixes
+
+- to_Strength: +(31 to 33) to Strength
+- to_Intelligence: +(31 to 33) to Intelligence
+- to_Fire_Resistance: +(41 to 45)% to Fire Resistance
+- to_Cold_Resistance: +(41 to 45)% to Cold Resistance
+- to_Lightning_Resistance: +(41 to 45)% to Lightning Resistance
+- to_all_Elemental_Resistances: +(17 to 18)% to all Elemental Resistances
+- to_Chaos_Resistance: +(24 to 27)% to Chaos Resistance
+- reduced_Attribute_Requirements: (35)% reduced Attribute Requirements
+- to_Stun_Threshold: +(254 to 304) to Stun Threshold
+- to_Maximum_Fire_Resistance: +(3)% to Maximum Fire Resistance
+- to_Maximum_Cold_Resistance: +(3)% to Maximum Cold Resistance
+- to_Maximum_Lightning_Resistance: +(3)% to Maximum Lightning Resistance
+- to_Maximum_Chaos_Resistance: +(3)% to Maximum Chaos Resistance
+- to_all_Maximum_Elemental_Resistances: +(2)% to all Maximum Elemental Resistances
+- increased_Energy_Shield_Recharge_Rate: (24 to 27)% increased Energy Shield Recharge Rate
+- of_Armour_also_applies_to_Elemental_Damage: +(44 to 50)% of Armour also applies to Elemental Damage
+- to_Lightning_and_Chaos_Resistances: +(13 to 17)% to Lightning and Chaos Resistances [desecrated]
+- to_Strength_and_Dexterity: +(9 to 15) to Strength and Dexterity [desecrated]
+- to_Fire_and_Chaos_Resistances: +(13 to 17)% to Fire and Chaos Resistances [desecrated]
+- to_Strength_and_Intelligence: +(9 to 15) to Strength and Intelligence [desecrated]
+- to_Cold_and_Chaos_Resistances: +(13 to 17)% to Cold and Chaos Resistances [desecrated]
+- to_Dexterity_and_Intelligence: +(9 to 15) to Dexterity and Intelligence [desecrated]
+- Hits_have_reduced_Critical_Hit_Chance_against_you: Hits have (17 to 25)% reduced Critical Hit Chance against you [desecrated]
+- of_Damage_taken_Recouped_as_Life: (10 to 20)% of Damage taken Recouped as Life [desecrated]
+- reduced_effect_of_Curses_on_you: (25 to 35)% reduced effect of Curses on you [desecrated]
+- of_Damage_taken_Recouped_as_Mana: (10 to 20)% of Damage taken Recouped as Mana [desecrated]
+- of_Elemental_Damage_taken_Recouped_as_Energy_Shield: (10 to 20)% of Elemental Damage taken Recouped as Energy Shield [desecrated]
+- of_Armour_also_applies_to_Chaos_Damage: +(23 to 31)% of Armour also applies to Chaos Damage [desecrated]
+- to_maximum_Block_chance: +(1 to 2)% to maximum Block chance [desecrated]
+- of_Physical_damage_taken_as_Lightning_damage_while_Blocking: (30 to 40)% of Physical damage taken as Lightning damage while Blocking [desecrated]
+- Shield_Skills_fully_Break_Armour_when_they_Heavy_Stun_targets: Shield Skills fully Break Armour when they Heavy Stun targets [desecrated]
+- Your_Heavy_Stun_buildup_empties_faster: Your Heavy Stun buildup empties (30 to 40)% faster [desecrated]
+- to_all_maximum_Resistances: +(1)% to all maximum Resistances [desecrated]
+- Mana_gained_when_you_Block: (6 to 12) Mana gained when you Block [desecrated]
+- increased_Energy_Shield_Recharge_Rate_if_youve_Blocked_Recently: (40 to 50)% increased Energy Shield Recharge Rate if you've Blocked Recently [desecrated]
+- to_Chaos_Resistance: +(16 to 19)% to Chaos Resistance [essence]
+- to_Fire_Resistance: +(31 to 35)% to Fire Resistance [essence]
+- to_Cold_Resistance: +(31 to 35)% to Cold Resistance [essence]
+- to_Lightning_Resistance: +(31 to 35)% to Lightning Resistance [essence]
+- Recover_Runic_Ward_when_you_Block: Recover (10 to 15) Runic Ward when you Block [alloy]
+- increased_Totem_Placement_speed: (30 to 49)% increased Totem Placement speed [alloy]
+- to_maximum_number_of_Summoned_Totems: +(1) to maximum number of Summoned Totems [blood]
+- increased_Cooldown_Recovery_Rate: (20 to 30)% increased Cooldown Recovery Rate [blood]
+- to_maximum_Block_chance: +(2 to 4)% to maximum Block chance [blood]
+- Hits_against_you_have_reduced_Critical_Damage_Bonus: Hits against you have (75 to 100)% reduced Critical Damage Bonus [blood]
+
+## Crest Shields: corruption, written Corrupted_Name
+
+- increased_Armour_and_Energy_Shield: (15 to 25)% increased Armour and Energy Shield [corrupted]
+- reduced_Attribute_Requirements: (10 to 20)% reduced Attribute Requirements [corrupted]
+- increased_Thorns_damage: (40 to 50)% increased Thorns damage [corrupted]
+- increased_Block_chance: (10 to 15)% increased Block chance [corrupted]
+- to_maximum_Block_chance: +(3)% to maximum Block chance [corrupted]
+- Life_gained_when_you_Block: (20 to 25) Life gained when you Block [corrupted]
+- Mana_gained_when_you_Block: (10 to 15) Mana gained when you Block [corrupted]
+
+## Crest Shields: runes and other socketed items, up to 3
+
+- Soul_Core_of_Tacati: +13% to Chaos Resistance
+- Soul_Core_of_Citaqualotl: +6% to all Elemental Resistances
+- Soul_Core_of_Ticaba: Hits against you have 50% reduced Critical Damage Bonus
+- Soul_Core_of_Atmohua: Convert 40% of Requirements to Strength
+- Soul_Core_of_Cholotl: Convert 40% of Requirements to Dexterity
+- Soul_Core_of_Zantipi: Convert 40% of Requirements to Intelligence
+- Desert_Rune: +14% to Fire Resistance
+- Glacial_Rune: +14% to Cold Resistance
+- Storm_Rune: +14% to Lightning Resistance
+- Iron_Rune: 16% increased Armour, Evasion and Energy Shield
+- Body_Rune: +60 to maximum Life
+- Mind_Rune: +30 to maximum Mana
+- Rebirth_Rune: Regenerate 0.4% of maximum Life per second
+- Inspiration_Rune: 15% increased Mana Regeneration Rate
+- Stone_Rune: +80 to Stun and Ailment Threshold
+- Vision_Rune: 12% increased Life and Mana Recovery from Flasks
+- Lesser_Desert_Rune: +10% to Fire Resistance
+- Lesser_Glacial_Rune: +10% to Cold Resistance
+- Lesser_Storm_Rune: +10% to Lightning Resistance
+- Lesser_Iron_Rune: 14% increased Armour, Evasion and Energy Shield
+- Lesser_Body_Rune: +30 to maximum Life
+- Lesser_Mind_Rune: +20 to maximum Mana
+- Lesser_Rebirth_Rune: Regenerate 0.35% of maximum Life per second
+- Lesser_Inspiration_Rune: 12% increased Mana Regeneration Rate
+- Lesser_Stone_Rune: +50 to Stun and Ailment Threshold
+- Lesser_Vision_Rune: 8% increased Life and Mana Recovery from Flasks
+- Greater_Desert_Rune: +18% to Fire Resistance
+- Greater_Glacial_Rune: +18% to Cold Resistance
+- Greater_Storm_Rune: +18% to Lightning Resistance
+- Greater_Iron_Rune: 18% increased Armour, Evasion and Energy Shield
+- Greater_Body_Rune: +75 to maximum Life
+- Greater_Mind_Rune: +40 to maximum Mana
+- Greater_Rebirth_Rune: Regenerate 0.45% of maximum Life per second
+- Greater_Inspiration_Rune: 18% increased Mana Regeneration Rate
+- Greater_Stone_Rune: +110 to Stun and Ailment Threshold
+- Greater_Vision_Rune: 16% increased Life and Mana Recovery from Flasks
+- Perfect_Desert_Rune: +22% to Fire Resistance
+- Perfect_Glacial_Rune: +22% to Cold Resistance
+- Perfect_Storm_Rune: +22% to Lightning Resistance
+- Perfect_Iron_Rune: 20% increased Armour, Evasion and Energy Shield
+- Perfect_Body_Rune: +90 to maximum Life
+- Perfect_Mind_Rune: +50 to maximum Mana
+- Perfect_Rebirth_Rune: Regenerate 0.5% of maximum Life per second
+- Perfect_Inspiration_Rune: 21% increased Mana Regeneration Rate
+- Perfect_Stone_Rune: +140 to Stun and Ailment Threshold
+- Perfect_Vision_Rune: 20% increased Life and Mana Recovery from Flasks
+- Lesser_Robust_Rune: +6 to Strength
+- Robust_Rune: +9 to Strength
+- Greater_Robust_Rune: +12 to Strength
+- Perfect_Robust_Rune: +15 to Strength
+- Lesser_Adept_Rune: +6 to Dexterity
+- Adept_Rune: +9 to Dexterity
+- Greater_Adept_Rune: +12 to Dexterity
+- Perfect_Adept_Rune: +15 to Dexterity
+- Lesser_Resolve_Rune: +6 to Intelligence
+- Resolve_Rune: +9 to Intelligence
+- Greater_Resolve_Rune: +12 to Intelligence
+- Perfect_Resolve_Rune: +15 to Intelligence
+- Lesser_Tempered_Rune: 6 to 9 Physical Thorns damage
+- Tempered_Rune: 14 to 21 Physical Thorns damage
+- Greater_Tempered_Rune: 31 to 52 Physical Thorns damage
+- Greater_Rune_of_Leadership: Minions take 10% of Physical Damage as Lightning Damage
+- Greater_Rune_of_Tithing: 1 to 100 Lightning Thorns damage
+- Greater_Rune_of_Alacrity: Debuffs on you expire 8% faster
+- Greater_Rune_of_Nobility: 10% reduced effect of Shock on you
+- Masterwork_Rune: Upgrades a socketed Rune
+- Lesser_Ward_Rune: +15 to maximum Runic Ward
+- Ward_Rune: +20 to maximum Runic Ward
+- Greater_Ward_Rune: +25 to maximum Runic Ward
+- Perfect_Ward_Rune: +30 to maximum Runic Ward
+- Lesser_Charging_Rune: 8% increased Runic Ward Regeneration Rate
+- Charging_Rune: 12% increased Runic Ward Regeneration Rate
+- Greater_Charging_Rune: 16% increased Runic Ward Regeneration Rate
+- Perfect_Charging_Rune: 20% increased Runic Ward Regeneration Rate
+- Warding_Rune_of_Reinforcement: 20% increased Runic Ward
+- Warding_Rune_of_Protection: Every 4 seconds, gain Guard equal to 20% of maximum Runic Ward for 2 seconds
+- Warding_Rune_of_Stability: +4 to Stun Threshold per 10 maximum Runic Ward
+- Warding_Rune_of_Nourishment: 15% Life Recovery from Flasks also applies to Runic Ward
+- Ancient_Rune_of_Retaliation: 8% increased Attack Speed if you have Blocked Recently
+- Rune_of_Vitality: Recover 15 Life when you Block
+- Serles_Triumph: +1 Suffix Modifier allowed
+- Astrids_Creativity: Can have 1 additional Crafted Modifier
+- Aldurs_Legacy: When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power
+- Legacy_of_Dionadair: Stun Threshold is Doubled while Blocking
+- Legacy_of_Wulfsbane: Intimidate Enemies on Block for 8 seconds
+- Legacy_of_Chernobogs_Pillar: Gain 1% of damage as Fire damage per 2% Chance to Block
+- Legacy_of_Alkem_Eira: 30% of damage Blocked is Recouped as Mana
+- Legacy_of_Oaksworn: 50% increased Life Regeneration rate
+- Legacy_of_Svalinn: Chance to Block Damage is Lucky; You take 20% of damage from Blocked Hits
+- Legacy_of_Eyes_of_the_Runefather: Off-hand Hits inflict Runefather's Challenge
+- Legacy_of_Aegis_Aurora: +5% Chance to Block
+- Ox_Idol: 15% increased Block chance
+- Idol_of_Greust: +25% of Armour also applies to Elemental Damage
+- Idol_of_Silk: 15% increased Block chance while your Companion is in your Presence
+
+## Targes: bases
+
+- Golden_Targe (level 80): Block Chance 25; Armour 145; Evasion 132; Grants Skill: Parry
+- Soaring_Targe (level 75): Block Chance 25; Armour 134; Evasion 122; Grants Skill: Parry
+- Baroque_Targe (level 70): Block Chance 25; Armour 123; Evasion 112; Grants Skill: Parry
+- Mammoth_Targe (level 65): Block Chance 25; Armour 112; Evasion 102; Grants Skill: Parry
+- Avian_Targe (level 62): Block Chance 25; Armour 107; Evasion 97; Grants Skill: Parry
+- Grand_Targe (level 61): Block Chance 25; Armour 105; Evasion 96; Grants Skill: Parry
+- Stone_Targe (level 59): Block Chance 25; Armour 102; Evasion 93; Grants Skill: Parry
+- Aureate_Targe (level 57): Block Chance 25; Armour 99; Evasion 90; Grants Skill: Parry
+- Mosaic_Targe (level 54): Block Chance 25; Armour 94; Evasion 85; Grants Skill: Parry
+- Polished_Targe (level 54): Block Chance 25; Armour 94; Evasion 85; Grants Skill: Parry
+- Carved_Targe (level 51): Block Chance 25; Armour 89; Evasion 81; Grants Skill: Parry
+- Mercenary_Targe (level 51): Block Chance 25; Armour 89; Evasion 81; Grants Skill: Parry
+- Fur_lined_Targe (level 48): Block Chance 25; Armour 85; Evasion 76; Grants Skill: Parry
+- Stratified_Targe (level 45): Block Chance 25; Armour 80; Evasion 72; Grants Skill: Parry
+- Ironwood_Targe (level 45): Block Chance 25; Armour 80; Evasion 72; Grants Skill: Parry
+
+## Targes: prefixes
+
+- to_maximum_Life: +(180 to 199) to maximum Life
+- to_Armour_to_Evasion_Rating: +(128 to 149) to Armour and +(120 to 141) to Evasion Rating
+- increased_Armour_and_Evasion: (101 to 110)% increased Armour and Evasion
+- increased_Armour_and_Evasion_to_Stun_Threshold: (39 to 42)% increased Armour and Evasion and +(95 to 136) to Stun Threshold
+- to_Physical_Thorns_damage: (101 to 151) to (152 to 220) Physical Thorns damage
+- increased_Block_chance: (25 to 30)% increased Block chance
+- to_maximum_Life: +(120 to 139) to maximum Life [essence]
+- increased_Armour_Evasion_and_Energy_Shield: (68 to 79)% increased Armour, Evasion and Energy Shield [essence]
+- to_Strength_Dexterity_or_Intelligence: +(25 to 27) to Strength, Dexterity or Intelligence [essence]
+- increased_Block_chance: (20 to 24)% increased Block chance [essence]
+- increased_Runic_Ward: (24 to 30)% increased Runic Ward [alloy]
+
+## Targes: suffixes
+
+- to_Strength: +(31 to 33) to Strength
+- to_Dexterity: +(31 to 33) to Dexterity
+- to_Fire_Resistance: +(41 to 45)% to Fire Resistance
+- to_Cold_Resistance: +(41 to 45)% to Cold Resistance
+- to_Lightning_Resistance: +(41 to 45)% to Lightning Resistance
+- to_Chaos_Resistance: +(24 to 27)% to Chaos Resistance
+- reduced_Attribute_Requirements: (35)% reduced Attribute Requirements
+- to_Stun_Threshold: +(254 to 304) to Stun Threshold
+- Hits_against_you_have_reduced_Critical_Damage_Bonus: Hits against you have (48 to 54)% reduced Critical Damage Bonus
+- to_Maximum_Fire_Resistance: +(3)% to Maximum Fire Resistance
+- to_Maximum_Cold_Resistance: +(3)% to Maximum Cold Resistance
+- to_Maximum_Lightning_Resistance: +(3)% to Maximum Lightning Resistance
+- to_Maximum_Chaos_Resistance: +(3)% to Maximum Chaos Resistance
+- to_all_Maximum_Elemental_Resistances: +(2)% to all Maximum Elemental Resistances
+- of_Armour_also_applies_to_Elemental_Damage: +(44 to 50)% of Armour also applies to Elemental Damage
+- Gain_Deflection_Rating_equal_to_of_Evasion_Rating: Gain Deflection Rating equal to (24 to 26)% of Evasion Rating
+- to_Lightning_and_Chaos_Resistances: +(13 to 17)% to Lightning and Chaos Resistances [desecrated]
+- to_Strength_and_Dexterity: +(9 to 15) to Strength and Dexterity [desecrated]
+- to_Fire_and_Chaos_Resistances: +(13 to 17)% to Fire and Chaos Resistances [desecrated]
+- to_Strength_and_Intelligence: +(9 to 15) to Strength and Intelligence [desecrated]
+- to_Cold_and_Chaos_Resistances: +(13 to 17)% to Cold and Chaos Resistances [desecrated]
+- to_Dexterity_and_Intelligence: +(9 to 15) to Dexterity and Intelligence [desecrated]
+- Hits_have_reduced_Critical_Hit_Chance_against_you: Hits have (17 to 25)% reduced Critical Hit Chance against you [desecrated]
+- of_Damage_taken_Recouped_as_Life: (10 to 20)% of Damage taken Recouped as Life [desecrated]
+- reduced_effect_of_Curses_on_you: (25 to 35)% reduced effect of Curses on you [desecrated]
+- of_Damage_taken_Recouped_as_Mana: (10 to 20)% of Damage taken Recouped as Mana [desecrated]
+- of_Armour_also_applies_to_Chaos_Damage: +(23 to 31)% of Armour also applies to Chaos Damage [desecrated]
+- to_maximum_Block_chance: +(1 to 2)% to maximum Block chance [desecrated]
+- increased_Parried_Debuff_Magnitude: (20 to 30)% increased Parried Debuff Magnitude [desecrated]
+- increased_Parried_Debuff_Duration: (25 to 35)% increased Parried Debuff Duration [desecrated]
+- of_Physical_damage_taken_as_Lightning_damage_while_Blocking: (30 to 40)% of Physical damage taken as Lightning damage while Blocking [desecrated]
+- Shield_Skills_fully_Break_Armour_when_they_Heavy_Stun_targets: Shield Skills fully Break Armour when they Heavy Stun targets [desecrated]
+- Your_Heavy_Stun_buildup_empties_faster: Your Heavy Stun buildup empties (30 to 40)% faster [desecrated]
+- to_all_maximum_Resistances: +(1)% to all maximum Resistances [desecrated]
+- Mana_gained_when_you_Block: (6 to 12) Mana gained when you Block [desecrated]
+- to_Chaos_Resistance: +(16 to 19)% to Chaos Resistance [essence]
+- to_Fire_Resistance: +(31 to 35)% to Fire Resistance [essence]
+- to_Cold_Resistance: +(31 to 35)% to Cold Resistance [essence]
+- to_Lightning_Resistance: +(31 to 35)% to Lightning Resistance [essence]
+- Recover_Runic_Ward_when_you_Block: Recover (10 to 15) Runic Ward when you Block [alloy]
+- increased_Totem_Placement_speed: (30 to 49)% increased Totem Placement speed [alloy]
+- to_maximum_number_of_Summoned_Totems: +(1) to maximum number of Summoned Totems [blood]
+- increased_Cooldown_Recovery_Rate: (20 to 30)% increased Cooldown Recovery Rate [blood]
+- to_maximum_Block_chance: +(2 to 4)% to maximum Block chance [blood]
+- Hits_against_you_have_reduced_Critical_Damage_Bonus: Hits against you have (75 to 100)% reduced Critical Damage Bonus [blood]
+
+## Targes: corruption, written Corrupted_Name
+
+- increased_Armour_and_Evasion: (15 to 25)% increased Armour and Evasion [corrupted]
+- reduced_Attribute_Requirements: (10 to 20)% reduced Attribute Requirements [corrupted]
+- increased_Thorns_damage: (40 to 50)% increased Thorns damage [corrupted]
+- increased_Block_chance: (10 to 15)% increased Block chance [corrupted]
+- to_maximum_Block_chance: +(3)% to maximum Block chance [corrupted]
+- Life_gained_when_you_Block: (20 to 25) Life gained when you Block [corrupted]
+- Mana_gained_when_you_Block: (10 to 15) Mana gained when you Block [corrupted]
+
+## Targes: runes and other socketed items, up to 3
+
+- Soul_Core_of_Tacati: +13% to Chaos Resistance
+- Soul_Core_of_Citaqualotl: +6% to all Elemental Resistances
+- Soul_Core_of_Ticaba: Hits against you have 50% reduced Critical Damage Bonus
+- Soul_Core_of_Atmohua: Convert 40% of Requirements to Strength
+- Soul_Core_of_Cholotl: Convert 40% of Requirements to Dexterity
+- Soul_Core_of_Zantipi: Convert 40% of Requirements to Intelligence
+- Desert_Rune: +14% to Fire Resistance
+- Glacial_Rune: +14% to Cold Resistance
+- Storm_Rune: +14% to Lightning Resistance
+- Iron_Rune: 16% increased Armour, Evasion and Energy Shield
+- Body_Rune: +60 to maximum Life
+- Mind_Rune: +30 to maximum Mana
+- Rebirth_Rune: Regenerate 0.4% of maximum Life per second
+- Inspiration_Rune: 15% increased Mana Regeneration Rate
+- Stone_Rune: +80 to Stun and Ailment Threshold
+- Vision_Rune: 12% increased Life and Mana Recovery from Flasks
+- Lesser_Desert_Rune: +10% to Fire Resistance
+- Lesser_Glacial_Rune: +10% to Cold Resistance
+- Lesser_Storm_Rune: +10% to Lightning Resistance
+- Lesser_Iron_Rune: 14% increased Armour, Evasion and Energy Shield
+- Lesser_Body_Rune: +30 to maximum Life
+- Lesser_Mind_Rune: +20 to maximum Mana
+- Lesser_Rebirth_Rune: Regenerate 0.35% of maximum Life per second
+- Lesser_Inspiration_Rune: 12% increased Mana Regeneration Rate
+- Lesser_Stone_Rune: +50 to Stun and Ailment Threshold
+- Lesser_Vision_Rune: 8% increased Life and Mana Recovery from Flasks
+- Greater_Desert_Rune: +18% to Fire Resistance
+- Greater_Glacial_Rune: +18% to Cold Resistance
+- Greater_Storm_Rune: +18% to Lightning Resistance
+- Greater_Iron_Rune: 18% increased Armour, Evasion and Energy Shield
+- Greater_Body_Rune: +75 to maximum Life
+- Greater_Mind_Rune: +40 to maximum Mana
+- Greater_Rebirth_Rune: Regenerate 0.45% of maximum Life per second
+- Greater_Inspiration_Rune: 18% increased Mana Regeneration Rate
+- Greater_Stone_Rune: +110 to Stun and Ailment Threshold
+- Greater_Vision_Rune: 16% increased Life and Mana Recovery from Flasks
+- Perfect_Desert_Rune: +22% to Fire Resistance
+- Perfect_Glacial_Rune: +22% to Cold Resistance
+- Perfect_Storm_Rune: +22% to Lightning Resistance
+- Perfect_Iron_Rune: 20% increased Armour, Evasion and Energy Shield
+- Perfect_Body_Rune: +90 to maximum Life
+- Perfect_Mind_Rune: +50 to maximum Mana
+- Perfect_Rebirth_Rune: Regenerate 0.5% of maximum Life per second
+- Perfect_Inspiration_Rune: 21% increased Mana Regeneration Rate
+- Perfect_Stone_Rune: +140 to Stun and Ailment Threshold
+- Perfect_Vision_Rune: 20% increased Life and Mana Recovery from Flasks
+- Lesser_Robust_Rune: +6 to Strength
+- Robust_Rune: +9 to Strength
+- Greater_Robust_Rune: +12 to Strength
+- Perfect_Robust_Rune: +15 to Strength
+- Lesser_Adept_Rune: +6 to Dexterity
+- Adept_Rune: +9 to Dexterity
+- Greater_Adept_Rune: +12 to Dexterity
+- Perfect_Adept_Rune: +15 to Dexterity
+- Lesser_Resolve_Rune: +6 to Intelligence
+- Resolve_Rune: +9 to Intelligence
+- Greater_Resolve_Rune: +12 to Intelligence
+- Perfect_Resolve_Rune: +15 to Intelligence
+- Lesser_Tempered_Rune: 6 to 9 Physical Thorns damage
+- Tempered_Rune: 14 to 21 Physical Thorns damage
+- Greater_Tempered_Rune: 31 to 52 Physical Thorns damage
+- Greater_Rune_of_Leadership: Minions take 10% of Physical Damage as Lightning Damage
+- Greater_Rune_of_Tithing: 1 to 100 Lightning Thorns damage
+- Greater_Rune_of_Alacrity: Debuffs on you expire 8% faster
+- Greater_Rune_of_Nobility: 10% reduced effect of Shock on you
+- Masterwork_Rune: Upgrades a socketed Rune
+- Lesser_Ward_Rune: +15 to maximum Runic Ward
+- Ward_Rune: +20 to maximum Runic Ward
+- Greater_Ward_Rune: +25 to maximum Runic Ward
+- Perfect_Ward_Rune: +30 to maximum Runic Ward
+- Lesser_Charging_Rune: 8% increased Runic Ward Regeneration Rate
+- Charging_Rune: 12% increased Runic Ward Regeneration Rate
+- Greater_Charging_Rune: 16% increased Runic Ward Regeneration Rate
+- Perfect_Charging_Rune: 20% increased Runic Ward Regeneration Rate
+- Warding_Rune_of_Reinforcement: 20% increased Runic Ward
+- Warding_Rune_of_Protection: Every 4 seconds, gain Guard equal to 20% of maximum Runic Ward for 2 seconds
+- Warding_Rune_of_Stability: +4 to Stun Threshold per 10 maximum Runic Ward
+- Warding_Rune_of_Nourishment: 15% Life Recovery from Flasks also applies to Runic Ward
+- Ancient_Rune_of_Dueling: 30% increased Parried Debuff Magnitude
+- Ancient_Rune_of_Retaliation: 8% increased Attack Speed if you have Blocked Recently
+- Rune_of_Vitality: Recover 15 Life when you Block
+- Serles_Triumph: +1 Suffix Modifier allowed
+- Astrids_Creativity: Can have 1 additional Crafted Modifier
+- Aldurs_Legacy: When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power
+- Legacy_of_Dionadair: Stun Threshold is Doubled while Blocking
+- Legacy_of_Wulfsbane: Intimidate Enemies on Block for 8 seconds
+- Legacy_of_Chernobogs_Pillar: Gain 1% of damage as Fire damage per 2% Chance to Block
+- Legacy_of_Alkem_Eira: 30% of damage Blocked is Recouped as Mana
+- Legacy_of_Oaksworn: 50% increased Life Regeneration rate
+- Legacy_of_Svalinn: Chance to Block Damage is Lucky; You take 20% of damage from Blocked Hits
+- Legacy_of_Eyes_of_the_Runefather: Off-hand Hits inflict Runefather's Challenge
+- Legacy_of_Aegis_Aurora: +5% Chance to Block
+- Ox_Idol: 15% increased Block chance
+- Idol_of_Greust: Gain Deflection Rating equal to 20% of Evasion Rating
+- Idol_of_Silk: 15% increased Block chance while your Companion is in your Presence
+
+## Bucklers: bases
+
+- Desert_Buckler (level 80): Block Chance 20; Evasion 192; Grants Skill: Parry
+- Ancient_Buckler (level 75): Block Chance 20; Evasion 178; Grants Skill: Parry
+- Gutspike_Buckler (level 70): Block Chance 20; Evasion 163; Grants Skill: Parry
+- Aegis_Buckler (level 61): Block Chance 20; Evasion 139; Grants Skill: Parry
+- Bladeguard_Buckler (level 61): Block Chance 20; Evasion 139; Grants Skill: Parry
+- Array_Buckler (level 59): Block Chance 20; Evasion 135; Grants Skill: Parry
+- Jingling_Buckler (level 59): Block Chance 20; Evasion 135; Grants Skill: Parry
+- Ornate_Buckler (level 54): Block Chance 20; Evasion 124; Grants Skill: Parry
+- Spikeward_Buckler (level 54): Block Chance 20; Evasion 124; Grants Skill: Parry
+- Coiled_Buckler (level 51): Block Chance 20; Evasion 118; Grants Skill: Parry
+- Pearl_Buckler (level 50): Block Chance 20; Evasion 116; Grants Skill: Parry
+- Painted_Buckler (level 48): Block Chance 20; Evasion 111; Grants Skill: Parry
+- Laminate_Buckler (level 45): Block Chance 20; Evasion 105; Grants Skill: Parry
+- Oak_Buckler (level 45): Block Chance 20; Evasion 105; Grants Skill: Parry
+
+## Bucklers: prefixes
+
+- to_maximum_Life: +(180 to 199) to maximum Life
+- to_Evasion_Rating: +(235 to 261) to Evasion Rating
+- increased_Evasion_Rating: (101 to 110)% increased Evasion Rating
+- increased_Evasion_Rating_to_Stun_Threshold: (39 to 42)% increased Evasion Rating and +(95 to 136) to Stun Threshold
+- to_Physical_Thorns_damage: (101 to 151) to (152 to 220) Physical Thorns damage
+- increased_Block_chance: (25 to 30)% increased Block chance
+- to_maximum_Life: +(120 to 139) to maximum Life [essence]
+- increased_Armour_Evasion_and_Energy_Shield: (68 to 79)% increased Armour, Evasion and Energy Shield [essence]
+- to_Strength_Dexterity_or_Intelligence: +(25 to 27) to Strength, Dexterity or Intelligence [essence]
+- increased_Block_chance: (20 to 24)% increased Block chance [essence]
+- increased_Runic_Ward: (24 to 30)% increased Runic Ward [alloy]
+
+## Bucklers: suffixes
+
+- to_Dexterity: +(31 to 33) to Dexterity
+- to_Fire_Resistance: +(41 to 45)% to Fire Resistance
+- to_Cold_Resistance: +(41 to 45)% to Cold Resistance
+- to_Lightning_Resistance: +(41 to 45)% to Lightning Resistance
+- to_Chaos_Resistance: +(24 to 27)% to Chaos Resistance
+- reduced_Attribute_Requirements: (35)% reduced Attribute Requirements
+- to_Stun_Threshold: +(254 to 304) to Stun Threshold
+- to_Maximum_Fire_Resistance: +(3)% to Maximum Fire Resistance
+- to_Maximum_Cold_Resistance: +(3)% to Maximum Cold Resistance
+- to_Maximum_Lightning_Resistance: +(3)% to Maximum Lightning Resistance
+- to_Maximum_Chaos_Resistance: +(3)% to Maximum Chaos Resistance
+- to_all_Maximum_Elemental_Resistances: +(2)% to all Maximum Elemental Resistances
+- Gain_Deflection_Rating_equal_to_of_Evasion_Rating: Gain Deflection Rating equal to (24 to 26)% of Evasion Rating
+- to_Lightning_and_Chaos_Resistances: +(13 to 17)% to Lightning and Chaos Resistances [desecrated]
+- to_Strength_and_Dexterity: +(9 to 15) to Strength and Dexterity [desecrated]
+- to_Fire_and_Chaos_Resistances: +(13 to 17)% to Fire and Chaos Resistances [desecrated]
+- to_Strength_and_Intelligence: +(9 to 15) to Strength and Intelligence [desecrated]
+- to_Cold_and_Chaos_Resistances: +(13 to 17)% to Cold and Chaos Resistances [desecrated]
+- to_Dexterity_and_Intelligence: +(9 to 15) to Dexterity and Intelligence [desecrated]
+- Hits_have_reduced_Critical_Hit_Chance_against_you: Hits have (17 to 25)% reduced Critical Hit Chance against you [desecrated]
+- reduced_effect_of_Curses_on_you: (25 to 35)% reduced effect of Curses on you [desecrated]
+- of_Damage_taken_Recouped_as_Mana: (10 to 20)% of Damage taken Recouped as Mana [desecrated]
+- to_maximum_Block_chance: +(1 to 2)% to maximum Block chance [desecrated]
+- increased_Parried_Debuff_Magnitude: (20 to 30)% increased Parried Debuff Magnitude [desecrated]
+- increased_Parried_Debuff_Duration: (25 to 35)% increased Parried Debuff Duration [desecrated]
+- to_all_maximum_Resistances: +(1)% to all maximum Resistances [desecrated]
+- Mana_gained_when_you_Block: (6 to 12) Mana gained when you Block [desecrated]
+- to_Chaos_Resistance: +(16 to 19)% to Chaos Resistance [essence]
+- to_Fire_Resistance: +(31 to 35)% to Fire Resistance [essence]
+- to_Cold_Resistance: +(31 to 35)% to Cold Resistance [essence]
+- to_Lightning_Resistance: +(31 to 35)% to Lightning Resistance [essence]
+- Recover_Runic_Ward_when_you_Block: Recover (10 to 15) Runic Ward when you Block [alloy]
+- increased_Totem_Placement_speed: (30 to 49)% increased Totem Placement speed [alloy]
+- to_maximum_number_of_Summoned_Totems: +(1) to maximum number of Summoned Totems [blood]
+- increased_Cooldown_Recovery_Rate: (20 to 30)% increased Cooldown Recovery Rate [blood]
+- to_maximum_Block_chance: +(2 to 4)% to maximum Block chance [blood]
+- Hits_against_you_have_reduced_Critical_Damage_Bonus: Hits against you have (75 to 100)% reduced Critical Damage Bonus [blood]
+
+## Bucklers: corruption, written Corrupted_Name
+
+- increased_Evasion_Rating: (15 to 25)% increased Evasion Rating [corrupted]
+- reduced_Attribute_Requirements: (10 to 20)% reduced Attribute Requirements [corrupted]
+- increased_Thorns_damage: (40 to 50)% increased Thorns damage [corrupted]
+- increased_Block_chance: (10 to 15)% increased Block chance [corrupted]
+- to_maximum_Block_chance: +(3)% to maximum Block chance [corrupted]
+- Life_gained_when_you_Block: (20 to 25) Life gained when you Block [corrupted]
+- Mana_gained_when_you_Block: (10 to 15) Mana gained when you Block [corrupted]
+
+## Bucklers: runes and other socketed items, up to 3
+
+- Soul_Core_of_Tacati: +13% to Chaos Resistance
+- Soul_Core_of_Citaqualotl: +6% to all Elemental Resistances
+- Soul_Core_of_Ticaba: Hits against you have 50% reduced Critical Damage Bonus
+- Soul_Core_of_Atmohua: Convert 40% of Requirements to Strength
+- Soul_Core_of_Cholotl: Convert 40% of Requirements to Dexterity
+- Soul_Core_of_Zantipi: Convert 40% of Requirements to Intelligence
+- Desert_Rune: +14% to Fire Resistance
+- Glacial_Rune: +14% to Cold Resistance
+- Storm_Rune: +14% to Lightning Resistance
+- Iron_Rune: 16% increased Armour, Evasion and Energy Shield
+- Body_Rune: +60 to maximum Life
+- Mind_Rune: +30 to maximum Mana
+- Rebirth_Rune: Regenerate 0.4% of maximum Life per second
+- Inspiration_Rune: 15% increased Mana Regeneration Rate
+- Stone_Rune: +80 to Stun and Ailment Threshold
+- Vision_Rune: 12% increased Life and Mana Recovery from Flasks
+- Lesser_Desert_Rune: +10% to Fire Resistance
+- Lesser_Glacial_Rune: +10% to Cold Resistance
+- Lesser_Storm_Rune: +10% to Lightning Resistance
+- Lesser_Iron_Rune: 14% increased Armour, Evasion and Energy Shield
+- Lesser_Body_Rune: +30 to maximum Life
+- Lesser_Mind_Rune: +20 to maximum Mana
+- Lesser_Rebirth_Rune: Regenerate 0.35% of maximum Life per second
+- Lesser_Inspiration_Rune: 12% increased Mana Regeneration Rate
+- Lesser_Stone_Rune: +50 to Stun and Ailment Threshold
+- Lesser_Vision_Rune: 8% increased Life and Mana Recovery from Flasks
+- Greater_Desert_Rune: +18% to Fire Resistance
+- Greater_Glacial_Rune: +18% to Cold Resistance
+- Greater_Storm_Rune: +18% to Lightning Resistance
+- Greater_Iron_Rune: 18% increased Armour, Evasion and Energy Shield
+- Greater_Body_Rune: +75 to maximum Life
+- Greater_Mind_Rune: +40 to maximum Mana
+- Greater_Rebirth_Rune: Regenerate 0.45% of maximum Life per second
+- Greater_Inspiration_Rune: 18% increased Mana Regeneration Rate
+- Greater_Stone_Rune: +110 to Stun and Ailment Threshold
+- Greater_Vision_Rune: 16% increased Life and Mana Recovery from Flasks
+- Perfect_Desert_Rune: +22% to Fire Resistance
+- Perfect_Glacial_Rune: +22% to Cold Resistance
+- Perfect_Storm_Rune: +22% to Lightning Resistance
+- Perfect_Iron_Rune: 20% increased Armour, Evasion and Energy Shield
+- Perfect_Body_Rune: +90 to maximum Life
+- Perfect_Mind_Rune: +50 to maximum Mana
+- Perfect_Rebirth_Rune: Regenerate 0.5% of maximum Life per second
+- Perfect_Inspiration_Rune: 21% increased Mana Regeneration Rate
+- Perfect_Stone_Rune: +140 to Stun and Ailment Threshold
+- Perfect_Vision_Rune: 20% increased Life and Mana Recovery from Flasks
+- Lesser_Robust_Rune: +6 to Strength
+- Robust_Rune: +9 to Strength
+- Greater_Robust_Rune: +12 to Strength
+- Perfect_Robust_Rune: +15 to Strength
+- Lesser_Adept_Rune: +6 to Dexterity
+- Adept_Rune: +9 to Dexterity
+- Greater_Adept_Rune: +12 to Dexterity
+- Perfect_Adept_Rune: +15 to Dexterity
+- Lesser_Resolve_Rune: +6 to Intelligence
+- Resolve_Rune: +9 to Intelligence
+- Greater_Resolve_Rune: +12 to Intelligence
+- Perfect_Resolve_Rune: +15 to Intelligence
+- Lesser_Tempered_Rune: 6 to 9 Physical Thorns damage
+- Tempered_Rune: 14 to 21 Physical Thorns damage
+- Greater_Tempered_Rune: 31 to 52 Physical Thorns damage
+- Greater_Rune_of_Leadership: Minions take 10% of Physical Damage as Lightning Damage
+- Greater_Rune_of_Tithing: 1 to 100 Lightning Thorns damage
+- Greater_Rune_of_Alacrity: Debuffs on you expire 8% faster
+- Greater_Rune_of_Nobility: 10% reduced effect of Shock on you
+- Masterwork_Rune: Upgrades a socketed Rune
+- Lesser_Ward_Rune: +15 to maximum Runic Ward
+- Ward_Rune: +20 to maximum Runic Ward
+- Greater_Ward_Rune: +25 to maximum Runic Ward
+- Perfect_Ward_Rune: +30 to maximum Runic Ward
+- Lesser_Charging_Rune: 8% increased Runic Ward Regeneration Rate
+- Charging_Rune: 12% increased Runic Ward Regeneration Rate
+- Greater_Charging_Rune: 16% increased Runic Ward Regeneration Rate
+- Perfect_Charging_Rune: 20% increased Runic Ward Regeneration Rate
+- Warding_Rune_of_Reinforcement: 20% increased Runic Ward
+- Warding_Rune_of_Protection: Every 4 seconds, gain Guard equal to 20% of maximum Runic Ward for 2 seconds
+- Warding_Rune_of_Stability: +4 to Stun Threshold per 10 maximum Runic Ward
+- Warding_Rune_of_Nourishment: 15% Life Recovery from Flasks also applies to Runic Ward
+- Ancient_Rune_of_Dueling: 30% increased Parried Debuff Magnitude
+- Ancient_Rune_of_Retaliation: 8% increased Attack Speed if you have Blocked Recently
+- Rune_of_Vitality: Recover 15 Life when you Block
+- Serles_Triumph: +1 Suffix Modifier allowed
+- Astrids_Creativity: Can have 1 additional Crafted Modifier
+- Aldurs_Legacy: When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power
+- Legacy_of_Dionadair: Stun Threshold is Doubled while Blocking
+- Legacy_of_Wulfsbane: Intimidate Enemies on Block for 8 seconds
+- Legacy_of_Chernobogs_Pillar: Gain 1% of damage as Fire damage per 2% Chance to Block
+- Legacy_of_Alkem_Eira: 30% of damage Blocked is Recouped as Mana
+- Legacy_of_Oaksworn: 50% increased Life Regeneration rate
+- Legacy_of_Dunkelhalt: 50% increased Parried Debuff Magnitude
+- Legacy_of_Rondel_de_Ezo: Curse Enemies with Enfeeble on Block
+- Legacy_of_Svalinn: Chance to Block Damage is Lucky; You take 20% of damage from Blocked Hits
+- Legacy_of_Eyes_of_the_Runefather: Off-hand Hits inflict Runefather's Challenge
+- Legacy_of_Aegis_Aurora: +5% Chance to Block
+- Ox_Idol: 15% increased Block chance
+- Idol_of_Greust: Gain Deflection Rating equal to 20% of Evasion Rating
+- Idol_of_Silk: 15% increased Block chance while your Companion is in your Presence
+
+## Foci: bases
+
+- Tasalian_Focus (level 80): Energy Shield 91
+- Sacred_Focus (level 75): Energy Shield 81
+- Leyline_Focus (level 70): Energy Shield 71
+- Druidic_Focus (level 65): Energy Shield 62
+- Oracular_Focus (level 61): Energy Shield 54
+- Hallowed_Focus (level 61): Energy Shield 57
+- Cultist_Focus (level 59): Energy Shield 52
+- Radiant_Focus (level 57): Energy Shield 51
+- Attuned_Focus (level 54): Energy Shield 49
+- Arrayed_Focus (level 54): Energy Shield 49
+- Whorl_Focus (level 51): Energy Shield 47
+- Jingling_Focus (level 51): Energy Shield 47
+- Staghorn_Focus (level 48): Energy Shield 45
+- Runed_Focus (level 45): Energy Shield 42
+- Wreath_Focus (level 45): Energy Shield 42
+
+## Foci: prefixes
+
+- to_maximum_Mana: +(150 to 164) to maximum Mana
+- to_maximum_Energy_Shield: +(81 to 90) to maximum Energy Shield
+- increased_Energy_Shield: (92 to 100)% increased Energy Shield
+- increased_Energy_Shield_to_maximum_Mana: (39 to 42)% increased Energy Shield and +(33 to 39) to maximum Mana
+- more_Spell_Damage: (20 to 21)% more Spell Damage
+- to_Level_of_all_Spell_Skills: +(1) to Level of all Spell Skills
+- to_maximum_number_of_Summoned_Totems_which_cast_Spells: +(1) to maximum number of Summoned Totems which cast Spells [desecrated]
+- more_Spell_Damage_while_wielding_a_Melee_Weapon: (20 to 25)% more Spell Damage while wielding a Melee Weapon [desecrated]
+- increased_Curse_Magnitudes: (8 to 16)% increased Curse Magnitudes [desecrated]
+- Offering_Skills_have_increased_Buff_effect: Offering Skills have (12 to 20)% increased Buff effect [desecrated]
+- to_Level_of_all_Minion_Skills: +(1) to Level of all Minion Skills [desecrated]
+- Invocated_Spells_deal_more_Damage: Invocated Spells deal (17 to 25)% more Damage [desecrated]
+- Spell_Skills_have_increased_Area_of_Effect: Spell Skills have (10 to 20)% increased Area of Effect [desecrated]
+- to_maximum_Life: +(30 to 39) to maximum Life [essence]
+- increased_Armour_Evasion_and_Energy_Shield: (68 to 79)% increased Armour, Evasion and Energy Shield [essence]
+- more_Spell_Damage: (18 to 19)% more Spell Damage [essence]
+- to_Strength_Dexterity_or_Intelligence: +(25 to 27) to Strength, Dexterity or Intelligence [essence]
+- increased_Runic_Ward: (24 to 30)% increased Runic Ward [alloy]
+
+## Foci: suffixes
+
+- to_Intelligence: +(31 to 33) to Intelligence
+- to_Fire_Resistance: +(41 to 45)% to Fire Resistance
+- to_Cold_Resistance: +(41 to 45)% to Cold Resistance
+- to_Lightning_Resistance: +(41 to 45)% to Lightning Resistance
+- to_Chaos_Resistance: +(24 to 27)% to Chaos Resistance
+- reduced_Attribute_Requirements: (35)% reduced Attribute Requirements
+- increased_Mana_Regeneration_Rate: (60 to 69)% increased Mana Regeneration Rate
+- increased_Cast_Speed: (25 to 27)% increased Cast Speed
+- increased_Critical_Hit_Chance_for_Spells: (54 to 59)% increased Critical Hit Chance for Spells
+- increased_Critical_Spell_Damage_Bonus: (30 to 34)% increased Critical Spell Damage Bonus
+- increased_Energy_Shield_Recharge_Rate: (24 to 27)% increased Energy Shield Recharge Rate
+- to_Lightning_and_Chaos_Resistances: +(13 to 17)% to Lightning and Chaos Resistances [desecrated]
+- to_Strength_and_Dexterity: +(9 to 15) to Strength and Dexterity [desecrated]
+- to_Fire_and_Chaos_Resistances: +(13 to 17)% to Fire and Chaos Resistances [desecrated]
+- to_Strength_and_Intelligence: +(9 to 15) to Strength and Intelligence [desecrated]
+- to_Cold_and_Chaos_Resistances: +(13 to 17)% to Cold and Chaos Resistances [desecrated]
+- to_Dexterity_and_Intelligence: +(9 to 15) to Dexterity and Intelligence [desecrated]
+- increased_Mana_Cost_Efficiency: (6 to 10)% increased Mana Cost Efficiency [desecrated]
+- of_Spell_Mana_Cost_Converted_to_Life_Cost: (10 to 20)% of Spell Mana Cost Converted to Life Cost [desecrated]
+- chance_for_Spell_Skills_to_fire_additional_Projectiles: (10 to 16)% chance for Spell Skills to fire (2) additional Projectiles [desecrated]
+- faster_Curse_Activation: (10 to 20)% faster Curse Activation [desecrated]
+- chance_when_collecting_an_Elemental_Infusion_to_gain_an_additional_Elemental_Infusion_of_the_same_type: (15 to 25)% chance when collecting an Elemental Infusion to gain an additional Elemental Infusion of the same type [desecrated]
+- to_Chaos_Resistance: +(16 to 19)% to Chaos Resistance [essence]
+- increased_Energy_Shield_Recharge_Rate: (20 to 23)% increased Energy Shield Recharge Rate [essence]
+- increased_Critical_Hit_Chance_for_Spells: (47 to 53)% increased Critical Hit Chance for Spells [essence]
+- to_Fire_Resistance: +(31 to 35)% to Fire Resistance [essence]
+- to_Cold_Resistance: +(31 to 35)% to Cold Resistance [essence]
+- to_Lightning_Resistance: +(31 to 35)% to Lightning Resistance [essence]
+- increased_Cast_Speed: (22 to 24)% increased Cast Speed [essence]
+- increased_Mana_Cost_Efficiency: (18 to 20)% increased Mana Cost Efficiency [essence]
+- increased_Totem_Placement_speed: (30 to 49)% increased Totem Placement speed [alloy]
+- increased_Exposure_Effect: (40 to 50)% increased Exposure Effect [alloy]
+- Gain_of_Elemental_Damage_as_Extra_Cold_Damage_increased_Cast_Speed: Gain (7 to 11)% of Elemental Damage as Extra Cold Damage and (26 to 31)% increased Cast Speed [alloy]
+- to_maximum_number_of_Summoned_Totems: +(1) to maximum number of Summoned Totems [blood]
+- increased_Cooldown_Recovery_Rate: (20 to 30)% increased Cooldown Recovery Rate [blood]
+- Hits_against_you_have_reduced_Critical_Damage_Bonus: Hits against you have (75 to 100)% reduced Critical Damage Bonus [blood]
+
+## Foci: corruption, written Corrupted_Name
+
+- increased_Energy_Shield: (15 to 25)% increased Energy Shield [corrupted]
+- reduced_Attribute_Requirements: (10 to 20)% reduced Attribute Requirements [corrupted]
+- to_maximum_Mana: +(20 to 25) to maximum Mana [corrupted]
+- increased_Spell_Damage: (20 to 30)% increased Spell Damage [corrupted]
+
+## Foci: runes and other socketed items, up to 3
+
+- Atmohuas_Soul_Core_of_Retreat: 30% increased Energy Shield from Equipped Body Armour
+- Soul_Core_of_Tacati: +13% to Chaos Resistance
+- Soul_Core_of_Citaqualotl: +6% to all Elemental Resistances
+- Soul_Core_of_Atmohua: Convert 40% of Requirements to Strength
+- Soul_Core_of_Cholotl: Convert 40% of Requirements to Dexterity
+- Soul_Core_of_Zantipi: Convert 40% of Requirements to Intelligence
+- Desert_Rune: +14% to Fire Resistance
+- Glacial_Rune: +14% to Cold Resistance
+- Storm_Rune: +14% to Lightning Resistance
+- Iron_Rune: 16% increased Armour, Evasion and Energy Shield
+- Body_Rune: +60 to maximum Life
+- Mind_Rune: +30 to maximum Mana
+- Rebirth_Rune: Regenerate 0.4% of maximum Life per second
+- Inspiration_Rune: 15% increased Mana Regeneration Rate
+- Stone_Rune: +80 to Stun and Ailment Threshold
+- Vision_Rune: 12% increased Life and Mana Recovery from Flasks
+- Lesser_Desert_Rune: +10% to Fire Resistance
+- Lesser_Glacial_Rune: +10% to Cold Resistance
+- Lesser_Storm_Rune: +10% to Lightning Resistance
+- Lesser_Iron_Rune: 14% increased Armour, Evasion and Energy Shield
+- Lesser_Body_Rune: +30 to maximum Life
+- Lesser_Mind_Rune: +20 to maximum Mana
+- Lesser_Rebirth_Rune: Regenerate 0.35% of maximum Life per second
+- Lesser_Inspiration_Rune: 12% increased Mana Regeneration Rate
+- Lesser_Stone_Rune: +50 to Stun and Ailment Threshold
+- Lesser_Vision_Rune: 8% increased Life and Mana Recovery from Flasks
+- Greater_Desert_Rune: +18% to Fire Resistance
+- Greater_Glacial_Rune: +18% to Cold Resistance
+- Greater_Storm_Rune: +18% to Lightning Resistance
+- Greater_Iron_Rune: 18% increased Armour, Evasion and Energy Shield
+- Greater_Body_Rune: +75 to maximum Life
+- Greater_Mind_Rune: +40 to maximum Mana
+- Greater_Rebirth_Rune: Regenerate 0.45% of maximum Life per second
+- Greater_Inspiration_Rune: 18% increased Mana Regeneration Rate
+- Greater_Stone_Rune: +110 to Stun and Ailment Threshold
+- Greater_Vision_Rune: 16% increased Life and Mana Recovery from Flasks
+- Perfect_Desert_Rune: +22% to Fire Resistance
+- Perfect_Glacial_Rune: +22% to Cold Resistance
+- Perfect_Storm_Rune: +22% to Lightning Resistance
+- Perfect_Iron_Rune: 20% increased Armour, Evasion and Energy Shield
+- Perfect_Body_Rune: +90 to maximum Life
+- Perfect_Mind_Rune: +50 to maximum Mana
+- Perfect_Rebirth_Rune: Regenerate 0.5% of maximum Life per second
+- Perfect_Inspiration_Rune: 21% increased Mana Regeneration Rate
+- Perfect_Stone_Rune: +140 to Stun and Ailment Threshold
+- Perfect_Vision_Rune: 20% increased Life and Mana Recovery from Flasks
+- Lesser_Robust_Rune: +6 to Strength
+- Robust_Rune: +9 to Strength
+- Greater_Robust_Rune: +12 to Strength
+- Perfect_Robust_Rune: +15 to Strength
+- Lesser_Adept_Rune: +6 to Dexterity
+- Adept_Rune: +9 to Dexterity
+- Greater_Adept_Rune: +12 to Dexterity
+- Perfect_Adept_Rune: +15 to Dexterity
+- Lesser_Resolve_Rune: +6 to Intelligence
+- Resolve_Rune: +9 to Intelligence
+- Greater_Resolve_Rune: +12 to Intelligence
+- Perfect_Resolve_Rune: +15 to Intelligence
+- Lesser_Tempered_Rune: 6 to 9 Physical Thorns damage
+- Tempered_Rune: 14 to 21 Physical Thorns damage
+- Greater_Tempered_Rune: 31 to 52 Physical Thorns damage
+- Greater_Rune_of_Leadership: Minions take 10% of Physical Damage as Lightning Damage
+- Greater_Rune_of_Tithing: 1 to 100 Lightning Thorns damage
+- Greater_Rune_of_Alacrity: Debuffs on you expire 8% faster
+- Greater_Rune_of_Nobility: 10% reduced effect of Shock on you
+- Masterwork_Rune: Upgrades a socketed Rune
+- Lesser_Ward_Rune: +15 to maximum Runic Ward
+- Ward_Rune: +20 to maximum Runic Ward
+- Greater_Ward_Rune: +25 to maximum Runic Ward
+- Perfect_Ward_Rune: +30 to maximum Runic Ward
+- Lesser_Charging_Rune: 8% increased Runic Ward Regeneration Rate
+- Charging_Rune: 12% increased Runic Ward Regeneration Rate
+- Greater_Charging_Rune: 16% increased Runic Ward Regeneration Rate
+- Perfect_Charging_Rune: 20% increased Runic Ward Regeneration Rate
+- Warding_Rune_of_Reinforcement: 20% increased Runic Ward
+- Warding_Rune_of_Protection: Every 4 seconds, gain Guard equal to 20% of maximum Runic Ward for 2 seconds
+- Warding_Rune_of_Nourishment: 15% Life Recovery from Flasks also applies to Runic Ward
+- Ancient_Rune_of_Witchcraft: 40% increased Area of Effect of Curses
+- Serles_Triumph: +1 Suffix Modifier allowed
+- Astrids_Creativity: Can have 1 additional Crafted Modifier
+- Aldurs_Legacy: When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power
+- Owl_Idol: 12% increased Cooldown Recovery Rate

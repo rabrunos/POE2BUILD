@@ -31,7 +31,7 @@ const near = 18,
   far = 28;
 // Checked by tests/named-build.test.mjs, which opens it like the site does.
 export const example =
-  'plan&name=Titan_with_two_maces&class=Warrior&ascendancy=Titan&weapon1=Brynhands_Mark&offhand1=Sculpted_Suffering&weapon2=Sadists_Mercy&offhand2=Serles_Grit&body=The_Brass_Dome&gloves=Caged_Mammoth&belt=Goregirdle&amulet=Defiance_of_Destiny&skill1=Rolling_Slam:Stun,Enduring_Impact,Aftershock,Close_Combat,Armour_Demolisher&skill1=Armour_Breaker:Stun,Close_Combat,Armour_Demolisher&skill2=Boneshatter:Brutality,Close_Combat,Exploit_Weakness,Concentrated_Area,Heft&skill2=Sunder:Brutality,Fist_of_War,Magnified_Area,Heft&skill2=Hammer_of_the_Gods:Brutality,Concentrated_Area,Heft&skill=Seismic_Cry&skill=Leap_Slam&skill=Overwhelming_Presence&skill=Scavenged_Plating&tree=Crushing_Impacts,Ancestral_Empowerment,Brutal,Smash,Reverberating_Impact,Sturdy_Metal,Relentless,Titans_Determination,Resolute_Technique,Impact_Force,Impact_Area,Behemoth,Unbending,Beef,Hefty_Unit,Impair,Reaving,Relentless_Vindicator,Grounded_in_the_Earth,Devoted_Protector,Unwavering_Stance,Perfect_Opportunity,Prism_Guard,Battle_Fever,Chillproof&tree1=Breaking_Blows,Cranial_Impact&tree2=Pile_On,Nimble_Strength&attributes=str&level=90&notes=Rare_boots_with_movement_speed_and_life.%0ARare_rings_and_helmet_with_resistances.';
+  'plan&name=Titan_with_two_maces&class=Warrior&ascendancy=Titan&weapon1=Brynhands_Mark&offhand1=Sculpted_Suffering&weapon2=Sadists_Mercy&offhand2=Serles_Grit&body=The_Brass_Dome&gloves=Caged_Mammoth&belt=Goregirdle&amulet=Defiance_of_Destiny&skill1=Rolling_Slam:Stun,Enduring_Impact,Aftershock,Close_Combat,Armour_Demolisher&skill1=Armour_Breaker:Stun,Close_Combat,Armour_Demolisher&skill2=Boneshatter:Brutality,Close_Combat,Exploit_Weakness,Concentrated_Area,Heft&skill2=Sunder:Brutality,Fist_of_War,Magnified_Area,Heft&skill2=Hammer_of_the_Gods:Brutality,Concentrated_Area,Heft&skill=Seismic_Cry&skill=Leap_Slam&skill=Overwhelming_Presence&skill=Scavenged_Plating&tree=Crushing_Impacts,Ancestral_Empowerment,Brutal,Smash,Reverberating_Impact,Sturdy_Metal,Relentless,Titans_Determination,Resolute_Technique,Impact_Force,Impact_Area,Behemoth,Unbending,Beef,Hefty_Unit,Impair,Reaving,Relentless_Vindicator,Grounded_in_the_Earth,Devoted_Protector,Unwavering_Stance,Perfect_Opportunity,Prism_Guard,Battle_Fever,Chillproof&tree1=Breaking_Blows,Cranial_Impact&tree2=Pile_On,Nimble_Strength&attributes=str&level=90&helmet=Rare:Imperial_Greathelm:to_maximum_Life,increased_Armour,to_Armour,to_Fire_Resistance,to_Cold_Resistance,to_Lightning_Resistance&boots=Rare:Tasalian_Greaves:increased_Movement_Speed,to_maximum_Life,increased_Armour,to_Fire_Resistance,to_Cold_Resistance,to_Lightning_Resistance&ring1=Rare:Prismatic_Ring:to_maximum_Life,Adds_to_Physical_Damage_to_Attacks,to_Fire_Resistance,to_Lightning_Resistance&notes=The_modifiers_of_the_rare_items_are_at_their_best_value._Look_for_life_and_resistances_first.';
 
 export async function buildGuide() {
   const files = new Map();
@@ -42,8 +42,11 @@ export async function buildGuide() {
       fetch: async (path) => new Response(readFileSync(new URL(path, root))),
     },
     names: `data, compatible, accepted, families, baseName, loadPassives, loadPassiveIndex, passiveText, passivePaths,
-      nodeAvailable, treeLimits, campaignSpirit, passivePoints, startLevel`,
+      nodeAvailable, treeLimits, campaignSpirit, passivePoints, startLevel, setCrafting, modOptions, modWord, runeLines,
+      craftLines, craftTypes`,
   });
+  const crafting = json('data/crafting.json');
+  app.setCrafting(crafting);
   const { catalog, byId } = app;
   const of = (kind) => catalog.filter((x) => x.kind === kind).sort((a, b) => a.e.localeCompare(b.e, 'en'));
   const lines = (x, type) =>
@@ -135,6 +138,62 @@ export async function buildGuide() {
   for (const [place, rows] of [...places].sort(([a], [b]) => a.localeCompare(b)))
     add(`items-${place}.txt`, `Unique ${place.replace(/-/g, ' ')}`, rows, 'Unique items. The name before the brackets is the one for the link.');
 
+  // Normal, magic and rare items: the better bases of each type and every modifier, at the best tier.
+  const rarePlaces = new Map();
+  for (const [type, [, title]] of Object.entries(app.craftTypes)) {
+    const place =
+      gear[title] || (weapons[type === 'Quarterstaff' ? 'Staff' : type] && type !== 'Staff' ? weapons[type === 'Quarterstaff' ? 'Staff' : type] : type === 'Trap' ? 'traps' : 'caster-weapons');
+    if (!rarePlaces.has(place)) rarePlaces.set(place, []);
+    rarePlaces.get(place).push([type, title]);
+  }
+  const plainRange = (values) => values.map((v) => (Array.isArray(v) ? `${v[0]} to ${v[1]}` : v));
+  for (const [place, types] of [...rarePlaces].sort(([a], [b]) => a.localeCompare(b))) {
+    const rows = [];
+    for (const [type, title] of types) {
+      const all = crafting.bases.filter((b) => b.t === type);
+      const top = Math.max(...all.map((b) => b.q[0]));
+      const bases = all
+        .filter((b) => !b.k && (top < 45 || b.q[0] >= 45 || !b.a) && !/^Runeforged/.test(b.n))
+        .sort((a, b) => b.q[0] - a.q[0]);
+      const numbers = (b) =>
+        Object.entries(b.a || {})
+          .filter(([name]) => !/Range|Penalty|Reload/.test(name))
+          .map(([name, value]) => name.replace(/Base$/, '').replace(/([a-z])([A-Z])/g, '$1 $2') + ' ' + value);
+      rows.push(`\n## ${title}: bases\n`);
+      for (const b of bases)
+        rows.push(`- ${key(b.n)}${b.q[0] ? ` (level ${b.q[0]})` : ''}: ${[...numbers(b), ...(b.m || []), ...(b.v ? ['one of: ' + b.v.join(' / ')] : [])].map(clean).join('; ') || 'no numbers of its own'}`);
+      const found = new Map();
+      for (const b of all)
+        for (const option of app.modOptions(b)) if (option.s !== 'old' && !found.has(option.key)) found.set(option.key, option);
+      const line = (option) => {
+        const { family, row } = option.tiers[0];
+        const values = plainRange(row.slice(2));
+        let next = 0;
+        const text = family.l.map((part) => part.replace(/#/g, () => `(${values[next++]})`)).join(' and ');
+        return `- ${key(app.modWord(option))}: ${clean(text)}${option.s && !['jewel', 'charm', 'flask'].includes(option.s) ? ` [${option.s}]` : ''}`;
+      };
+      const options = [...found.values()];
+      rows.push(`\n## ${title}: prefixes\n`, ...options.filter((o) => o.s !== 'corrupted' && !o.p).map(line));
+      rows.push(`\n## ${title}: suffixes\n`, ...options.filter((o) => o.s !== 'corrupted' && o.p).map(line));
+      rows.push(`\n## ${title}: corruption, written Corrupted_Name\n`, ...options.filter((o) => o.s === 'corrupted').map(line));
+      const sockets = Math.max(...all.map((b) => b.s || 0));
+      if (sockets) {
+        rows.push(`\n## ${title}: runes and other socketed items, up to ${sockets}\n`);
+        for (const rune of crafting.runes) {
+          const effect = app.runeLines(rune[0], all[0]);
+          if (effect.length) rows.push(`- ${key(rune[0])}: ${effect.map(clean).join('; ')}`);
+        }
+      }
+    }
+    add(
+      `rare-${place}.txt`,
+      `Normal, magic and rare ${place.replace(/-/g, ' ')}`,
+      rows,
+      'Put an item together as Rare:Base:Modifier,Modifier. Each modifier shows its best tier with its lowest and highest value, and the site uses the highest. A mark such as [essence] or [desecrated] says where a modifier comes from. Without a mark it is a regular one.',
+      types.map(([, title]) => title.toLowerCase()).join(', '),
+    );
+  }
+
   // Passive tree: distance from the start of each class, and the closest notables of each one.
   const [{ version }] = await app.loadPassiveIndex();
   const tree = await app.loadPassives(version);
@@ -215,7 +274,7 @@ export async function buildGuide() {
     'llms.txt',
     `# Path of Exile 2 build planner: guide for AI assistants
 
-> ${site} is a static site that plans Path of Exile 2 builds: unique items, skill gems, supports, two weapon sets and the passive tree. You make a build by writing a link. The site opens it, finds the names and works out the path in the passive tree. Nothing needs an account, a server or an API.
+> ${site} is a static site that plans Path of Exile 2 builds: unique, rare, magic and normal items, skill gems, supports, two weapon sets and the passive tree. You make a build by writing a link. The site opens it, finds the names and works out the path in the passive tree. Nothing needs an account, a server or an API.
 
 Game data: Path of Building ${app.data.version}, passive tree ${version}. Names, numbers and effects in the files below come from that data. Prefer them over what you remember, because the game changes a lot between patches.
 
@@ -223,9 +282,9 @@ Game data: Path of Building ${app.data.version}, passive tree ${version}. Names,
 
 1. Read the request. Fix the class, the ascendancy, the weapons of each set and the main skill. Ask only if something essential is missing. Otherwise choose and say what you chose.
 2. Open the skill list of the weapon, then the page of each main skill. That page lists the supports that fit it.
-3. Open the unique items of the weapon and of the other places you want to fill.
+3. Open the unique items of the weapon and of the other places you want to fill. For the places where a rare item is better, open the file of rare items of that place.
 4. Open the tree file of the class. Pick an ascendancy, then notables that help the main skill and keep the character alive.
-5. Write the link and give it to the person with a short explanation: how it plays, what each weapon set does, the order of the main upgrades and which rare items go in the empty places.
+5. Write the link and give it to the person with a short explanation: how it plays, what each weapon set does and the order of the main upgrades.
 
 If you cannot open a file, say so. Do not invent names.
 
@@ -245,21 +304,30 @@ Write names as in the files: letters and numbers, with \`_\` for spaces and with
 | \`class\`, \`ascendancy\` | For example \`Warrior\` and \`Titan\` |
 | \`weapon1\`, \`offhand1\` | Main and off hand of weapon set I |
 | \`weapon2\`, \`offhand2\` | Main and off hand of weapon set II |
-| \`helmet\`, \`body\`, \`gloves\`, \`boots\`, \`belt\`, \`amulet\`, \`ring1\`, \`ring2\` | One unique item each |
-| \`lifeflask\`, \`manaflask\`, \`charm1\` to \`charm3\`, \`jewel1\` to \`jewel3\` | One unique item each |
+| \`helmet\`, \`body\`, \`gloves\`, \`boots\`, \`belt\`, \`amulet\`, \`ring1\`, \`ring2\` | One item each |
+| \`lifeflask\`, \`manaflask\`, \`charm1\` to \`charm3\`, \`jewel1\` to \`jewel3\` | One item each |
 | \`skill\` | A skill used with both weapon sets, \`Skill:Support,Support\`. Repeat the parameter for each skill |
 | \`skill1\`, \`skill2\` | The same, for a skill used only with set I or only with set II |
 | \`tree\` | Notables and keystones for both sets, including the ones of the ascendancy, most important first |
 | \`tree1\`, \`tree2\` | Notables that only count with set I or with set II |
 | \`attributes\` | \`str\`, \`dex\` or \`int\` for the attribute points on the way. Without it, the class decides |
 | \`level\` | Level of the character, 1 to 100. It decides life, mana, Spirit from the campaign and how many passive points there are. Without it the site uses ${app.startLevel}, or more when the tree needs it |
-| \`notes\` | Text for the person, such as the rare items to look for. \`%0A\` starts a new line |
+| \`notes\` | Text for the person, such as what to look for first. \`%0A\` starts a new line |
+
+An item is the name of a unique item, or an item put together like this:
+
+\`\`\`
+boots=Rare:Tasalian_Greaves:increased_Movement_Speed,to_maximum_Life,to_Fire_Resistance,Iron_Rune
+\`\`\`
+
+First \`Rare\`, \`Magic\` or \`Normal\`, then the base, then its modifiers and runes, in the words of the rare item files. Each modifier enters at its best tier and highest value. Add \`.T2\` or \`.T3\` to use a lower tier, such as \`to_maximum_Life.T3\`, when the person wants something easier to find.
 
 Only \`class\` is required for the tree. Leave out what you do not want to fill.
 
 ## Rules
 
-- **Gear**: the planner only holds unique items. Leave a place empty when a rare item is better, and describe that rare item in \`notes\` and in your answer.
+- **Gear**: mix unique and rare items. Most characters need about 75% fire, cold and lightning resistance, and rare items are the usual way to get there.
+- **Rare items**: up to 3 prefixes and 3 suffixes, or 2 and 2 on jewels. Magic items have 1 and 1, and flasks and charms are never rare. An item never has two modifiers of the same kind. Desecrated, essence and other special modifiers use the same places. Modifiers of armour, evasion and energy shield depend on what the base has.
 - **Hands**: two one-handed weapons go in \`weapon1\` and \`offhand1\`, which is dual wielding. A two-handed weapon leaves the off hand empty. A quiver needs a bow. Shields, bucklers and foci only go in the off hand.
 - **Skills**: a skill needs one of its listed weapons in the set that uses it. Up to 9 skill gems, without counting the ones granted by items. To support a skill granted by an item, use its name in \`skill\`.
 - **Supports**: up to 5 per skill, chosen from the page of that skill, and only one from each \`{category}\`.
@@ -293,6 +361,10 @@ ${list('skills-')}
 ### Unique items
 
 ${list('items-')}
+
+### Normal, magic and rare items
+
+${list('rare-')}
 
 ### Passive tree
 

@@ -1,0 +1,544 @@
+# Normal, magic and rare caster weapons
+
+Put an item together as Rare:Base:Modifier,Modifier. Each modifier shows its best tier with its lowest and highest value, and the site uses the highest. A mark such as [essence] or [desecrated] says where a modifier comes from. Without a mark it is a regular one.
+
+
+## Staves: bases
+
+- Ravenous_Staff (level 65): Grants Skill: Level (1-20) Feast of Flesh
+- Dark_Staff (level 61): Grants Skill: Level (1-20) Dark Pact
+- Sanctified_Staff (level 58): Grants Skill: Level (1-20) Consecrate
+- Paralysing_Staff (level 54): Grants Skill: Level (1-20) Enervating Nova
+- Roaring_Staff (level 49): Grants Skill: Level (1-20) Unleash
+- Icicle_Staff (level 45): Grants Skill: Level (1-20) Firebolt
+- Reaping_Staff (level 38): Grants Skill: Level (1-20) Reap
+- Rending_Staff (level 33): Grants Skill: Level (1-20) Soulrend
+- Chiming_Staff (level 25): Grants Skill: Level (1-20) Sigil of Power
+- Pyrophyte_Staff (level 16): Grants Skill: Level (1-20) Solar Orb
+- Druidic_Staff (level 11): Grants Skill: Level (1-20) Crushing Earth
+- Ashen_Staff: Grants Skill: Level (1-20) Firebolt
+- Gelid_Staff: Grants Skill: Level (1-20) Freezing Shards
+- Voltaic_Staff: Grants Skill: Level (1-20) Lightning Bolt
+
+## Staves: prefixes
+
+- to_maximum_Mana: +(299 to 328) to maximum Mana
+- more_Spell_Damage: (88 to 99)% more Spell Damage
+- more_Spell_Damage_to_maximum_Mana: (35 to 40)% more Spell Damage and +(83 to 90) to maximum Mana
+- to_Level_of_all_Spell_Skills: +(4) to Level of all Spell Skills
+- to_Level_of_all_Fire_Spell_Skills: +(5) to Level of all Fire Spell Skills
+- Gain_of_Damage_as_Extra_Fire_Damage: Gain (55 to 60)% of Damage as Extra Fire Damage
+- Gain_of_Damage_as_Extra_Cold_Damage: Gain (55 to 60)% of Damage as Extra Cold Damage
+- Gain_of_Damage_as_Extra_Lightning_Damage: Gain (55 to 60)% of Damage as Extra Lightning Damage
+- increased_Spell_Damage_per_Maximum_Life: (4 to 5)% increased Spell Damage per (100) Maximum Life [desecrated]
+- increased_Magnitude_of_Damaging_Ailments_you_inflict: (40 to 64)% increased Magnitude of Damaging Ailments you inflict [desecrated]
+- more_Spell_Damage_with_Spells_that_cost_Life: (71 to 81)% more Spell Damage with Spells that cost Life [desecrated]
+- to_Spirit: +(35 to 50) to Spirit [desecrated]
+- Gain_of_Damage_as_Extra_Chaos_Damage: Gain (40 to 50)% of Damage as Extra Chaos Damage [desecrated]
+- increased_Spell_Damage_per_maximum_Mana: (4 to 5)% increased Spell Damage per (100) maximum Mana [desecrated]
+- to_maximum_number_of_Elemental_Infusions: +(1 to 2) to maximum number of Elemental Infusions [desecrated]
+- more_Spell_Damage: (67 to 76)% more Spell Damage [essence]
+- to_Strength_Dexterity_or_Intelligence: +(25 to 27) to Strength, Dexterity or Intelligence [essence]
+- to_Level_of_all_Spell_Skills: +(3) to Level of all Spell Skills [essence]
+- Gain_of_Damage_as_Extra_Fire_Damage_while_you_are_missing_Runic_Ward: Gain (42 to 52)% of Damage as Extra Fire Damage while you are missing Runic Ward [alloy]
+- to_maximum_Mana_to_Level_of_all_Spell_Skills: +(142 to 188) to maximum Mana and +(1) to Level of all Spell Skills [alloy]
+- to_Level_of_all_Cold_Spell_Skills: +(5) to Level of all Cold Spell Skills
+- to_Level_of_all_Lightning_Spell_Skills: +(5) to Level of all Lightning Spell Skills
+- to_Level_of_all_Physical_Spell_Skills: +(5) to Level of all Physical Spell Skills
+- to_Level_of_all_Chaos_Spell_Skills: +(5) to Level of all Chaos Spell Skills
+
+## Staves: suffixes
+
+- to_Intelligence: +(31 to 33) to Intelligence
+- reduced_Attribute_Requirements: (35)% reduced Attribute Requirements
+- increased_Mana_Regeneration_Rate: (90 to 104)% increased Mana Regeneration Rate
+- Gain_Life_per_enemy_killed: Gain (69 to 84) Life per enemy killed
+- Gain_Mana_per_enemy_killed: Gain (36 to 45) Mana per enemy killed
+- increased_Cast_Speed: (43 to 48)% increased Cast Speed
+- increased_Critical_Hit_Chance_for_Spells: (90 to 109)% increased Critical Hit Chance for Spells
+- increased_Critical_Spell_Damage_Bonus: (53 to 59)% increased Critical Spell Damage Bonus
+- increased_Mana_Regeneration_Rate_increased_Light_Radius: (18 to 22)% increased Mana Regeneration Rate and (15)% increased Light Radius
+- increased_Flammability_Magnitude: (91 to 100)% increased Flammability Magnitude
+- increased_Curse_Magnitudes: (19 to 25)% increased Curse Magnitudes
+- increased_Exposure_Effect: (41 to 55)% increased Exposure Effect
+- to_maximum_number_of_Elemental_Infusions: +(2) to maximum number of Elemental Infusions
+- chance_for_Spell_Skills_to_fire_additional_Projectiles: (16 to 20)% chance for Spell Skills to fire (2) additional Projectiles
+- increased_Cast_Speed_when_on_Low_Life: (30 to 40)% increased Cast Speed when on Low Life [desecrated]
+- chance_for_Spell_Skills_to_fire_additional_Projectiles: (25 to 35)% chance for Spell Skills to fire (2) additional Projectiles [desecrated]
+- of_Spell_Mana_Cost_Converted_to_Life_Cost: (25 to 35)% of Spell Mana Cost Converted to Life Cost [desecrated]
+- increased_Archon_Buff_duration: (25 to 35)% increased Archon Buff duration [desecrated]
+- to_Block_chance: +(20 to 25)% to Block chance [desecrated]
+- Archon_recovery_period_expires_faster: Archon recovery period expires (25 to 35)% faster [desecrated]
+- maximum_stacks_of_Puppet_Master: +(3 to 4) maximum stacks of Puppet Master [desecrated]
+- increased_Critical_Hit_Chance_for_Spells: (70 to 79)% increased Critical Hit Chance for Spells [essence]
+- increased_Cast_Speed: (34 to 37)% increased Cast Speed [essence]
+- increased_Mana_Cost_Efficiency: (28 to 32)% increased Mana Cost Efficiency [essence]
+- increased_Explicit_Physical_Modifier_magnitudes: (10 to 15)% increased Explicit Physical Modifier magnitudes [influence]
+- increased_Explicit_Fire_Modifier_magnitudes: (15 to 20)% increased Explicit Fire Modifier magnitudes [influence]
+- increased_Explicit_Lightning_Modifier_magnitudes: (15 to 20)% increased Explicit Lightning Modifier magnitudes [influence]
+- increased_Explicit_Cold_Modifier_magnitudes: (15 to 20)% increased Explicit Cold Modifier magnitudes [influence]
+- increased_Explicit_Elemental_Damage_Modifier_magnitudes: (15 to 20)% increased Explicit Elemental Damage Modifier magnitudes [influence]
+- increased_Explicit_Chaos_Modifier_magnitudes: (15 to 20)% increased Explicit Chaos Modifier magnitudes [influence]
+- increased_Explicit_Mana_Modifier_magnitudes: (25 to 30)% increased Explicit Mana Modifier magnitudes [influence]
+- to_maximum_Runic_Ward: +(51 to 74) to maximum Runic Ward [alloy]
+- increased_Exposure_Effect: (40 to 50)% increased Exposure Effect [alloy]
+- to_maximum_number_of_Elemental_Infusions: +(1) to maximum number of Elemental Infusions [alloy]
+- increased_effect_of_Socketed_Augment_Items: (20 to 30)% increased effect of Socketed Augment Items [alloy]
+- Gain_of_Elemental_Damage_as_Extra_Cold_Damage_increased_Cast_Speed: Gain (11 to 16)% of Elemental Damage as Extra Cold Damage and (39 to 47)% increased Cast Speed [alloy]
+- chance_to_gain_Natures_Archon_when_your_Plants_Overgrow: (25 to 50)% chance to gain Nature's Archon when your Plants Overgrow [alloy]
+- Physical_Spell_Hits_inflict_Bleeding: Physical Spell Hits inflict Bleeding [blood]
+- Trigger_Elemental_Discharge_when_you_Consume_Ignite: Trigger Elemental Discharge when you Consume Ignite [blood]
+- Trigger_Accelerated_Growth_when_you_Drench_an_enemy: Trigger Accelerated Growth when you Drench an enemy [blood]
+- increased_Freeze_Buildup: (71 to 80)% increased Freeze Buildup
+- increased_chance_to_Shock: (91 to 100)% increased chance to Shock
+- chance_when_you_gain_a_Power_Charge_to_gain_an_additional_Power_Charge: (30 to 50)% chance when you gain a Power Charge to gain an additional Power Charge
+- increased_Withered_Magnitude: (31 to 37)% increased Withered Magnitude
+- increased_Decay_inflicted: (41 to 57)% increased Decay inflicted
+
+## Staves: corruption, written Corrupted_Name
+
+- reduced_Attribute_Requirements: (10 to 20)% reduced Attribute Requirements [corrupted]
+- to_Level_of_all_Fire_Spell_Skills: +(1) to Level of all Fire Spell Skills [corrupted]
+- to_Level_of_all_Cold_Spell_Skills: +(1) to Level of all Cold Spell Skills [corrupted]
+- to_Level_of_all_Lightning_Spell_Skills: +(1) to Level of all Lightning Spell Skills [corrupted]
+- to_Level_of_all_Chaos_Spell_Skills: +(1) to Level of all Chaos Spell Skills [corrupted]
+- to_Level_of_all_Physical_Spell_Skills: +(1) to Level of all Physical Spell Skills [corrupted]
+- increased_Spell_Damage: (40 to 60)% increased Spell Damage [corrupted]
+- increased_Flammability_Magnitude: (20 to 30)% increased Flammability Magnitude [corrupted]
+- increased_Freeze_Buildup: (20 to 30)% increased Freeze Buildup [corrupted]
+- increased_chance_to_Shock: (20 to 30)% increased chance to Shock [corrupted]
+- increased_Critical_Hit_Chance_for_Spells: (20 to 30)% increased Critical Hit Chance for Spells [corrupted]
+- Gain_Life_per_enemy_killed: Gain (20 to 25) Life per enemy killed [corrupted]
+- Gain_Mana_per_enemy_killed: Gain (10 to 15) Mana per enemy killed [corrupted]
+- increased_Cast_Speed: (10 to 15)% increased Cast Speed [corrupted]
+
+## Staves: runes and other socketed items, up to 4
+
+- Opilotis_Soul_Core_of_Assault: 50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge
+- Guatelitzis_Soul_Core_of_Endurance: 50% chance when you gain an Endurance Charge to gain an additional Endurance Charge
+- Xopecs_Soul_Core_of_Power: 50% chance when you gain a Power Charge to gain an additional Power Charge
+- Xipocados_Soul_Core_of_Dominion: Minions deal 40% increased Damage with Command Skills
+- Jiquanis_Soul_Core_of_Automation: +1 to Level of all Totem Skill Gems
+- Jiquanis_Soul_Core_of_Malediction: +1 to Level of all Curse Skills
+- Jiquanis_Soul_Core_of_Targeting: +1 to Level of all Mark Skills
+- Jiquanis_Soul_Core_of_Rallying: +1 to Level of all Warcry Skill Gems
+- Jiquanis_Soul_Core_of_Radiance: +1 to Level of all Herald Skill Gems
+- Jiquanis_Soul_Core_of_Severing: +1 to Level of all Strike Skill Gems
+- Jiquanis_Soul_Core_of_Rippling: +1 to Level of all Nova Skill Gems
+- Jiquanis_Soul_Core_of_Quaking: +1 to Level of all Slam Skill Gems
+- Jiquanis_Soul_Core_of_Munitions: +1 to Level of all Grenade Skill Gems
+- Jiquanis_Soul_Core_of_Snares: +1 to Level of all Hazard Skill Gems
+- Jiquanis_Soul_Core_of_Abundance: +1 to Level of all Plant Skill Gems
+- Jiquanis_Soul_Core_of_Squalls: +1 to Level of all Wind Skill Gems
+- Jiquanis_Soul_Core_of_Thundering: +1 to Level of all Storm Skill Gems
+- Soul_Core_of_Vizoma: 20% increased Critical Hit Chance for Spells
+- Desert_Rune: Gain 14% of Damage as Extra Fire Damage
+- Glacial_Rune: Gain 14% of Damage as Extra Cold Damage
+- Storm_Rune: Gain 14% of Damage as Extra Lightning Damage
+- Iron_Rune: 40% increased Spell Damage
+- Body_Rune: +45 to maximum Energy Shield
+- Mind_Rune: +60 to maximum Mana
+- Rebirth_Rune: 8% increased Energy Shield Recharge Rate
+- Inspiration_Rune: 25% increased Mana Regeneration Rate
+- Stone_Rune: Add 12% of maximum Energy Shield to your Stun Threshold
+- Vision_Rune: 20% increased Critical Hit Chance for Spells
+- Lesser_Desert_Rune: Gain 12% of Damage as Extra Fire Damage
+- Lesser_Glacial_Rune: Gain 12% of Damage as Extra Cold Damage
+- Lesser_Storm_Rune: Gain 12% of Damage as Extra Lightning Damage
+- Lesser_Iron_Rune: 25% increased Spell Damage
+- Lesser_Body_Rune: +30 to maximum Energy Shield
+- Lesser_Mind_Rune: +45 to maximum Mana
+- Lesser_Rebirth_Rune: 6% increased Energy Shield Recharge Rate
+- Lesser_Inspiration_Rune: 20% increased Mana Regeneration Rate
+- Lesser_Stone_Rune: Add 10% of maximum Energy Shield to your Stun Threshold
+- Lesser_Vision_Rune: 16% increased Critical Hit Chance for Spells
+- Greater_Desert_Rune: Gain 16% of Damage as Extra Fire Damage
+- Greater_Glacial_Rune: Gain 16% of Damage as Extra Cold Damage
+- Greater_Storm_Rune: Gain 16% of Damage as Extra Lightning Damage
+- Greater_Iron_Rune: 50% increased Spell Damage
+- Greater_Body_Rune: +60 to maximum Energy Shield
+- Greater_Mind_Rune: +75 to maximum Mana
+- Greater_Rebirth_Rune: 10% increased Energy Shield Recharge Rate
+- Greater_Inspiration_Rune: 30% increased Mana Regeneration Rate
+- Greater_Stone_Rune: Add 14% of maximum Energy Shield to your Stun Threshold
+- Greater_Vision_Rune: 24% increased Critical Hit Chance for Spells
+- Perfect_Desert_Rune: Gain 18% of Damage as Extra Fire Damage
+- Perfect_Glacial_Rune: Gain 18% of Damage as Extra Cold Damage
+- Perfect_Storm_Rune: Gain 18% of Damage as Extra Lightning Damage
+- Perfect_Iron_Rune: 60% increased Spell Damage
+- Perfect_Body_Rune: +75 to maximum Energy Shield
+- Perfect_Mind_Rune: +90 to maximum Mana
+- Perfect_Rebirth_Rune: 12% increased Energy Shield Recharge Rate
+- Perfect_Inspiration_Rune: 35% increased Mana Regeneration Rate
+- Perfect_Stone_Rune: Add 16% of maximum Energy Shield to your Stun Threshold
+- Perfect_Vision_Rune: 28% increased Critical Hit Chance for Spells
+- Hedgewitch_Assandras_Rune_of_Wisdom: +1 to Level of all Spell Skills
+- Saqawals_Rune_of_the_Sky: Gain 7% of Damage as Extra Damage of all Elements
+- Fenumus_Rune_of_Agony: Gain 13% of Damage as Extra Chaos Damage
+- Thane_Girts_Rune_of_Wildness: 25% chance for Spell Skills to fire 2 additional Projectiles
+- Masterwork_Rune: Upgrades a socketed Rune
+- Warding_Rune_of_Desperation: Spell damage Penetrates 25% of enemy Elemental Resistances while on Low Runic Ward
+- Warding_Rune_of_Equinox: 60% less Mana Regeneration Rate; Mana Recovery from Regeneration is also applied to Runic Ward
+- Warding_Rune_of_Hollowing: Gain 15% of maximum Life as Extra maximum Runic Ward; 15% less maximum Life
+- Passion_of_Aldur: Transforms all Cold and Lightning modifiers on the item into equivalent Fire modifiers
+- Breath_of_Aldur: When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers
+- Ire_of_Aldur: Transforms all Fire and Cold modifiers on the item into equivalent Lightning modifiers
+- Betrayal_of_Aldur: Transforms all Fire, Cold and Lightning modifiers on the item into equivalent Chaos modifiers
+- Ancient_Rune_of_Discovery: 30% chance to create an additional Remnant
+- Rune_of_Vitality: +80 to maximum Life
+- Rune_of_Liberation: +1 Charm Slot
+- Rune_of_Renown: Archon recovery period expires 30% faster
+- Rune_of_Consistency: 50% increased Spell Damage while your Companion is in your Presence
+- Rune_of_Reach: Remnants you create have 25% reduced effect; Remnants can be collected from 50% further away
+- Serles_Triumph: +1 Suffix Modifier allowed
+- Astrids_Creativity: Can have 1 additional Crafted Modifier
+- Thruds_Might: Can roll Destruction modifiers
+- Aldurs_Legacy: When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power
+- Legacy_of_Dusk_Vigil: Gain 30% of Physical Damage as Extra Fire Damage
+- Legacy_of_Ervigs_Cane: Enemies you Heavy Stun are permanently Crushed
+- Idol_of_the_Sycophant: Gain 20% of Damage as Extra Damage of a random Element; -20% to all Elemental Resistances
+- Idol_of_the_Martyr: 25% reduced Spirit; Meta Skills gain 40% increased Energy
+- Idol_of_the_Pharisee: Gain 2% of Damage as Extra Physical Damage per ten percent missing Mana; 30% reduced maximum Mana
+
+## Wands: bases
+
+- Dueling_Wand (level 61): Grants Skill: Level (1-20) Spellslinger
+- Primordial_Wand (level 57): Grants Skill: Level (1-20) Wither
+- Critical_Wand (level 54): Grants Skill: Level (1-20) Chaos Bolt
+- Torture_Wand (level 49): Grants Skill: Level (1-20) Chaos Bolt
+- Frigid_Wand (level 45): Grants Skill: Level (1-20) Shard of Winter
+- Searing_Wand (level 45): Grants Skill: Level (1-20) Burning Effigy
+- Offering_Wand (level 38): Grants Skill: Level (1-20) Exsanguinate
+- Acrid_Wand (level 33): Grants Skill: Level (1-20) Decompose
+- Galvanic_Wand (level 25): Grants Skill: Level (1-20) Galvanic Field
+- Volatile_Wand (level 16): Grants Skill: Level (1-20) Volatile Dead
+- Siphoning_Wand (level 11): Grants Skill: Level (1-20) Power Siphon
+- Withered_Wand: Grants Skill: Level (1-20) Chaos Bolt
+- Bone_Wand: Grants Skill: Level (1-20) Bone Blast
+- Attuned_Wand: Grants Skill: Level (1-20) Mana Drain
+
+## Wands: prefixes
+
+- to_maximum_Mana: +(150 to 164) to maximum Mana
+- more_Spell_Damage: (52 to 57)% more Spell Damage
+- more_Spell_Damage_to_maximum_Mana: (25 to 28)% more Spell Damage and +(42 to 45) to maximum Mana
+- to_Level_of_all_Spell_Skills: +(3) to Level of all Spell Skills
+- to_Level_of_all_Chaos_Spell_Skills: +(4) to Level of all Chaos Spell Skills
+- Gain_of_Damage_as_Extra_Fire_Damage: Gain (28 to 30)% of Damage as Extra Fire Damage
+- Gain_of_Damage_as_Extra_Cold_Damage: Gain (28 to 30)% of Damage as Extra Cold Damage
+- Gain_of_Damage_as_Extra_Lightning_Damage: Gain (28 to 30)% of Damage as Extra Lightning Damage
+- Gain_of_Damage_as_Extra_Physical_Damage: Gain (21 to 25)% of Damage as Extra Physical Damage [desecrated]
+- increased_Damage_over_Time: (74 to 89)% increased Damage over Time [desecrated]
+- increased_Elemental_Damage: (74 to 89)% increased Elemental Damage [desecrated]
+- more_Spell_Damage_Minions_deal_increased_Damage: (33 to 37)% more Spell Damage and Minions deal (55 to 64)% increased Damage [desecrated]
+- more_Spell_Damage_with_Spells_that_cost_Life: (43 to 49)% more Spell Damage with Spells that cost Life [desecrated]
+- Invocated_Spells_deal_more_Damage: Invocated Spells deal (45 to 55)% more Damage [desecrated]
+- more_Spell_Damage: (42 to 46)% more Spell Damage [essence]
+- to_Strength_Dexterity_or_Intelligence: +(25 to 27) to Strength, Dexterity or Intelligence [essence]
+- to_Level_of_all_Spell_Skills: +(2) to Level of all Spell Skills [essence]
+- Gain_of_Damage_as_Extra_Fire_Damage_while_you_are_missing_Runic_Ward: Gain (21 to 26)% of Damage as Extra Fire Damage while you are missing Runic Ward [alloy]
+- to_maximum_Mana_to_Level_of_all_Spell_Skills: +(142 to 188) to maximum Mana and +(1) to Level of all Spell Skills [alloy]
+- to_Level_of_all_Physical_Spell_Skills: +(4) to Level of all Physical Spell Skills
+- to_Level_of_all_Fire_Spell_Skills: +(4) to Level of all Fire Spell Skills
+- to_Level_of_all_Cold_Spell_Skills: +(4) to Level of all Cold Spell Skills
+- to_Level_of_all_Lightning_Spell_Skills: +(4) to Level of all Lightning Spell Skills
+
+## Wands: suffixes
+
+- to_Intelligence: +(31 to 33) to Intelligence
+- reduced_Attribute_Requirements: (35)% reduced Attribute Requirements
+- increased_Mana_Regeneration_Rate: (60 to 69)% increased Mana Regeneration Rate
+- Gain_Life_per_enemy_killed: Gain (69 to 84) Life per enemy killed
+- Gain_Mana_per_enemy_killed: Gain (36 to 45) Mana per enemy killed
+- increased_Cast_Speed: (28 to 30)% increased Cast Speed
+- increased_Critical_Hit_Chance_for_Spells: (60 to 73)% increased Critical Hit Chance for Spells
+- increased_Critical_Spell_Damage_Bonus: (35 to 39)% increased Critical Spell Damage Bonus
+- increased_Mana_Regeneration_Rate_increased_Light_Radius: (18 to 22)% increased Mana Regeneration Rate and (15)% increased Light Radius
+- increased_Curse_Magnitudes: (19 to 25)% increased Curse Magnitudes
+- increased_Withered_Magnitude: (31 to 37)% increased Withered Magnitude
+- increased_Decay_inflicted: (41 to 57)% increased Decay inflicted
+- chance_for_Spell_Skills_to_fire_additional_Projectiles: (16 to 20)% chance for Spell Skills to fire (2) additional Projectiles
+- increased_Cast_Speed_while_on_Full_Mana: (26 to 36)% increased Cast Speed while on Full Mana [desecrated]
+- Break_increased_Armour: Break (31 to 39)% increased Armour [desecrated]
+- Break_Armour_on_Critical_Hit_with_Spells_equal_to_of_Physical_Damage_dealt: Break Armour on Critical Hit with Spells equal to (11 to 18)% of Physical Damage dealt [desecrated]
+- Enemies_Hindered_by_you_take_increased_Physical_Damage: Enemies Hindered by you take (4 to 7)% increased Physical Damage [desecrated]
+- Spell_Skills_have_increased_Area_of_Effect: Spell Skills have (8 to 16)% increased Area of Effect [desecrated]
+- increased_Cost_Efficiency_of_Spell_Mana_Cost_Converted_to_Life_Cost: (5 to 10)% increased Cost Efficiency and (15 to 25)% of Spell Mana Cost Converted to Life Cost [desecrated]
+- Enemies_Hindered_by_you_take_increased_Elemental_Damage: Enemies Hindered by you take (4 to 7)% increased Elemental Damage [desecrated]
+- increased_Cast_Speed_for_each_different_Non_Instant_Spell_youve_Cast_Recently: (3 to 5)% increased Cast Speed for each different Non-Instant Spell you've Cast Recently [desecrated]
+- Enemies_Hindered_by_you_take_increased_Chaos_Damage: Enemies Hindered by you take (4 to 7)% increased Chaos Damage [desecrated]
+- increased_Critical_Hit_Chance_for_Spells: (47 to 53)% increased Critical Hit Chance for Spells [essence]
+- increased_Cast_Speed: (22 to 24)% increased Cast Speed [essence]
+- increased_Mana_Cost_Efficiency: (18 to 20)% increased Mana Cost Efficiency [essence]
+- increased_Explicit_Physical_Modifier_magnitudes: (10 to 15)% increased Explicit Physical Modifier magnitudes [influence]
+- increased_Explicit_Fire_Modifier_magnitudes: (15 to 20)% increased Explicit Fire Modifier magnitudes [influence]
+- increased_Explicit_Lightning_Modifier_magnitudes: (15 to 20)% increased Explicit Lightning Modifier magnitudes [influence]
+- increased_Explicit_Cold_Modifier_magnitudes: (15 to 20)% increased Explicit Cold Modifier magnitudes [influence]
+- increased_Explicit_Elemental_Damage_Modifier_magnitudes: (15 to 20)% increased Explicit Elemental Damage Modifier magnitudes [influence]
+- increased_Explicit_Chaos_Modifier_magnitudes: (15 to 20)% increased Explicit Chaos Modifier magnitudes [influence]
+- increased_Explicit_Mana_Modifier_magnitudes: (25 to 30)% increased Explicit Mana Modifier magnitudes [influence]
+- to_maximum_Runic_Ward: +(51 to 74) to maximum Runic Ward [alloy]
+- increased_Exposure_Effect: (40 to 50)% increased Exposure Effect [alloy]
+- to_maximum_number_of_Elemental_Infusions: +(1) to maximum number of Elemental Infusions [alloy]
+- increased_effect_of_Socketed_Augment_Items: (20 to 30)% increased effect of Socketed Augment Items [alloy]
+- Gain_of_Elemental_Damage_as_Extra_Cold_Damage_increased_Cast_Speed: Gain (7 to 11)% of Elemental Damage as Extra Cold Damage and (26 to 31)% increased Cast Speed [alloy]
+- to_Limit_for_Elemental_Skills: +(1) to Limit for Elemental Skills [alloy]
+- Physical_Spell_Hits_inflict_Bleeding: Physical Spell Hits inflict Bleeding [blood]
+- Trigger_Elemental_Discharge_when_you_Consume_Ignite: Trigger Elemental Discharge when you Consume Ignite [blood]
+- Trigger_Accelerated_Growth_when_you_Drench_an_enemy: Trigger Accelerated Growth when you Drench an enemy [blood]
+- chance_when_you_gain_a_Power_Charge_to_gain_an_additional_Power_Charge: (30 to 50)% chance when you gain a Power Charge to gain an additional Power Charge
+- increased_Flammability_Magnitude: (91 to 100)% increased Flammability Magnitude
+- increased_Freeze_Buildup: (71 to 80)% increased Freeze Buildup
+- increased_chance_to_Shock: (91 to 100)% increased chance to Shock
+- increased_Exposure_Effect: (41 to 55)% increased Exposure Effect
+- to_maximum_number_of_Elemental_Infusions: +(2) to maximum number of Elemental Infusions
+
+## Wands: corruption, written Corrupted_Name
+
+- reduced_Attribute_Requirements: (10 to 20)% reduced Attribute Requirements [corrupted]
+- to_Level_of_all_Fire_Spell_Skills: +(1) to Level of all Fire Spell Skills [corrupted]
+- to_Level_of_all_Cold_Spell_Skills: +(1) to Level of all Cold Spell Skills [corrupted]
+- to_Level_of_all_Lightning_Spell_Skills: +(1) to Level of all Lightning Spell Skills [corrupted]
+- to_Level_of_all_Chaos_Spell_Skills: +(1) to Level of all Chaos Spell Skills [corrupted]
+- to_Level_of_all_Physical_Spell_Skills: +(1) to Level of all Physical Spell Skills [corrupted]
+- increased_Spell_Damage: (20 to 30)% increased Spell Damage [corrupted]
+- increased_Flammability_Magnitude: (20 to 30)% increased Flammability Magnitude [corrupted]
+- increased_Freeze_Buildup: (20 to 30)% increased Freeze Buildup [corrupted]
+- increased_chance_to_Shock: (20 to 30)% increased chance to Shock [corrupted]
+- increased_Critical_Hit_Chance_for_Spells: (20 to 30)% increased Critical Hit Chance for Spells [corrupted]
+- Gain_Life_per_enemy_killed: Gain (20 to 25) Life per enemy killed [corrupted]
+- Gain_Mana_per_enemy_killed: Gain (10 to 15) Mana per enemy killed [corrupted]
+- increased_Cast_Speed: (10 to 15)% increased Cast Speed [corrupted]
+
+## Wands: runes and other socketed items, up to 3
+
+- Opilotis_Soul_Core_of_Assault: 50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge
+- Guatelitzis_Soul_Core_of_Endurance: 50% chance when you gain an Endurance Charge to gain an additional Endurance Charge
+- Xopecs_Soul_Core_of_Power: 50% chance when you gain a Power Charge to gain an additional Power Charge
+- Xipocados_Soul_Core_of_Dominion: Minions deal 40% increased Damage with Command Skills
+- Jiquanis_Soul_Core_of_Automation: +1 to Level of all Totem Skill Gems
+- Jiquanis_Soul_Core_of_Malediction: +1 to Level of all Curse Skills
+- Jiquanis_Soul_Core_of_Targeting: +1 to Level of all Mark Skills
+- Jiquanis_Soul_Core_of_Rallying: +1 to Level of all Warcry Skill Gems
+- Jiquanis_Soul_Core_of_Radiance: +1 to Level of all Herald Skill Gems
+- Jiquanis_Soul_Core_of_Severing: +1 to Level of all Strike Skill Gems
+- Jiquanis_Soul_Core_of_Rippling: +1 to Level of all Nova Skill Gems
+- Jiquanis_Soul_Core_of_Quaking: +1 to Level of all Slam Skill Gems
+- Jiquanis_Soul_Core_of_Munitions: +1 to Level of all Grenade Skill Gems
+- Jiquanis_Soul_Core_of_Snares: +1 to Level of all Hazard Skill Gems
+- Jiquanis_Soul_Core_of_Abundance: +1 to Level of all Plant Skill Gems
+- Jiquanis_Soul_Core_of_Squalls: +1 to Level of all Wind Skill Gems
+- Jiquanis_Soul_Core_of_Thundering: +1 to Level of all Storm Skill Gems
+- Soul_Core_of_Vizoma: 20% increased Critical Hit Chance for Spells
+- Desert_Rune: Gain 14% of Damage as Extra Fire Damage
+- Glacial_Rune: Gain 14% of Damage as Extra Cold Damage
+- Storm_Rune: Gain 14% of Damage as Extra Lightning Damage
+- Iron_Rune: 40% increased Spell Damage
+- Body_Rune: +45 to maximum Energy Shield
+- Mind_Rune: +60 to maximum Mana
+- Rebirth_Rune: 8% increased Energy Shield Recharge Rate
+- Inspiration_Rune: 25% increased Mana Regeneration Rate
+- Stone_Rune: Add 12% of maximum Energy Shield to your Stun Threshold
+- Vision_Rune: 20% increased Critical Hit Chance for Spells
+- Lesser_Desert_Rune: Gain 12% of Damage as Extra Fire Damage
+- Lesser_Glacial_Rune: Gain 12% of Damage as Extra Cold Damage
+- Lesser_Storm_Rune: Gain 12% of Damage as Extra Lightning Damage
+- Lesser_Iron_Rune: 25% increased Spell Damage
+- Lesser_Body_Rune: +30 to maximum Energy Shield
+- Lesser_Mind_Rune: +45 to maximum Mana
+- Lesser_Rebirth_Rune: 6% increased Energy Shield Recharge Rate
+- Lesser_Inspiration_Rune: 20% increased Mana Regeneration Rate
+- Lesser_Stone_Rune: Add 10% of maximum Energy Shield to your Stun Threshold
+- Lesser_Vision_Rune: 16% increased Critical Hit Chance for Spells
+- Greater_Desert_Rune: Gain 16% of Damage as Extra Fire Damage
+- Greater_Glacial_Rune: Gain 16% of Damage as Extra Cold Damage
+- Greater_Storm_Rune: Gain 16% of Damage as Extra Lightning Damage
+- Greater_Iron_Rune: 50% increased Spell Damage
+- Greater_Body_Rune: +60 to maximum Energy Shield
+- Greater_Mind_Rune: +75 to maximum Mana
+- Greater_Rebirth_Rune: 10% increased Energy Shield Recharge Rate
+- Greater_Inspiration_Rune: 30% increased Mana Regeneration Rate
+- Greater_Stone_Rune: Add 14% of maximum Energy Shield to your Stun Threshold
+- Greater_Vision_Rune: 24% increased Critical Hit Chance for Spells
+- Perfect_Desert_Rune: Gain 18% of Damage as Extra Fire Damage
+- Perfect_Glacial_Rune: Gain 18% of Damage as Extra Cold Damage
+- Perfect_Storm_Rune: Gain 18% of Damage as Extra Lightning Damage
+- Perfect_Iron_Rune: 60% increased Spell Damage
+- Perfect_Body_Rune: +75 to maximum Energy Shield
+- Perfect_Mind_Rune: +90 to maximum Mana
+- Perfect_Rebirth_Rune: 12% increased Energy Shield Recharge Rate
+- Perfect_Inspiration_Rune: 35% increased Mana Regeneration Rate
+- Perfect_Stone_Rune: Add 16% of maximum Energy Shield to your Stun Threshold
+- Perfect_Vision_Rune: 28% increased Critical Hit Chance for Spells
+- Hedgewitch_Assandras_Rune_of_Wisdom: +1 to Level of all Spell Skills
+- Saqawals_Rune_of_the_Sky: Gain 7% of Damage as Extra Damage of all Elements
+- Fenumus_Rune_of_Agony: Gain 13% of Damage as Extra Chaos Damage
+- Thane_Girts_Rune_of_Wildness: 25% chance for Spell Skills to fire 2 additional Projectiles
+- Masterwork_Rune: Upgrades a socketed Rune
+- Warding_Rune_of_Desperation: Spell damage Penetrates 25% of enemy Elemental Resistances while on Low Runic Ward
+- Warding_Rune_of_Obsession: All damage taken bypasses Runic Ward; Runic Ward Regeneration Rate is doubled
+- Warding_Rune_of_Equinox: 60% less Mana Regeneration Rate; Mana Recovery from Regeneration is also applied to Runic Ward
+- Warding_Rune_of_Hollowing: Gain 15% of maximum Life as Extra maximum Runic Ward; 15% less maximum Life
+- Passion_of_Aldur: Transforms all Cold and Lightning modifiers on the item into equivalent Fire modifiers
+- Breath_of_Aldur: When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers
+- Ire_of_Aldur: Transforms all Fire and Cold modifiers on the item into equivalent Lightning modifiers
+- Betrayal_of_Aldur: Transforms all Fire, Cold and Lightning modifiers on the item into equivalent Chaos modifiers
+- Ancient_Rune_of_Decay: 25% increased Withered Magnitude
+- Rune_of_Vitality: +80 to maximum Life
+- Rune_of_Liberation: +1 Charm Slot
+- Rune_of_Renown: Archon recovery period expires 30% faster
+- Rune_of_Consistency: 50% increased Spell Damage while your Companion is in your Presence
+- Rune_of_Reach: Remnants you create have 25% reduced effect; Remnants can be collected from 50% further away
+- Serles_Triumph: +1 Suffix Modifier allowed
+- Astrids_Creativity: Can have 1 additional Crafted Modifier
+- Thruds_Might: Can roll Destruction modifiers
+- Aldurs_Legacy: When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power
+- Legacy_of_Lifesprig: After spending 200 mana your next Plant skill will be Overgrown
+- Legacy_of_Adonias_Ego: +1 to Maximum Power Charges
+- Legacy_of_Cursecarver: +3 to Level of all Curse Skills
+- Legacy_of_Runeseekers_Call: 65% increased effect of Socketed Runes
+- Idol_of_the_Sycophant: Gain 20% of Damage as Extra Damage of a random Element; -20% to all Elemental Resistances
+- Idol_of_the_Martyr: 25% reduced Spirit; Meta Skills gain 40% increased Energy
+- Idol_of_the_Pharisee: Gain 2% of Damage as Extra Physical Damage per ten percent missing Mana; 30% reduced maximum Mana
+
+## Sceptres: bases
+
+- Hallowed_Sceptre (level 61): spirit 100; Grants Skill: Level (1-20) Skeletal Warrior Minion
+- Chronal_Sceptre (level 58): spirit 100; Grants Skill: Level (1-20) Transience
+- Aromatic_Sceptre (level 54): spirit 100; Grants Skill: Level (1-20) Skeletal Warrior Minion
+- Wrath_Sceptre (level 49): spirit 100; Grants Skill: Level (1-20) Fulmination
+- Devotional_Sceptre (level 45): spirit 100; Grants Skill: Level (1-20) Skeletal Warrior Minion
+
+## Sceptres: prefixes
+
+- to_maximum_Mana: +(150 to 164) to maximum Mana
+- Allies_in_your_Presence_deal_to_added_Attack_Physical_Damage: Allies in your Presence deal (12 to 19) to (22 to 32) added Attack Physical Damage
+- Allies_in_your_Presence_deal_to_added_Attack_Fire_Damage: Allies in your Presence deal (25 to 29) to (39 to 45) added Attack Fire Damage
+- Allies_in_your_Presence_deal_to_added_Attack_Cold_Damage: Allies in your Presence deal (21 to 24) to (32 to 37) added Attack Cold Damage
+- Allies_in_your_Presence_deal_to_added_Attack_Lightning_Damage: Allies in your Presence deal (1 to 4) to (60 to 71) added Attack Lightning Damage
+- Allies_in_your_Presence_deal_increased_Damage: Allies in your Presence deal (105 to 119)% increased Damage
+- to_Level_of_all_Minion_Skills: +(4) to Level of all Minion Skills
+- increased_Spirit: (61 to 65)% increased Spirit
+- increased_Spirit_to_maximum_Mana: (35 to 38)% increased Spirit and +(42 to 45) to maximum Mana
+- to_Strength_Dexterity_or_Intelligence: +(25 to 27) to Strength, Dexterity or Intelligence [essence]
+- Allies_in_your_Presence_deal_increased_Damage: Allies in your Presence deal (75 to 89)% increased Damage [essence]
+
+## Sceptres: suffixes
+
+- to_Strength: +(31 to 33) to Strength
+- to_Intelligence: +(31 to 33) to Intelligence
+- Allies_in_your_Presence_have_to_all_Elemental_Resistances: Allies in your Presence have +(17 to 18)% to all Elemental Resistances
+- reduced_Attribute_Requirements: (35)% reduced Attribute Requirements
+- Allies_in_your_Presence_Regenerate_Life_per_second: Allies in your Presence Regenerate (29.1 to 33) Life per second
+- increased_Mana_Regeneration_Rate: (60 to 69)% increased Mana Regeneration Rate
+- Allies_in_your_Presence_have_increased_Attack_Speed: Allies in your Presence have (14 to 16)% increased Attack Speed
+- Allies_in_your_Presence_have_increased_Cast_Speed: Allies in your Presence have (17 to 20)% increased Cast Speed
+- Allies_in_your_Presence_have_increased_Critical_Hit_Chance: Allies in your Presence have (35 to 38)% increased Critical Hit Chance
+- Allies_in_your_Presence_have_increased_Critical_Damage_Bonus: Allies in your Presence have (35 to 39)% increased Critical Damage Bonus
+- increased_Mana_Regeneration_Rate_increased_Light_Radius: (18 to 22)% increased Mana Regeneration Rate and (15)% increased Light Radius
+- increased_Presence_Area_of_Effect: (66 to 80)% increased Presence Area of Effect
+- Minions_have_increased_maximum_Life: Minions have (46 to 50)% increased maximum Life
+- Aura_Skills_have_increased_Magnitudes: Aura Skills have (15 to 20)% increased Magnitudes [essence]
+- increased_Explicit_Physical_Modifier_magnitudes: (10 to 15)% increased Explicit Physical Modifier magnitudes [influence]
+- increased_Explicit_Fire_Modifier_magnitudes: (15 to 20)% increased Explicit Fire Modifier magnitudes [influence]
+- increased_Explicit_Lightning_Modifier_magnitudes: (15 to 20)% increased Explicit Lightning Modifier magnitudes [influence]
+- increased_Explicit_Cold_Modifier_magnitudes: (15 to 20)% increased Explicit Cold Modifier magnitudes [influence]
+- increased_Explicit_Elemental_Damage_Modifier_magnitudes: (15 to 20)% increased Explicit Elemental Damage Modifier magnitudes [influence]
+- increased_Explicit_Chaos_Modifier_magnitudes: (15 to 20)% increased Explicit Chaos Modifier magnitudes [influence]
+- increased_Explicit_Mana_Modifier_magnitudes: (25 to 30)% increased Explicit Mana Modifier magnitudes [influence]
+- to_maximum_Runic_Ward: +(51 to 74) to maximum Runic Ward [alloy]
+- Minions_have_increased_Magnitude_of_Damaging_Ailments: Minions have (40 to 49)% increased Magnitude of Damaging Ailments [alloy]
+- to_maximum_number_of_Elemental_Infusions: +(1) to maximum number of Elemental Infusions [alloy]
+- increased_effect_of_Socketed_Augment_Items: (20 to 30)% increased effect of Socketed Augment Items [alloy]
+- maximum_stacks_of_Puppet_Master: +(3 to 4) maximum stacks of Puppet Master [alloy]
+- increased_Effect_of_Puppet_Master: (20 to 30)% increased Effect of Puppet Master [blood]
+- Allies_in_your_Presence_Regenerate_Rage_per_second_if_you_have_gained_Rage_Recently: Allies in your Presence Regenerate (3) Rage per second if you have gained Rage Recently [blood]
+
+## Sceptres: corruption, written Corrupted_Name
+
+- reduced_Attribute_Requirements: (10 to 20)% reduced Attribute Requirements [corrupted]
+- increased_Spirit: (15 to 25)% increased Spirit [corrupted]
+- Allies_in_your_Presence_deal_increased_Damage: Allies in your Presence deal (20 to 30)% increased Damage [corrupted]
+- Allies_in_your_Presence_have_increased_Attack_Speed: Allies in your Presence have (5 to 10)% increased Attack Speed [corrupted]
+- Allies_in_your_Presence_have_increased_Cast_Speed: Allies in your Presence have (5 to 10)% increased Cast Speed [corrupted]
+- Allies_in_your_Presence_have_increased_Critical_Damage_Bonus: Allies in your Presence have (10 to 15)% increased Critical Damage Bonus [corrupted]
+
+## Sceptres: runes and other socketed items, up to 3
+
+- Xipocados_Soul_Core_of_Dominion: Minions deal 40% increased Damage with Command Skills
+- Jiquanis_Soul_Core_of_Automation: +1 to Level of all Totem Skill Gems
+- Jiquanis_Soul_Core_of_Malediction: +1 to Level of all Curse Skills
+- Jiquanis_Soul_Core_of_Targeting: +1 to Level of all Mark Skills
+- Jiquanis_Soul_Core_of_Rallying: +1 to Level of all Warcry Skill Gems
+- Jiquanis_Soul_Core_of_Radiance: +1 to Level of all Herald Skill Gems
+- Jiquanis_Soul_Core_of_Severing: +1 to Level of all Strike Skill Gems
+- Jiquanis_Soul_Core_of_Rippling: +1 to Level of all Nova Skill Gems
+- Jiquanis_Soul_Core_of_Quaking: +1 to Level of all Slam Skill Gems
+- Jiquanis_Soul_Core_of_Munitions: +1 to Level of all Grenade Skill Gems
+- Jiquanis_Soul_Core_of_Snares: +1 to Level of all Hazard Skill Gems
+- Jiquanis_Soul_Core_of_Abundance: +1 to Level of all Plant Skill Gems
+- Jiquanis_Soul_Core_of_Squalls: +1 to Level of all Wind Skill Gems
+- Jiquanis_Soul_Core_of_Thundering: +1 to Level of all Storm Skill Gems
+- Lesser_Robust_Rune: +6 to Strength
+- Robust_Rune: +9 to Strength
+- Greater_Robust_Rune: +12 to Strength
+- Perfect_Robust_Rune: +15 to Strength
+- Lesser_Adept_Rune: +6 to Dexterity
+- Adept_Rune: +9 to Dexterity
+- Greater_Adept_Rune: +12 to Dexterity
+- Perfect_Adept_Rune: +15 to Dexterity
+- Lesser_Resolve_Rune: +6 to Intelligence
+- Resolve_Rune: +9 to Intelligence
+- Greater_Resolve_Rune: +12 to Intelligence
+- Perfect_Resolve_Rune: +15 to Intelligence
+- Masterwork_Rune: Upgrades a socketed Rune
+- Warding_Rune_of_Equinox: 60% less Mana Regeneration Rate; Mana Recovery from Regeneration is also applied to Runic Ward
+- Warding_Rune_of_Salvaging: Recover 3% of maximum Runic Ward when one of your Reviving Minions is Killed
+- Warding_Rune_of_Bodyguards: Minions in your Presence have Onslaught while you are on Low Runic Ward
+- Warding_Rune_of_Hollowing: Gain 15% of maximum Life as Extra maximum Runic Ward; 15% less maximum Life
+- Passion_of_Aldur: Transforms all Cold and Lightning modifiers on the item into equivalent Fire modifiers
+- Breath_of_Aldur: When socketed, transforms all Fire and Lightning modifiers to equivalent Cold modifiers
+- Ire_of_Aldur: Transforms all Fire and Cold modifiers on the item into equivalent Lightning modifiers
+- Betrayal_of_Aldur: Transforms all Fire, Cold and Lightning modifiers on the item into equivalent Chaos modifiers
+- Ancient_Rune_of_the_Horde: Minions have 8% increased Attack and Cast Speed
+- Rune_of_Vitality: +80 to maximum Life
+- Rune_of_the_Hunt: Companions deal 30% increased Damage
+- Rune_of_Liberation: +1 Charm Slot
+- Rune_of_Renown: Archon recovery period expires 30% faster
+- Rune_of_Consistency: 50% increased Spell Damage while your Companion is in your Presence
+- Serles_Triumph: +1 Suffix Modifier allowed
+- Astrids_Creativity: Can have 1 additional Crafted Modifier
+- Thruds_Might: Can roll Destruction modifiers
+- Aldurs_Legacy: When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power
+- Idol_of_Sirrius: Allies in your Presence have 8% increased Movement Speed
+- Idol_of_Thruldana: Allies in your Presence deal 13 to 27 added Attack Chaos Damage
+- Idol_of_Grold: 15% increased Damage per each different Companion in your Presence
+- Idol_of_Eeshta: 15% increased Mana Recovery rate while your Companion is in your Presence
+- Idol_of_Egrin: 20% increased Curse Duration
+- Idol_of_Maxarius: Flasks gain 0.3 charges per Second
+- Idol_of_Ralakesh: 40% increased Armour, Evasion and Energy Shield while your Companion is in your Presence
+- Snake_Idol: Allies in your Presence have 10% increased Attack Speed
+- Primate_Idol: Allies in your Presence deal 40% increased Damage
+- Owl_Idol: Allies in your Presence have 10% increased Cast Speed
+- Cat_Idol: Allies in your Presence have 14% increased Critical Hit Chance
+- Wolf_Idol: Allies in your Presence have 20% increased Critical Damage Bonus
+- Stag_Idol: Allies in your Presence deal 1 to 40 added Attack Lightning Damage
+- Boar_Idol: Allies in your Presence Regenerate 0.5% of your Maximum Life per second
+- Bear_Idol: Allies in your Presence deal 12 to 18 added Attack Physical Damage
+- Ox_Idol: Allies in your Presence have +12% to all Elemental Resistances
+- Rabbit_Idol: 15% increased Spirit
+- Fox_Idol: 50% increased Presence Area of Effect
+- Idol_of_Greust: Companions deal 10% more Damage for each different type of dead Companion you have
+- Idol_of_Yeena: Plants have a 25% chance to immediately Overgrow when they enter your Presence for the first time
+- Idol_of_Eramir: Allies in your Presence share Charges with you
+- Idol_of_Oak: If you would gain an Endurance Charge, Allies in your Presence gain that Charge instead
+- Idol_of_Alira: If you would gain a Power Charge, Allies in your Presence gain that Charge instead
+- Idol_of_Kraityn: If you would gain a Frenzy Charge, Allies in your Presence gain that Charge instead
+- Idol_of_Silk: Companions in your Presence gain 1 Rage on hit
+- Idol_of_the_Sycophant: Companions in your Presence have -20% to all Elemental Resistances; Companions in your Presence Gain 20% of Damage as Extra Damage of a random Element
+- Idol_of_the_Martyr: 40% reduced Presence Area of Effect; Aura Skills have 25% increased Magnitudes
+- Idol_of_the_Pharisee: 30% reduced Mana Cost Efficiency of Command Skills; Minions deal 60% increased Damage with Command Skills
+- Panther_Idol: Minions have +20% to Chaos Resistance
+- Hawk_Idol: Companions have 12% increased Attack Speed
+- Stoat_Idol: Companions have 25% increased maximum Life
+- Bat_Idol: Minions Leech 8% of Physical Attack Damage as Life

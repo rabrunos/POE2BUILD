@@ -1,0 +1,103 @@
+# Normal, magic and rare flasks charms
+
+Put an item together as Rare:Base:Modifier,Modifier. Each modifier shows its best tier with its lowest and highest value, and the site uses the highest. A mark such as [essence] or [desecrated] says where a modifier comes from. Without a mark it is a regular one.
+
+
+## Life Flasks: bases
+
+- Ultimate_Life_Flask (level 60): no numbers of its own
+- Transcendent_Life_Flask (level 50): no numbers of its own
+- Gargantuan_Life_Flask (level 40): no numbers of its own
+- Colossal_Life_Flask (level 30): no numbers of its own
+- Giant_Life_Flask (level 23): no numbers of its own
+- Grand_Life_Flask (level 16): no numbers of its own
+- Greater_Life_Flask (level 10): no numbers of its own
+- Medium_Life_Flask (level 4): no numbers of its own
+- Lesser_Life_Flask: no numbers of its own
+
+## Life Flasks: prefixes
+
+- increased_Recovery_rate: (66 to 70)% increased Recovery rate
+- increased_Amount_Recovered: (76 to 80)% increased Amount Recovered
+- more_Recovery_if_used_while_on_Low_Life: (91 to 100)% more Recovery if used while on Low Life
+- increased_Life_Recovered_Removes_of_Life_Recovered_from_Mana_when_used: (93 to 100)% increased Life Recovered and Removes (15)% of Life Recovered from Mana when used
+- of_Recovery_applied_Instantly: (28 to 30)% of Recovery applied Instantly
+- reduced_Amount_Recovered_Instant_Recovery: (50)% reduced Amount Recovered and Instant Recovery
+- Grants_of_Life_Recovery_to_Minions: Grants (75 to 80)% of Life Recovery to Minions
+
+## Life Flasks: suffixes
+
+- increased_Charges_gained: (63 to 70)% increased Charges gained
+- increased_maximum_Charges: (63 to 70)% increased maximum Charges
+- reduced_Charges_per_use: (30 to 32)% reduced Charges per use
+- Chance_to_gain_a_charge_when_you_kill_an_enemy: (31 to 35)% Chance to gain a charge when you kill an enemy
+- Gains_Charges_per_Second: Gains (0.25) Charges per Second
+
+## Life Flasks: corruption, written Corrupted_Name
+
+
+## Mana Flasks: bases
+
+- Ultimate_Mana_Flask (level 60): no numbers of its own
+- Transcendent_Mana_Flask (level 50): no numbers of its own
+- Gargantuan_Mana_Flask (level 40): no numbers of its own
+- Colossal_Mana_Flask (level 30): no numbers of its own
+- Giant_Mana_Flask (level 23): no numbers of its own
+- Grand_Mana_Flask (level 16): no numbers of its own
+- Greater_Mana_Flask (level 10): no numbers of its own
+- Medium_Mana_Flask (level 4): no numbers of its own
+- Lesser_Mana_Flask: no numbers of its own
+
+## Mana Flasks: prefixes
+
+- increased_Recovery_rate: (66 to 70)% increased Recovery rate
+- increased_Amount_Recovered: (76 to 80)% increased Amount Recovered
+- more_Recovery_if_used_while_on_Low_Mana: (91 to 100)% more Recovery if used while on Low Mana
+- increased_Mana_Recovered_Removes_of_Mana_Recovered_from_Life_when_used: (93 to 100)% increased Mana Recovered and Removes (15)% of Mana Recovered from Life when used
+- of_Recovery_applied_Instantly: (28 to 30)% of Recovery applied Instantly
+- reduced_Amount_Recovered_Instant_Recovery: (50)% reduced Amount Recovered and Instant Recovery
+
+## Mana Flasks: suffixes
+
+- increased_Charges_gained: (63 to 70)% increased Charges gained
+- increased_maximum_Charges: (63 to 70)% increased maximum Charges
+- reduced_Charges_per_use: (30 to 32)% reduced Charges per use
+- Chance_to_gain_a_charge_when_you_kill_an_enemy: (31 to 35)% Chance to gain a charge when you kill an enemy
+- Gains_Charges_per_Second: Gains (0.25) Charges per Second
+
+## Mana Flasks: corruption, written Corrupted_Name
+
+
+## Charms: bases
+
+- Golden_Charm (level 50): Used when you kill a Rare or Unique enemy; 15% increased Rarity of Items found
+- Amethyst_Charm (level 40): Used when you take Chaos damage from a Hit; +18% to Chaos Resistance
+- Cleansing_Charm (level 40): Used when you become Cursed; Immune to Curses
+- Dousing_Charm (level 32): Used when you become Ignited; Immune to Ignite
+- Grounding_Charm (level 32): Used when you become Shocked; Immune to Shock
+- Antidote_Charm (level 24): Used when you become Poisoned; Immune to Poison
+- Staunching_Charm (level 18): Used when you start Bleeding; You are Immune to Bleeding
+- Thawing_Charm (level 12): Used when you become Frozen; Immune to Freeze
+- Silver_Charm (level 10): Used when you are affected by a Slow; Your speed is unaffected by Slows
+- Stone_Charm (level 8): Used when you become Stunned; Cannot be Stunned
+- Ruby_Charm (level 5): Used when you take Fire damage from a Hit; +25% to Fire Resistance
+- Sapphire_Charm (level 5): Used when you take Cold damage from a Hit; +25% to Cold Resistance
+- Topaz_Charm (level 5): Used when you take Lightning damage from a Hit; +25% to Lightning Resistance
+
+## Charms: prefixes
+
+- increased_Duration: (36 to 40)% increased Duration
+- Recover_Life_when_Used: Recover (285 to 350) Life when Used
+- Recover_Mana_when_Used: Recover (230 to 300) Mana when Used
+- Also_grants_Guard: Also grants (355 to 500) Guard
+
+## Charms: suffixes
+
+- increased_Charges_gained: (63 to 70)% increased Charges gained
+- increased_maximum_Charges: (63 to 70)% increased maximum Charges
+- reduced_Charges_per_use: (30 to 32)% reduced Charges per use
+- Chance_to_gain_a_charge_when_you_kill_an_enemy: (31 to 35)% Chance to gain a charge when you kill an enemy
+- Gains_Charges_per_Second: Gains (0.25) Charges per Second
+
+## Charms: corruption, written Corrupted_Name
+

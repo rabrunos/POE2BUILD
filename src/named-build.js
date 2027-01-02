@@ -108,6 +108,63 @@ function fitPassives(base, targets, limit) {
     list = list.filter((t) => t !== last);
   }
 }
+// Rare:Akoyan_Club:increased_Physical_Damage,increased_Attack_Speed.T2,Iron_Rune
+// A modifier is its text without the numbers. It enters at the best tier, or at the one after the dot.
+const madeRarity = { rare: 'r', magic: 'm', normal: 'n' };
+const modWord = (option) => option.lines.join(' ').replace(/[#%+-]/g, ' ');
+function readNamedItem(value, issues) {
+  const [kind, baseText = '', mods = ''] = value.split(':');
+  const base = nameFinder(crafting.bases, (b) => [b.n, craftBaseName(b)])(baseText).found[0];
+  if (!base) return void issues.unknown.push(baseText);
+  const plan = { rarity: madeRarity[kind.toLowerCase()], base: baseKey(base), mods: [], enchants: [], runes: [], custom: [] };
+  if (!craftRarities(base.t).includes(plan.rarity)) plan.rarity = 'm';
+  const room = craftRoom(plan, base),
+    options = modOptions(base),
+    groups = new Set();
+  const corrupted = nameFinder(options.filter((o) => o.s === 'corrupted'), (o) => [modWord(o)]);
+  const regular = nameFinder(options.filter((o) => o.s !== 'corrupted'), (o) => [modWord(o)]);
+  const rune = nameFinder(crafting.runes.filter((r) => runeLines(r[0], base).length), (r) => [r[0], craftName(r[0])]);
+  for (const wanted of mods.split(',').map((s) => s.trim()).filter(Boolean)) {
+    const [, name, tier = 1] = wanted.match(/^(.*?)(?:\.T(\d+))?$/i);
+    const stone = rune(name);
+    const enchant = /^corrupted /i.test(name) && corrupted(name.slice(10));
+    const mod = enchant || regular(name);
+    if (stone.found.length && !stone.guessed) {
+      if (plan.runes.length < (base.s || 0)) plan.runes.push(stone.found[0][0]);
+      else issues.place.push(name);
+    } else if (enchant && enchant.found.length && plan.enchants.length < 2) {
+      plan.corrupted = true;
+      plan.enchants.push({ id: enchant.found[0].tiers[0].row[0], values: [] });
+    } else if (!enchant && mod.found.length) {
+      // The same text can be a prefix and a suffix. Use the one that still fits.
+      const option = mod.found.find((o) => room[o.p] > 0 && !groups.has(o.tiers[0].family.g));
+      if (!option) issues.place.push(craftBaseName(base) + ' · ' + name);
+      else {
+        room[option.p]--;
+        groups.add(option.tiers[0].family.g);
+        const { row } = option.tiers[Math.min(option.tiers.length, Math.max(1, +tier)) - 1];
+        plan.mods.push({ id: row[0], values: [] });
+        if (mod.guessed) issues.guessed.push(name + ' → ' + modWord(option).replace(/\s+/g, ' ').trim());
+      }
+    } else issues.unknown.push(name);
+  }
+  return byId.get(writeMade(plan));
+}
+function namedItem(x, word) {
+  const kind = Object.keys(madeRarity).find((k) => madeRarity[k] === x.rarity);
+  const options = modOptions(x.base);
+  const write = (mod) => {
+    const option = options.find((o) => o.tiers.some(({ row }) => row[0] === mod.id));
+    const tier = option ? option.tiers.findIndex(({ row }) => row[0] === mod.id) + 1 : 1;
+    return option && word(modWord(option)) + (tier > 1 ? '.T' + tier : '');
+  };
+  const list = [
+    ...x.plan.mods.map(write),
+    ...x.plan.enchants.map((mod) => 'Corrupted_' + write(mod)),
+    ...x.plan.runes.map(word),
+  ].filter(Boolean);
+  return [kind[0].toUpperCase() + kind.slice(1), word(x.eb), ...(list.length ? [list] : [])].join(':');
+}
 async function readNamedBuild(text) {
   const given = [...new URLSearchParams(text.replace(/^#?plan[?&]?/, ''))].map(([key, value]) => [
     key.toLowerCase().replace(/[^a-z0-9]/g, ''),
@@ -130,10 +187,12 @@ async function readNamedBuild(text) {
   const sets = { active: 1, other: {}, skills: {} };
 
   const item = byName('I');
+  const isMade = (value) => /^(?:rare|magic|normal):/i.test(value);
+  if (given.some(([key, value]) => namedSlots[key] && isMade(value))) await loadCrafting();
   for (const [key, value] of given) {
     const slot = namedSlots[key];
     if (!slot || !value) continue;
-    const x = resolve(item, value)[0];
+    const x = isMade(value) ? readNamedItem(value, issues) : resolve(item, value)[0];
     if (!x) continue;
     const [hand, second] = slot.match(/^(main|off)(2?)$/)?.slice(1) || [slot, ''];
     const gear = second ? sets.other : plan.gear;
@@ -307,6 +366,7 @@ function namedBuild(plan) {
       .replace(/[\u0300-\u036f'’]/g, '')
       .replace(/[^\p{L}\p{N}]+/gu, '_')
       .replace(/^_|_$/g, '');
+  const itemWord = (id) => (byId.get(id).made ? namedItem(byId.get(id), word) : word(byId.get(id).e));
   const parts = [['name', word(plan.name)]];
   const passives = plan.passives?.cls && passiveData?.version === treeOf(plan.passives) ? plan.passives : null;
   if (passives) {
@@ -317,9 +377,9 @@ function namedBuild(plan) {
   const places = { main: 'weapon', off: 'offhand', helm: 'helmet', neck: 'amulet', life: 'lifeflask', mana: 'manaflask' };
   for (const n of [1, 2])
     for (const [slot, id] of Object.entries(handsFor(plan, n)))
-      if (id) parts.push([places[slot] + n, word(byId.get(id).e)]);
+      if (id) parts.push([places[slot] + n, itemWord(id)]);
   for (const [slot, id] of Object.entries(plan.gear))
-    if (slot !== 'main' && slot !== 'off' && slot !== 'other') parts.push([places[slot] || slot, word(byId.get(id).e)]);
+    if (slot !== 'main' && slot !== 'off' && slot !== 'other') parts.push([places[slot] || slot, itemWord(id)]);
   for (const id of orderedSkills(plan)) {
     const links = (plan.supports[id] || []).map((s) => word(byId.get(s).e));
     if (id[0] === 'G' || links.length)

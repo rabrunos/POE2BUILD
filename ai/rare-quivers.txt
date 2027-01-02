@@ -1,0 +1,64 @@
+# Normal, magic and rare quivers
+
+Put an item together as Rare:Base:Modifier,Modifier. Each modifier shows its best tier with its lowest and highest value, and the site uses the highest. A mark such as [essence] or [desecrated] says where a modifier comes from. Without a mark it is a regular one.
+
+
+## Quivers: bases
+
+- Visceral_Quiver (level 64): (20-30)% increased Critical Hit Chance for Attacks
+- Volant_Quiver (level 60): (20-30)% increased Arrow Speed
+- Penetrating_Quiver (level 55): +100% Surpassing chance to Pierce a target
+- Primed_Quiver (level 51): (7-10)% increased Attack Speed
+- Serrated_Quiver (level 44): Attacks have (15-20)% chance to Maim on Hit
+- Toxic_Quiver (level 39): (15-25)% increased Magnitude of Poison you inflict
+- Blunt_Quiver (level 32): (25-40)% increased Stun Buildup
+- Two_Point_Quiver (level 24): (20-30)% increased Accuracy Rating
+- Sacral_Quiver (level 16): Gain (2-3) Life per Enemy Hit with Attacks
+- Fire_Quiver (level 8): Adds 3 to 5 Fire damage to Attacks
+- Broadhead_Quiver: Adds 1 to 3 Physical Damage to Attacks
+
+## Quivers: prefixes
+
+- Adds_to_Physical_Damage_to_Attacks: Adds (12 to 19) to (22 to 32) Physical Damage to Attacks
+- Adds_to_Fire_damage_to_Attacks: Adds (20 to 24) to (33 to 36) Fire damage to Attacks
+- Adds_to_Cold_damage_to_Attacks: Adds (16 to 20) to (25 to 31) Cold damage to Attacks
+- Adds_to_Lightning_damage_to_Attacks: Adds (1 to 3) to (48 to 59) Lightning damage to Attacks
+- to_Accuracy_Rating: +(451 to 550) to Accuracy Rating
+- increased_Projectile_Speed: (36 to 40)% increased Projectile Speed
+- increased_Damage_with_Bow_Skills: (41 to 45)% increased Damage with Bow Skills
+- Increases_and_Reductions_to_Projectile_Speed_also_apply_to_Damage_with_Bows: Increases and Reductions to Projectile Speed also apply to Damage with Bows [desecrated]
+- Projectiles_deal_increased_Damage_with_Hits_against_Enemies_within_m: Projectiles deal (20 to 30)% increased Damage with Hits against Enemies within (2)m [desecrated]
+- Projectiles_deal_increased_Damage_with_Hits_against_Enemies_further_than_m: Projectiles deal (20 to 30)% increased Damage with Hits against Enemies further than (6)m [desecrated]
+- to_Strength_Dexterity_or_Intelligence: +(25 to 27) to Strength, Dexterity or Intelligence [essence]
+- to_Accuracy_Rating: +(237 to 346) to Accuracy Rating [essence]
+- increased_Damage_with_Bow_Skills: (36 to 40)% increased Damage with Bow Skills [essence]
+
+## Quivers: suffixes
+
+- to_Dexterity: +(31 to 33) to Dexterity
+- to_Level_of_all_Projectile_Skills: +(1) to Level of all Projectile Skills
+- Gain_Life_per_enemy_killed: Gain (41 to 53) Life per enemy killed
+- Gain_Mana_per_enemy_killed: Gain (21 to 27) Mana per enemy killed
+- increased_Attack_Speed: (14 to 16)% increased Attack Speed
+- increased_Critical_Hit_Chance_for_Attacks: (35 to 38)% increased Critical Hit Chance for Attacks
+- increased_Critical_Damage_Bonus_for_Attack_Damage: (35 to 39)% increased Critical Damage Bonus for Attack Damage
+- Surpassing_chance_to_Pierce_a_target: +(24 to 26)% Surpassing chance to Pierce a target
+- Bow_Attacks_have_Surpassing_chance_to_fire_an_additional_Projectile: Bow Attacks have +(41 to 60)% Surpassing chance to fire an additional Projectile
+- increased_Mana_Cost_Efficiency: (6 to 10)% increased Mana Cost Efficiency [desecrated]
+- Projectile_Attacks_have_a_chance_to_fire_two_additional_Projectiles_while_moving: Projectile Attacks have a (8 to 12)% chance to fire two additional Projectiles while moving [desecrated]
+- of_Skill_Mana_Costs_Converted_to_Life_Costs: (10 to 14)% of Skill Mana Costs Converted to Life Costs [desecrated]
+- Projectiles_have_increased_Critical_Damage_Bonus_against_Enemies_within_m: Projectiles have (18 to 26)% increased Critical Damage Bonus against Enemies within (2)m [desecrated]
+- Projectiles_have_increased_Critical_Hit_Chance_against_Enemies_further_than_m: Projectiles have (18 to 26)% increased Critical Hit Chance against Enemies further than (6)m [desecrated]
+- Projectile_Attacks_have_chance_to_Chain: Projectile Attacks have (25 to 35)% chance to Chain [alloy]
+
+## Quivers: corruption, written Corrupted_Name
+
+- to_maximum_Mana: +(20 to 25) to maximum Mana [corrupted]
+- to_Accuracy_Rating: +(50 to 100) to Accuracy Rating [corrupted]
+- increased_Damage: (20 to 30)% increased Damage [corrupted]
+- increased_Skill_Speed: (4 to 6)% increased Skill Speed [corrupted]
+- increased_Critical_Damage_Bonus: (15 to 20)% increased Critical Damage Bonus [corrupted]
+- Gain_Life_per_enemy_killed: Gain (20 to 25) Life per enemy killed [corrupted]
+- Gain_Mana_per_enemy_killed: Gain (10 to 15) Mana per enemy killed [corrupted]
+- Surpassing_chance_to_Pierce_a_target: +(20 to 30)% Surpassing chance to Pierce a target [corrupted]
+- Projectiles_have_chance_to_Chain_an_additional_time_from_terrain: Projectiles have (10 to 20)% chance to Chain an additional time from terrain [corrupted]

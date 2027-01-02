@@ -59,7 +59,7 @@ export function atlas(language, { modules: more = [], globals = {}, names = '' }
     localStorage: { getItem: () => null },
     ...globals,
   };
-  const modules = ['language', 'i18n', 'pob-reader', 'changes', 'catalog', 'weapon-sets', 'build', 'damage'];
+  const modules = ['language', 'i18n', 'pob-reader', 'changes', 'crafting', 'catalog', 'weapon-sets', 'build', 'damage'];
   modules.push('combat', 'actors', 'equipment', 'synergies', 'interactions', 'effects', 'share', ...more);
   runInNewContext(
     modules.map((name) => read('src/' + name + '.js')).join('\n') +

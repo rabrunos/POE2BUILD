@@ -1,6 +1,6 @@
 # Path of Exile 2 build planner: guide for AI assistants
 
-> https://rabrunos.github.io/poe2-almanac/ is a static site that plans Path of Exile 2 builds: unique items, skill gems, supports, two weapon sets and the passive tree. You make a build by writing a link. The site opens it, finds the names and works out the path in the passive tree. Nothing needs an account, a server or an API.
+> https://rabrunos.github.io/poe2-almanac/ is a static site that plans Path of Exile 2 builds: unique, rare, magic and normal items, skill gems, supports, two weapon sets and the passive tree. You make a build by writing a link. The site opens it, finds the names and works out the path in the passive tree. Nothing needs an account, a server or an API.
 
 Game data: Path of Building 0.27.0, passive tree 1.0. Names, numbers and effects in the files below come from that data. Prefer them over what you remember, because the game changes a lot between patches.
 
@@ -8,9 +8,9 @@ Game data: Path of Building 0.27.0, passive tree 1.0. Names, numbers and effects
 
 1. Read the request. Fix the class, the ascendancy, the weapons of each set and the main skill. Ask only if something essential is missing. Otherwise choose and say what you chose.
 2. Open the skill list of the weapon, then the page of each main skill. That page lists the supports that fit it.
-3. Open the unique items of the weapon and of the other places you want to fill.
+3. Open the unique items of the weapon and of the other places you want to fill. For the places where a rare item is better, open the file of rare items of that place.
 4. Open the tree file of the class. Pick an ascendancy, then notables that help the main skill and keep the character alive.
-5. Write the link and give it to the person with a short explanation: how it plays, what each weapon set does, the order of the main upgrades and which rare items go in the empty places.
+5. Write the link and give it to the person with a short explanation: how it plays, what each weapon set does and the order of the main upgrades.
 
 If you cannot open a file, say so. Do not invent names.
 
@@ -30,21 +30,30 @@ Write names as in the files: letters and numbers, with `_` for spaces and withou
 | `class`, `ascendancy` | For example `Warrior` and `Titan` |
 | `weapon1`, `offhand1` | Main and off hand of weapon set I |
 | `weapon2`, `offhand2` | Main and off hand of weapon set II |
-| `helmet`, `body`, `gloves`, `boots`, `belt`, `amulet`, `ring1`, `ring2` | One unique item each |
-| `lifeflask`, `manaflask`, `charm1` to `charm3`, `jewel1` to `jewel3` | One unique item each |
+| `helmet`, `body`, `gloves`, `boots`, `belt`, `amulet`, `ring1`, `ring2` | One item each |
+| `lifeflask`, `manaflask`, `charm1` to `charm3`, `jewel1` to `jewel3` | One item each |
 | `skill` | A skill used with both weapon sets, `Skill:Support,Support`. Repeat the parameter for each skill |
 | `skill1`, `skill2` | The same, for a skill used only with set I or only with set II |
 | `tree` | Notables and keystones for both sets, including the ones of the ascendancy, most important first |
 | `tree1`, `tree2` | Notables that only count with set I or with set II |
 | `attributes` | `str`, `dex` or `int` for the attribute points on the way. Without it, the class decides |
 | `level` | Level of the character, 1 to 100. It decides life, mana, Spirit from the campaign and how many passive points there are. Without it the site uses 90, or more when the tree needs it |
-| `notes` | Text for the person, such as the rare items to look for. `%0A` starts a new line |
+| `notes` | Text for the person, such as what to look for first. `%0A` starts a new line |
+
+An item is the name of a unique item, or an item put together like this:
+
+```
+boots=Rare:Tasalian_Greaves:increased_Movement_Speed,to_maximum_Life,to_Fire_Resistance,Iron_Rune
+```
+
+First `Rare`, `Magic` or `Normal`, then the base, then its modifiers and runes, in the words of the rare item files. Each modifier enters at its best tier and highest value. Add `.T2` or `.T3` to use a lower tier, such as `to_maximum_Life.T3`, when the person wants something easier to find.
 
 Only `class` is required for the tree. Leave out what you do not want to fill.
 
 ## Rules
 
-- **Gear**: the planner only holds unique items. Leave a place empty when a rare item is better, and describe that rare item in `notes` and in your answer.
+- **Gear**: mix unique and rare items. Most characters need about 75% fire, cold and lightning resistance, and rare items are the usual way to get there.
+- **Rare items**: up to 3 prefixes and 3 suffixes, or 2 and 2 on jewels. Magic items have 1 and 1, and flasks and charms are never rare. An item never has two modifiers of the same kind. Desecrated, essence and other special modifiers use the same places. Modifiers of armour, evasion and energy shield depend on what the base has.
 - **Hands**: two one-handed weapons go in `weapon1` and `offhand1`, which is dual wielding. A two-handed weapon leaves the off hand empty. A quiver needs a bow. Shields, bucklers and foci only go in the off hand.
 - **Skills**: a skill needs one of its listed weapons in the set that uses it. Up to 9 skill gems, without counting the ones granted by items. To support a skill granted by an item, use its name in `skill`.
 - **Supports**: up to 5 per skill, chosen from the page of that skill, and only one from each `{category}`.
@@ -57,7 +66,7 @@ Only `class` is required for the tree. Leave out what you do not want to fill.
 The person asked for a Warrior with a one-handed mace in each hand in both weapon sets and no shield. This link uses 84 points, so it leaves some to spend at level 90:
 
 ```
-https://rabrunos.github.io/poe2-almanac/en/build/#plan&name=Titan_with_two_maces&class=Warrior&ascendancy=Titan&weapon1=Brynhands_Mark&offhand1=Sculpted_Suffering&weapon2=Sadists_Mercy&offhand2=Serles_Grit&body=The_Brass_Dome&gloves=Caged_Mammoth&belt=Goregirdle&amulet=Defiance_of_Destiny&skill1=Rolling_Slam:Stun,Enduring_Impact,Aftershock,Close_Combat,Armour_Demolisher&skill1=Armour_Breaker:Stun,Close_Combat,Armour_Demolisher&skill2=Boneshatter:Brutality,Close_Combat,Exploit_Weakness,Concentrated_Area,Heft&skill2=Sunder:Brutality,Fist_of_War,Magnified_Area,Heft&skill2=Hammer_of_the_Gods:Brutality,Concentrated_Area,Heft&skill=Seismic_Cry&skill=Leap_Slam&skill=Overwhelming_Presence&skill=Scavenged_Plating&tree=Crushing_Impacts,Ancestral_Empowerment,Brutal,Smash,Reverberating_Impact,Sturdy_Metal,Relentless,Titans_Determination,Resolute_Technique,Impact_Force,Impact_Area,Behemoth,Unbending,Beef,Hefty_Unit,Impair,Reaving,Relentless_Vindicator,Grounded_in_the_Earth,Devoted_Protector,Unwavering_Stance,Perfect_Opportunity,Prism_Guard,Battle_Fever,Chillproof&tree1=Breaking_Blows,Cranial_Impact&tree2=Pile_On,Nimble_Strength&attributes=str&level=90&notes=Rare_boots_with_movement_speed_and_life.%0ARare_rings_and_helmet_with_resistances.
+https://rabrunos.github.io/poe2-almanac/en/build/#plan&name=Titan_with_two_maces&class=Warrior&ascendancy=Titan&weapon1=Brynhands_Mark&offhand1=Sculpted_Suffering&weapon2=Sadists_Mercy&offhand2=Serles_Grit&body=The_Brass_Dome&gloves=Caged_Mammoth&belt=Goregirdle&amulet=Defiance_of_Destiny&skill1=Rolling_Slam:Stun,Enduring_Impact,Aftershock,Close_Combat,Armour_Demolisher&skill1=Armour_Breaker:Stun,Close_Combat,Armour_Demolisher&skill2=Boneshatter:Brutality,Close_Combat,Exploit_Weakness,Concentrated_Area,Heft&skill2=Sunder:Brutality,Fist_of_War,Magnified_Area,Heft&skill2=Hammer_of_the_Gods:Brutality,Concentrated_Area,Heft&skill=Seismic_Cry&skill=Leap_Slam&skill=Overwhelming_Presence&skill=Scavenged_Plating&tree=Crushing_Impacts,Ancestral_Empowerment,Brutal,Smash,Reverberating_Impact,Sturdy_Metal,Relentless,Titans_Determination,Resolute_Technique,Impact_Force,Impact_Area,Behemoth,Unbending,Beef,Hefty_Unit,Impair,Reaving,Relentless_Vindicator,Grounded_in_the_Earth,Devoted_Protector,Unwavering_Stance,Perfect_Opportunity,Prism_Guard,Battle_Fever,Chillproof&tree1=Breaking_Blows,Cranial_Impact&tree2=Pile_On,Nimble_Strength&attributes=str&level=90&helmet=Rare:Imperial_Greathelm:to_maximum_Life,increased_Armour,to_Armour,to_Fire_Resistance,to_Cold_Resistance,to_Lightning_Resistance&boots=Rare:Tasalian_Greaves:increased_Movement_Speed,to_maximum_Life,increased_Armour,to_Fire_Resistance,to_Cold_Resistance,to_Lightning_Resistance&ring1=Rare:Prismatic_Ring:to_maximum_Life,Adds_to_Physical_Damage_to_Attacks,to_Fire_Resistance,to_Lightning_Resistance&notes=The_modifiers_of_the_rare_items_are_at_their_best_value._Look_for_life_and_resistances_first.
 ```
 
 ## Before you answer
@@ -111,6 +120,33 @@ If the site shows a list of warnings when it opens the link, ask the person to p
 - [Unique spears](https://rabrunos.github.io/poe2-almanac/ai/items-spears.txt): 11 entries
 - [Unique swords](https://rabrunos.github.io/poe2-almanac/ai/items-swords.txt): 13 entries
 - [Unique talismans](https://rabrunos.github.io/poe2-almanac/ai/items-talismans.txt): 6 entries
+
+### Normal, magic and rare items
+
+- [Normal, magic and rare amulets](https://rabrunos.github.io/poe2-almanac/ai/rare-amulets.txt): amulets
+- [Normal, magic and rare axes](https://rabrunos.github.io/poe2-almanac/ai/rare-axes.txt): one hand axes, two hand axes
+- [Normal, magic and rare belts](https://rabrunos.github.io/poe2-almanac/ai/rare-belts.txt): belts
+- [Normal, magic and rare body armours](https://rabrunos.github.io/poe2-almanac/ai/rare-body-armours.txt): body armours
+- [Normal, magic and rare boots](https://rabrunos.github.io/poe2-almanac/ai/rare-boots.txt): boots
+- [Normal, magic and rare bows](https://rabrunos.github.io/poe2-almanac/ai/rare-bows.txt): bows
+- [Normal, magic and rare caster weapons](https://rabrunos.github.io/poe2-almanac/ai/rare-caster-weapons.txt): staves, wands, sceptres
+- [Normal, magic and rare claws](https://rabrunos.github.io/poe2-almanac/ai/rare-claws.txt): claws
+- [Normal, magic and rare crossbows](https://rabrunos.github.io/poe2-almanac/ai/rare-crossbows.txt): crossbows
+- [Normal, magic and rare daggers](https://rabrunos.github.io/poe2-almanac/ai/rare-daggers.txt): daggers
+- [Normal, magic and rare flails](https://rabrunos.github.io/poe2-almanac/ai/rare-flails.txt): flails
+- [Normal, magic and rare flasks charms](https://rabrunos.github.io/poe2-almanac/ai/rare-flasks-charms.txt): life flasks, mana flasks, charms
+- [Normal, magic and rare gloves](https://rabrunos.github.io/poe2-almanac/ai/rare-gloves.txt): gloves
+- [Normal, magic and rare helmets](https://rabrunos.github.io/poe2-almanac/ai/rare-helmets.txt): helmets
+- [Normal, magic and rare jewels](https://rabrunos.github.io/poe2-almanac/ai/rare-jewels.txt): jewels
+- [Normal, magic and rare maces](https://rabrunos.github.io/poe2-almanac/ai/rare-maces.txt): one hand maces, two hand maces
+- [Normal, magic and rare quarterstaves](https://rabrunos.github.io/poe2-almanac/ai/rare-quarterstaves.txt): quarterstaves
+- [Normal, magic and rare quivers](https://rabrunos.github.io/poe2-almanac/ai/rare-quivers.txt): quivers
+- [Normal, magic and rare rings](https://rabrunos.github.io/poe2-almanac/ai/rare-rings.txt): rings
+- [Normal, magic and rare shields foci](https://rabrunos.github.io/poe2-almanac/ai/rare-shields-foci.txt): tower shields, crest shields, targes, bucklers, foci
+- [Normal, magic and rare spears](https://rabrunos.github.io/poe2-almanac/ai/rare-spears.txt): spears
+- [Normal, magic and rare swords](https://rabrunos.github.io/poe2-almanac/ai/rare-swords.txt): one hand swords, two hand swords
+- [Normal, magic and rare talismans](https://rabrunos.github.io/poe2-almanac/ai/rare-talismans.txt): talismans
+- [Normal, magic and rare traps](https://rabrunos.github.io/poe2-almanac/ai/rare-traps.txt): traps
 
 ### Passive tree
 

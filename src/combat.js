@@ -88,7 +88,7 @@ function meetsCondition(key, c = build.combat || {}) {
   if (key === 'dual')
     return ['main', 'off'].every((slot) => {
       const x = byId.get(build.gear[slot]);
-      return x && data.bases[baseName(x)]?.AttackRateBase;
+      return x && baseOf(x).AttackRateBase;
     });
   if (key === 'ailment') return !!(c.ailment || c.frozen || c.ignited || c.chilled || c.shock);
   if (key === 'ally') return !!(c.ally || c.companion);

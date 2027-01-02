@@ -500,7 +500,7 @@ function statEngine(g, ar = build.supports[g.id] || [], gear = gearTotals()) {
   });
   if (isAttack && !isPet && !tagged('totem')) {
     for (const { slot, lifeLeech, manaLeech, x } of gear.weapons) {
-      const wtype = data.weaponType[baseName(x)];
+      const wtype = weaponKind(x);
       if (g.weapons?.length && !g.weapons.includes(wtype)) continue;
       const hand = slot === 'main' ? 'Principal' : 'Secundária';
       if (lifeLeech || lifeDrain)

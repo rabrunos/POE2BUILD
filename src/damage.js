@@ -187,12 +187,12 @@ function hitParts(z, head, row, attack) {
 function skillWeapons(gear, g, tagged) {
   if (gear.minionWeapon) return gear.weapons;
   return gear.weapons.filter((w) => {
-    const kind = data.weaponType[baseName(w.x)];
+    const kind = weaponKind(w.x);
     return tagged('trap')
       ? kind === 'Trap'
       : g.weapons?.length
         ? g.weapons.includes(kind)
-        : g.kind === 'H' && g.owners?.includes(w.x.id);
+        : (w.x.made ? w.x.keys.some((k) => idOf(k) === g.id) : g.kind === 'H' && g.owners?.includes(w.x.id));
   });
 }
 function damageModel(ctx) {
@@ -372,7 +372,7 @@ function damageModel(ctx) {
     isAttack &&
     g.u === 'Cyclone' &&
     weapons.length === 1 &&
-    data.weaponType[baseName(weapons[0].x)] === 'One Hand Sword'
+    weaponKind(weapons[0].x) === 'One Hand Sword'
   )
     return stop('dual');
   const skillConv = ctx.conversion

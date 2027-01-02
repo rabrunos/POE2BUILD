@@ -1,0 +1,343 @@
+# Normal, magic and rare helmets
+
+Put an item together as Rare:Base:Modifier,Modifier. Each modifier shows its best tier with its lowest and highest value, and the site uses the highest. A mark such as [essence] or [desecrated] says where a modifier comes from. Without a mark it is a regular one.
+
+
+## Helmets: bases
+
+- Imperial_Greathelm (level 80): Armour 374
+- Freebooter_Cap (level 80): Evasion 340
+- Ancestral_Tiara (level 80): Energy Shield 109
+- Gladiatorial_Helm (level 80): Armour 206; Evasion 187
+- Cryptic_Crown (level 80): Armour 206; Energy Shield 57
+- Grinning_Mask (level 80): Evasion 187; Energy Shield 57
+- Paragon_Greathelm (level 75): Armour 357
+- Trapper_Hood (level 75): Evasion 326
+- Kamasan_Tiara (level 75): Energy Shield 103
+- Champion_Helm (level 75): Armour 197; Evasion 179
+- Divine_Crown (level 75): Armour 197; Energy Shield 55
+- Soaring_Mask (level 75): Evasion 179; Energy Shield 55
+- Masked_Greathelm (level 70): Armour 341
+- Desert_Cap (level 70): Evasion 311
+- Sorcerous_Tiara (level 70): Energy Shield 97
+- Cryptic_Helm (level 70): Armour 188; Evasion 171
+- Saintly_Crown (level 70): Armour 188; Energy Shield 52
+- Faridun_Mask (level 70): Evasion 171; Energy Shield 52
+- Warmonger_Greathelm (level 65): Armour 325
+- Woven_Cap (level 65): Evasion 296
+- Skycrown_Tiara (level 65): Energy Shield 90
+- Warded_Helm (level 65): Armour 179; Evasion 163
+- Druidic_Crown (level 65): Armour 179; Energy Shield 50
+- Brigand_Mask (level 65): Evasion 163; Energy Shield 50
+- Grand_Visage (level 65): Armour 119; Evasion 109; Energy Shield 33
+- Guardian_Greathelm (level 61): Armour 306
+- Plumed_Cap (level 61): Evasion 279
+- Magus_Tiara (level 61): Energy Shield 86
+- Gallant_Helm (level 61): Armour 169; Evasion 153
+- Archon_Crown (level 61): Armour 169; Energy Shield 47
+- Death_Mask (level 61): Evasion 153; Energy Shield 47
+- Noble_Greathelm (level 59): Armour 297
+- Deerstalker_Hood (level 59): Evasion 270
+- Twilight_Tiara (level 59): Energy Shield 84
+- Jungle_Tiara (level 59): Energy Shield 84
+- Cassis_Helm (level 59): Armour 163; Evasion 149
+- Inquisitor_Crown (level 59): Armour 163; Energy Shield 46
+- Avian_Mask (level 59): Evasion 149; Energy Shield 46
+- Goliath_Greathelm (level 58): Armour 293
+- Covert_Hood (level 57): Evasion 261
+- Sentinel_Greathelm (level 54): Armour 274
+- Elegant_Greathelm (level 54): Armour 274
+- Velvet_Cap (level 54): Evasion 248
+- Wrapped_Cap (level 54): Evasion 248
+- Noble_Circlet (level 54): Energy Shield 78
+- Sandsworn_Tiara (level 54): Energy Shield 78
+- Decorated_Helm (level 54): Armour 151; Evasion 137
+- Cabalist_Helm (level 54): Armour 151; Evasion 137
+- Lavish_Crown (level 54): Armour 151; Energy Shield 43
+- Hallowed_Crown (level 54): Armour 151; Energy Shield 43
+- Shaded_Mask (level 54): Evasion 137; Energy Shield 43
+- Pariah_Mask (level 54): Evasion 137; Energy Shield 43
+- Fierce_Greathelm (level 51): Armour 260
+- Homeguard_Greathelm (level 51): Armour 260
+- Narrow_Hood (level 51): Evasion 235
+- Desert_Circlet (level 51): Energy Shield 75
+- Soldier_Helm (level 51): Armour 143; Evasion 129
+- Zealot_Crown (level 51): Armour 143; Energy Shield 41
+- Skulking_Mask (level 51): Evasion 129; Energy Shield 41
+- Leatherbound_Hood (level 50): Evasion 231
+- Jade_Tiara (level 50): Energy Shield 73
+- Mercenary_Greathelm (level 48): Armour 246
+- Wool_Cap (level 48): Evasion 222
+- Avian_Tiara (level 48): Energy Shield 71
+- Engraved_Helm (level 48): Armour 136; Evasion 122
+- Forest_Crown (level 48): Armour 136; Energy Shield 39
+- Bandit_Mask (level 48): Evasion 122; Energy Shield 39
+- Commander_Greathelm (level 45): Armour 233
+- Corroded_Greathelm (level 45): Armour 233
+- Corsair_Cap (level 45): Evasion 210
+- Rotted_Hood (level 45): Evasion 210
+- Vermeil_Circlet (level 45): Energy Shield 68
+- Druidic_Circlet (level 45): Energy Shield 68
+- Closed_Helm (level 45): Armour 128; Evasion 115
+- Domed_Helm (level 45): Armour 128; Evasion 115
+- Spiritbone_Crown (level 45): Armour 128; Energy Shield 37
+- Mailed_Crown (level 45): Armour 128; Energy Shield 37
+- Solid_Mask (level 45): Evasion 115; Energy Shield 37
+- Oak_Mask (level 45): Evasion 115; Energy Shield 37
+- Golden_Wreath (level 12): +(16-24) to all Attributes
+- Golden_Visage (level 12): +(8-16)% to all Elemental Resistances
+
+## Helmets: prefixes
+
+- to_maximum_Life: +(160 to 179) to maximum Life
+- to_maximum_Mana: +(125 to 149) to maximum Mana
+- to_Armour: +(191 to 221) to Armour
+- increased_Armour: (92 to 100)% increased Armour
+- increased_Armour_to_maximum_Life: (39 to 42)% increased Armour and +(42 to 49) to maximum Life
+- increased_Armour_to_maximum_Mana: (39 to 42)% increased Armour and +(33 to 39) to maximum Mana
+- to_Accuracy_Rating: +(451 to 550) to Accuracy Rating
+- increased_Rarity_of_Items_found: (16 to 19)% increased Rarity of Items found
+- to_maximum_Life: +(120 to 139) to maximum Life [essence]
+- to_maximum_Mana: +(80 to 89) to maximum Mana [essence]
+- increased_Armour_Evasion_and_Energy_Shield: (68 to 79)% increased Armour, Evasion and Energy Shield [essence]
+- to_Strength_Dexterity_or_Intelligence: +(25 to 27) to Strength, Dexterity or Intelligence [essence]
+- to_Maximum_Rage: +(8 to 12) to Maximum Rage [influence]
+- increased_Damage_with_Warcries: (50 to 75)% increased Damage with Warcries [influence]
+- increased_total_Power_counted_by_Warcries: (35 to 55)% increased total Power counted by Warcries [influence]
+- increased_effect_of_Fully_Broken_Armour: (40 to 60)% increased effect of Fully Broken Armour [influence]
+- increased_Glory_generation: (50 to 85)% increased Glory generation [influence]
+- increased_Rage_Cost_Efficiency: (35 to 60)% increased Rage Cost Efficiency [influence]
+- increased_Mana_Cost_Efficiency: (18 to 29)% increased Mana Cost Efficiency [alloy]
+- increased_Runic_Ward: (24 to 30)% increased Runic Ward [alloy]
+- to_Evasion_Rating: +(177 to 207) to Evasion Rating
+- increased_Evasion_Rating: (92 to 100)% increased Evasion Rating
+- increased_Evasion_Rating_to_maximum_Life: (39 to 42)% increased Evasion Rating and +(42 to 49) to maximum Life
+- increased_Evasion_Rating_to_maximum_Mana: (39 to 42)% increased Evasion Rating and +(33 to 39) to maximum Mana
+- to_maximum_Energy_Shield: +(61 to 73) to maximum Energy Shield
+- increased_Energy_Shield: (92 to 100)% increased Energy Shield
+- increased_Energy_Shield_to_maximum_Life: (39 to 42)% increased Energy Shield and +(42 to 49) to maximum Life
+- increased_Energy_Shield_to_maximum_Mana: (39 to 42)% increased Energy Shield and +(33 to 39) to maximum Mana
+- to_Armour_to_Evasion_Rating: +(86 to 102) to Armour and +(79 to 94) to Evasion Rating
+- increased_Armour_and_Evasion: (92 to 100)% increased Armour and Evasion
+- increased_Armour_and_Evasion_to_maximum_Life: (39 to 42)% increased Armour and Evasion and +(42 to 49) to maximum Life
+- increased_Armour_and_Evasion_to_maximum_Mana: (39 to 42)% increased Armour and Evasion and +(33 to 39) to maximum Mana
+- to_Armour_to_maximum_Energy_Shield: +(86 to 102) to Armour and +(26 to 29) to maximum Energy Shield
+- increased_Armour_and_Energy_Shield: (92 to 100)% increased Armour and Energy Shield
+- increased_Armour_and_Energy_Shield_to_maximum_Life: (39 to 42)% increased Armour and Energy Shield and +(42 to 49) to maximum Life
+- increased_Armour_and_Energy_Shield_to_maximum_Mana: (39 to 42)% increased Armour and Energy Shield and +(33 to 39) to maximum Mana
+- to_Evasion_Rating_to_maximum_Energy_Shield: +(79 to 94) to Evasion Rating and +(26 to 29) to maximum Energy Shield
+- increased_Evasion_and_Energy_Shield: (92 to 100)% increased Evasion and Energy Shield
+- increased_Evasion_and_Energy_Shield_to_maximum_Life: (39 to 42)% increased Evasion and Energy Shield and +(42 to 49) to maximum Life
+- increased_Evasion_and_Energy_Shield_to_maximum_Mana: (39 to 42)% increased Evasion and Energy Shield and +(33 to 39) to maximum Mana
+- increased_Armour_Evasion_and_Energy_Shield: (101 to 110)% increased Armour, Evasion and Energy Shield
+
+## Helmets: suffixes
+
+- to_Strength: +(31 to 33) to Strength
+- to_Intelligence: +(34 to 36) to Intelligence
+- to_Fire_Resistance: +(41 to 45)% to Fire Resistance
+- to_Cold_Resistance: +(41 to 45)% to Cold Resistance
+- to_Lightning_Resistance: +(41 to 45)% to Lightning Resistance
+- to_Chaos_Resistance: +(24 to 27)% to Chaos Resistance
+- reduced_Attribute_Requirements: (35)% reduced Attribute Requirements
+- to_Level_of_all_Minion_Skills: +(2) to Level of all Minion Skills
+- Life_Regeneration_per_second: (18.1 to 23) Life Regeneration per second
+- increased_Critical_Hit_Chance: (30 to 34)% increased Critical Hit Chance
+- increased_Rarity_of_Items_found: (15 to 18)% increased Rarity of Items found
+- to_Accuracy_Rating_increased_Light_Radius: +(41 to 60) to Accuracy Rating and (15)% increased Light Radius
+- of_Armour_also_applies_to_Elemental_Damage: +(38 to 43)% of Armour also applies to Elemental Damage
+- to_Lightning_and_Chaos_Resistances: +(13 to 17)% to Lightning and Chaos Resistances [desecrated]
+- to_Strength_and_Dexterity: +(9 to 15) to Strength and Dexterity [desecrated]
+- to_Fire_and_Chaos_Resistances: +(13 to 17)% to Fire and Chaos Resistances [desecrated]
+- to_Strength_and_Intelligence: +(9 to 15) to Strength and Intelligence [desecrated]
+- to_Cold_and_Chaos_Resistances: +(13 to 17)% to Cold and Chaos Resistances [desecrated]
+- to_Dexterity_and_Intelligence: +(9 to 15) to Dexterity and Intelligence [desecrated]
+- increased_Mana_Cost_Efficiency: (6 to 10)% increased Mana Cost Efficiency [desecrated]
+- increased_Life_Cost_Efficiency: (8 to 12)% increased Life Cost Efficiency [desecrated]
+- increased_Spirit_Reservation_Efficiency: (4 to 8)% increased Spirit Reservation Efficiency [desecrated]
+- increased_Glory_generation: (10 to 20)% increased Glory generation [desecrated]
+- increased_Presence_Area_of_Effect: (25 to 35)% increased Presence Area of Effect [desecrated]
+- of_Damage_taken_Recouped_as_Life: (10 to 20)% of Damage taken Recouped as Life [desecrated]
+- of_Elemental_Damage_taken_Recouped_as_Energy_Shield: (10 to 20)% of Elemental Damage taken Recouped as Energy Shield [desecrated]
+- of_Armour_also_applies_to_Chaos_Damage: +(23 to 31)% of Armour also applies to Chaos Damage [desecrated]
+- to_Chaos_Resistance: +(16 to 19)% to Chaos Resistance [essence]
+- to_Level_of_all_Minion_Skills: +(1) to Level of all Minion Skills [essence]
+- to_Fire_Resistance: +(31 to 35)% to Fire Resistance [essence]
+- to_Cold_Resistance: +(31 to 35)% to Cold Resistance [essence]
+- of_Cold_Damage_taken_Recouped_as_Life: (26 to 30)% of Cold Damage taken Recouped as Life [essence]
+- to_Lightning_Resistance: +(31 to 35)% to Lightning Resistance [essence]
+- increased_Rarity_of_Items_found: (15 to 18)% increased Rarity of Items found [essence]
+- Inherent_Rage_loss_starts_second_later: Inherent Rage loss starts (1) second later [influence]
+- Inherent_Rage_loss_starts_seconds_later: Inherent Rage loss starts (3 to 5) seconds later [influence]
+- Gain_Rage_when_Hit_by_an_Enemy: Gain (6 to 10) Rage when Hit by an Enemy [influence]
+- increased_Warcry_Speed: (37 to 50)% increased Warcry Speed [influence]
+- increased_Warcry_Cooldown_Recovery_Rate: (37 to 50)% increased Warcry Cooldown Recovery Rate [influence]
+- Warcry_Skills_have_increased_Area_of_Effect: Warcry Skills have (30 to 50)% increased Area of Effect [influence]
+- Recover_of_maximum_Life_when_you_use_a_Warcry: Recover (4 to 5)% of maximum Life when you use a Warcry [influence]
+- increased_Armour_Break_Duration: (100 to 150)% increased Armour Break Duration [influence]
+- chance_to_build_an_additional_Combo_on_Hit: (40 to 60)% chance to build an additional Combo on Hit [influence]
+- increased_Archon_Buff_duration: (35 to 42)% increased Archon Buff duration [alloy]
+- Spell_Skills_have_increased_Area_of_Effect: Spell Skills have (10 to 15)% increased Area of Effect [alloy]
+- Shrine_Buffs_you_gain_become_Vampiric_Shrine_Buffs: Shrine Buffs you gain become Vampiric Shrine Buffs [blood]
+- Curse_Skills_have_reduced_Skill_Effect_Duration: Curse Skills have (-50 to 30)% reduced Skill Effect Duration [blood]
+- Skills_generate_Glory_when_you_Warcry: Skills generate (3 to 5) Glory when you Warcry [blood]
+- to_Dexterity: +(31 to 33) to Dexterity
+- Gain_Deflection_Rating_equal_to_of_Evasion_Rating: Gain Deflection Rating equal to (21 to 23)% of Evasion Rating
+- Enemies_you_Mark_take_increased_Damage: Enemies you Mark take (4 to 8)% increased Damage [desecrated]
+- increased_Critical_Damage_Bonus: (13 to 20)% increased Critical Damage Bonus [desecrated]
+- increased_Energy_Shield_Recharge_Rate: (16 to 19)% increased Energy Shield Recharge Rate
+- increased_effect_of_Arcane_Surge_on_you: (20 to 30)% increased effect of Arcane Surge on you [desecrated]
+
+## Helmets: corruption, written Corrupted_Name
+
+- increased_Armour: (15 to 25)% increased Armour [corrupted]
+- reduced_Attribute_Requirements: (10 to 20)% reduced Attribute Requirements [corrupted]
+- to_Maximum_Cold_Resistance: +(1 to 3)% to Maximum Cold Resistance [corrupted]
+- to_Spirit: +(20 to 30) to Spirit [corrupted]
+- to_Maximum_Power_Charges: +(1) to Maximum Power Charges [corrupted]
+- to_Accuracy_Rating: +(50 to 100) to Accuracy Rating [corrupted]
+- increased_Life_Regeneration_rate: (15 to 25)% increased Life Regeneration rate [corrupted]
+- increased_Mana_Regeneration_Rate: (20 to 30)% increased Mana Regeneration Rate [corrupted]
+- to_Level_of_all_Minion_Skills: +(1) to Level of all Minion Skills [corrupted]
+- increased_Warcry_Speed: (15 to 25)% increased Warcry Speed [corrupted]
+- increased_Curse_Magnitudes: (5 to 10)% increased Curse Magnitudes [corrupted]
+- increased_Area_of_Effect: (15 to 25)% increased Area of Effect [corrupted]
+- increased_Presence_Area_of_Effect: (15 to 25)% increased Presence Area of Effect [corrupted]
+- increased_Cooldown_Recovery_Rate: (8 to 12)% increased Cooldown Recovery Rate [corrupted]
+- increased_Skill_Effect_Duration: (15 to 25)% increased Skill Effect Duration [corrupted]
+- Meta_Skills_gain_increased_Energy: Meta Skills gain (20 to 30)% increased Energy [corrupted]
+- Gain_of_Damage_as_Extra_Chaos_Damage: Gain (5 to 8)% of Damage as Extra Chaos Damage [corrupted]
+- increased_Evasion_Rating: (15 to 25)% increased Evasion Rating [corrupted]
+- increased_Energy_Shield: (15 to 25)% increased Energy Shield [corrupted]
+- increased_Armour_and_Evasion: (15 to 25)% increased Armour and Evasion [corrupted]
+- increased_Armour_and_Energy_Shield: (15 to 25)% increased Armour and Energy Shield [corrupted]
+- increased_Evasion_and_Energy_Shield: (15 to 25)% increased Evasion and Energy Shield [corrupted]
+
+## Helmets: runes and other socketed items, up to 3
+
+- Hayoxis_Soul_Core_of_Heatproofing: +40% of Armour also applies to Cold Damage
+- Quipolatls_Soul_Core_of_Flow: 8% increased Skill Effect Duration; 8% increased Cooldown Recovery Rate
+- Tzamotos_Soul_Core_of_Ferocity: +4 to Maximum Rage
+- Estazuntis_Soul_Core_of_Convalescence: 10% of Damage taken Recouped as Life
+- Tacatis_Soul_Core_of_Affliction: Enemies you Curse have -5% to Chaos Resistance
+- Atziris_Soul_Core_of_Devotion: 1% increased Spirit for each Corrupted Item Equipped; Corrupting will always result in change
+- Soul_Core_of_Tacati: +13% to Chaos Resistance
+- Soul_Core_of_Opiloti: 25% increased Pin Duration
+- Soul_Core_of_Zalatl: 5% increased maximum Mana
+- Soul_Core_of_Citaqualotl: +6% to all Elemental Resistances
+- Soul_Core_of_Tzamoto: +2% to Maximum Cold Resistance
+- Soul_Core_of_Atmohua: Convert 40% of Requirements to Strength
+- Soul_Core_of_Cholotl: Convert 40% of Requirements to Dexterity
+- Soul_Core_of_Zantipi: Convert 40% of Requirements to Intelligence
+- Guatelitzis_Thesis: Gain Armour equal to 35% of Life Lost from Hits in the past 8 seconds
+- Jiquanis_Thesis: +1 to maximum Mana per 3 Item Armour on Equipped Helmet
+- Quipolatls_Thesis: A random Skill that requires Glory generates 50% of its maximum Glory when your Marks Activate
+- Amanamus_Gaze: Remove a Damaging Ailment when you use a Command Skill
+- Kurgals_Gaze: Increases and Reductions to Life Regeneration Rate also apply to Mana Regeneration Rate
+- Ulamans_Gaze: +1 to Accuracy Rating per 1 Item Evasion Rating on Equipped Helmet
+- Desert_Rune: +14% to Fire Resistance
+- Glacial_Rune: +14% to Cold Resistance
+- Storm_Rune: +14% to Lightning Resistance
+- Iron_Rune: 16% increased Armour, Evasion and Energy Shield
+- Body_Rune: +60 to maximum Life
+- Mind_Rune: +30 to maximum Mana
+- Rebirth_Rune: Regenerate 0.4% of maximum Life per second
+- Inspiration_Rune: 15% increased Mana Regeneration Rate
+- Stone_Rune: +80 to Stun and Ailment Threshold
+- Vision_Rune: 12% increased Life and Mana Recovery from Flasks
+- Lesser_Desert_Rune: +10% to Fire Resistance
+- Lesser_Glacial_Rune: +10% to Cold Resistance
+- Lesser_Storm_Rune: +10% to Lightning Resistance
+- Lesser_Iron_Rune: 14% increased Armour, Evasion and Energy Shield
+- Lesser_Body_Rune: +30 to maximum Life
+- Lesser_Mind_Rune: +20 to maximum Mana
+- Lesser_Rebirth_Rune: Regenerate 0.35% of maximum Life per second
+- Lesser_Inspiration_Rune: 12% increased Mana Regeneration Rate
+- Lesser_Stone_Rune: +50 to Stun and Ailment Threshold
+- Lesser_Vision_Rune: 8% increased Life and Mana Recovery from Flasks
+- Greater_Desert_Rune: +18% to Fire Resistance
+- Greater_Glacial_Rune: +18% to Cold Resistance
+- Greater_Storm_Rune: +18% to Lightning Resistance
+- Greater_Iron_Rune: 18% increased Armour, Evasion and Energy Shield
+- Greater_Body_Rune: +75 to maximum Life
+- Greater_Mind_Rune: +40 to maximum Mana
+- Greater_Rebirth_Rune: Regenerate 0.45% of maximum Life per second
+- Greater_Inspiration_Rune: 18% increased Mana Regeneration Rate
+- Greater_Stone_Rune: +110 to Stun and Ailment Threshold
+- Greater_Vision_Rune: 16% increased Life and Mana Recovery from Flasks
+- Perfect_Desert_Rune: +22% to Fire Resistance
+- Perfect_Glacial_Rune: +22% to Cold Resistance
+- Perfect_Storm_Rune: +22% to Lightning Resistance
+- Perfect_Iron_Rune: 20% increased Armour, Evasion and Energy Shield
+- Perfect_Body_Rune: +90 to maximum Life
+- Perfect_Mind_Rune: +50 to maximum Mana
+- Perfect_Rebirth_Rune: Regenerate 0.5% of maximum Life per second
+- Perfect_Inspiration_Rune: 21% increased Mana Regeneration Rate
+- Perfect_Stone_Rune: +140 to Stun and Ailment Threshold
+- Perfect_Vision_Rune: 20% increased Life and Mana Recovery from Flasks
+- Lesser_Robust_Rune: +6 to Strength
+- Robust_Rune: +9 to Strength
+- Greater_Robust_Rune: +12 to Strength
+- Perfect_Robust_Rune: +15 to Strength
+- Lesser_Adept_Rune: +6 to Dexterity
+- Adept_Rune: +9 to Dexterity
+- Greater_Adept_Rune: +12 to Dexterity
+- Perfect_Adept_Rune: +15 to Dexterity
+- Lesser_Resolve_Rune: +6 to Intelligence
+- Resolve_Rune: +9 to Intelligence
+- Greater_Resolve_Rune: +12 to Intelligence
+- Perfect_Resolve_Rune: +15 to Intelligence
+- Lesser_Tempered_Rune: 6 to 9 Physical Thorns damage
+- Tempered_Rune: 14 to 21 Physical Thorns damage
+- Greater_Tempered_Rune: 31 to 52 Physical Thorns damage
+- Greater_Rune_of_Leadership: Minions take 10% of Physical Damage as Lightning Damage
+- Greater_Rune_of_Tithing: 1 to 100 Lightning Thorns damage
+- Greater_Rune_of_Alacrity: Debuffs on you expire 8% faster
+- Greater_Rune_of_Nobility: 10% reduced effect of Shock on you
+- Saqawals_Rune_of_Memory: 2% increased Experience gain
+- Saqawals_Rune_of_Erosion: 25% increased Exposure Effect
+- Masterwork_Rune: Upgrades a socketed Rune
+- Lesser_Ward_Rune: +15 to maximum Runic Ward
+- Ward_Rune: +20 to maximum Runic Ward
+- Greater_Ward_Rune: +25 to maximum Runic Ward
+- Perfect_Ward_Rune: +30 to maximum Runic Ward
+- Lesser_Charging_Rune: 8% increased Runic Ward Regeneration Rate
+- Charging_Rune: 12% increased Runic Ward Regeneration Rate
+- Greater_Charging_Rune: 16% increased Runic Ward Regeneration Rate
+- Perfect_Charging_Rune: 20% increased Runic Ward Regeneration Rate
+- Warding_Rune_of_Reinforcement: 20% increased Runic Ward
+- Warding_Rune_of_Protection: Every 4 seconds, gain Guard equal to 20% of maximum Runic Ward for 2 seconds
+- Warding_Rune_of_Courage: 25% increased Armour and Evasion Rating while on Low Runic Ward
+- Warding_Rune_of_Nourishment: 15% Life Recovery from Flasks also applies to Runic Ward
+- Rune_of_Consistency: 200% increased Critical Hit Chance; You have no Critical Damage Bonus
+- Rune_of_Reach: Remnants you create have 15% increased effect
+- Serles_Triumph: +1 Suffix Modifier allowed
+- Astrids_Creativity: Can have 1 additional Crafted Modifier
+- Voranas_Carnage: Can roll Berserking modifiers
+- Aldurs_Legacy: When socketed into a Unique Kalguuran or Ezomyte item, destroys the item to create a Rune imbued with that item's power
+- Legacy_of_Horns_of_Brynden: Gain 1 Rage on Melee Hit; Every Rage also grants 1% increased Armour
+- Legacy_of_Wings_of_Caelyn: Gain 1 Rage on Melee Hit; Every Rage also grants 1% increased Stun Threshold
+- Legacy_of_Ezomyte_Peak: 15% increased Area of Effect; Unwavering Stance
+- Legacy_of_Deidbell: Warcries Explode Corpses dealing 10% of their Life as Physical Damage
+- Legacy_of_Elevore: Use a Random Charm when you Deflect a Hit
+- Legacy_of_Starkonjas_Head: 100% increased Global Evasion Rating when on Low Life; 5% of Damage from Hits is taken from your Damageable Companion's Life before you
+- Legacy_of_Crown_of_Thorns: Pain Attunement
+- Legacy_of_Greymake: +50 to all Attributes
+- Legacy_of_Erians_Cobble: +30 to Accuracy Rating; +10 to maximum Life; +10 to maximum Mana; 10% increased Rarity of Items found; 10% increased Critical Hit Chance; +5 to all Attributes; +5% to all Elemental Resistances; 3 Life Regeneration per second
+- Legacy_of_The_Smiling_Knight: 50% chance to Aggravate Bleeding on targets you Critically Hit with Attacks
+- Legacy_of_The_Vile_Knight: Deal 4% increased Damage with Hits to Rare or Unique Enemies for each second they've ever been in your Presence, up to a maximum of 200%
+- Legacy_of_Keeper_of_the_Arc: Runic Influx
+- Emergent_Vigour: +1 to maximum Life per 8 Armour on Equipped Helmet
+- Emergent_Protection: Gain 1 Endurance Charge on reaching Low Life, only once every 2 seconds
+- Emergent_Instinct: Targets that are Blinded, Maimed, and Bleeding cannot Evade your Hits
+- Idol_of_Eeshta: 15% increased Cost Efficiency
+- Idol_of_Egrin: Enemies you Curse take 6% increased Damage
+- Idol_of_Ralakesh: 8% increased Reservation Efficiency of Minion Skills
+- Primate_Idol: Minions have 15% increased maximum Life
+- Stag_Idol: Projectiles have 15% chance to Fork
+- Bear_Idol: 10% increased Area of Effect
+- Idol_of_Alira: 15% chance when you gain a Power Charge to gain an additional Power Charge
+- Carved_Cunning: Enemies which are on Full Life cannot Evade your Hits
+- Carved_Mischief: Gain Guard equal to 10% of maximum Life for 4 seconds on taking Savage Hit
+- Carved_Tenacity: Enemies have no Critical Damage Bonus for 4 seconds after you Blind them
+- Raven_Touched_Shard: Raven-Touched

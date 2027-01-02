@@ -3,6 +3,7 @@
 //   node scripts/refresh_locales.mjs ru ko           only these
 //   node scripts/refresh_locales.mjs --cache DIR     keep the downloads for the next run
 //   node scripts/refresh_locales.mjs --ref COMMIT    use one version of the source
+//   node scripts/refresh_locales.mjs --crafting      only the text of data/crafting.json
 // Text without an official translation stays in English. Interface text lives in locales/<language>/ui.json.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
@@ -33,6 +34,8 @@ const option = (name) => {
   const at = args.indexOf(name);
   return at < 0 ? undefined : args.splice(at, 2)[1];
 };
+const flag = args.indexOf('--crafting');
+const onlyCrafting = flag >= 0 && !!args.splice(flag, 1);
 const files = new GameFiles({ cache: option('--cache'), ref: option('--ref') });
 const chosen = args.length ? args : [...Object.keys(game), 'cn'];
 
@@ -75,7 +78,8 @@ const numeral = /\s*(?:\b[IVX]+|[Ⅰ-Ⅹ])$/;
 
 function translator(english, local, language) {
   const at = Object.values(game).indexOf(language);
-  const term = (key) => terms[key]?.[at - 1];
+  const portuguese = { 'Grants Skill': 'Concede Habilidade', 'Level #': 'Nível #' };
+  const term = (key) => (at ? terms[key]?.[at - 1] : portuguese[key]);
   const line = lineTranslator(english.stats, local.stats, language);
   const skillName = (skill) => skill.active_skill?.display_name;
   const names = new Map([
@@ -231,12 +235,93 @@ function treeText(english, local, t) {
   });
 }
 
-function save(language, { items, gems, details, trees }) {
+// The text of data/crafting.json. Modifiers keep {0}, {1} where the numbers go, because each tier has its own.
+const amounts = /\((-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)\)|\d+(?:\.\d+)?/g;
+// These languages put the words inside the effect, or leave them out of the tables. Use a colon instead.
+const unmarked = {
+  French: {
+    Small: 'Les Talents mineurs dans le Rayon octroient également : ',
+    Notable: 'Les Talents éminents dans le Rayon octroient également : ',
+  },
+  Japanese: {
+    Small: '範囲内のスモールパッシブスキルは以下も付与する：',
+    Notable: '範囲内のノータブルパッシブスキルは以下も付与する：',
+  },
+  'Traditional Chinese': { Small: '範圍內小天賦也會賦予：', Notable: '範圍內核心天賦也會賦予：' },
+};
+function craftText(english, local, t, language) {
+  const crafting = json('data/crafting.json');
+  const bases = pairs(english.base, local.base, (x) => x.name);
+  const named = (list) => Object.fromEntries(list.map((name) => [name, bases.get(name)]).filter(([, text]) => text));
+  const out = {
+    bases: named(crafting.bases.map(({ n }) => n)),
+    names: named([...crafting.essences, ...crafting.emotions, ...crafting.runes].map(([name]) => name)),
+    lines: {},
+    exact: {},
+  };
+  let missing = 0;
+  // Time-Lost jewels put the same words before many effects. Learn them from one full translation.
+  const radius = ['Small', 'Notable'].map((size) => {
+    const words = `${size} Passive Skills in Radius also grant `;
+    const samples = ['10% increased Projectile Speed', '10% increased Area of Effect', '10% increased Armour', '10% increased Evasion Rating'];
+    for (const sample of samples) {
+      const whole = t.modifier(words + sample),
+        part = t.modifier(sample);
+      if (!whole || !part) continue;
+      const at = whole.toLowerCase().indexOf(part.toLowerCase());
+      if (at >= 0)
+        return { words, before: whole.slice(0, at), after: whole.slice(at + part.length), lower: !whole.includes(part) };
+    }
+    return { words, before: unmarked[language]?.[size] };
+  });
+  function translate(line) {
+    const found = t.modifier(line);
+    if (found) return found;
+    const { words, before, after, lower } = radius.find((part) => line.startsWith(part.words)) || {};
+    const rest = words && before !== undefined && t.modifier(line.slice(words.length));
+    return rest && before + (lower ? rest[0].toLowerCase() + rest.slice(1) : rest) + (after || '');
+  }
+  const add = (line) => {
+    const key = line.replace(amounts, '#');
+    if (out.lines[key] || out.exact[line]) return;
+    const text = translate(line);
+    if (!text) {
+      if (process.env.SHOW_MISSING) console.log('   ', line);
+      return void missing++;
+    }
+    const left = (line.match(amounts) || []).map((value, i) => ({ value, i }));
+    const marked = text.replace(/−/g, '-').replace(amounts, (value) => {
+      const at = left.findIndex((part) => part.value === value);
+      return at < 0 ? value : `{${left.splice(at, 1)[0].i}}`;
+    });
+    // A language can leave out a number such as 1. That text only fits this line.
+    if (left.length) out.exact[line] = text;
+    else out.lines[key] = marked;
+  };
+  for (const { l, r } of crafting.mods)
+    for (const [, , ...values] of r) {
+      let next = 0;
+      for (const line of l)
+        add(
+          line.replace(/#/g, () => {
+            const value = values[next++];
+            return Array.isArray(value) ? `(${value.join('-')})` : value;
+          }),
+        );
+    }
+  for (const [, , , places] of crafting.runes) Object.values(places).flat().forEach(add);
+  for (const { m = [], v = [] } of crafting.bases) [...m, ...v].forEach(add);
+  console.log('  crafting lines:', Object.keys(out.lines).length, 'missing:', missing);
+  return out;
+}
+
+function save(language, { items, gems, details, trees, crafting }) {
   mkdirSync(path(`locales/${language}/`), { recursive: true });
   const write = (name, value) => value && writeFileSync(path(`locales/${language}/${name}.json`), JSON.stringify(value) + '\n');
   write('items', items);
   write('gems', gems);
   write('details', details);
+  write('crafting', crafting);
   for (const [version, text] of trees || [])
     writeFileSync(treeFile(version, language), gzipSync(JSON.stringify(text), { level: 9 }));
 }
@@ -272,6 +357,12 @@ const english = chosen.some((language) => game[language]) && (await gameTables('
 for (const language of chosen.filter((name) => game[name])) {
   const local = await gameTables(game[language]);
   const t = translator(english, local, game[language]);
+  const crafting = craftText(english, local, t, game[language]);
+  if (onlyCrafting) {
+    save(language, { crafting });
+    console.log(language, 'crafting');
+    continue;
+  }
   let text = { details: language === 'pt' ? undefined : detailText(t) };
   if (fromCatalog.includes(language)) {
     const file = `locales/${language}/details.json`;
@@ -290,7 +381,7 @@ for (const language of chosen.filter((name) => game[name])) {
       trees: treeText(english, local, t),
     };
   }
-  save(language, text);
+  save(language, { ...text, crafting });
   report(language, text);
 }
 
@@ -299,7 +390,11 @@ if (chosen.includes('cn')) {
   const map = json('scripts/simplified.json');
   const simplify = (text) => text.replace(/\p{Script=Han}/gu, (c) => map[c] || c);
   const from = (name) => JSON.parse(simplify(readFileSync(path(name), 'utf8')));
-  save('cn', {
+  const crafting = from('locales/tw/crafting.json');
+  if (onlyCrafting) save('cn', { crafting });
+  else
+   save('cn', {
+    crafting,
     items: from('locales/tw/items.json'),
     gems: from('locales/tw/gems.json'),
     details: from('locales/tw/details.json'),

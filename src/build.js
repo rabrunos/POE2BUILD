@@ -1,6 +1,6 @@
 'use strict';
 // The app release and the Path of Building data release have independent versions.
-const atlasVersion = '2.9.0';
+const atlasVersion = '3.0.0';
 const buildLabels = [
   'Criado por|Created by|Creado por|Créé par|Erstellt von',
   'Arquivo de origem|Source file|Archivo de origen|Fichier source|Quelldatei',
@@ -75,7 +75,7 @@ function slotName(k) {
 }
 function two(x) {
   return (
-    !!x && (/Duas Mãos/.test(x.t) || ['Cajados', 'Bastões', 'Arcos', 'Bestas', 'Talismãs'].includes(x.t))
+    !!x && (/Duas Mãos/.test(x.t) || ['Cajados', 'Bastões', 'Arcos', 'Bestas', 'Talismãs', 'Armadilhas'].includes(x.t))
   );
 }
 function slotsFor(x) {
@@ -467,6 +467,7 @@ function exportBuild() {
 // Files, codes and links all pass through these checks.
 async function readPlan(imp) {
   const v = imp.plan;
+  if (usesCrafting(v)) await loadCrafting();
   if (
     !['atlas-poe2-build-1', 'atlas-poe2-build-2'].includes(imp.format) ||
     !v.name ||
